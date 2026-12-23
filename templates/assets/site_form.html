@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Sửa Site{% else %}Thêm Site{% endif %} · WinMain CMMS{% endblock %}
+{% block heading %}{% if object %}Sửa Site{% else %}Thêm Site{% endif %}{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<form method="post" class="panel panel-form" novalidate>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  {% if object.is_system %}
+  <dl class="static-fields">
+    <dt>Tên Site</dt><dd>{{ object.name }}</dd>
+    <dt>Tài sản gốc</dt><dd>Không có. Site của hệ thống không đổi được tên và gốc.</dd>
+  </dl>
+  {% endif %}
+  {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Lưu Site</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+  </div>
+</form>
+{% endblock %}

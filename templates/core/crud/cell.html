@@ -1,0 +1,1 @@
+{% if cell.kind == "flag" %}<span class="badge {% if cell.value %}flag-on{% else %}flag-off{% endif %}">{{ cell.value|yesno:"Có,Không" }}</span>{% elif cell.kind == "datetime" %}{{ cell.value|date:"d-m-Y H:i"|default:"–" }}{% else %}{% if cell.value is None or cell.value == "" %}–{% else %}{{ cell.value }}{% endif %}{% endif %}

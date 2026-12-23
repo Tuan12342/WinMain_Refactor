@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Danh mục · WinMain CMMS{% endblock %}
+{% block heading %}Danh mục{% endblock %}
+{% block content %}
+<div class="catalog-groups">
+  {% for group, definitions in groups.items %}
+  <section>
+    <h2>{{ group }}</h2>
+    <ul>
+      {% for definition in definitions %}
+      <li><a href="{{ definition.list_url }}">{{ definition.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

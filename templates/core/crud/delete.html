@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}{{ title }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<form method="post" class="panel panel-form">
+  {% csrf_token %}
+  {% if error %}
+  <div class="alert alert-danger" role="alert">{% icon "alert-circle" %}<p>{{ error }}</p></div>
+  {% endif %}
+  <p>Xoá {{ noun }} “{{ object }}”? Không khôi phục được sau khi xoá.</p>
+  <div class="form-actions">
+    <button class="btn btn-danger" type="submit">Xoá {{ noun }}</button>
+    <a class="btn" href="{{ back_url }}" autofocus>Huỷ</a>
+  </div>
+</form>
+{% endblock %}

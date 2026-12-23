@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+{% if back_url %}{% include "partials/back_link.html" with label="Về Danh mục" %}{% endif %}
+<div class="list-toolbar">
+  <form method="get" role="search">
+    <input class="form-control" type="search" name="q" value="{{ query }}" aria-label="Tìm {{ noun }}" placeholder="Tìm {{ noun }}">
+    <button class="btn" type="submit">Tìm</button>
+  </form>
+  {% if create_url %}<a class="btn btn-primary" href="{{ create_url }}">Thêm {{ noun }}</a>{% endif %}
+</div>
+{% if rows %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách {{ noun }}">
+  <table class="table data-table">
+    <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        {% for cell in row.cells %}
+        <td{% if cell.kind == "number" %} class="number"{% endif %}>
+          {% if row.url and forloop.counter0 == link_column|default:0 %}<a href="{{ row.url }}">{% include "core/crud/cell.html" %}</a>{% else %}{% include "core/crud/cell.html" %}{% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<nav class="list-footer" aria-label="Phân trang">
+  <span>{{ page_obj.start_index }}–{{ page_obj.end_index }} trong {{ page_obj.paginator.count }}</span>
+  {% if page_obj.has_previous %}<a class="btn" href="?q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Trang trước</a>{% endif %}
+  {% if page_obj.has_next %}<a class="btn" href="?q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">Trang sau</a>{% endif %}
+</nav>
+{% else %}
+<div class="empty-state">
+  {% if query %}
+  <h2>Không tìm thấy {{ noun }} nào</h2>
+  <p>Không có kết quả cho “{{ query }}”.</p>
+  <p><a class="btn" href="?">Xoá từ khoá</a></p>
+  {% else %}
+  <h2>Chưa có {{ noun }} nào</h2>
+  {% if create_url %}<p>Bấm “Thêm {{ noun }}” để tạo mục đầu tiên.</p>{% endif %}
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "skeleton.html" %}
+{% load icons static %}
+{% block head %}
+  <meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false, "includeIndicatorStyles": false, "selfRequestsOnly": true, "historyCacheSize": 0}'>
+  <script src="{% static 'third_party/htmx/htmx.min.js' %}" defer></script>
+  <script src="{% static 'third_party/tabler/tabler.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+{% endblock %}
+{% block body %}
+<body class="app" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+
+  <div class="app-sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu">
+    <div class="app-sidebar-head">
+      <a class="app-brand" href="{% url 'core:home' %}">WinMain CMMS</a>
+      <button class="btn btn-icon btn-ghost-secondary d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng menu">{% icon "x" %}</button>
+    </div>
+    <nav aria-label="Menu chính">
+      {% for section in nav_sections %}
+      {% if section.label %}<h2 class="app-nav-label" id="nav-{{ forloop.counter }}">{{ section.label }}</h2>{% endif %}
+      <ul class="app-nav"{% if section.label %} aria-labelledby="nav-{{ forloop.counter }}"{% endif %}>
+        {% for item in section.items %}
+        <li>
+          <a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{% icon item.icon %}<span>{{ item.label }}</span></a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <div class="app-body">
+    <header class="app-topbar">
+      <button class="btn btn-icon btn-ghost-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Mở menu">{% icon "menu-2" %}</button>
+      <h1 class="app-title">{% block heading %}{% endblock %}</h1>
+      <div class="dropdown">
+        <button class="btn btn-ghost-secondary app-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          {% icon "user" %}<span class="app-user-name">{{ user.get_full_name|default:user.get_username }}</span>{% icon "chevron-down" %}
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+          <span class="dropdown-header">{{ user.get_full_name|default:user.get_username }}</span>
+          <a class="dropdown-item" href="{% url 'accounts:password_change' %}">{% icon "key" %}Đổi mật khẩu</a>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="dropdown-item" type="submit">{% icon "logout" %}Đăng xuất</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <div class="app-toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div id="pending-toasts" hidden>
+    {% for message in messages %}
+    <div class="app-toast" data-toast>
+      {% icon "circle-check" %}<span>{{ message }}</span>
+      <button class="btn btn-icon btn-ghost-secondary" type="button" data-toast-close aria-label="Đóng thông báo">{% icon "x" %}</button>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+{% endblock %}

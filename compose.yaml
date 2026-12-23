@@ -1,0 +1,75 @@
+name: winmain-cmms
+
+x-app: &app
+  image: winmain-cmms:runtime
+  build:
+    context: .
+    target: runtime
+  restart: unless-stopped
+  environment: &app-env
+    DJANGO_SETTINGS_MODULE: config.settings.production
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Thiếu DJANGO_SECRET_KEY trong .env}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?Thiếu DJANGO_ALLOWED_HOSTS trong .env}
+    DJANGO_HTTPS: ${DJANGO_HTTPS:-False}
+    DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+    APP_DB_HOST: db
+    APP_DB_NAME: ${APP_DB_NAME:?Thiếu APP_DB_NAME trong .env}
+    APP_DB_USER: ${APP_DB_USER:?Thiếu APP_DB_USER trong .env}
+    APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Thiếu APP_DB_PASSWORD trong .env}
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [backend]
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD trong .env}
+      APP_DB_NAME: ${APP_DB_NAME}
+      APP_DB_USER: ${APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    volumes:
+      # Từ bản 18, dữ liệu nằm ở /var/lib/postgresql/18/docker. Gắn vào .../data là mất dữ liệu.
+      - pgdata:/var/lib/postgresql
+      - ./docker/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Lúc khởi tạo, máy chủ tạm chỉ nghe socket; hỏi qua TCP để không báo sẵn sàng sớm.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  web:
+    <<: *app
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:${WEB_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  scheduler:
+    <<: *app
+    command: ["python", "manage.py", "run_scheduler"]
+    depends_on:
+      web: { condition: service_healthy }
+    healthcheck:
+      # Lặp 10 phút một lần; quá 25 phút không ghi heartbeat là treo.
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/scheduler-heartbeat) )) -lt 1500"]
+      interval: 60s
+      timeout: 5s
+      retries: 2
+      start_period: 30s
+      start_interval: 2s
+
+volumes:
+  pgdata:
+
+networks:
+  backend:

@@ -1,0 +1,16 @@
+.git
+.claude
+.env
+.env.*
+.venv
+**/__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
+backups
+docs
+export
+media
+plans
+staticfiles
+test-results

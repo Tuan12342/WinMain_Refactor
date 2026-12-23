@@ -1,0 +1,84 @@
+[project]
+name = "winmain-cmms"
+version = "0.1.0"
+description = "Web CMMS quản lý bảo trì"
+requires-python = "==3.13.*"
+dependencies = [
+    "django==5.2.20",
+    "django-csp==4.0",
+    "django-environ==0.14.0",
+    "django-htmx==1.29.0",
+    "django-treebeard==7.0.3",
+    "gunicorn==27.0.1",
+    "psycopg[binary]==3.3.10",
+    "whitenoise==6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]==6.1.3",
+    "factory-boy==3.3.3",
+    "mypy",
+    "pip-audit==2.10.1",
+    "playwright==1.66.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-django==4.14.0",
+    "pytest-xdist==3.9.0",
+    "ruff==0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["plans", "docs", ".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "DJ", "SIM", "RUF"]
+# RUF001-003: chữ tiếng Việt bị nhận nhầm là ký tự dễ lẫn.
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"**/migrations/*.py" = ["E501"]
+"config/settings/*.py" = ["F403", "F405"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main"]
+strict = true
+files = ["apps", "config", "tests", "scripts"]
+exclude = ["/migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[[tool.mypy.overrides]]
+module = ["factory.*", "environ.*", "treebeard.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# treebeard không có kiểu.
+module = ["apps.assets.models"]
+disallow_subclassing_any = false
+disable_error_code = ["django-manager-missing"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["tests"]
+addopts = "--strict-markers -ra"
+markers = [
+    "e2e: chạy trên trình duyệt thật, cần service e2e",
+    "fr(code): mã yêu cầu chức năng mà test này kiểm",
+]
+
+[tool.coverage.run]
+source = ["apps", "config"]
+omit = ["*/migrations/*"]

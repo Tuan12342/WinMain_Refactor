@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<form method="post" class="panel panel-form" novalidate>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Lưu</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+    {% if delete_url %}<a class="btn btn-outline-danger form-actions-end" href="{{ delete_url }}">Xoá…</a>{% endif %}
+  </div>
+</form>
+{% endblock %}

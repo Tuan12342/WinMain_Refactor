@@ -1,0 +1,25 @@
+.claude/settings.local.json
+.claude/agent-memory/
+
+# Bí mật và dữ liệu
+.env
+.env.*
+!.env.example
+/media/
+/backups/
+/export/
+*.dump
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Sinh ra khi dựng, test
+/staticfiles/
+/test-results/

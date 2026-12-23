@@ -1,0 +1,14 @@
+{% extends "centered.html" %}
+{% block title %}Đăng nhập · WinMain CMMS{% endblock %}
+{% block content %}
+<h1>Đăng nhập</h1>
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "partials/form_errors.html" %}
+  {% include "partials/form_field.html" with field=form.username %}
+  {% include "partials/form_field.html" with field=form.password %}
+  <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
+</form>
+<p class="centered-note">Quên mật khẩu? Nhờ quản trị hệ thống đặt lại.</p>
+{% endblock %}

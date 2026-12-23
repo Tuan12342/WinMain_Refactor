@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Bảng làm việc · WinMain CMMS{% endblock %}
+{% block heading %}Bảng làm việc{% endblock %}
+{% block content %}
+<div class="empty-state">
+  {% icon "clipboard-list" %}
+  <h2>Chưa có việc nào</h2>
+  <p>Phiếu công việc giao cho bạn sẽ hiện ở đây.</p>
+</div>
+{% endblock %}

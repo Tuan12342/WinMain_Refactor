@@ -1,0 +1,209 @@
+@import url("fonts.css");
+@import url("components.css");
+@import url("lists.css");
+
+/* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
+:root,
+[data-bs-theme="light"] {
+  --tblr-font-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
+  --tblr-primary: #0f62fe;
+  --tblr-primary-rgb: 15, 98, 254;
+  --tblr-body-bg: #f4f4f4;
+  --tblr-body-color: #161616;
+  --tblr-body-color-rgb: 22, 22, 22;
+  --tblr-secondary-color: #525252;
+  --app-line: #d1d1d1;
+  --app-surface: #fff;
+  --app-danger: #a2191f;
+  --app-sidebar-width: 15rem;
+}
+
+body {
+  accent-color: var(--tblr-primary);
+  caret-color: var(--tblr-primary);
+}
+
+::selection {
+  background: #d0e2ff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tblr-primary);
+  outline-offset: 2px;
+}
+
+/* Vùng chỉ nhận focus bằng script (menu trượt, nội dung chính) không cần viền. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--app-surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.app-brand {
+  color: var(--tblr-body-color);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Khung */
+.app {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-sidebar {
+  --tblr-offcanvas-width: var(--app-sidebar-width);
+  background: var(--app-surface);
+}
+
+.app-sidebar-head,
+.app-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+}
+
+.app-sidebar-head {
+  justify-content: space-between;
+}
+
+.app-topbar {
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-line);
+}
+
+.app-title {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-user {
+  gap: 0.5rem;
+}
+
+.app-user-name {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app .dropdown-item {
+  gap: 0.5rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 1rem;
+  outline: none;
+}
+
+.app-nav {
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+}
+
+.app-nav-label {
+  margin: 0.5rem 0 0;
+  padding: 0 1.125rem;
+  color: var(--tblr-secondary-color);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.app-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  border-radius: 4px;
+  color: var(--tblr-body-color);
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  background: #f0f0f0;
+}
+
+.app-nav a[aria-current="page"] {
+  background: #edf5ff;
+  color: #0043ce;
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .app-sidebar {
+    width: var(--app-sidebar-width);
+    flex: none;
+    border-right: 1px solid var(--app-line);
+    /* Tabler đặt nền trong suốt bằng !important cho offcanvas-lg ở bề ngang này. */
+    background: var(--app-surface) !important;
+  }
+}
+
+/* Màn hình hẹp nhường chỗ cho tiêu đề trang; trình đọc màn hình vẫn đọc tên. */
+@media (max-width: 575.98px) {
+  .app-user-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+/* Ngón tay cần vùng bấm 44px. */
+@media (pointer: coarse), (max-width: 767.98px) {
+  .btn,
+  .form-control,
+  .form-select,
+  .dropdown-item,
+  .app-nav a {
+    min-height: 2.75rem;
+  }
+
+  .btn-icon {
+    min-width: 2.75rem;
+  }
+}
