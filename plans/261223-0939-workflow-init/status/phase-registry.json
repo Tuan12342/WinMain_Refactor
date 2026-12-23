@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "phases": {
+    "phase-01-foundation-and-login": {
+      "spec_id": "phase-01-foundation-and-login",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-01-foundation-and-login.md"
+    },
+    "phase-02-organization-permissions-asset-tree": {
+      "spec_id": "phase-02-organization-permissions-asset-tree",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-02-organization-permissions-asset-tree.md"
+    },
+    "phase-03-shared-list-framework-and-chatter": {
+      "spec_id": "phase-03-shared-list-framework-and-chatter",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-03-shared-list-framework-and-chatter.md"
+    },
+    "phase-04-work-orders": {
+      "spec_id": "phase-04-work-orders",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-04-work-orders.md"
+    },
+    "phase-05-asset-screens": {
+      "spec_id": "phase-05-asset-screens",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-05-asset-screens.md"
+    },
+    "phase-06-repair-requests": {
+      "spec_id": "phase-06-repair-requests",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-06-repair-requests.md"
+    },
+    "phase-07-meters": {
+      "spec_id": "phase-07-meters",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-07-meters.md"
+    },
+    "phase-08-maintenance-plans-and-generation": {
+      "spec_id": "phase-08-maintenance-plans-and-generation",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-08-maintenance-plans-and-generation.md"
+    },
+    "phase-09-reports-print-dashboard": {
+      "spec_id": "phase-09-reports-print-dashboard",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md"
+    },
+    "phase-10-deployment-and-operations": {
+      "spec_id": "phase-10-deployment-and-operations",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-10-deployment-and-operations.md"
+    },
+    "phase-11-legacy-data-migration": {
+      "spec_id": "phase-11-legacy-data-migration",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261223-0939-workflow-init\\phase-11-legacy-data-migration.md"
+    }
+  },
+  "ready": [
+    "phase-03-shared-list-framework-and-chatter",
+    "phase-04-work-orders",
+    "phase-05-asset-screens",
+    "phase-06-repair-requests",
+    "phase-07-meters",
+    "phase-08-maintenance-plans-and-generation",
+    "phase-09-reports-print-dashboard",
+    "phase-10-deployment-and-operations",
+    "phase-11-legacy-data-migration"
+  ],
+  "in_progress": [],
+  "blocked": [],
+  "completed": [
+    "phase-01-foundation-and-login",
+    "phase-02-organization-permissions-asset-tree"
+  ],
+  "generated_at": "2026-12-23T08:32:11+00:00"
+}

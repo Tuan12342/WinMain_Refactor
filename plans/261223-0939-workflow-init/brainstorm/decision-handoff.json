@@ -1,0 +1,469 @@
+{
+  "version": "1.0",
+  "work_item_id": "261223-0939-workflow-init",
+  "status": "ready_for_plan",
+  "handoff_status": "ready_for_plan",
+  "problem_statement": "Dựng lại WinMain CMMS (quản lý bảo trì, ViCem Bút Sơn, OpenERP 7) thành web app mới có tính năng như site cũ; không có source và database.",
+  "goals": [
+    "Tính năng và quy tắc nghiệp vụ giống site cũ",
+    "Chuyển toàn bộ dữ liệu đang có"
+  ],
+  "scope_in": [
+    "P1: Site/phân quyền, tài sản, yêu cầu sửa chữa, phiếu công việc, kế hoạch, thông số, báo cáo và in",
+    "P2: vật tư, BOM, tài liệu, dự án, hướng dẫn công việc",
+    "P3: sự cố, lịch sử dừng máy, hiệu chuẩn, bảo hành, nhóm email",
+    "P4: mua hàng, kho, nhập SAP, bán hàng/CRM, kế toán, bảo hiểm, dự án/khảo sát/helpdesk (FR-080..086)"
+  ],
+  "scope_out": [
+    "Công cụ quản trị riêng của OpenERP: cài module, sửa view, workflow engine"
+  ],
+  "constraints": [
+    "Một người làm (track lite)",
+    "Không dùng Odoo",
+    "Không có bản sao lưu DB; chỉ xuất phần admin đang thấy, chấp nhận thiếu",
+    "Không thử thêm và không xóa ZZTEST trên site cũ",
+    "Độc lập với Atlas CMMS ở D:/projects/cmms; không chép mã AGPL"
+  ],
+  "chosen_direction": "Tự viết web app mới bằng Django 5.2 LTS + HTMX + PostgreSQL 18 (ADR-001), theo thứ tự P1 → P4; mua hàng, kho, kế toán để sau.",
+  "architecture_decisions": [
+    "Tự viết, không dùng Odoo",
+    "Dữ liệu cách ly theo cây tài sản của Site (FR-001)",
+    "Site cũ làm sai thì sửa và ghi vào danh sách khác biệt: chặn ngày kết thúc trước ngày bắt đầu; mở lại phiếu thì vô hiệu dòng lịch sử dừng máy",
+    "Chuyển dữ liệu cũ là phase cuối của P1"
+  ],
+  "ui_decisions": [
+    "Dùng Tabler/Bootstrap 5, không build Node",
+    "Danh sách dày, form nhiều tab, thao tác theo trạng thái ở đầu form",
+    "Giao diện tiếng Việt, ngày dd-mm-yyyy, phân cách nghìn bằng dấu phẩy"
+  ],
+  "information_architecture": {
+    "navigation_model": "Sidebar theo nhóm menu của site cũ; danh sách → chi tiết nhiều tab; ẩn mục người dùng không có quyền",
+    "entry_points": [
+      "Đăng nhập → Bảng làm việc của tôi",
+      "Link trực tiếp tới phiếu/yêu cầu/tài sản"
+    ],
+    "primary_zones": [
+      {
+        "name": "filter rail",
+        "purpose": "narrows the working set fast"
+      },
+      {
+        "name": "primary canvas",
+        "purpose": "shows the highest-value table, board, or timeline"
+      },
+      {
+        "name": "inspector",
+        "purpose": "keeps details and actions near the current record"
+      }
+    ],
+    "notes": [
+      "Giữ 6 nhóm menu gốc của site cũ; các nhóm P4 đang ẩn thêm sau"
+    ]
+  },
+  "sitemap": [
+    {
+      "name": "Bảng làm việc",
+      "purpose": "Nhóm menu của P1.",
+      "contains": []
+    },
+    {
+      "name": "Tài sản",
+      "purpose": "Nhóm menu của P1.",
+      "contains": []
+    },
+    {
+      "name": "Bảo trì",
+      "purpose": "Nhóm menu của P1.",
+      "contains": []
+    },
+    {
+      "name": "Thông số",
+      "purpose": "Nhóm menu của P1.",
+      "contains": []
+    },
+    {
+      "name": "Báo cáo",
+      "purpose": "Nhóm menu của P1.",
+      "contains": []
+    },
+    {
+      "name": "Cấu hình",
+      "purpose": "Nhóm menu của P1.",
+      "contains": []
+    }
+  ],
+  "screen_inventory": [
+    {
+      "name": "Đăng nhập, đổi mật khẩu lần đầu",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Bảng làm việc của tôi",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Tài sản",
+      "goal": "cây, danh sách theo lớp, form nhiều tab, hộp thoại Thay Đổi Vị Trí",
+      "blocks": []
+    },
+    {
+      "name": "Yêu cầu sửa chữa",
+      "goal": "danh sách, form Gửi, form Giải quyết",
+      "blocks": []
+    },
+    {
+      "name": "Phiếu công việc",
+      "goal": "danh sách, kanban, lịch, biểu đồ, form nhiều tab",
+      "blocks": []
+    },
+    {
+      "name": "Kế hoạch bảo trì",
+      "goal": "danh sách, form, form luật thời gian/thông số/sự kiện",
+      "blocks": []
+    },
+    {
+      "name": "Thông số",
+      "goal": "danh sách, form cập nhật nhanh, lịch sử, 2 biểu đồ",
+      "blocks": []
+    },
+    {
+      "name": "Báo cáo",
+      "goal": "M1 đến M5, tuổi thọ thiết bị",
+      "blocks": []
+    },
+    {
+      "name": "Danh mục, người dùng, nhân viên, Site, cấu hình chung",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    }
+  ],
+  "primary_user_flows": [
+    {
+      "name": "Yêu cầu sửa chữa → phiếu → kiểm tra → mở → thực hiện → gửi đóng → duyệt đóng",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Kế hoạch được duyệt → tự sinh phiếu theo lịch hoặc ngưỡng thông số",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Nhập thông số → cập nhật lịch sử và biểu đồ",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    }
+  ],
+  "interaction_contract": {
+    "buttons": [
+      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
+      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
+    ],
+    "modals": [
+      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
+    ],
+    "notifications": [
+      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "State model: empty, loading, error, success, disabled"
+    ]
+  },
+  "concept_options": [],
+  "decision_checkpoints": [
+    "Confirm the primary user and the riskiest task path.",
+    "Confirm navigation depth before detailing visuals.",
+    "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+    "Lock button, modal, and notification behavior before visual polish.",
+    "SC-001",
+    "SC-002",
+    "SC-003",
+    "SC-004"
+  ],
+  "design_system": "",
+  "responsive_strategy": "Ưu tiên máy tính; danh sách phiếu, form phiếu, gửi yêu cầu và nhập thông số dùng được ở bề ngang 375px",
+  "accessibility_constraints": [
+    "Tương phản chữ 4.5:1",
+    "Dùng được bằng bàn phím, thấy rõ focus",
+    "Trạng thái luôn có chữ, không chỉ dựa vào màu",
+    "Vùng bấm tối thiểu 24px, 44px trên điện thoại"
+  ],
+  "state_matrix": [
+    "empty",
+    "loading",
+    "error",
+    "success",
+    "disabled"
+  ],
+  "product_domain": "operations",
+  "primary_user_archetypes": [
+    "Nhân viên sản xuất gửi yêu cầu sửa chữa",
+    "Nhân viên bảo trì thực hiện phiếu",
+    "Trưởng nhóm/quản lý kiểm tra, mở, duyệt đóng phiếu",
+    "Quản lý tài sản",
+    "Lãnh đạo chỉ xem và lấy báo cáo",
+    "Quản trị hệ thống"
+  ],
+  "primary_jobs": [
+    "Tính năng và quy tắc nghiệp vụ giống site cũ",
+    "Chuyển toàn bộ dữ liệu đang có"
+  ],
+  "information_architecture_details": {
+    "navigation_model": "Sidebar theo nhóm menu của site cũ; danh sách → chi tiết nhiều tab; ẩn mục người dùng không có quyền",
+    "entry_points": [
+      "Đăng nhập → Bảng làm việc của tôi",
+      "Link trực tiếp tới phiếu/yêu cầu/tài sản"
+    ],
+    "primary_zones": [],
+    "notes": [
+      "Giữ 6 nhóm menu gốc của site cũ; các nhóm P4 đang ẩn thêm sau"
+    ]
+  },
+  "interaction_contract_details": {
+    "buttons": [
+      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
+      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
+    ],
+    "modals": [
+      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
+    ],
+    "notifications": [
+      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "State model: empty, loading, error, success, disabled"
+    ]
+  },
+  "selected_concept": {
+    "name": "Tự viết web app",
+    "description": "Khung dùng chung (danh sách, lọc, nhóm, xuất Excel, phân quyền, trao đổi) làm trước, nghiệp vụ làm sau.",
+    "rationale": "Người dùng chọn ngày 2026-12-23."
+  },
+  "rejected_concepts": [
+    {
+      "name": "Odoo Community + module CMMS (đề xuất ban đầu, người dùng không chọn)",
+      "reason": ""
+    },
+    {
+      "name": "Bản rút gọn chỉ P1",
+      "reason": ""
+    }
+  ],
+  "concept_rationale": "Người dùng chọn ngày 2026-12-23.",
+  "ui_readiness": {
+    "scope_detected": true,
+    "level": "strong",
+    "enforcement_mode": "warning-only",
+    "required_fields": [
+      "information_architecture",
+      "sitemap",
+      "screen_inventory",
+      "primary_user_flows",
+      "interaction_contract",
+      "concept_options"
+    ],
+    "ready_fields": [
+      "information_architecture",
+      "sitemap",
+      "screen_inventory",
+      "primary_user_flows",
+      "interaction_contract",
+      "concept_options"
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "warning_count": 0
+  },
+  "ui_readiness_warnings": [],
+  "dependencies": [
+    "Xuất dữ liệu từ site cũ: chưa làm, cần người dùng đăng nhập"
+  ],
+  "test_strategy": "Kiểm thử theo từng FR; P1 so sánh kết quả với hành vi đã ghi trong đặc tả (nhãn T/D). Kiểm thử chuyển trạng thái WO/WOR, sinh phiếu theo lịch, cách ly dữ liệu giữa các Site, đối chiếu số lượng sau khi chuyển dữ liệu.",
+  "tradeoffs": [
+    "Tự do về giao diện, đổi lại phải tự làm khung dùng chung và khối lượng lớn hơn nhiều"
+  ],
+  "acceptance_criteria": [
+    "SC-001",
+    "SC-002",
+    "SC-003",
+    "SC-004"
+  ],
+  "risks": [
+    "Dữ liệu xuất ra thiếu các Site admin không thuộc -> người dùng đã chấp nhận",
+    "Làm tất cả với một người -> bàn giao từng nhóm P1 → P4",
+    "P4 chỉ khảo sát mức metadata, không có giao dịch đối chiếu -> đặc tả riêng từng nhóm trước khi làm",
+    "Không chuyển được mật khẩu user -> đặt lại khi đăng nhập lần đầu"
+  ],
+  "open_questions": [
+    "Web mới chạy trên máy chủ nào?",
+    "Khi tới P4, ai mô tả và nghiệm thu nghiệp vụ? (không chặn P1–P3)"
+  ],
+  "sources": [
+    "docs\\project-context.md",
+    "plans\\261223-0939-workflow-init\\brainstorm\\brainstorm-v01.md",
+    "plans\\261223-0939-workflow-init\\brainstorm\\brainstorm-v02.md",
+    "plans\\project-scan-report.json",
+    "docs/project-spec.md",
+    "plans/261223-0939-workflow-init/reports/brainstorm-261223-0945-legacy-site-analysis.md"
+  ],
+  "approved_by": "",
+  "approved_at": "",
+  "updated_at": "2026-12-23T04:01:41+00:00",
+  "created_at": "2026-12-23T02:41:58+00:00",
+  "brainstorm_recommendation": {
+    "recommended_depth": "deep",
+    "recommended_session_pattern": "multi-loop (>=3 options + tradeoffs + risk convergence)",
+    "score": 8,
+    "confidence": 0.9,
+    "factors": [
+      "[+3] purpose_confidence=0.15 (low)",
+      "[+1] one high/critical finding detected",
+      "[+2] missing_information=11",
+      "[+1] repository_index_entries=13",
+      "[+1] architecture boundaries are still mixed/uncertain"
+    ],
+    "required_clarifications": [
+      "Web mới chạy trên máy chủ nào?",
+      "Khi tới P4, ai mô tả và nghiệm thu nghiệp vụ? (không chặn P1–P3)"
+    ],
+    "requires_user_confirmation": true,
+    "decision_status": "pending_user_confirmation",
+    "policy": "advisory-only",
+    "generated_at": "2026-12-23T02:42:43+00:00"
+  },
+  "requirement_confirmation_required": true,
+  "requirement_confirmation_status": "pending",
+  "inference_policy": "advisory-only",
+  "inferred_problem_statement": "",
+  "inferred_chosen_direction": "",
+  "ba_extracted": true,
+  "user_stories": [
+    {
+      "id": "US-001",
+      "priority": "P1",
+      "story": "Là nhân viên sản xuất, tôi muốn gửi yêu cầu sửa chữa cho một tài sản để bộ phận bảo trì xử lý.",
+      "requirements": [
+        "FR-020",
+        "FR-021",
+        "FR-022"
+      ]
+    },
+    {
+      "id": "US-002",
+      "priority": "P1",
+      "story": "Là trưởng nhóm bảo trì, tôi muốn chuyển yêu cầu thành phiếu và phân công để việc có người chịu trách nhiệm.",
+      "requirements": [
+        "FR-023",
+        "FR-031"
+      ]
+    },
+    {
+      "id": "US-003",
+      "priority": "P1",
+      "story": "Là nhân viên bảo trì, tôi muốn ghi công việc, vật tư, thời gian rồi gửi đóng phiếu để lưu lịch sử và chi phí của máy.",
+      "requirements": [
+        "FR-032",
+        "FR-034",
+        "FR-035",
+        "FR-037"
+      ]
+    },
+    {
+      "id": "US-004",
+      "priority": "P1",
+      "story": "Là quản lý bảo trì, tôi muốn lập kế hoạch định kỳ và theo ngưỡng thông số để phiếu tự sinh đúng hạn.",
+      "requirements": [
+        "FR-040",
+        "FR-041",
+        "FR-042",
+        "FR-043"
+      ]
+    },
+    {
+      "id": "US-005",
+      "priority": "P1",
+      "story": "Là quản lý tài sản, tôi muốn quản lý cây tài sản và đổi vị trí có lưu vết để tra được lịch sử từng thiết bị.",
+      "requirements": [
+        "FR-010",
+        "FR-014",
+        "FR-015"
+      ]
+    },
+    {
+      "id": "US-006",
+      "priority": "P1",
+      "story": "Là lãnh đạo, tôi muốn xem và xuất báo cáo công việc để theo dõi tình hình bảo trì.",
+      "requirements": [
+        "FR-060",
+        "FR-061"
+      ]
+    }
+  ],
+  "stakeholders": [],
+  "target_platforms": [
+    "web"
+  ],
+  "assumptions": [
+    "⚠️ Vai trò trong user story suy ra từ nhóm quyền và form của site cũ, chưa phỏng vấn người dùng",
+    "\"Giống hệt\" là giống tính năng và quy tắc, không bắt buộc giống từng điểm ảnh"
+  ],
+  "conflicts": [],
+  "ba_readiness": {
+    "extracted": true,
+    "stories_count": 6,
+    "criteria_count": 4,
+    "platforms_detected": [
+      "web"
+    ],
+    "open_conflicts": 0,
+    "unconfirmed_assumptions": 2
+  },
+  "stack_decision": {
+    "verdict": "adopt-new",
+    "status": "accepted",
+    "confidence": "low",
+    "target_kind": "web",
+    "decision": {
+      "language": "Python",
+      "runtime": "CPython 3.13",
+      "framework": "Django 5.2 LTS + HTMX (server-rendered)",
+      "datastore": "PostgreSQL 18",
+      "hosting": "Docker Compose, một máy chủ (chưa chọn máy)",
+      "package_manager": "uv",
+      "ui_library": null
+    },
+    "adr_id": "ADR-001",
+    "adr_path": "plans/261223-0939-workflow-init/stack/ADR-001-django-web-app.md",
+    "decision_path": "plans/261223-0939-workflow-init/stack/stack-decision.json",
+    "revisit_triggers": [
+      "Màn hình phiếu công việc đầu tiên",
+      "Hạn hỗ trợ Django 5.2",
+      "Tốc độ danh sách và cây tài sản",
+      "Ràng buộc nơi chạy"
+    ],
+    "open_questions": [
+      "HTMX có đủ cho danh sách phiếu có lọc, nhóm nhiều cấp, xuất Excel không? Chưa thử vì người dùng chọn bỏ qua spike.",
+      "Máy chủ chạy thật chưa xác định."
+    ]
+  },
+  "stack_choice": "Tabler (Bootstrap 5) + HTMX, file tĩnh chép vào dự án, không build Node (người dùng chốt 2026-12-23)"
+}

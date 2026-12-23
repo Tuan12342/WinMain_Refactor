@@ -1,0 +1,12 @@
+version: '1.0'
+active_item_id: 261223-0939-workflow-init
+items:
+- id: 261223-0939-workflow-init
+  path: plans/261223-0939-workflow-init
+  state: implementation
+  created_at: '2026-12-23T02:41:58+00:00'
+  updated_at: '2026-12-23T08:29:14+00:00'
+  project_type: new-project
+  handoff_status: ready_for_plan
+updated_at: '2026-12-23T08:29:14+00:00'
+created_at: '2026-12-23T02:41:58+00:00'

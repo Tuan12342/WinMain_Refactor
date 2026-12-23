@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T03:59:54Z",
+  "work_item_id": "261223-0939-workflow-init",
+  "topic": "Web CMMS mới thay WinMain (OpenERP 7)",
+  "mode": "greenfield",
+  "target_kind": "web",
+  "verdict": "adopt-new",
+  "status": "accepted",
+  "confidence": "low",
+  "incumbent": null,
+  "decision": {
+    "language": "Python",
+    "runtime": "CPython 3.13",
+    "framework": "Django 5.2 LTS + HTMX (server-rendered)",
+    "datastore": "PostgreSQL 18",
+    "hosting": "Docker Compose, một máy chủ (chưa chọn máy)",
+    "package_manager": "uv",
+    "ui_library": null
+  },
+  "hard_constraints": [
+    {
+      "constraint": "Chạy được bằng Docker trên cả Linux và Windows, vì chưa biết máy chủ",
+      "source": "user",
+      "hard": true,
+      "eliminates": []
+    },
+    {
+      "constraint": "Người vận hành duy nhất phải có kinh nghiệm: Node.js/TypeScript, ASP.NET Core, Python",
+      "source": "user",
+      "hard": true,
+      "eliminates": [
+        "Java Spring Boot"
+      ]
+    },
+    {
+      "constraint": "Không dùng Odoo",
+      "source": "user",
+      "hard": true,
+      "eliminates": [
+        "Odoo Community"
+      ]
+    },
+    {
+      "constraint": "Web riêng, độc lập với D:/projects/cmms; không chép mã Atlas CMMS (AGPLv3 hoặc giấy phép thương mại)",
+      "source": "user + LICENSE của Atlas",
+      "hard": true,
+      "eliminates": [
+        "Phát triển tiếp trên Atlas CMMS"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "dx",
+      "label": "Developer experience",
+      "weight": 0.25
+    },
+    {
+      "id": "eco",
+      "label": "Ecosystem maturity",
+      "weight": 0.2
+    },
+    {
+      "id": "ops",
+      "label": "Ops cost & one-person operability",
+      "weight": 0.2
+    },
+    {
+      "id": "llm",
+      "label": "LLM codegen fit",
+      "weight": 0.15
+    },
+    {
+      "id": "perf",
+      "label": "Performance fit",
+      "weight": 0.1
+    },
+    {
+      "id": "risk",
+      "label": "Risk & reversibility",
+      "weight": 0.1
+    }
+  ],
+  "weights_overridden_by_user": false,
+  "dropped_criteria": [
+    {
+      "id": "hiring",
+      "label": "Hiring pool / team familiarity",
+      "reason": "track lite: một người làm"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "django",
+      "name": "Django 5.2 LTS + HTMX (Python)",
+      "is_incumbent": false,
+      "eliminated_by": null,
+      "scores": {
+        "dx": 4,
+        "eco": 5,
+        "ops": 4,
+        "llm": 4,
+        "perf": 4,
+        "risk": 5
+      },
+      "raw_total": 4.3,
+      "switching_penalty": 0,
+      "final_total": 4.3,
+      "notes": "Một ngôn ngữ; có sẵn tài khoản, nhóm quyền, admin, migration. Màn hình tương tác cao phải ghép JavaScript."
+    },
+    {
+      "id": "aspnet",
+      "name": "ASP.NET Core 10 LTS + React",
+      "is_incumbent": false,
+      "eliminated_by": null,
+      "scores": {
+        "dx": 3,
+        "eco": 5,
+        "ops": 4,
+        "llm": 4,
+        "perf": 5,
+        "risk": 4
+      },
+      "raw_total": 4.05,
+      "switching_penalty": 0,
+      "final_total": 4.05,
+      "notes": "Người dùng đã làm .NET; phải bảo trì hai ngôn ngữ C# và TypeScript."
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js 16 + TypeScript",
+      "is_incumbent": false,
+      "eliminated_by": null,
+      "scores": {
+        "dx": 4,
+        "eco": 4,
+        "ops": 3,
+        "llm": 4,
+        "perf": 5,
+        "risk": 4
+      },
+      "raw_total": 3.9,
+      "switching_penalty": 0,
+      "final_total": 3.9,
+      "notes": "Một ngôn ngữ; phải tự ghép phân quyền và lịch chạy nền, nâng cấp thường xuyên hơn."
+    }
+  ],
+  "runner_up": {
+    "id": "aspnet",
+    "margin": 0.25
+  },
+  "spike": {
+    "required": false,
+    "question": "HTMX có đủ cho danh sách phiếu có lọc, nhóm nhiều cấp, xuất Excel không? Chưa thử vì người dùng chọn bỏ qua spike.",
+    "timebox_hours": null,
+    "kill_criteria": null,
+    "decision_rule": null,
+    "throwaway": true,
+    "status": "waived_by_user",
+    "result": null
+  },
+  "revisit_triggers": [
+    {
+      "id": "rt-1",
+      "signal": "Màn hình phiếu công việc đầu tiên",
+      "threshold": "Sau khi làm xong danh sách + form phiếu: thiếu lọc, nhóm nhiều cấp hoặc xuất Excel so với đặc tả mà HTMX không đáp ứng được",
+      "action": "Mở lại ADR, xét tách giao diện React"
+    },
+    {
+      "id": "rt-2",
+      "signal": "Hạn hỗ trợ Django 5.2",
+      "threshold": "Django 6.2 LTS phát hành, trước khi 5.2 hết hỗ trợ ngày 30/04/2028",
+      "action": "Nâng lên LTS mới; mở lại ADR nếu không nâng được"
+    },
+    {
+      "id": "rt-3",
+      "signal": "Tốc độ danh sách và cây tài sản",
+      "threshold": "p95 trên 2 giây với đủ dữ liệu thật",
+      "action": "Tối ưu truy vấn và chỉ mục; vẫn không đạt thì mở lại ADR"
+    },
+    {
+      "id": "rt-4",
+      "signal": "Ràng buộc nơi chạy",
+      "threshold": "Công ty yêu cầu máy chủ không cho chạy Docker",
+      "action": "Mở lại ADR phần triển khai"
+    }
+  ],
+  "adr_id": "ADR-001",
+  "adr_path": "plans/261223-0939-workflow-init/stack/ADR-001-django-web-app.md",
+  "project_adr_synced": true,
+  "open_questions": [
+    "HTMX có đủ cho danh sách phiếu có lọc, nhóm nhiều cấp, xuất Excel không? Chưa thử vì người dùng chọn bỏ qua spike.",
+    "Máy chủ chạy thật chưa xác định."
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "project_name": "261223-0939-workflow-init",
+  "category": "Newsletter Platform",
+  "system": {
+    "mode": "enterprise-workbench",
+    "platform": "cross-platform",
+    "density": "dense",
+    "motion": "low",
+    "tone": "authoritative and calm",
+    "principles": [
+      "Optimize for scanability, hierarchy, and operator confidence.",
+      "Use dense layouts only when every control earns its place.",
+      "Favor stable patterns over novelty in high-frequency workflows."
+    ],
+    "component_focus": [
+      "filters",
+      "data tables",
+      "side panels",
+      "status chips"
+    ]
+  },
+  "pattern": {
+    "name": "Operational Workbench",
+    "sections": "Global filters > KPI strip > primary table or board > inspector pane > audit activity",
+    "cta_placement": "Toolbar actions and contextual row actions",
+    "color_strategy": "Neutral canvases with blue signal color and semantic status accents",
+    "conversion": "Optimize for task throughput, confidence, and error prevention."
+  },
+  "style": {
+    "name": "Operational Clarity",
+    "type": "Family",
+    "effects": "Subtle hover, row highlight, inline validation, low-drama transitions (120-180ms)",
+    "keywords": "dense but stable grids, disciplined spacing, clear grouping, restrained emphasis, status-forward UI",
+    "best_for": "B2B workbenches, admin products, operational dashboards, analyst surfaces, workflow-heavy products",
+    "performance": "Excellent",
+    "accessibility": "WCAG AA or better with explicit status semantics"
+  },
+  "colors": {
+    "primary": "#0F62FE",
+    "secondary": "#525252",
+    "cta": "#0F62FE",
+    "background": "#F4F4F4",
+    "text": "#161616",
+    "notes": "Neutral productivity surfaces, restrained accent usage, status colors reserved for real system state."
+  },
+  "typography": {
+    "heading": "IBM Plex Sans",
+    "body": "IBM Plex Sans",
+    "mood": "precise, operational, high-trust, enterprise",
+    "best_for": "B2B dashboards, admin panels, operations consoles, data-heavy workflows",
+    "google_fonts_url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "css_import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');"
+  },
+  "key_effects": "Subtle hover, row highlight, inline validation, low-drama transitions (120-180ms)",
+  "anti_patterns": "Complex signup + No preview",
+  "decision_rules": {
+    "must_have": "sample-content"
+  },
+  "severity": "MEDIUM",
+  "domain_pack": "operations",
+  "domain_pack_warnings": [],
+  "product_frame": {
+    "domain": "operations",
+    "summary": "Dựng lại WinMain CMMS (quản lý bảo trì, ViCem Bút Sơn, OpenERP 7) thành web app mới có tính năng như site cũ; không có source và database.",
+    "primary_users": [
+      "Nhân viên sản xuất gửi yêu cầu sửa chữa",
+      "Nhân viên bảo trì thực hiện phiếu",
+      "Trưởng nhóm/quản lý kiểm tra, mở, duyệt đóng phiếu",
+      "Quản lý tài sản",
+      "Lãnh đạo chỉ xem và lấy báo cáo",
+      "Quản trị hệ thống"
+    ],
+    "primary_jobs": [
+      "Tính năng và quy tắc nghiệp vụ giống site cũ",
+      "Chuyển toàn bộ dữ liệu đang có"
+    ],
+    "constraints": [
+      "Một người làm (track lite)",
+      "Không dùng Odoo",
+      "Không có bản sao lưu DB; chỉ xuất phần admin đang thấy, chấp nhận thiếu",
+      "Không thử thêm và không xóa ZZTEST trên site cũ",
+      "Độc lập với Atlas CMMS ở D:/projects/cmms; không chép mã AGPL"
+    ]
+  },
+  "information_architecture": {
+    "navigation_model": "Sidebar theo nhóm menu của site cũ; danh sách → chi tiết nhiều tab; ẩn mục người dùng không có quyền",
+    "entry_points": [
+      "Đăng nhập → Bảng làm việc của tôi",
+      "Link trực tiếp tới phiếu/yêu cầu/tài sản"
+    ],
+    "primary_zones": [
+      {
+        "name": "filter rail",
+        "purpose": "narrows the working set fast"
+      },
+      {
+        "name": "primary canvas",
+        "purpose": "shows the highest-value table, board, or timeline"
+      },
+      {
+        "name": "inspector",
+        "purpose": "keeps details and actions near the current record"
+      }
+    ],
+    "notes": [
+      "Giữ 6 nhóm menu gốc của site cũ; các nhóm P4 đang ẩn thêm sau"
+    ]
+  },
+  "sitemap": [
+    {
+      "name": "Bảng làm việc",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Tài sản",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Bảo trì",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Thông số",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Báo cáo",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Cấu hình",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    }
+  ],
+  "screen_inventory": [
+    {
+      "name": "Đăng nhập, đổi mật khẩu lần đầu",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Bảng làm việc của tôi",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Tài sản",
+      "goal": "cây, danh sách theo lớp, form nhiều tab, hộp thoại Thay Đổi Vị Trí",
+      "blocks": []
+    },
+    {
+      "name": "Yêu cầu sửa chữa",
+      "goal": "danh sách, form Gửi, form Giải quyết",
+      "blocks": []
+    },
+    {
+      "name": "Phiếu công việc",
+      "goal": "danh sách, kanban, lịch, biểu đồ, form nhiều tab",
+      "blocks": []
+    },
+    {
+      "name": "Kế hoạch bảo trì",
+      "goal": "danh sách, form, form luật thời gian/thông số/sự kiện",
+      "blocks": []
+    },
+    {
+      "name": "Thông số",
+      "goal": "danh sách, form cập nhật nhanh, lịch sử, 2 biểu đồ",
+      "blocks": []
+    },
+    {
+      "name": "Báo cáo",
+      "goal": "M1 đến M5, tuổi thọ thiết bị",
+      "blocks": []
+    },
+    {
+      "name": "Danh mục, người dùng, nhân viên, Site, cấu hình chung",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    }
+  ],
+  "primary_user_flows": [
+    {
+      "name": "Yêu cầu sửa chữa → phiếu → kiểm tra → mở → thực hiện → gửi đóng → duyệt đóng",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Kế hoạch được duyệt → tự sinh phiếu theo lịch hoặc ngưỡng thông số",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Nhập thông số → cập nhật lịch sử và biểu đồ",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    }
+  ],
+  "interaction_contract": {
+    "buttons": [
+      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
+      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
+    ],
+    "modals": [
+      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
+    ],
+    "notifications": [
+      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "State model: empty, loading, error, success, disabled"
+    ]
+  },
+  "concept_options": [
+    {
+      "name": "Command Center",
+      "description": "Dense operational surface with strong queue hierarchy.",
+      "best_when": "High-frequency operators need throughput.",
+      "watchouts": "Can intimidate lighter-use roles."
+    },
+    {
+      "name": "Calm Analyst",
+      "description": "Cleaner workbench with more breathing room and strong summaries.",
+      "best_when": "Teams review data more than they batch-edit it.",
+      "watchouts": "Risks hiding needed bulk controls."
+    },
+    {
+      "name": "Decision Desk",
+      "description": "Detail-first layout that keeps inspector and audit trail prominent.",
+      "best_when": "Approvals and traceability matter most.",
+      "watchouts": "Can slow down quick triage if overused."
+    }
+  ],
+  "selected_concept": {
+    "name": "Tự viết web app",
+    "description": "Khung dùng chung (danh sách, lọc, nhóm, xuất Excel, phân quyền, trao đổi) làm trước, nghiệp vụ làm sau.",
+    "rationale": "Người dùng chọn ngày 2026-12-23."
+  },
+  "rejected_concepts": [
+    {
+      "name": "Odoo Community + module CMMS (đề xuất ban đầu, người dùng không chọn)",
+      "reason": ""
+    },
+    {
+      "name": "Bản rút gọn chỉ P1",
+      "reason": ""
+    }
+  ],
+  "concept_rationale": "Người dùng chọn ngày 2026-12-23.",
+  "trust_signals": [
+    "Queue state, selected record state, and audit state must stay in sync.",
+    "Bulk and risky actions need clear confirmation and recovery.",
+    "Degraded system state should use durable messaging, not transient toasts."
+  ],
+  "decision_checkpoints": [
+    "Confirm the primary user and the riskiest task path.",
+    "Confirm navigation depth before detailing visuals.",
+    "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+    "Lock button, modal, and notification behavior before visual polish.",
+    "SC-001",
+    "SC-002",
+    "SC-003",
+    "SC-004"
+  ],
+  "phase_hydration_hints": {
+    "requirements": [
+      "High-frequency work should minimize context switching while preserving auditability.",
+      "Queue-wide issues must remain visible after record-level actions."
+    ],
+    "architecture": [
+      "Keep filters, queue, detail, and audit layers connected.",
+      "Model saved views and queue transitions before visual polish."
+    ],
+    "implementation": [
+      "Update queue and summary state immediately after record actions.",
+      "Preserve rollback or escalation paths after risky changes."
+    ],
+    "success_checks": [
+      "Users can triage without losing context.",
+      "Audit state survives queue transitions.",
+      "Risky actions remain recoverable after confirmation."
+    ]
+  },
+  "final_ui_contract": {
+    "recommended_direction": "Tự viết web app",
+    "content_hierarchy": [
+      "Global filters",
+      "KPI strip",
+      "primary table or board",
+      "inspector pane",
+      "audit activity"
+    ],
+    "block_interactions": [
+      "Keep queue, record detail, and audit trail adjacent for fast triage.",
+      "Record actions should update queue and KPI state immediately.",
+      "Escalation and rollback paths must stay available after risky changes."
+    ],
+    "button_behaviors": [
+      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
+      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
+    ],
+    "modal_behaviors": [
+      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
+    ],
+    "notification_behaviors": [
+      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
+    ],
+    "responsive_strategy": [
+      "Ưu tiên máy tính; danh sách phiếu, form phiếu, gửi yêu cầu và nhập thông số dùng được ở bề ngang 375px"
+    ],
+    "motion_guidelines": [
+      "Use low motion and reserve transitions for table state, drawers, and confirmations."
+    ],
+    "trust_signals": [
+      "Queue state, selected record state, and audit state must stay in sync.",
+      "Bulk and risky actions need clear confirmation and recovery.",
+      "Degraded system state should use durable messaging, not transient toasts."
+    ],
+    "ui_decisions": [
+      "Dùng Tabler/Bootstrap 5, không build Node",
+      "Danh sách dày, form nhiều tab, thao tác theo trạng thái ở đầu form",
+      "Giao diện tiếng Việt, ngày dd-mm-yyyy, phân cách nghìn bằng dấu phẩy"
+    ],
+    "accessibility_constraints": [
+      "Tương phản chữ 4.5:1",
+      "Dùng được bằng bàn phím, thấy rõ focus",
+      "Trạng thái luôn có chữ, không chỉ dựa vào màu",
+      "Vùng bấm tối thiểu 24px, 44px trên điện thoại"
+    ],
+    "state_matrix": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ]
+  },
+  "handoff_source": "D:\\projects\\WinMain_Refactor\\plans\\261223-0939-workflow-init\\brainstorm\\decision-handoff.json",
+  "handoff_status": "ready_for_plan",
+  "product_domain": "operations",
+  "primary_user_archetypes": [
+    "Nhân viên sản xuất gửi yêu cầu sửa chữa",
+    "Nhân viên bảo trì thực hiện phiếu",
+    "Trưởng nhóm/quản lý kiểm tra, mở, duyệt đóng phiếu",
+    "Quản lý tài sản",
+    "Lãnh đạo chỉ xem và lấy báo cáo",
+    "Quản trị hệ thống"
+  ],
+  "primary_jobs": [
+    "Tính năng và quy tắc nghiệp vụ giống site cũ",
+    "Chuyển toàn bộ dữ liệu đang có"
+  ],
+  "information_architecture_details": {
+    "navigation_model": "Sidebar theo nhóm menu của site cũ; danh sách → chi tiết nhiều tab; ẩn mục người dùng không có quyền",
+    "entry_points": [
+      "Đăng nhập → Bảng làm việc của tôi",
+      "Link trực tiếp tới phiếu/yêu cầu/tài sản"
+    ],
+    "primary_zones": [],
+    "notes": [
+      "Giữ 6 nhóm menu gốc của site cũ; các nhóm P4 đang ẩn thêm sau"
+    ]
+  },
+  "interaction_contract_details": {
+    "buttons": [
+      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
+      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
+    ],
+    "modals": [
+      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
+    ],
+    "notifications": [
+      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "State model: empty, loading, error, success, disabled"
+    ]
+  }
+}
