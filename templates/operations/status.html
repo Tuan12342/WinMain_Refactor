@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Trạng thái hệ thống · WinMain CMMS{% endblock %}
+{% block heading %}Trạng thái hệ thống{% endblock %}
+{% block content %}
+{% if scheduler_silent or backup_stale or backup.failed_at or backup.copy != "ok" or media_low or backup_low %}
+<div class="alert alert-danger plan-notice" role="alert">{% icon "alert-circle" %}<div>
+  {% if scheduler_silent %}<p><strong>Bộ định thời đã ngừng.</strong> Phiếu theo lịch sẽ không được sinh. Khởi động lại container scheduler trên máy chủ.</p>{% endif %}
+  {% if backup.failed_at %}<p><strong>Lần sao lưu gần nhất bị lỗi</strong> lúc {{ backup.failed_at|date:"d-m-Y H:i" }}, ở bước {{ backup.failed_step }}. Xem log của container backup.</p>
+  {% elif backup_stale %}<p><strong>{% if backup.finished_at %}Đã quá 26 giờ chưa có bản sao lưu mới.{% else %}Chưa có bản sao lưu nào.{% endif %}</strong> Kiểm tra container backup trên máy chủ.</p>{% endif %}
+  {% if backup.finished_at and backup.copy == "failed" %}<p><strong>Chưa chép được bản sao lưu ra nơi thứ hai.</strong> Kiểm tra ổ đĩa hoặc thư mục mạng đã chọn.</p>
+  {% elif backup.finished_at and backup.copy == "unset" %}<p><strong>Bản sao lưu chỉ nằm trên máy chủ này.</strong> Máy hỏng là mất cả hai. Đặt BACKUP_COPY_DIR theo tài liệu triển khai.</p>{% endif %}
+  {% if media_low %}<p><strong>Ổ đĩa chứa file đính kèm sắp đầy.</strong></p>{% endif %}
+  {% if backup_low %}<p><strong>Ổ đĩa chứa bản sao lưu sắp đầy.</strong></p>{% endif %}
+</div></div>
+{% endif %}
+<section class="panel order-panel" aria-labelledby="run-title">
+  <h2 id="run-title">Hoạt động</h2>
+  <dl class="record-fields">
+    <div><dt>Phiên bản</dt><dd>{{ version|default:"Không rõ" }}</dd></div>
+    <div><dt>Lượt gần nhất của bộ định thời</dt><dd>{{ last_beat|date:"d-m-Y H:i"|default:"Chưa chạy" }}</dd></div>
+    <div><dt>Kết nối</dt><dd>{% if is_secure %}HTTPS{% else %}HTTP, mật khẩu đi không mã hoá{% endif %}</dd></div>
+    <div><dt>Địa chỉ của bạn mà máy chủ thấy</dt><dd>{{ your_ip }}</dd></div>
+  </dl>
+</section>
+<section class="panel order-panel" aria-labelledby="backup-title">
+  <h2 id="backup-title">Sao lưu</h2>
+  <dl class="record-fields">
+    <div><dt>Bản gần nhất</dt><dd>{{ backup.finished_at|date:"d-m-Y H:i"|default:"Chưa có" }}</dd></div>
+    <div><dt>Tên bản</dt><dd>{{ backup.name|default:"–" }}</dd></div>
+    <div><dt>Dung lượng</dt><dd>{% if backup.size %}{{ backup.size|filesizeformat }}{% else %}–{% endif %}</dd></div>
+    <div><dt>Nơi thứ hai</dt><dd>{% if backup.copy == "ok" %}Đã chép{% elif backup.copy == "failed" %}Chép lỗi{% else %}Chưa chọn{% endif %}</dd></div>
+  </dl>
+</section>
+<section class="panel order-panel" aria-labelledby="space-title">
+  <h2 id="space-title">Dung lượng</h2>
+  <dl class="record-fields">
+    <div><dt>Cơ sở dữ liệu</dt><dd>{{ database_size|filesizeformat }}</dd></div>
+    <div><dt>Còn trống cho file đính kèm</dt><dd>{{ media_free|filesizeformat }}</dd></div>
+    <div><dt>Còn trống cho bản sao lưu</dt><dd>{% if backup.total %}{{ backup.free|filesizeformat }}{% else %}–{% endif %}</dd></div>
+  </dl>
+</section>
+{% endblock %}

@@ -1,14 +1,15 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-24T12:32:45+00:00",
-  "trigger": "session-start",
-  "session_id": "a7f1aaab-4101-476e-8d6c-ca1159395afb",
-  "command": "",
+  "generated_at": "2026-12-24T13:08:40+00:00",
+  "trigger": "user-prompt",
+  "session_id": "61d6280f-ddd8-4b8b-820b-c66ffbb43886",
+  "command": "/cook",
   "gate_policy": "guided",
   "bootstrap_status": "completed",
   "active_work_item_id": "261223-0939-workflow-init",
   "actions_run": [
-    "workflow-status-sync"
+    "workflow-status-sync",
+    "readiness-medium"
   ],
   "issues": [],
   "results": {
@@ -16,8 +17,8 @@
       "ok": true,
       "exit_code": 0,
       "script": "C:\\Users\\BTC\\.claude\\scripts\\workflow_status.py",
-      "stdout_tail": "  \"updated_at\": \"2026-12-24T12:32:45+00:00\",\n  \"workflow_status_path\": \"plans\\\\workflow-status.yaml\",\n  \"work_items_registry\": \"plans\\\\work-items.yaml\",\n  \"active_work_item_id\": \"261223-0939-workflow-init\",\n  \"active_work_item_path\": \"plans/261223-0939-workflow-init\",\n  \"work_item_state\": \"validation\",\n  \"handoff_status\": \"ready_for_plan\",\n  \"lifecycle_status\": \"ready_for_test\",\n  \"lifecycle_active_command\": \"\",\n  \"lifecycle_last_heartbeat_at\": \"2026-12-24T11:23:19+00:00\",\n  \"lifecycle_stale\": false,\n  \"auto_quality_status\": \"queued\",\n  \"gate_code_review_allowed\": false,\n  \"gate_git_allowed\": false,\n  \"gate_reason\": \"quality gate has not passed\",\n  \"recovery_command\": \"/quality --strict\",\n  \"gate_policy\": \"guided\",\n  \"bootstrap_status\": \"\",\n  \"bootstrap_actions_run\": [],\n  \"runtime_sync_phase\": \"manual\",\n  \"runtime_status_json_path\": \"\",\n  \"runtime_status_markdown_path\": \"\",\n  \"routing_enforced\": true,\n  \"work_item_resolution_reason\": \"\",\n  \"legacy_migration\": {\n    \"migrated\": 0,\n    \"active_item_id\": \"261223-0939-workflow-init\",\n    \"items\": 1\n  }\n}",
-      "stderr_tail": "",
+      "stdout_tail": "  \"updated_at\": \"2026-12-24T13:08:40+00:00\",\n  \"workflow_status_path\": \"plans\\\\workflow-status.yaml\",\n  \"work_items_registry\": \"plans\\\\work-items.yaml\",\n  \"active_work_item_id\": \"261223-0939-workflow-init\",\n  \"active_work_item_path\": \"plans/261223-0939-workflow-init\",\n  \"work_item_state\": \"validation\",\n  \"handoff_status\": \"ready_for_plan\",\n  \"lifecycle_status\": \"ready_for_test\",\n  \"lifecycle_active_command\": \"\",\n  \"lifecycle_last_heartbeat_at\": \"2026-12-24T11:23:19+00:00\",\n  \"lifecycle_stale\": false,\n  \"auto_quality_status\": \"queued\",\n  \"gate_code_review_allowed\": false,\n  \"gate_git_allowed\": false,\n  \"gate_reason\": \"quality gate has not passed\",\n  \"recovery_command\": \"/quality --strict\",\n  \"gate_policy\": \"guided\",\n  \"bootstrap_status\": \"\",\n  \"bootstrap_actions_run\": [],\n  \"runtime_sync_phase\": \"status-sync\",\n  \"runtime_status_json_path\": \"\",\n  \"runtime_status_markdown_path\": \"\",\n  \"routing_enforced\": true,\n  \"work_item_resolution_reason\": \"\",\n  \"legacy_migration\": {\n    \"migrated\": 0,\n    \"active_item_id\": \"261223-0939-workflow-init\",\n    \"items\": 1\n  }\n}",
+      "stderr_tail": "Exception in thread Thread-11 (_readerthread):\nTraceback (most recent call last):\n  File \"C:\\Users\\BTC\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\threading.py\", line 1044, in _bootstrap_inner\n    self.run()\n    ~~~~~~~~^^\n  File \"C:\\Users\\BTC\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\threading.py\", line 995, in run\n    self._target(*self._args, **self._kwargs)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\BTC\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1616, in _readerthread\n    buffer.append(fh.read())\n                  ~~~~~~~^^\n  File \"C:\\Users\\BTC\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1258.py\", line 23, in decode\n    return codecs.charmap_decode(input,self.errors,decoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 23: character maps to <undefined>",
       "payload": {
         "project_type": "new-project",
         "track": "lite",
@@ -42,9 +43,7 @@
             "phase-10-deployment-and-operations",
             "phase-11-legacy-data-migration"
           ],
-          "in_progress": [
-            "phase-09-reports-print-dashboard"
-          ],
+          "in_progress": [],
           "blocked": [],
           "completed": [
             "phase-01-foundation-and-login",
@@ -54,23 +53,24 @@
             "phase-05-asset-screens",
             "phase-06-repair-requests",
             "phase-07-meters",
-            "phase-08-maintenance-plans-and-generation"
+            "phase-08-maintenance-plans-and-generation",
+            "phase-09-reports-print-dashboard"
           ],
           "total_phases": 11
         },
         "plan_status": {
           "status": "in-progress",
-          "progress_pct": 75.61,
+          "progress_pct": 84.15,
           "phase_count": 11,
           "next_phase": {
-            "phase_id": "09",
-            "phase_label": "Reports Print Dashboard",
-            "file": "plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md",
+            "phase_id": "10",
+            "phase_label": "Deployment And Operations",
+            "file": "plans\\261223-0939-workflow-init\\phase-10-deployment-and-operations.md",
             "status": "not-started",
-            "checklist_open": 7
+            "checklist_open": 6
           }
         },
-        "plan_progress_pct": 75.61,
+        "plan_progress_pct": 84.15,
         "plan_phase_count": 11,
         "quality": {
           "quality_gate_passed": true,
@@ -82,12 +82,12 @@
           "ui_smoke_passed": true,
           "security_passed": true
         },
-        "commit_report_path": "plans\\reports\\branches\\feat__phase-08-maintenance-plans\\commit-latest.md",
-        "last_reported_commit": "a75f0452c17884db0755014adc016bdee348a9bb",
-        "last_reported_branch": "feat/phase-08-maintenance-plans",
-        "last_reported_commit_at": "2026-12-24T09:30:45+00:00",
-        "commit_report_source": "status-sync",
-        "updated_at": "2026-12-24T12:32:45+00:00",
+        "commit_report_path": "plans\\reports\\branches\\feat__phase-09-reports-print-dashboard\\commit-latest.md",
+        "last_reported_commit": "da918e2934022d7c0c0221e9f6c89db66c2403e3",
+        "last_reported_branch": "feat/phase-09-reports-print-dashboard",
+        "last_reported_commit_at": "2026-12-24T13:08:35+00:00",
+        "commit_report_source": "auto-sync",
+        "updated_at": "2026-12-24T13:08:40+00:00",
         "workflow_status_path": "plans\\workflow-status.yaml",
         "work_items_registry": "plans\\work-items.yaml",
         "active_work_item_id": "261223-0939-workflow-init",
@@ -106,7 +106,7 @@
         "gate_policy": "guided",
         "bootstrap_status": "",
         "bootstrap_actions_run": [],
-        "runtime_sync_phase": "manual",
+        "runtime_sync_phase": "status-sync",
         "runtime_status_json_path": "",
         "runtime_status_markdown_path": "",
         "routing_enforced": true,
@@ -115,6 +115,220 @@
           "migrated": 0,
           "active_item_id": "261223-0939-workflow-init",
           "items": 1
+        }
+      }
+    },
+    "readiness_medium": {
+      "ok": true,
+      "exit_code": 0,
+      "script": "C:\\Users\\BTC\\.claude\\scripts\\check_readiness.py",
+      "stdout_tail": "          \"Requirements\": \"updated\",\n          \"Architecture\": \"updated\",\n          \"Success Criteria\": \"updated\",\n          \"Implementation Steps\": \"updated\"\n        },\n        \"plans\\\\261223-0939-workflow-init\\\\phase-07-meters.md\": {\n          \"Requirements\": \"updated\",\n          \"Architecture\": \"updated\",\n          \"Success Criteria\": \"updated\",\n          \"Implementation Steps\": \"updated\"\n        },\n        \"plans\\\\261223-0939-workflow-init\\\\phase-09-reports-print-dashboard.md\": {\n          \"Requirements\": \"updated\",\n          \"Architecture\": \"updated\",\n          \"Success Criteria\": \"updated\",\n          \"Implementation Steps\": \"updated\"\n        }\n      },\n      \"changed_paths\": [\n        \"plans\\\\261223-0939-workflow-init\\\\phase-01-foundation-and-login.md\",\n        \"plans\\\\261223-0939-workflow-init\\\\phase-03-shared-list-framework-and-chatter.md\",\n        \"plans\\\\261223-0939-workflow-init\\\\phase-04-work-orders.md\",\n        \"plans\\\\261223-0939-workflow-init\\\\phase-05-asset-screens.md\",\n        \"plans\\\\261223-0939-workflow-init\\\\phase-06-repair-requests.md\",\n        \"plans\\\\261223-0939-workflow-init\\\\phase-07-meters.md\",\n        \"plans\\\\261223-0939-workflow-init\\\\phase-09-reports-print-dashboard.md\"\n      ]\n    }\n  }\n}",
+      "stderr_tail": "",
+      "payload": {
+        "version": "1.0",
+        "generated_at": "2026-12-24T13:08:40+00:00",
+        "status": "PASSED",
+        "passed": true,
+        "scope_requested": "medium",
+        "scope_effective": "medium",
+        "owner": "quangtv",
+        "report": "plans\\261223-0939-workflow-init\\reports\\readiness-report.json",
+        "report_markdown": "plans\\261223-0939-workflow-init\\reports\\readiness-report.md",
+        "issues": [],
+        "warnings": [
+          "UI decision gates still open in loaded payload: Confirm the primary user and the riskiest task path. | Confirm navigation depth before detailing visuals. | Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk. | Lock button, modal, and notification behavior before visual polish. | SC-001 | SC-002 | SC-003 | SC-004. Verify /ui-ux-pro-max output is up-to-date.",
+          "spec-lint: phase-04-work-orders.md: status=completed but 0/3 criteria marked \u2705",
+          "spec-lint: phase-08-maintenance-plans-and-generation.md: status=completed but 0/2 criteria marked \u2705",
+          "spec-lint: phase-09-reports-print-dashboard.md: status=completed but 0/3 criteria marked \u2705"
+        ],
+        "checks": [
+          "workflow-status present",
+          "owner set (quangtv)",
+          "active work item resolved (261223-0939-workflow-init)",
+          "plan file found (plans\\261223-0939-workflow-init\\plan.md)",
+          "UI domain hydrated (Operations)",
+          "UI concept locked (T\u1ef1 vi\u1ebft web app)",
+          "phase UI contract synced (plans\\261223-0939-workflow-init\\phase-01-foundation-and-login.md, plans\\261223-0939-workflow-init\\phase-03-shared-list-framework-and-chatter.md, plans\\261223-0939-workflow-init\\phase-04-work-orders.md, plans\\261223-0939-workflow-init\\phase-05-asset-screens.md, plans\\261223-0939-workflow-init\\phase-06-repair-requests.md, plans\\261223-0939-workflow-init\\phase-07-meters.md, plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md)",
+          "plan-status synced (plans\\261223-0939-workflow-init\\plan-status.yaml)",
+          "plan-status phases tracked (11)",
+          "plan-status checklist tracked (82 items)",
+          "plan.md has mandatory sections",
+          "phase files found (11)",
+          "phase template sections present",
+          "test strategy evidence present"
+        ],
+        "active_work_item_id": "261223-0939-workflow-init",
+        "active_work_item_path": "plans/261223-0939-workflow-init",
+        "work_item_resolution_reason": "",
+        "legacy_migration": {
+          "migrated": 0,
+          "active_item_id": "261223-0939-workflow-init",
+          "items": 1
+        },
+        "spec_lint": {
+          "warnings": [
+            "phase-04-work-orders.md: status=completed but 0/3 criteria marked \u2705",
+            "phase-08-maintenance-plans-and-generation.md: status=completed but 0/2 criteria marked \u2705",
+            "phase-09-reports-print-dashboard.md: status=completed but 0/3 criteria marked \u2705"
+          ],
+          "warning_count": 3
+        },
+        "ui_readiness": {},
+        "plan_ui_backfill": {
+          "status": "skipped",
+          "action": "skipped",
+          "changed": false,
+          "item_id": "261223-0939-workflow-init",
+          "plan_path": "D:\\projects\\WinMain_Refactor\\plans\\261223-0939-workflow-init\\plan.md",
+          "ui_readiness": {
+            "scope_detected": true,
+            "level": "strong",
+            "enforcement_mode": "warning-only",
+            "required_fields": [
+              "information_architecture",
+              "sitemap",
+              "screen_inventory",
+              "primary_user_flows",
+              "interaction_contract",
+              "concept_options"
+            ],
+            "ready_fields": [
+              "information_architecture",
+              "sitemap",
+              "screen_inventory",
+              "primary_user_flows",
+              "interaction_contract",
+              "concept_options"
+            ],
+            "missing_fields": [],
+            "warnings": [],
+            "warning_count": 0
+          },
+          "ui_summary": {
+            "domain_pack": "operations",
+            "domain_label": "Operations",
+            "selected_concept": "T\u1ef1 vi\u1ebft web app",
+            "concept_rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-23.",
+            "rejected_concepts": [
+              "Odoo Community + module CMMS (\u0111\u1ec1 xu\u1ea5t ban \u0111\u1ea7u, ng\u01b0\u1eddi d\u00f9ng kh\u00f4ng ch\u1ecdn)",
+              "B\u1ea3n r\u00fat g\u1ecdn ch\u1ec9 P1"
+            ],
+            "trust_signals": [
+              "Queue state, selected record state, and audit state must stay in sync.",
+              "Bulk and risky actions need clear confirmation and recovery.",
+              "Degraded system state should use durable messaging, not transient toasts."
+            ],
+            "decision_checkpoints": [
+              "Confirm the primary user and the riskiest task path.",
+              "Confirm navigation depth before detailing visuals.",
+              "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+              "Lock button, modal, and notification behavior before visual polish.",
+              "SC-001",
+              "SC-002",
+              "SC-003",
+              "SC-004"
+            ],
+            "phase_hydration_hints": {
+              "requirements": [
+                "High-frequency work should minimize context switching while preserving auditability.",
+                "Queue-wide issues must remain visible after record-level actions."
+              ],
+              "architecture": [
+                "Keep filters, queue, detail, and audit layers connected.",
+                "Model saved views and queue transitions before visual polish."
+              ],
+              "implementation": [
+                "Update queue and summary state immediately after record actions.",
+                "Preserve rollback or escalation paths after risky changes."
+              ],
+              "success_checks": [
+                "Users can triage without losing context.",
+                "Audit state survives queue transitions.",
+                "Risky actions remain recoverable after confirmation."
+              ]
+            }
+          },
+          "plan_ready_artifact": {
+            "status": "cached",
+            "artifact_path": "plans\\261223-0939-workflow-init\\design\\design-system\\261223-0939-workflow-init\\PLAN-READY-UI.md",
+            "json_path": "plans\\261223-0939-workflow-init\\design\\design-system\\261223-0939-workflow-init\\design-system.json"
+          },
+          "phase_ui_sync": {
+            "status": "updated",
+            "reason": "heuristic-match",
+            "action": "updated",
+            "phase_paths": [
+              "plans\\261223-0939-workflow-init\\phase-01-foundation-and-login.md",
+              "plans\\261223-0939-workflow-init\\phase-03-shared-list-framework-and-chatter.md",
+              "plans\\261223-0939-workflow-init\\phase-04-work-orders.md",
+              "plans\\261223-0939-workflow-init\\phase-05-asset-screens.md",
+              "plans\\261223-0939-workflow-init\\phase-06-repair-requests.md",
+              "plans\\261223-0939-workflow-init\\phase-07-meters.md",
+              "plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md"
+            ],
+            "phase_focuses": {
+              "plans\\261223-0939-workflow-init\\phase-01-foundation-and-login.md": "quality",
+              "plans\\261223-0939-workflow-init\\phase-03-shared-list-framework-and-chatter.md": "implementation",
+              "plans\\261223-0939-workflow-init\\phase-04-work-orders.md": "quality",
+              "plans\\261223-0939-workflow-init\\phase-05-asset-screens.md": "quality",
+              "plans\\261223-0939-workflow-init\\phase-06-repair-requests.md": "quality",
+              "plans\\261223-0939-workflow-init\\phase-07-meters.md": "quality",
+              "plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md": "implementation"
+            },
+            "phase_section_actions": {
+              "plans\\261223-0939-workflow-init\\phase-01-foundation-and-login.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              },
+              "plans\\261223-0939-workflow-init\\phase-03-shared-list-framework-and-chatter.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              },
+              "plans\\261223-0939-workflow-init\\phase-04-work-orders.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              },
+              "plans\\261223-0939-workflow-init\\phase-05-asset-screens.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              },
+              "plans\\261223-0939-workflow-init\\phase-06-repair-requests.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              },
+              "plans\\261223-0939-workflow-init\\phase-07-meters.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              },
+              "plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md": {
+                "Requirements": "updated",
+                "Architecture": "updated",
+                "Success Criteria": "updated",
+                "Implementation Steps": "updated"
+              }
+            },
+            "changed_paths": [
+              "plans\\261223-0939-workflow-init\\phase-01-foundation-and-login.md",
+              "plans\\261223-0939-workflow-init\\phase-03-shared-list-framework-and-chatter.md",
+              "plans\\261223-0939-workflow-init\\phase-04-work-orders.md",
+              "plans\\261223-0939-workflow-init\\phase-05-asset-screens.md",
+              "plans\\261223-0939-workflow-init\\phase-06-repair-requests.md",
+              "plans\\261223-0939-workflow-init\\phase-07-meters.md",
+              "plans\\261223-0939-workflow-init\\phase-09-reports-print-dashboard.md"
+            ]
+          }
         }
       }
     }

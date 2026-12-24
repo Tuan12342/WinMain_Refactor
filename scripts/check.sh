@@ -42,7 +42,7 @@ start mypy "${in_web[@]}" web mypy --cache-dir /tmp/mypy
 start migrations "${in_web[@]}" web python manage.py makemigrations --check --dry-run
 start lockfile "${in_web[@]}" web uv lock --check
 start production "${in_web[@]}" -e DJANGO_SETTINGS_MODULE=config.settings.production \
-  -e DJANGO_HTTPS=True web python manage.py check --deploy --fail-level ERROR
+  -e DJANGO_HTTPS=True web python manage.py check --deploy --fail-level WARNING
 # CVE-2026-137940 (Pillow): sập khi ImageMath chia cho -1; ứng dụng không dùng ImageMath, chưa có bản vá
 # (người dùng chốt 2026-12-24). Có bản Pillow mới thì nâng lên và bỏ ngoại lệ này.
 start pip-audit "${in_web[@]}" web pip-audit --progress-spinner off --ignore-vuln CVE-2026-137940

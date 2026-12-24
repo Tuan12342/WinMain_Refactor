@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-import mimetypes
 from typing import Any
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.http import FileResponse, Http404, HttpRequest, HttpResponse, HttpResponseBase
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase
 from django.shortcuts import get_object_or_404, render
 
 from apps.core.chatter.services import record_changes, snapshot
+from apps.core.files import send_image
 from apps.core.lines.section import LinePanel
 from apps.core.lines.views import LineActions, LineListActions, LineOwnerView
 from apps.core.models import Attachment
@@ -178,18 +178,12 @@ class AssetEmployeesView(AssetView):
 class AssetImageView(AssetView):
     """GET: ảnh, `?size=thumb` là ảnh nhỏ. POST: tải ảnh lên ô này, `action=delete` thì bỏ ảnh."""
 
-    def get(self, request: HttpRequest, slot: int) -> FileResponse:
+    def get(self, request: HttpRequest, slot: int) -> HttpResponseBase:
         images = AssetImage.objects.visible_to(self.user)
         image = get_object_or_404(images, asset=self.asset, slot=slot)
         file = image.thumbnail if request.GET.get("size") == "thumb" else image.file
         # Ảnh đã được vẽ lại lúc tải lên nên hiện thẳng trong trang được.
-        kind = mimetypes.guess_type(str(file.name))[0] or "application/octet-stream"
-        try:
-            response = FileResponse(file.open("rb"), content_type=kind)
-        except FileNotFoundError as error:
-            raise Http404 from error
-        response["Cache-Control"] = "private, max-age=0"
-        return response
+        return send_image(file)
 
     def post(self, request: HttpRequest, slot: int) -> HttpResponse:
         self.require("assets.change_asset")

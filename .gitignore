@@ -7,6 +7,11 @@
 !.env.example
 /media/
 /backups/
+/.deploy-backup
+/certs/*
+!/certs/server/
+/certs/server/*
+!/certs/server/.gitkeep
 /export/
 *.dump
 

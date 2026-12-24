@@ -32,10 +32,12 @@ INSTALLED_APPS = [
     "apps.meters",
     "apps.planning",
     "apps.reports",
+    "apps.operations",
 ]
 
 # Thứ tự có ý nghĩa: hai middleware của accounts cần request.htmx và request.user.
 MIDDLEWARE = [
+    "apps.operations.middleware.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "csp.middleware.CSPMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -110,6 +112,8 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # File người dùng tải lên. Không có MEDIA_URL: chỉ tải về được qua view kiểm quyền.
 MEDIA_ROOT = env.str("DJANGO_MEDIA_ROOT", default="/data/media")
 ATTACHMENT_MAX_BYTES = 20 * 1024 * 1024
+# Khác rỗng thì nginx gửi file thay Django; phải khớp docker/nginx/app.conf.
+X_ACCEL_PREFIX = ""
 
 # Không cho script hay style nội tuyến. data: chỉ để hiện biểu tượng nhúng trong CSS của Tabler.
 CONTENT_SECURITY_POLICY = {
@@ -135,3 +139,8 @@ EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default="cmms@localhost")
 
 SCHEDULER_INTERVAL = timedelta(minutes=10)
+
+# Ghi vào image lúc dựng (scripts/deploy.sh).
+APP_VERSION = env.str("APP_VERSION", default="")
+# Container `backup` ghi kết quả vào đây.
+BACKUP_STATUS_DIR = env.str("BACKUP_STATUS_DIR", default="/data/backup-status")

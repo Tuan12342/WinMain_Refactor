@@ -5,10 +5,11 @@ from typing import Any
 from django import forms
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.http import FileResponse, Http404, HttpRequest, HttpResponse, HttpResponseBase
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase
 from django.shortcuts import get_object_or_404, render
 from django.views import View
 
+from apps.core.files import send_file
 from apps.core.forms import StyledFormMixin
 from apps.core.models import Attachment, Comment, Follower
 from apps.core.scope import Scope
@@ -119,12 +120,7 @@ class AttachmentCreateView(ChatterView):
 class AttachmentDownloadView(View):
     scope = Scope.SITE
 
-    def get(self, request: HttpRequest, pk: int) -> FileResponse:
+    def get(self, request: HttpRequest, pk: int) -> HttpResponseBase:
         attachment = get_object_or_404(Attachment.objects.visible_to(request.user), pk=pk)
         # Luôn tải về, không mở trong trang: file là nội dung của người dùng.
-        return FileResponse(
-            attachment.file.open("rb"),
-            as_attachment=True,
-            filename=attachment.name,
-            content_type="application/octet-stream",
-        )
+        return send_file(attachment.file, "application/octet-stream", download_as=attachment.name)

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import mimetypes
 from typing import Any, NoReturn
 
 from django.contrib import messages
@@ -8,7 +7,6 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import (
-    FileResponse,
     Http404,
     HttpRequest,
     HttpResponse,
@@ -21,6 +19,7 @@ from django.views import View
 from django.views.generic import CreateView
 
 from apps.assets.services import lock_asset_tree
+from apps.core.files import send_image
 from apps.core.scope import Scope
 from apps.core.stale import merge_stale, stale_message
 
@@ -178,14 +177,11 @@ def shown_fields(request: HttpRequest) -> set[str]:
 class WorkOrderImageView(View):
     scope = Scope.SITE
 
-    def get(self, request: HttpRequest, pk: int) -> FileResponse:
+    def get(self, request: HttpRequest, pk: int) -> HttpResponseBase:
         if not request.user.has_perm("workorders.view_workorder"):
             raise PermissionDenied
         order = get_object_or_404(WorkOrder.objects.visible_to(request.user), pk=pk)
         if not order.image:
             raise Http404
         # Lúc tải lên đã kiểm và chỉ nhận ảnh, nên hiện thẳng trong trang được.
-        kind = mimetypes.guess_type(str(order.image.name))[0] or "application/octet-stream"
-        response = FileResponse(order.image.open("rb"), content_type=kind)
-        response["Cache-Control"] = "private, max-age=0"
-        return response
+        return send_image(order.image)

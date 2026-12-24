@@ -1,10 +1,11 @@
 ---
 spec_id: phase-10-deployment-and-operations
-status: pending
+status: completed
+claimed_at: ""
 tags: [infra]
 acceptance_criteria:
-  - "Dựng bản production từ máy sạch chỉ bằng tài liệu hướng dẫn"
-  - "Đã phục hồi thành công một bản sao lưu vào DB nháp, gồm cả file đính kèm"
+  - "✅ Dựng bản production từ máy sạch chỉ bằng tài liệu hướng dẫn"
+  - "✅ Đã phục hồi thành công một bản sao lưu vào DB nháp, gồm cả file đính kèm"
 ---
 
 # Phase 10: Triển khai và vận hành
@@ -42,12 +43,17 @@ acceptance_criteria:
 - Chạy `sync_roles` ngay sau mỗi lần `migrate`, cả lần cài đầu. Thiếu nó thì nhóm vai trò không có hoặc thiếu quyền trên bảng mới.
 
 ## Success Criteria
-- [ ] Test: hai người khác IP sau nginx không khoá lẫn nhau.
-- [ ] Dựng trên thư mục sạch theo tài liệu, đăng nhập được, tạo phiếu được.
-- [ ] `restore-test.sh` thoát mã 0, số dòng khớp.
-- [ ] Tạo lại toàn bộ container, dữ liệu và file còn nguyên.
-- [ ] `check --deploy` không cảnh báo khi bật HTTPS; file đính kèm gọi thẳng nginx bị từ chối.
-- [ ] Có số đo tải trong báo cáo phase.
+- [x] Test: hai người khác IP sau nginx không khoá lẫn nhau.
+- [x] Dựng trên thư mục sạch theo tài liệu, đăng nhập được, tạo phiếu được.
+- [x] `restore-test.sh` thoát mã 0, số dòng khớp.
+- [x] Tạo lại toàn bộ container, dữ liệu và file còn nguyên.
+- [x] `check --deploy` không cảnh báo khi bật HTTPS; file đính kèm gọi thẳng nginx bị từ chối.
+- [x] Có số đo tải trong báo cáo phase.
+
+## Kết quả
+- Số đo và bằng chứng: `reports/tester-261224-2040-GH-10-phase-10.md`; review: `reports/code-reviewer-261224-2040-GH-10-phase-10.md`.
+- **Bước 9 chưa làm**: chưa chọn máy chủ thật.
+- Khác kế hoạch: image được dựng trước khi bật trang bảo trì, để người dùng chờ ít hơn.
 
 ## Risk Assessment
 - Máy chủ không cho chạy Docker: đúng điều kiện 4 của ADR-001, hỏi sớm khi biết máy.

@@ -51,3 +51,9 @@
 **Tốt:** chạy cả bộ test chung một tiến trình nên lộ ra WeasyPrint tắt việc chặn ảnh tải lên bị cụt. Mở file PDF, Excel thật để xem nên thấy sai dấu tiếng Việt, điều mà test trích chữ không báo.
 **Chưa tốt:** chạy test, e2e và mypy cùng lúc làm hết RAM, sinh hàng chục lỗi giả. Lượt soát đầu bị treo gần một tiếng mới dừng. Test ô biểu đồ có `if` nên phần kiểm không bao giờ chạy.
 **Lần sau:** thư viện mới thì tìm xem nó đổi cờ toàn cục nào; test không có `if` quanh `assert`; agent không ghi gì sau 15 phút thì kiểm tra và chạy lại ngay; tối đa `-n 2`, không chạy e2e cùng lúc.
+
+## Cook Reflexion: phase 10, triển khai và vận hành (2026-12-24)
+
+**Tốt:** thử hỏng thật từng bước cập nhật (nginx sai, app hỏng, migrate hỏng) trên stack riêng nên thấy lỗi mà đọc mã không thấy, như `compose run` nuốt câu trả lời xác nhận.
+**Chưa tốt:** chạy pytest không có `-n` cùng lúc với e2e nên đụng chung DB `test_cmms`. Tester treo hơn 30 phút mới dừng.
+**Lần sau:** pytest chạy song song với e2e phải có `-n`; script hỏi xác nhận thì thử bằng `echo ... |`; viết lại script vận hành thì chạy lại cả nhánh lỗi.

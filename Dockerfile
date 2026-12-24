@@ -32,6 +32,10 @@ COPY . .
 RUN DJANGO_SETTINGS_MODULE=config.settings.production DJANGO_SECRET_KEY=build-only \
     DJANGO_ALLOWED_HOSTS=localhost APP_DB_NAME=x APP_DB_USER=x APP_DB_PASSWORD=x \
     python manage.py collectstatic --noinput
+# Đặt cuối để đổi phiên bản không phải dựng lại các lớp trên.
+ARG APP_VERSION=
+ENV APP_VERSION=$APP_VERSION
 USER app
 EXPOSE 8000
-CMD ["gunicorn", "config.wsgi", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4"]
+# Báo cáo lớn và in PDF có thể mất hơn 30 giây mặc định của gunicorn.
+CMD ["gunicorn", "config.wsgi", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4", "--timeout", "120", "--worker-tmp-dir", "/dev/shm"]

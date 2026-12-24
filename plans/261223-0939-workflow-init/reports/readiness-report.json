@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-24T09:30:49+00:00",
+  "generated_at": "2026-12-24T13:08:41+00:00",
   "status": "PASSED",
   "passed": true,
   "scope_requested": "medium",
@@ -12,7 +12,8 @@
   "warnings": [
     "UI decision gates still open in loaded payload: Confirm the primary user and the riskiest task path. | Confirm navigation depth before detailing visuals. | Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk. | Lock button, modal, and notification behavior before visual polish. | SC-001 | SC-002 | SC-003 | SC-004. Verify /ui-ux-pro-max output is up-to-date.",
     "spec-lint: phase-04-work-orders.md: status=completed but 0/3 criteria marked \u2705",
-    "spec-lint: phase-08-maintenance-plans-and-generation.md: status=completed but 0/2 criteria marked \u2705"
+    "spec-lint: phase-08-maintenance-plans-and-generation.md: status=completed but 0/2 criteria marked \u2705",
+    "spec-lint: phase-09-reports-print-dashboard.md: status=completed but 0/3 criteria marked \u2705"
   ],
   "checks": [
     "workflow-status present",
@@ -41,9 +42,10 @@
   "spec_lint": {
     "warnings": [
       "phase-04-work-orders.md: status=completed but 0/3 criteria marked \u2705",
-      "phase-08-maintenance-plans-and-generation.md: status=completed but 0/2 criteria marked \u2705"
+      "phase-08-maintenance-plans-and-generation.md: status=completed but 0/2 criteria marked \u2705",
+      "phase-09-reports-print-dashboard.md: status=completed but 0/3 criteria marked \u2705"
     ],
-    "warning_count": 2
+    "warning_count": 3
   },
   "ui_readiness": {},
   "plan_ui_backfill": {

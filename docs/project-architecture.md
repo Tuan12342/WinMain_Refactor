@@ -1,8 +1,8 @@
 # Kiến trúc dự án
 
-Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5), yêu cầu sửa chữa (phase 6), thông số vận hành (phase 7), kế hoạch bảo trì và sinh phiếu (phase 8). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
+Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5), yêu cầu sửa chữa (phase 6), thông số vận hành (phase 7), kế hoạch bảo trì và sinh phiếu (phase 8), báo cáo và bảng làm việc (phase 9), triển khai và vận hành (phase 10). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
 
-`Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose.
+`Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose; trên máy chủ thật có thêm `nginx` đứng trước và `backup` (`compose.prod.yaml`, cách dùng ở `deployment-guide.md`).
 
 ## Cấu trúc mã
 
@@ -34,6 +34,9 @@
 | `apps/reports/` | Báo cáo: `definitions.py` khai cột và form lọc, `rows.py` lấy dòng, `workbook.py` ghi Excel; `periodic.py` là M2, `pdf.py` dựng M1 bằng WeasyPrint và chỉ đọc `static/` |
 | `apps/core/dashboard.py` | Bảng làm việc: ô là `SavedFilter` được ghim. App khác thêm ô mặc định bằng `register_default_tile` |
 | `apps/core/export_log.py` | `log_export`: mọi đường xuất file phải gọi trước khi gửi file |
+| `apps/operations/` | Phần chỉ có ý nghĩa khi chạy thật: IP người dùng sau nginx, mã yêu cầu trong log, trang trạng thái, đọc kết quả sao lưu |
+| `docker/nginx/`, `docker/backup/` | Cấu hình nginx, trang bảo trì; script sao lưu, dọn bản cũ, phục hồi |
+| `scripts/deploy.sh`, `rollback.sh`, `restore.sh`, `restore-test.sh` | Chạy trên máy chủ; phần chung ở `production.sh` |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
 | `apps/assets/relocation.py` | Đổi vị trí cả nhánh, ghi `LocationHistory`, gỡ dự án của Site cũ khỏi phiếu |
 | `apps/assets/images.py` | Ảnh tài sản: vẽ lại để bỏ metadata, thu về 2.560 px, tạo ảnh nhỏ |
@@ -57,7 +60,12 @@
 - Lưu form và chuyển trạng thái nằm trong một transaction, trên bản phiếu đang giữ khoá. Form mang `updated_at` để phát hiện người khác vừa sửa.
 - Email của phiếu gửi sau khi commit; gửi lỗi chỉ ghi log. Cần `EMAIL_HOST` và bật trong Cấu hình chung.
 - 12 quyền quy trình `accounts.wo_*` được cấp riêng cho từng người, không đi theo vai trò.
-- File đính kèm nằm ở volume `media`, chỉ tải được qua view có kiểm quyền. Sao lưu phải gồm cả volume này.
+- File đính kèm nằm ở volume `media`, chỉ tải được qua view có kiểm quyền; view gửi file bằng `core.files.send_file`. Có nginx thì hàm này trả `X-Accel-Redirect` để nginx đọc file.
+- Thêm `FileField` mới thì thêm một dòng vào `docker/backup/referenced-files.sql`, để phục hồi thử kiểm cả file đó. Quên thì test đỏ.
+- `X-Real-IP` chỉ được tin khi `BEHIND_PROXY` bật, và chỉ `compose.prod.yaml` bật nó vì ở đó `web` không mở cổng.
+- Log không được chứa mật khẩu, nội dung form, từ khoá tìm kiếm: nginx bỏ phần sau dấu `?`, PostgreSQL không ghi câu lệnh lỗi, `SafeFormatter` bỏ đoạn DETAIL.
+- Migration phải để bản mã liền trước vẫn chạy được (thêm cột thì cho trống hoặc có mặc định, xoá cột thì để bản sau): `rollback.sh` lùi image nhưng giữ DB.
+- Image có ba nhãn: `runtime` đang chạy, `good` là bản cập nhật xong gần nhất, `previous` là bản trước đó.
 - CSP cấm script và style nội tuyến, cấm nguồn ngoài.
 - Ứng dụng dùng tài khoản PostgreSQL riêng, không phải superuser.
 - FullCalendar 7.2.0 đã thử bằng thẻ script dưới CSP này: chạy được (`all/global.js` + theme classic + locale `vi`). Cần trình duyệt có `Temporal`; thiếu thì trang lịch báo và mời xem dạng Danh sách.

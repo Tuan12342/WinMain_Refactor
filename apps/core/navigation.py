@@ -161,6 +161,7 @@ NAV_SECTIONS = (
                 "core.view_exportlog",
                 ("export-logs",),
             ),
+            NavItem("Trạng thái hệ thống", "operations:status", "gauge", "accounts.change_user"),
         ),
     ),
 )
