@@ -1,0 +1,3 @@
+<div class="compact-line"><a href="{{ url }}">{{ item.asset.name }}</a><span>{{ item.moved_at|date:"d-m-Y" }}</span></div>
+<div class="compact-name">Từ {{ item.source_label|default:"cấp cao nhất" }} đến {{ item.target_label }}</div>
+{% if item.responsible %}<div class="compact-line"><span>{{ item.responsible }}</span></div>{% endif %}

@@ -1,0 +1,21 @@
+{% load icons %}
+<ul class="tree-list"{% if is_more %} data-focus="node-{{ nodes.0.asset.pk }}"{% endif %}>
+  {% for node in nodes %}
+  <li class="tree-node">
+    {% if node.branch_url %}
+    <details hx-get="{{ node.branch_url }}" hx-trigger="toggle once, retry consume" hx-target="find .group-body">
+      <summary aria-label="Tài sản bên trong {{ node.asset.name }}">{% icon "chevron-right" %}</summary>
+      <div class="group-body"><p class="loading">Đang tải…</p></div>
+    </details>
+    {% endif %}
+    <div class="tree-label">
+      <a id="node-{{ node.asset.pk }}" href="{% url 'assets:detail' node.asset.pk %}">{{ node.asset.name }}</a>
+      {% if node.asset.code %}<span>{{ node.asset.code }}</span>{% endif %}
+      {% if node.asset.status %}<span>{{ node.asset.status }}</span>{% endif %}
+      {% if node.asset.numchild %}<span>{{ node.asset.numchild }} bên trong</span>{% endif %}
+      {% if node.place %}<span class="tree-place">{{ node.place }}</span>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% if more_url %}<button class="btn tree-more" type="button" hx-get="{{ more_url }}" hx-target="this" hx-swap="outerHTML">Xem thêm</button>{% endif %}

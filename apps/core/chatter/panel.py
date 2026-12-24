@@ -32,7 +32,7 @@ def build_panel(
 
     meta = target._meta
     followers = list(Follower.objects.for_object(target).select_related("user"))
-    entries = history(target)
+    entries = history(target, user)
     can_attach = accepts_files(target) and user.has_perm(
         f"{meta.app_label}.change_{meta.model_name}"
     )
@@ -57,12 +57,17 @@ def accepts_files(target: Any) -> bool:
     return check is None or bool(check())
 
 
-def history(target: Any) -> list[Entry]:
+def history(target: Any, user: Any) -> list[Entry]:
+    """Bảng nào có nhật ký chứa tên của Site khác thì khai hàm `redact_log`."""
+    redact = getattr(target, "redact_log", None)
     comments = Comment.objects.for_object(target).select_related("author")
     entries = [Entry(item.created_at, item.author, body=item.body) for item in comments]
     logs = ChangeLog.objects.for_object(target).select_related("changed_by")
+    ordered = list(logs.order_by("changed_at", "changed_by", "pk"))
+    if redact is not None:
+        redact(ordered, user)
     for (at, _), rows in groupby(
-        logs.order_by("changed_at", "changed_by", "pk"),
+        ordered,
         key=lambda row: (row.changed_at, row.changed_by_id),
     ):
         changes = list(rows)

@@ -1,0 +1,10 @@
+{% extends "core/lines/table.html" %}
+{% block before %}
+  {% if bom_form %}
+  <form class="group-picker" hx-post="{% url 'assets:boms' asset.pk %}" hx-target="#lines-parts" hx-swap="outerHTML" hx-disabled-elt="find button" novalidate>
+    {% include "partials/form_field.html" with field=bom_form.boms %}
+    <button class="btn" type="submit">Cập nhật vật tư từ BOM</button>
+  </form>
+  {% endif %}
+  {% if result %}<p class="lines-result" role="status">{{ result }}</p>{% endif %}
+{% endblock %}

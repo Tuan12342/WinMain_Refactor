@@ -23,10 +23,10 @@
 <div class="field-grid">
   <div>{% order_field "planned_start" %}</div>
   <div>{% order_field "planned_end" %}</div>
-  {% include "workorders/locked_field.html" with label="Thời gian dự kiến" value=planned_duration %}
+  {% include "partials/locked_field.html" with label="Thời gian dự kiến" value=planned_duration %}
   <div>{% order_field "actual_start" %}</div>
   <div>{% order_field "actual_end" %}</div>
-  {% include "workorders/locked_field.html" with label="Thời gian thực hiện" value=actual_duration %}
+  {% include "partials/locked_field.html" with label="Thời gian thực hiện" value=actual_duration %}
 </div>
 <h3>Dừng máy</h3>
 <div class="field-grid">
@@ -36,5 +36,5 @@
   <div>{% order_field "repair_time" %}</div>
   <div>{% order_field "downtime_from" %}</div>
   <div>{% order_field "downtime_to" %}</div>
-  {% include "workorders/locked_field.html" with label="Thời gian dừng máy" value=downtime_duration %}
+  {% include "partials/locked_field.html" with label="Thời gian dừng máy" value=downtime_duration %}
 </div>

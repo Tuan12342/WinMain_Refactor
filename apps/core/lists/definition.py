@@ -13,7 +13,7 @@ from django_filters import FilterSet
 from apps.core.chatter.scoping import view_permission
 
 GroupKind = Literal["value", "month", "week", "year"]
-ColumnKind = Literal["text", "datetime", "money", "badge"]
+ColumnKind = Literal["text", "date", "datetime", "money", "badge"]
 VIEWS = {"list": "Danh sách", "kanban": "Kanban", "calendar": "Lịch", "chart": "Biểu đồ"}
 MAX_GROUP_LEVELS = 3
 
@@ -26,6 +26,8 @@ class Column:
     sort: str | None = None
     """Trường dùng để sắp xếp. Để trống thì không sắp xếp được theo cột này."""
     kind: ColumnKind = "text"
+    permission: str = ""
+    """Quyền cần có để thấy cột. Để trống thì ai xem được danh sách cũng thấy."""
 
     @property
     def key(self) -> str:
@@ -108,6 +110,10 @@ class ListDefinition:
     detail_pk: str = "pk"
     """Thuộc tính đưa vào `detail_url`; dòng con thì trỏ về phiếu của nó."""
     create_url_name: str = ""
+    base: Q | None = None
+    """Điều kiện cố định của danh sách, ví dụ chỉ một lớp tài sản."""
+    other_views: Mapping[str, str] = field(default_factory=dict)
+    """Cách xem là một trang riêng: nhãn → tên URL."""
     card_extra: Callable[[Any, Any], dict[str, Any]] = lambda item, user: {}
     """Biến thêm cho `card_template`, nhận dòng và người đang xem."""
     kanban_targets: Callable[[Any, list[Any]], list[Any]] | None = None
@@ -119,10 +125,13 @@ class ListDefinition:
         """Dùng trong template: Django tự gọi `kanban_targets` vì nó là hàm."""
         return self.kanban_targets is not None
 
+    def columns_for(self, user: Any) -> tuple[Column, ...]:
+        return tuple(c for c in self.columns if not c.permission or user.has_perm(c.permission))
+
     def queryset(self, user: Any) -> QuerySet[Any]:
         manager: Any = self.model._default_manager
         visible: QuerySet[Any] = manager.all().visible_to(user)
-        return visible
+        return visible if self.base is None else visible.filter(self.base)
 
     def for_display(self, queryset: QuerySet[Any]) -> QuerySet[Any]:
         shown: QuerySet[Any] = self.annotate(queryset.select_related(*self.select_related))

@@ -33,7 +33,9 @@ class ListGroupView(ListView):
         page = self.page_of(items)
         context |= {
             "rows": page,
-            "headers": [Header(column.label, column.kind) for column in definition.columns],
+            "headers": [
+                Header(column.label, column.kind) for column in definition.columns_for(request.user)
+            ],
             **self.page_links(page, lambda number: self.group_url(path, number)),
             "in_group": True,
         }

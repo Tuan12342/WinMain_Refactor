@@ -1,0 +1,174 @@
+/* Cây tài sản, ảnh, hộp thoại đổi vị trí */
+.tree {
+  padding: 0.5rem 0.75rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+}
+
+.tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nút mở nằm trong details, tên nằm ngoài để bấm tên thì mở trang tài sản. Lưới xếp chúng một hàng,
+   phần bên trong xuống hàng dưới. */
+.tree-node {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+}
+
+.tree-node > details {
+  display: contents;
+}
+
+.tree-node summary {
+  display: grid;
+  grid-row: 1;
+  grid-column: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+  list-style: none;
+  place-items: center;
+}
+
+.tree-node summary::-webkit-details-marker {
+  display: none;
+}
+
+.tree-node summary:hover,
+.tree-node:has(> .tree-label:hover) > .tree-label {
+  background: #f0f0f0;
+}
+
+.tree-label {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 1;
+  grid-column: 2;
+  align-items: center;
+  gap: 0.125rem 1rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.tree-label span {
+  color: var(--tblr-secondary-color);
+}
+
+.tree-label .tree-place {
+  flex-basis: 100%;
+}
+
+/* Trình duyệt mới bọc phần bên trong details vào một hộp riêng; hộp đó mới là ô của lưới. */
+.tree-node > details::details-content,
+.tree-node .group-body {
+  grid-row: 2;
+  grid-column: 2;
+  padding: 0;
+}
+
+.tree-more {
+  margin: 0.25rem 0 0.5rem 2.25rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  max-width: 48rem;
+  margin-top: 1.25rem;
+}
+
+.gallery-slot {
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery-slot img,
+.gallery-empty {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f4f4f4;
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+  color: var(--tblr-secondary-color);
+  object-fit: contain;
+  place-items: center;
+}
+
+.gallery-slot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+
+.gallery-pick {
+  position: relative;
+}
+
+.gallery-pick:focus-within {
+  outline: 2px solid var(--tblr-primary);
+  outline-offset: 2px;
+}
+
+.move-dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+
+.move-dialog .record-fields {
+  margin: 0 0 1rem;
+}
+
+.crud-lines {
+  margin-top: 1rem;
+}
+
+.crud-lines h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tree-node {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+
+  .tree-node summary {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .tree-label {
+    min-height: 2.75rem;
+  }
+
+  .tree-label a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .tree-node > details::details-content,
+  .tree-node .group-body {
+    grid-column: 1 / -1;
+  }
+
+  .tree-node .group-body {
+    padding-left: 0.75rem;
+  }
+}

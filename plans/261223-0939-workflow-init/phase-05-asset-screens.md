@@ -1,10 +1,11 @@
 ---
 spec_id: phase-05-asset-screens
-status: pending
+status: completed
+claimed_at: ""
 tags: [frontend, backend]
 acceptance_criteria:
-  - "FR-012 đến FR-016 có test đạt, trừ chi tiết hiệu chuẩn và bảo hành (P3)"
-  - "Đổi vị trí giữ nguyên lịch sử và cập nhật quyền xem theo Site mới"
+  - "✅ FR-012 đến FR-016 có test đạt, trừ chi tiết hiệu chuẩn và bảo hành (P3)"
+  - "✅ Đổi vị trí giữ nguyên lịch sử và cập nhật quyền xem theo Site mới"
 ---
 
 # Phase 5: Màn hình tài sản
@@ -27,6 +28,8 @@ Cây, danh sách và form tài sản, cùng thao tác Thay đổi vị trí có 
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -37,6 +40,8 @@ Cây, danh sách và form tài sản, cùng thao tác Thay đổi vị trí có 
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -70,6 +75,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -78,6 +85,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -116,6 +125,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 ## Implementation Steps
 1. `ListDefinition` cho 4 danh sách tài sản, cột và bộ lọc theo `screen-catalog.md` mục 375–378.
 2. Cây nạp dần, chuyển qua lại với dạng bảng.
@@ -126,6 +137,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 7. Hộp thoại Thay đổi vị trí và `relocate`.
 8. Tab sự kiện: ghi `AssetEvent`; phase 8 nối sinh phiếu.
 9. Xoá tài sản: chặn khi còn tài sản con hoặc phiếu (phase 6–8 thêm yêu cầu, thông số, kế hoạch bằng khoá ngoại `PROTECT`); gợi ý chuyển "Ngừng sử dụng".
+
+
 
 
 
@@ -158,6 +171,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 ## Nối từ phase 2
 - Không lưu tài sản bằng `AuditedModelForm.save()`: nó ghi mọi cột, đè `path`, `numchild`, `full_name` mà phiên khác vừa đổi. Viết `update_asset(asset, *, by, **fields)` trong `services.py`: khoá cây, đọc lại, đặt lại `asset_class` theo danh mục, lưu bằng `update_fields`.
 
@@ -166,12 +181,14 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - Tài sản đã đăng ký trao đổi, form tài sản chỉ cần `{% chatter object %}`. Hàm sửa, chuyển vị trí gọi `record_changes`.
 
 ## Success Criteria
-- [ ] `test_years_months`: 23/06/2021 → `5.06`; 22/06 và 24/06; năm nhuận; ngày tương lai.
-- [ ] `test_relocate_rejects_descendant_and_out_of_scope`, `test_relocate_moves_subtree_and_scope`, `test_parent_field_ignored_on_update`.
-- [ ] `test_bom_update_is_repeatable`: bấm hai lần không nhân đôi dòng.
-- [ ] `test_concurrent_nested_relocations`: hai kết nối chuyển hai nhánh lồng nhau, `Asset.find_problems()` rỗng.
-- [ ] Mở gốc cây với 3.600 tài sản dưới 1 giây; mở form dưới 1 giây.
-- [ ] Danh sách, cây, form, ảnh, tab lịch sử qua test cách ly Site.
+- [x] `test_years_months`: 23/06/2021 → `5.06`; 22/06 và 24/06; năm nhuận; ngày tương lai.
+- [x] `test_relocate_rejects_descendant_and_out_of_scope`, `test_relocate_moves_subtree_and_scope`, `test_parent_field_ignored_on_update`.
+- [x] `test_bom_update_is_repeatable`: bấm hai lần không nhân đôi dòng.
+- [x] `test_concurrent_nested_relocations`: hai kết nối chuyển hai nhánh lồng nhau, `Asset.find_problems()` rỗng.
+- [x] Mở gốc cây với 3.600 tài sản dưới 1 giây; mở form dưới 1 giây.
+- [x] Danh sách, cây, form, ảnh, tab lịch sử qua test cách ly Site.
+
+
 
 
 
@@ -203,6 +220,16 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
+
+## Giả định khi làm (chờ đối chiếu với site cũ)
+- Đổi vị trí sang Site khác: phiếu bị gỡ dự án của Site cũ (dự án còn hợp lệ thì giữ), nhật ký phiếu ghi có gỡ nhưng không ghi tên. Không tự lấy lại được (người dùng chốt 2026-12-24).
+- Cột "Tổng chi phí" chỉ hiện với người được xem phiếu; site cũ hiện cho mọi người (người dùng chốt 2026-12-24). Tổng này cộng chi phí thực tế của mọi phiếu gắn thẳng với tài sản, không tính tài sản con.
+- "Vị trí chi tiết" sửa thẳng trên form thì vào nhật ký, không vào Lịch sử thay đổi vị trí.
+- Một vật tư có trong hai BOM thì lấy dòng của BOM đứng trước. BOM đang gán cho tài sản thì không xoá được.
+- Ảnh bị thu về cạnh dài 2.560 px; từ chối ảnh trên 25 triệu điểm ảnh.
+- Tài sản chưa tới ngày bắt đầu bảo hành không tính là còn hay hết hạn; site cũ tính là hết hạn.
 
 ## Risk Assessment
 - Chuyển nhầm nhánh lớn: hộp thoại nêu số tài sản bị chuyển; `LocationHistory` đủ thông tin để chuyển ngược.

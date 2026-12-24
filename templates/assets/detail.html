@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load chatter icons records static %}
+{% block title %}{{ asset.name }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ asset.name }}{% endblock %}
+{% block scripts %}
+{% include "partials/select_assets.html" %}
+<script src="{% static 'js/confirm.js' %}" defer></script>
+<script src="{% static 'js/line-focus.js' %}" defer></script>
+<script src="{% static 'js/tabbed-form.js' %}" defer></script>
+<script src="{% static 'js/asset.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<form class="order-head" id="asset-form" method="post" novalidate data-tabbed>
+  {% csrf_token %}
+  <input type="hidden" name="version" value="{{ version }}">
+  <input type="hidden" name="original" value="{{ original }}">
+  <input type="hidden" name="tab" value="{{ active_tab }}">
+  <div class="order-title">
+    <h2 class="record-name">{{ asset.full_name }}</h2>
+    <p>{{ asset.category }}{% if asset.status %}, {{ asset.status }}{% endif %}</p>
+  </div>
+  {% if form or can_add or can_delete %}
+  <div class="order-actions">
+    {% if form %}
+    <button class="btn btn-primary" type="submit">Lưu</button>
+    <button class="btn" type="button" id="move-button" data-confirm-label="Vẫn đổi vị trí" hx-get="{% url 'assets:relocate' asset.pk %}" hx-target="#move-dialog" hx-disabled-elt="this">{% icon "arrows-move" %}Đổi vị trí</button>
+    {% endif %}
+    {% if can_add %}<a class="btn" href="{% url 'assets:create' %}?parent={{ asset.pk }}">{% icon "plus" %}Thêm tài sản con</a>{% endif %}
+    {% if can_delete %}<a class="btn btn-outline-danger" href="{% url 'assets:delete' asset.pk %}">Xoá…</a>{% endif %}
+  </div>
+  {% endif %}
+</form>
+{% if problems %}
+<div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<div>{% for problem in problems %}<p>{{ problem }}</p>{% endfor %}</div></div>
+{% elif form.errors %}
+<div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<p>Chưa lưu tài sản. Sửa các ô được đánh dấu rồi lưu lại:{% for field in form %}{% if field.errors %} <a href="#{{ field.id_for_label }}">{{ field.label }}</a>{% endif %}{% endfor %}.</p></div>
+{% endif %}
+<section class="panel order-panel" aria-label="Thông tin chính">
+  <div class="field-grid">
+    <div class="is-wide">{% record_field "name" %}</div>
+    <div>{% record_field "code" %}</div>
+    <div>{% record_field "extra_code" %}</div>
+    <div>{% record_field "category" %}</div>
+    <div>{% record_field "status" %}</div>
+    <div>{% record_field "importance" %}</div>
+    <div>{% record_field "placement" %}</div>
+  </div>
+  <dl class="record-fields">
+    <div><dt>Tài sản cha</dt><dd>{% if parent %}<a href="{% url 'assets:detail' parent.pk %}">{{ parent.name }}</a>{% else %}{{ asset.parent_name|default:"– (cấp cao nhất)" }}{% endif %}</dd></div>
+    <div><dt>Tài sản con</dt><dd>{% if asset.numchild %}<a href="{{ children_url }}">{{ asset.numchild }} tài sản</a>{% else %}Không có{% endif %}</dd></div>
+    <div><dt>Thời gian sử dụng (năm.tháng)</dt><dd>{{ asset.usage_duration|default:"–" }}</dd></div>
+    <div><dt>Tuổi thọ (năm.tháng)</dt><dd>{{ asset.life_duration|default:"–" }}</dd></div>
+  </dl>
+  {% include "assets/gallery.html" %}
+</section>
+<section class="panel order-panel" aria-label="Chi tiết tài sản">
+  <div class="order-tabs" role="tablist" aria-label="Các phần của tài sản">
+    {% for tab in tabs %}
+    <button type="button" role="tab" id="tab-{{ tab.key }}" data-tab="{{ tab.key }}" data-bs-toggle="tab" data-bs-target="#pane-{{ tab.key }}" aria-controls="pane-{{ tab.key }}" aria-selected="{% if tab.key == active_tab %}true{% else %}false{% endif %}"{% if tab.key != active_tab %} tabindex="-1"{% endif %} class="{% if tab.key == active_tab %}active{% endif %}">{{ tab.label }}{% if tab.has_error %} <span class="tab-error">(có lỗi)</span>{% endif %}</button>
+    {% endfor %}
+  </div>
+  <div class="tab-content">
+    {% for tab in tabs %}
+    <div class="tab-pane{% if tab.key == active_tab %} active{% endif %}" id="pane-{{ tab.key }}" role="tabpanel" aria-labelledby="tab-{{ tab.key }}">
+      {% if tab.lazy_url %}
+      <div data-lazy hx-get="{{ tab.lazy_url }}" hx-trigger="{% if tab.key == active_tab %}load{% else %}shown.bs.tab from:#tab-{{ tab.key }} once{% endif %}, retry consume"><p class="loading">Đang tải…</p></div>
+      {% else %}
+      <div class="field-grid">
+        {% for name in tab.fields %}<div{% if name == "description" or name == "note" %} class="is-wide"{% endif %}>{% record_field name %}</div>{% endfor %}
+      </div>
+      {% if tab.key == "partners" %}<h3>Đối tác kinh doanh</h3>{% include "core/lines/table.html" %}{% endif %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% chatter asset %}
+{% include "partials/confirm_dialog.html" %}
+{% if form %}<dialog class="confirm-dialog move-dialog" id="move-dialog" aria-labelledby="move-title"></dialog>{% endif %}
+{% endblock %}

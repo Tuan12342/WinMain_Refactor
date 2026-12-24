@@ -30,6 +30,8 @@ Phần khó nhất của hướng tự viết. Dựng khung trên bảng phiếu
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -41,6 +43,8 @@ Phần khó nhất của hướng tự viết. Dựng khung trên bảng phiếu
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -81,6 +85,8 @@ class ListDefinition:
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -90,6 +96,8 @@ class ListDefinition:
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -134,6 +142,8 @@ class ListDefinition:
 
 
 
+
+
 ## Implementation Steps
 1. App `workorders`: model theo `data-model.md`, **trừ** khoá ngoại tới bảng của phase 6–8 (form để phase 4), factory, `seed_demo` thêm 5.000 phiếu (site cũ có 2.999).
 2. `ListDefinition` + view chung + template; bộ lọc bằng django-filter; tìm không dấu bằng `unaccent`.
@@ -145,6 +155,8 @@ class ListDefinition:
 8. Trao đổi, theo dõi, đính kèm. File: tối đa 20 MB, danh sách loại cho phép, kiểm nội dung thật, tải về qua view kiểm quyền theo đối tượng gắn kèm.
 9. Menu Bảo trì: Tất cả, Của tôi, Chưa hoàn thành, Đã hoàn thành, Quá hạn, Theo ngày. Tất cả là một `ListDefinition` với bộ lọc sẵn khác nhau.
 10. **Điểm dừng ADR-001, phần danh sách**: đối chiếu từng bộ lọc, kiểu nhóm, cách xem, xuất Excel với đặc tả; ghi `reports/adr-001-checkpoint.md`; trình người dùng trước khi sang phase 4.
+
+
 
 
 
@@ -179,6 +191,8 @@ class ListDefinition:
 
 
 
+
+
 ## Nối từ phase 2
 - Tìm trong danh sách sinh `UPPER(UNACCENT(cột))`, còn chỉ mục trigram của tài sản là `UPPER(cột)` nên không được dùng. Đo trên 3.600 tài sản rồi chọn: bọc `unaccent` thành hàm immutable để lập chỉ mục, hoặc bỏ chỉ mục.
 - Ô chọn tài sản gốc ở form Site đang liệt kê mọi tài sản; thay bằng ô tìm khi có.
@@ -198,6 +212,8 @@ Số đo và đối chiếu: `reports/adr-001-checkpoint.md`. Còn chờ: ngư�
 
 
 
+
+
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
 
@@ -208,6 +224,8 @@ Số đo và đối chiếu: `reports/adr-001-checkpoint.md`. Còn chờ: ngư�
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

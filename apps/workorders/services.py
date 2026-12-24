@@ -6,16 +6,19 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
+from apps.assets.models import Asset
+from apps.assets.services import lock_asset_tree
 from apps.catalogs.models import Task, WorkOrderStatus
 from apps.core.chatter.services import log_event
 from apps.core.numbering import next_number
 
 from .field_locks import is_locked
 from .models import WorkOrder, WorkOrderTask
+from .redaction import OTHER_SITE
 
 if TYPE_CHECKING:
     from apps.accounts.models import User
-    from apps.assets.models import Asset, Project
+    from apps.assets.models import Project
 
 COUNTER = "work-order"
 
@@ -38,11 +41,41 @@ def check_project(project: Project | None, asset: Asset) -> None:
         raise ValidationError(f"Dự án “{project}” không thuộc Site của tài sản.")
 
 
+def release_projects(branch: Asset, destination: Asset, *, by: User) -> None:
+    """Gỡ dự án không còn hợp lệ khỏi các phiếu của `branch`, sắp được chuyển vào `destination`.
+
+    Gọi trong transaction đang giữ khoá cây. Nhật ký không ghi tên dự án vì người ở Site mới đọc.
+    """
+    found = WorkOrder.objects.filter(asset__path__startswith=branch.path, project__isnull=False)
+    pks = list(found.values_list("pk", flat=True))
+    # Khoá riêng bằng câu không nối bảng, lý do như ở `lock_work_order`.
+    list(WorkOrder.objects.select_for_update().filter(pk__in=pks).order_by("pk"))
+    now = timezone.now()
+    for order in WorkOrder.objects.filter(pk__in=pks).select_related(
+        "asset", "project__site__root"
+    ):
+        root = order.project.site.root if order.project else None
+        # Lúc chờ khoá, phiếu có thể vừa được chuyển sang tài sản ngoài nhánh.
+        if order.project is None or not order.asset.path.startswith(branch.path):
+            continue
+        if root and (destination.path.startswith(root.path) or root.path.startswith(branch.path)):
+            continue
+        # `updated_at` phải đổi để người đang mở phiếu biết nó vừa bị sửa.
+        WorkOrder.objects.filter(pk=order.pk).update(project=None, updated_by=by, updated_at=now)
+        log_event(order, "project", "Dự án", OTHER_SITE, "", by)
+
+
 @transaction.atomic
 def create_work_order(
     *, asset: Asset, name: str, status: int, by: User | None, **fields: Any
 ) -> WorkOrder:
-    check_project(fields.get("project"), asset)
+    # Khoá cây để không ai xoá hay chuyển tài sản giữa chừng. Phải khoá trước bộ đếm: nhập CSV gọi
+    # hàm này nhiều lần trong một transaction, khoá từng tài sản sau bộ đếm thì bị khoá chéo.
+    lock_asset_tree()
+    current = Asset.objects.filter(pk=asset.pk).first()
+    if current is None:
+        raise ValidationError("Tài sản vừa bị xoá ở phiên khác.")
+    check_project(fields.get("project"), current)
     work_order = WorkOrder(
         asset=asset,
         name=name,

@@ -1,0 +1,20 @@
+{% load lists %}
+{% if table.rows %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng {{ label|lower }}">
+  <table class="table data-table line-table">
+    <thead><tr><th scope="col">Mã phiếu</th><th scope="col">Tên phiếu</th><th scope="col">Trạng thái</th><th scope="col">Loại bảo trì</th><th scope="col">Kết thúc dự kiến</th>{% if shows_cost %}<th scope="col" class="number">Chi phí thực tế</th>{% endif %}</tr></thead>
+    <tbody>
+      {% for order in table.rows %}
+      <tr>
+        <td data-label="Mã phiếu"><a href="{% url 'workorders:detail' order.pk %}">{{ order.code }}</a></td>
+        <td data-label="Tên phiếu">{{ order.name }}</td>
+        <td data-label="Trạng thái"><span class="badge status-{{ order.status.code }}">{{ order.status }}</span></td>
+        <td data-label="Loại bảo trì">{{ order.maintenance_type|default:"–" }}</td>
+        <td data-label="Kết thúc dự kiến"><span class="nowrap">{{ order.planned_end|date:"d-m-Y H:i"|default:"–" }}</span></td>
+        {% if shows_cost %}<td class="number" data-label="Chi phí thực tế">{{ order.actual_cost|money }}</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="chatter-note">Không có phiếu nào.</p>{% endif %}

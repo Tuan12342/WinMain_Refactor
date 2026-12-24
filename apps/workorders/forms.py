@@ -13,11 +13,12 @@ from apps.assets.fields import (
 )
 from apps.assets.models import Asset
 from apps.core.chatter.files import validate_upload
+from apps.core.forms import moment_input
 from apps.core.lists.lookups import LookupSelect, LookupSelectMultiple
 
 from .downtime import REQUIRED
 from .field_locks import locked_fields
-from .form_base import DATE_PAIRS, BaseWorkOrderForm, moment_input
+from .form_base import DATE_PAIRS, BaseWorkOrderForm
 from .models import WorkOrder
 from .services import create_work_order
 from .statuses import Status

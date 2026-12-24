@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from apps.core.lists.definition import find_list
 from apps.core.models import GeneralSetting
+from apps.core.stale import original_values
 
 from .durations import duration_text
 from .lines import make_panel
@@ -99,7 +100,8 @@ def detail_context(
         "order": order,
         "form": form,
         "problems": [*problems, *(form.non_field_errors() if form is not None and wrong else [])],
-        "version": order.updated_at.isoformat(),
+        "version": form.version if form is not None else order.updated_at.isoformat(),
+        "original": original_values(form),
         "shown": ",".join(form.fields) if form is not None else "",
         "tabs": tabs,
         "active_tab": tab if tab in TABS else "general",

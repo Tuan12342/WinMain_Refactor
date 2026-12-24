@@ -1,6 +1,6 @@
 # Kiến trúc dự án
 
-Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
+Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
 
 `Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose.
 
@@ -14,6 +14,8 @@
 | `apps/accounts/roles.py` | Bảng vai trò và quyền; `sync_roles` ghi vào DB, chạy sau mỗi lần `migrate` |
 | `apps/core/crud/` | Màn hình danh mục khai báo bằng `CatalogDefinition` trong `catalog_definitions.py` của từng app |
 | `apps/core/lists/` | Khung danh sách: khai `ListDefinition` trong `list_definitions.py` của app là có tìm, lọc, nhóm, 4 cách xem, bộ lọc đã lưu, Excel |
+| `apps/core/lines/` | Bảng dòng con sửa tại chỗ (vật tư, chi phí, đối tác...): khai `LineSection`, dùng chung cho phiếu, tài sản, BOM |
+| `apps/core/stale.py` | Lưu sau khi người khác vừa sửa: ô mình không đụng tới thì lấy dữ liệu mới |
 | `apps/core/imports/` | Nhập CSV: xem trước, báo lỗi từng dòng, ghi tất cả hoặc không ghi gì |
 | `apps/core/chatter/` | `{% chatter object %}`: bình luận, theo dõi, nhật ký, file đính kèm cho mọi đối tượng đã đăng ký |
 | `apps/core/numbering.py` | Số chứng từ chạy tiếp, không trùng khi nhiều người cùng tạo |
@@ -23,12 +25,15 @@
 | `apps/workorders/field_locks.py` | Trường nào khoá ở trạng thái nào; form, dòng con, file đính kèm cùng đọc bảng này |
 | `apps/workorders/side_lists.py` | Phân tích công việc, phân tích vật tư, lịch sử dừng máy |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
+| `apps/assets/relocation.py` | Đổi vị trí cả nhánh, ghi `LocationHistory`, gỡ dự án của Site cũ khỏi phiếu |
+| `apps/assets/images.py` | Ảnh tài sản: vẽ lại để bỏ metadata, thu về 2.560 px, tạo ảnh nhỏ |
 | `static/third_party/` | HTMX, Tabler, font. Đổi phiên bản trong `scripts/update_third_party.py` rồi chạy lại |
 
 - Mọi trang mặc định cần đăng nhập; trang công khai phải ghi `@login_not_required`.
 - Quyền có hai lớp, view phải qua cả hai: Django permission cho hành động, `visible_to(user)` cho dữ liệu. Không viết lọc Site riêng.
 - Ô chọn bản ghi có phạm vi dùng `ScopedModelChoiceField`; trang chi tiết dùng `ScopedDetailMixin`.
-- Ghi cây tài sản chỉ qua `services.py`: khoá cây → đọc lại nút → kiểm tra → ghi.
+- Ghi cây tài sản chỉ qua `services.py`: khoá cây → đọc lại nút → kiểm tra → ghi. Đổi tài sản cha chỉ qua `relocate`.
+- Tên lưu sẵn (nhật ký, lịch sử vị trí) có thể thuộc Site khác sau khi tài sản đổi Site. Hiện ra phải che: `LocationHistory.visible_to`, `WorkOrder.redact_log`.
 - Mọi view có dữ liệu phải khai `scope`; mọi bảng mới phải phân loại trong `tests/scoping.py`. Quên thì test đỏ.
 - Trạng thái danh sách nằm trọn trong URL; tham số lạ bị bỏ, giá trị sai thì bỏ và báo. Dữ liệu luôn bắt đầu từ `visible_to(người đang xem)`.
 - Thay đổi trường ghi nhật ký bằng `record_changes` ở `services.py`, không dùng signal.

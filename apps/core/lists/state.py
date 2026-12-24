@@ -16,8 +16,9 @@ from django.http import QueryDict
 from apps.core.crud.listing import search
 
 from .chips import Chip, chips_of
-from .dates import day_start, parse_day
+from .dates import parse_day
 from .definition import MAX_GROUP_LEVELS, GroupBy, ListDefinition, find_list
+from .paths import day_bound
 
 if TYPE_CHECKING:
     from apps.core.models import SavedFilter
@@ -70,7 +71,7 @@ class ListState:
         return found[:MAX_GROUP_LEVELS]
 
     def _read_sort(self, value: str) -> str:
-        sortable = {column.key for column in self.definition.columns if column.sort}
+        sortable = {column.key for column in self.definition.columns_for(self.user) if column.sort}
         return value if value.removeprefix("-") in sortable else ""
 
     def _read_dates(self, given: Mapping[str, list[str]]) -> None:
@@ -116,9 +117,11 @@ class ListState:
         for key in self.presets:
             items = items.filter(definition.presets[key].condition(self.user))
         if self.date_from:
-            items = items.filter(**{f"{self.date_field}__gte": day_start(self.date_from)})
+            start = day_bound(definition.model, self.date_field, self.date_from)
+            items = items.filter(**{f"{self.date_field}__gte": start})
         if self.date_to:
-            end = day_start(self.date_to + timedelta(days=1))
+            after = self.date_to + timedelta(days=1)
+            end = day_bound(definition.model, self.date_field, after)
             items = items.filter(**{f"{self.date_field}__lt": end})
         return items
 

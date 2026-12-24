@@ -45,8 +45,9 @@ function showFailure({ detail: { elt } }) {
   note.setAttribute("role", "alert");
   const text = document.createElement("p");
   note.append(text);
-  if (elt.matches("details")) {
-    text.textContent = "Không tải được nhóm này. Kiểm tra mạng rồi thử lại.";
+  if (elt.matches("details, [data-lazy]")) {
+    const what = elt.matches("details") ? "nhóm" : "phần";
+    text.textContent = `Không tải được ${what} này. Kiểm tra mạng rồi thử lại.`;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "btn";
@@ -56,7 +57,7 @@ function showFailure({ detail: { elt } }) {
       htmx.trigger(elt, "retry");
     });
     note.append(retry);
-    elt.querySelector(":scope > .group-body").replaceChildren(note);
+    (elt.querySelector(":scope > .group-body") || elt).replaceChildren(note);
     return;
   }
   text.textContent = "Chưa thực hiện được. Kiểm tra mạng rồi bấm lại.";

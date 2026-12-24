@@ -5,12 +5,38 @@ from typing import Any, ClassVar, Self
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 from treebeard.mp_tree import MP_Node, MP_NodeManager, MP_NodeQuerySet
 
 from apps.catalogs.models import CatalogItem
 from apps.core.models import AuditedModel
 
+from .durations import years_months
+from .record_models import (
+    AssetEvent,
+    AssetImage,
+    AssetPart,
+    AssetPartner,
+    LocationHistory,
+)
 from .scoping import SiteScopedQuerySet, sees_all_sites
+
+__all__ = [
+    "Asset",
+    "AssetCategory",
+    "AssetClass",
+    "AssetEvent",
+    "AssetImage",
+    "AssetPart",
+    "AssetPartner",
+    "AssetStatus",
+    "ImportanceLevel",
+    "LocationCode",
+    "LocationHistory",
+    "Project",
+    "Site",
+]
+SEPARATOR = " / "
 
 
 class AssetClass(models.IntegerChoices):
@@ -167,6 +193,12 @@ class Asset(MP_Node, AuditedModel):
     calibration_cycle = models.CharField("chu kỳ hiệu chuẩn", max_length=128, blank=True)
     description = models.TextField("mô tả", blank=True)
     note = models.TextField("ghi chú", blank=True)
+    employees = models.ManyToManyField(
+        "accounts.Employee", blank=True, related_name="used_assets", verbose_name="người dùng"
+    )
+    boms = models.ManyToManyField(
+        "catalogs.Bom", blank=True, related_name="assets", verbose_name="BOM"
+    )
 
     objects: ClassVar[AssetManager] = AssetManager()
 
@@ -176,6 +208,20 @@ class Asset(MP_Node, AuditedModel):
 
     def __str__(self) -> str:
         return self.full_name
+
+    @property
+    def parent_name(self) -> str:
+        return self.full_name[: -len(SEPARATOR + self.name)]
+
+    @property
+    def usage_duration(self) -> str | None:
+        """Thời gian sử dụng, `năm.tháng` (FR-013)."""
+        return years_months(self.in_service_date, timezone.localdate())
+
+    @property
+    def life_duration(self) -> str | None:
+        """Tuổi thọ tính từ ngày sản xuất, `năm.tháng` (FR-013)."""
+        return years_months(self.manufactured_date, timezone.localdate())
 
 
 class SiteQuerySet(models.QuerySet["Site"]):

@@ -13,6 +13,7 @@ from apps.core.chatter.services import log_event, record_changes, snapshot
 
 from .downtime import sync_downtime_text
 from .forms import WorkOrderForm
+from .redaction import OTHER_SITE
 
 if TYPE_CHECKING:
     from .models import WorkOrder
@@ -20,7 +21,6 @@ if TYPE_CHECKING:
 # Hai trường này không ghi giá trị vào nhật ký: đường dẫn file không có nghĩa với người đọc, còn tên
 # tài sản liên quan có thể thuộc Site mà người đọc nhật ký không được xem.
 WITHOUT_VALUES = {"image", "related_assets", "clear_image"}
-OTHER_SITE = "(thuộc Site khác)"
 
 
 def sites_of(asset: Asset) -> set[int]:

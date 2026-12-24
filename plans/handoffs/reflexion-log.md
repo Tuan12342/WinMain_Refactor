@@ -21,3 +21,9 @@
 **Tốt:** test trình duyệt lộ ra JS kéo thả chưa từng được nạp, dù mọi test máy chủ đều xanh. Tester tái hiện bằng hai kết nối thật lỗi khoá dòng mà reviewer chỉ suy luận.
 **Chưa tốt:** bản đầu của `lock_work_order` khoá bằng câu có nối bảng, nên người chờ khoá mất phiếu. Chạy lại cả bộ test chỉ vì vài lỗi import.
 **Lần sau:** khoá dòng không nối bảng, đọc lại sau; mọi thao tác ghi có khoá phải có test hai kết nối; chạy lint và mypy trước khi chạy test.
+
+## Cook Reflexion: phase 5, màn hình tài sản (2026-12-24)
+
+**Tốt:** tester và reviewer độc lập tìm ra tên Site cũ bị lộ sau khi chuyển tài sản và lần lưu thứ hai đè mất dữ liệu người khác. Bỏ khoá thử thì hai test tranh chấp mới đều đỏ, có deadlock thật.
+**Chưa tốt:** tab Vật tư lồng vào chính nó mà e2e không thấy, vì chỉ bấm nút BOM chứ không sửa dòng. Bản sửa khoá đầu tiên lại sinh ra khoá chéo khi nhập CSV.
+**Lần sau:** mỗi bảng sửa tại chỗ phải có e2e thêm và sửa một dòng; thêm khoá mới thì xét cả đường gọi nhiều lần trong một transaction; `evaluate` trong test trình duyệt luôn có hạn chờ.

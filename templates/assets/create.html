@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Thêm tài sản · WinMain CMMS{% endblock %}
+{% block heading %}Thêm tài sản{% endblock %}
+{% block scripts %}{% include "partials/select_assets.html" %}{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<form method="post" class="panel order-panel" novalidate data-submit-once>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  <p class="form-hint">Ảnh, vật tư, nhân viên và tài liệu thêm sau khi tạo xong.</p>
+  <div class="field-grid">
+    {% for field in form %}<div{% if field.widget_type == "textarea" %} class="is-wide"{% endif %}>{% include "partials/form_field.html" %}</div>{% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Tạo tài sản</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+  </div>
+</form>
+{% endblock %}

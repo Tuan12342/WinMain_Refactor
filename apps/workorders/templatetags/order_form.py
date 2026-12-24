@@ -1,14 +1,12 @@
 from __future__ import annotations
 
-from decimal import Decimal
 from typing import Any
 
 from django import template
 from django.template.loader import render_to_string
 from django.utils.safestring import SafeString
 
-from apps.core.chatter.services import as_text
-from apps.core.templatetags.lists import money
+from apps.core.templatetags.records import locked_field, shown_value
 from apps.workorders.forms import WorkOrderForm
 
 register = template.Library()
@@ -25,12 +23,4 @@ def order_field(context: Any, name: str) -> SafeString:
         value = ", ".join(str(asset) for asset in context["related_assets"])
     else:
         value = shown_value(context["order"], name)
-    label = WorkOrderForm.base_fields[name].label
-    return render_to_string("workorders/locked_field.html", {"label": label, "value": value})
-
-
-def shown_value(order: Any, name: str) -> str:
-    value = getattr(order, name)
-    if isinstance(value, Decimal):
-        return money(value)
-    return as_text(order, name)
+    return locked_field(WorkOrderForm.base_fields[name].label, value)

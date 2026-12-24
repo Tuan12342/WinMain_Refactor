@@ -13,6 +13,7 @@ from django.views.generic import CreateView, DeleteView, ListView, TemplateView,
 from apps.core.scope import Scope
 
 from .definition import CatalogDefinition, all_definitions, find
+from .line_views import catalog_panel
 from .listing import PAGE_SIZE, Row, column_label, make_cell, query_text, search
 
 
@@ -118,7 +119,10 @@ class CatalogFormMixin(CatalogMixin):
             invalid_page: HttpResponse = self.form_invalid(form)
             return invalid_page
         messages.success(self.request, f"Đã lưu {self.definition.noun} “{item}”.")
-        return redirect(self.definition.list_url)
+        return redirect(self.next_url(item))
+
+    def next_url(self, item: Any) -> str:
+        return self.definition.list_url
 
 
 class CatalogCreateView(CatalogFormMixin, CreateView):  # type: ignore[type-arg,misc]
@@ -126,6 +130,12 @@ class CatalogCreateView(CatalogFormMixin, CreateView):  # type: ignore[type-arg,
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         return super().get_context_data(title=f"Thêm {self.definition.noun}", **kwargs)
+
+    def next_url(self, item: Any) -> str:
+        """Danh mục có dòng con thì mở trang sửa để nhập tiếp các dòng."""
+        if not self.definition.sections:
+            return self.definition.list_url
+        return reverse("core:catalog_update", args=[self.definition.slug, item.pk])
 
 
 class CatalogUpdateView(CatalogFormMixin, UpdateView):  # type: ignore[type-arg,misc]
@@ -136,6 +146,10 @@ class CatalogUpdateView(CatalogFormMixin, UpdateView):  # type: ignore[type-arg,
         if self.definition.allows(self.request.user, "delete"):
             args = [self.definition.slug, self.object.pk]
             context["delete_url"] = reverse("core:catalog_delete", args=args)
+        context["panels"] = [
+            catalog_panel(self.definition, self.object, section, self.request.user)
+            for section in self.definition.sections
+        ]
         return context
 
 

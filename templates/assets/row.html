@@ -1,0 +1,3 @@
+<div class="compact-line"><a href="{{ url }}">{{ item.name }}</a>{% if item.status %}<span>{{ item.status }}</span>{% endif %}</div>
+{% if item.parent_name %}<div class="compact-name">{{ item.parent_name }}</div>{% endif %}
+<div class="compact-line"><span>{{ item.code|default:"Chưa có mã" }}</span>{% if item.importance %}<span>Mức {{ item.importance }}</span>{% endif %}</div>

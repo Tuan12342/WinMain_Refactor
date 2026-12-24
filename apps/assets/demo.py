@@ -11,8 +11,8 @@ from django.contrib.auth.models import Group, Permission
 from apps.accounts.models import Department, Employee, Job, User
 from apps.accounts.roles import EXTRA_PERMISSIONS, ROLES
 
-from .models import Asset, AssetCategory, AssetClass, AssetStatus, ImportanceLevel, Site
-from .services import SEPARATOR, lock_asset_tree
+from .models import SEPARATOR, Asset, AssetCategory, AssetClass, AssetStatus, ImportanceLevel, Site
+from .services import lock_asset_tree
 
 WORKSHOPS = ("Xưởng Nguyên liệu (mẫu)", "Xưởng Clinker (mẫu)", "Xưởng Xi măng (mẫu)")
 # (tên cấp, số nút của cấp trong một xưởng). Tổng 1.200 nút, sâu 9 cấp.

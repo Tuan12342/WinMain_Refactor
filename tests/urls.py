@@ -15,6 +15,8 @@ SAMPLE_ARGS = {
     "kind": "workorder",
     "section": "tasks",
     "line": 1,
+    "tab": "parts",
+    "slot": 1,
 }
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from django.core.validators import MinValueValidator
 from django.db import models
 
+from apps.core.model_fields import money_field, quantity_field
 from apps.core.models import AuditedModel
 
 
@@ -153,3 +154,29 @@ class TaskGroup(CatalogItem):
     class Meta(CatalogItem.Meta):
         verbose_name = "nhóm công việc"
         verbose_name_plural = "nhóm công việc"
+
+
+class Bom(CatalogItem):
+    """Danh sách vật tư mẫu, dùng để điền vật tư cho nhiều tài sản cùng loại."""
+
+    class Meta(CatalogItem.Meta):
+        verbose_name = "BOM"
+        verbose_name_plural = "BOM"
+
+
+class BomLine(AuditedModel):
+    bom = models.ForeignKey(Bom, models.CASCADE, related_name="lines")
+    part = models.ForeignKey(Part, models.PROTECT, related_name="+", verbose_name="vật tư")
+    quantity = quantity_field("SL dự kiến")
+    price = money_field("giá")
+    uom = models.ForeignKey(
+        Uom, models.PROTECT, null=True, blank=True, related_name="+", verbose_name="ĐVT"
+    )
+
+    class Meta:
+        verbose_name = "vật tư của BOM"
+        verbose_name_plural = "vật tư của BOM"
+        ordering = ["pk"]
+
+    def __str__(self) -> str:
+        return str(self.part)

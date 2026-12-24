@@ -37,3 +37,10 @@ class ScopedModelMultipleChoiceField(
     forms.ModelMultipleChoiceField,  # type: ignore[type-arg]
 ):
     pass
+
+
+class CategoryChoiceField(forms.ModelChoiceField):  # type: ignore[type-arg]
+    """Danh mục tài sản, thụt vào theo cấp."""
+
+    def label_from_instance(self, obj: Any) -> str:
+        return str(obj.indented_name)

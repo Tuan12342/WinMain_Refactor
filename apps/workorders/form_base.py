@@ -12,7 +12,7 @@ from apps.accounts.roles import VIEW_ALL_SITES
 from apps.assets.fields import ScopedModelChoiceField
 from apps.assets.models import Asset, Project, Site
 from apps.assets.scoping import visible_assets
-from apps.core.forms import AuditedModelForm
+from apps.core.forms import AuditedModelForm, has_active
 from apps.core.lists.lookups import LookupSelect
 
 from .services import check_project
@@ -22,11 +22,6 @@ DATE_PAIRS = (
     ("actual_start", "actual_end", "Ngày kết thúc thực tế phải sau ngày bắt đầu."),
     ("downtime_from", "downtime_to", "Ngày kết thúc dừng máy phải sau ngày bắt đầu."),
 )
-
-
-def moment_input() -> forms.DateTimeInput:
-    # Trình duyệt chỉ nhận đúng dạng ISO này cho datetime-local.
-    return forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M")
 
 
 def approvers_for(user: User) -> QuerySet[User]:
@@ -97,9 +92,3 @@ class BaseWorkOrderForm(AuditedModelForm):
         ):
             self.add_error("approver", "Người này không thuộc Site của tài sản.")
         return data
-
-
-def has_active(queryset: QuerySet[Any] | None) -> bool:
-    return queryset is not None and any(
-        field.name == "active" for field in queryset.model._meta.fields
-    )

@@ -1,6 +1,5 @@
-{% load icons lists %}
-<section class="lines" id="lines-{{ panel.section.key }}" aria-label="{{ panel.section.title }}"{% if swap_costs %} data-focus="{{ panel.focus_id }}"{% endif %}>
-  {% if panel.problem %}<div class="alert alert-danger" role="alert">{% icon "alert-circle" %}<p>{{ panel.problem }}</p></div>{% endif %}
+{% extends "core/lines/table.html" %}
+{% block before %}
   {% if panel.section.key == "tasks" and group_form %}
   <form class="group-picker" hx-post="{% url 'workorders:task_groups' order.pk %}" hx-target="#lines-tasks" hx-swap="outerHTML" hx-disabled-elt="find button" novalidate>
     {% include "partials/form_field.html" with field=group_form.groups %}
@@ -8,41 +7,5 @@
   </form>
   {% if result %}<p class="lines-result" role="status">{{ result }}</p>{% endif %}
   {% endif %}
-  {% if panel.items or panel.is_adding %}
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng {{ panel.section.title|lower }}">
-    <table class="table data-table line-table">
-      <thead>
-        <tr>
-          {% for column in panel.section.columns %}<th scope="col"{% if column.kind == "money" %} class="number"{% endif %}>{{ column.label }}</th>{% endfor %}
-          <th scope="col"><span class="visually-hidden">Thao tác</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item, cells in panel.rows %}
-        {% if item.pk == panel.editing %}
-        <tr class="is-editing"><td colspan="{{ panel.width }}">{% include "workorders/line_form.html" %}</td></tr>
-        {% else %}
-        <tr>
-          {% for column, value in cells %}
-          <td class="{% if value is None or value == "" %}is-empty{% endif %}{% if column.kind == "money" %} number{% endif %}" data-label="{{ column.label }}">{% if value is None or value == "" %}–{% elif column.kind == "money" %}{{ value|money }}{% elif column.kind == "datetime" %}{{ value|date:"d-m-Y H:i" }}{% else %}{{ value }}{% endif %}</td>
-          {% endfor %}
-          <td class="line-actions">
-            {% if panel.can_edit %}
-            <button class="btn btn-icon" type="button" hx-get="{% url 'workorders:lines' order.pk panel.section.key %}?edit={{ item.pk }}" hx-target="#lines-{{ panel.section.key }}" hx-swap="outerHTML" aria-label="Sửa {{ item }}">{% icon "pencil" %}</button>
-            <button class="btn btn-icon" type="button" hx-post="{% url 'workorders:line' order.pk panel.section.key item.pk %}" hx-vals='{"action": "delete"}' hx-confirm="Xoá {{ panel.section.noun }} “{{ item }}” khỏi phiếu? Không lấy lại được." data-confirm-label="Xoá" hx-target="#lines-{{ panel.section.key }}" hx-swap="outerHTML" aria-label="Xoá {{ item }}">{% icon "trash" %}</button>
-            {% endif %}
-          </td>
-        </tr>
-        {% endif %}
-        {% endfor %}
-        {% if panel.is_adding %}<tr class="is-editing"><td colspan="{{ panel.width }}">{% include "workorders/line_form.html" %}</td></tr>{% endif %}
-      </tbody>
-    </table>
-  </div>
-  {% if panel.section.has_totals %}<p class="lines-total">Tổng dự kiến: <strong>{{ panel.totals.planned|money }}</strong>. Tổng thực tế: <strong>{{ panel.totals.actual|money }}</strong>.</p>{% endif %}
-  {% else %}<p class="chatter-note">Chưa có {{ panel.section.noun }} nào.</p>{% endif %}
-  {% if panel.can_edit and not panel.is_adding %}
-  <button class="btn" id="{{ panel.section.key }}_add" type="button" hx-get="{% url 'workorders:lines' order.pk panel.section.key %}?edit=new" hx-target="#lines-{{ panel.section.key }}" hx-swap="outerHTML">{% icon "plus" %}Thêm {{ panel.section.noun }}</button>
-  {% endif %}
-</section>
-{% if swap_costs %}{% include "workorders/costs.html" %}{% endif %}
+{% endblock %}
+{% block after %}{% if swapped %}{% include "workorders/costs.html" with swap_costs=True %}{% endif %}{% endblock %}

@@ -1,6 +1,12 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{{ title }} · WinMain CMMS{% endblock %}
 {% block heading %}{{ title }}{% endblock %}
+{% block scripts %}{% if panels %}
+{% include "partials/select_assets.html" %}
+<script src="{% static 'js/confirm.js' %}" defer></script>
+<script src="{% static 'js/line-focus.js' %}" defer></script>
+{% endif %}{% endblock %}
 {% block content %}
 {% include "partials/back_link.html" %}
 <form method="post" class="panel panel-form" novalidate>
@@ -13,4 +19,8 @@
     {% if delete_url %}<a class="btn btn-outline-danger form-actions-end" href="{{ delete_url }}">Xoá…</a>{% endif %}
   </div>
 </form>
+{% for panel in panels %}
+<section class="panel crud-lines"><h2>{{ panel.section.title }}</h2>{% include "core/lines/table.html" %}</section>
+{% endfor %}
+{% if panels %}{% include "partials/confirm_dialog.html" %}{% endif %}
 {% endblock %}

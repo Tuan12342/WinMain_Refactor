@@ -13,11 +13,11 @@ from django.db.models.functions import Coalesce, Extract
 from django.utils import timezone
 
 from apps.assets.scoping import SiteScopedQuerySet
+from apps.core.model_fields import NOT_NEGATIVE, money_field, quantity_field
 from apps.core.models import AuditedModel
 
 from .field_locks import is_locked
 
-NOT_NEGATIVE = [MinValueValidator(0)]
 MONEY = DecimalField(max_digits=24, decimal_places=2)
 HOURS = DecimalField(max_digits=14, decimal_places=2)
 
@@ -31,18 +31,6 @@ def image_path(work_order: Any, filename: str) -> str:
 def catalog_key(model: str, label: str) -> Any:
     return models.ForeignKey(
         model, models.PROTECT, null=True, blank=True, related_name="+", verbose_name=label
-    )
-
-
-def money_field(label: str) -> Any:
-    return models.DecimalField(
-        label, max_digits=18, decimal_places=2, default=0, validators=NOT_NEGATIVE
-    )
-
-
-def quantity_field(label: str) -> Any:
-    return models.DecimalField(
-        label, max_digits=14, decimal_places=3, default=0, validators=NOT_NEGATIVE
     )
 
 
@@ -195,6 +183,12 @@ class WorkOrder(AuditedModel):
     def accepts_files(self) -> bool:
         """Khối trao đổi hỏi trước khi cho đính kèm tài liệu."""
         return not is_locked("files", self.status.code)
+
+    def redact_log(self, changes: Any, user: Any) -> None:
+        """Khối trao đổi gọi trước khi hiện nhật ký."""
+        from .redaction import redact_log
+
+        redact_log(self, changes, user)
 
 
 class WorkOrderLineQuerySet[M: models.Model](SiteScopedQuerySet[M]):

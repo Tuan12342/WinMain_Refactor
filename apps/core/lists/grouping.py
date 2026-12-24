@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
-from django.core.exceptions import FieldDoesNotExist
 from django.db.models import Count, F, Model, Q, QuerySet, Sum
 from django.db.models.functions import TruncMonth, TruncWeek, TruncYear
 from django.http import Http404
 from django.utils import timezone
 
-from .dates import day_start, next_period, parse_day, period_label, period_start
+from .dates import next_period, parse_day, period_label, period_start
 from .definition import GroupBy, ListDefinition
+from .paths import day_bound, related_model
 
 EMPTY_LABEL = "(Chưa có)"
 TRUNCATE = {"month": TruncMonth, "week": TruncWeek, "year": TruncYear}
@@ -92,8 +92,10 @@ def narrow(items: QuerySet[Any], group: GroupBy, value: str) -> QuerySet[Any]:
             raise Http404
         return items.filter(
             **{
-                f"{group.field}__gte": day_start(start),
-                f"{group.field}__lt": day_start(next_period(group.kind, start)),
+                f"{group.field}__gte": day_bound(items.model, group.field, start),
+                f"{group.field}__lt": day_bound(
+                    items.model, group.field, next_period(group.kind, start)
+                ),
             }
         )
     is_text = group.expression is not None or related_model(items.model, group.field) is None
@@ -123,7 +125,7 @@ def url_value(group: GroupBy, value: Any) -> str:
 
 
 def local_day(moment: Any) -> date:
-    return timezone.localtime(moment).date()
+    return timezone.localtime(moment).date() if isinstance(moment, datetime) else moment
 
 
 def labels_of(model: type[Model], group: GroupBy, values: list[Any]) -> dict[Any, str]:
@@ -137,17 +139,3 @@ def labels_of(model: type[Model], group: GroupBy, values: list[Any]) -> dict[Any
         return {value: str(value) for value in sorted(values, key=str)}
     found = related._default_manager.filter(pk__in=values)
     return {item.pk: str(item) for item in found}
-
-
-def related_model(model: type[Model], path: str) -> type[Model] | None:
-    """Bảng mà đường dẫn khoá ngoại trỏ tới; None nếu đường dẫn kết thúc ở trường thường."""
-    current: Any = model
-    for name in path.split("__"):
-        try:
-            current = current._meta.get_field(name).related_model
-        except FieldDoesNotExist:
-            return None
-        if current is None:
-            return None
-    found: type[Model] = current
-    return found

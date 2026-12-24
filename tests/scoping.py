@@ -22,13 +22,18 @@ from apps.assets.fields import ScopedModelChoiceField, ScopedModelMultipleChoice
 from apps.assets.models import (
     Asset,
     AssetCategory,
+    AssetEvent,
+    AssetImage,
+    AssetPart,
+    AssetPartner,
     AssetStatus,
     ImportanceLevel,
     LocationCode,
+    LocationHistory,
     Project,
     Site,
 )
-from apps.catalogs.models import Part, Task
+from apps.catalogs.models import EventType, Part, Partner, Task
 from apps.core.models import (
     Attachment,
     ChangeLog,
@@ -76,9 +81,13 @@ def make_viewer() -> User:
     return User.objects.get(pk=user.pk)
 
 
-def order_in(site: Site) -> WorkOrder:
+def root_of(site: Site) -> Asset:
     assert site.root is not None
-    return make_work_order(site.root)
+    return site.root
+
+
+def order_in(site: Site) -> WorkOrder:
+    return make_work_order(root_of(site))
 
 
 def member_of(site: Site) -> User:
@@ -90,6 +99,23 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
     Asset: lambda site: make_asset("Máy", site.root),
     Site: lambda site: site,
     Project: lambda site: Project.objects.create(name="Dự án", site=site),
+    AssetImage: lambda site: AssetImage.objects.create(
+        asset=root_of(site), slot=1, file="x.png", thumbnail="y.png"
+    ),
+    AssetPart: lambda site: AssetPart.objects.create(
+        asset=root_of(site), part=Part.objects.create(name="Vòng bi")
+    ),
+    AssetPartner: lambda site: AssetPartner.objects.create(
+        asset=root_of(site), partner=Partner.objects.create(name="SKF"), role="supplier"
+    ),
+    AssetEvent: lambda site: AssetEvent.objects.create(
+        asset=root_of(site),
+        event_type=EventType.objects.create(name="Va đập"),
+        occurred_at=timezone.now(),
+    ),
+    LocationHistory: lambda site: LocationHistory.objects.create(
+        asset=root_of(site), to_asset=site.root, to_name="x", moved_at=timezone.now()
+    ),
     WorkOrder: order_in,
     WorkOrderTask: lambda site: WorkOrderTask.objects.create(
         work_order=order_in(site), task=Task.objects.create(name="Bôi trơn")

@@ -5,14 +5,16 @@
 {% block scripts %}
 {% include "partials/select_assets.html" %}
 <script src="{% static 'js/confirm.js' %}" defer></script>
-<script src="{% static 'js/order-form.js' %}" defer></script>
+<script src="{% static 'js/line-focus.js' %}" defer></script>
+<script src="{% static 'js/tabbed-form.js' %}" defer></script>
 {% endblock %}
 {% block content %}
 {% include "partials/back_link.html" %}
-<form class="order-head" id="order-form" method="post" enctype="multipart/form-data" novalidate>
+<form class="order-head" id="order-form" method="post" enctype="multipart/form-data" novalidate data-tabbed>
   {% csrf_token %}
   <input type="hidden" name="version" value="{{ version }}">
   <input type="hidden" name="shown" value="{{ shown }}">
+  <input type="hidden" name="original" value="{{ original }}">
   <input type="hidden" name="tab" value="{{ active_tab }}">
   {# Bấm Enter trong một ô thì trình duyệt dùng nút gửi đầu tiên; nút đó phải là Lưu. #}
   {% if form %}<button type="submit" name="action" value="save" hidden></button>{% endif %}
@@ -70,8 +72,8 @@
     <div class="tab-pane{% if active_tab == 'meters' %} active{% endif %}" id="pane-meters" role="tabpanel" aria-labelledby="tab-meters">
       <div class="field-grid">
         <div>{% order_field "meter_when_done" %}</div>
-        {% include "workorders/locked_field.html" with label="Thông số đạt (khi sinh phiếu)" value=order.meter_at_generation|money %}
-        {% include "workorders/locked_field.html" with label="Theo chu kỳ/tần suất" value=order.meter_frequency|money %}
+        {% include "partials/locked_field.html" with label="Thông số đạt (khi sinh phiếu)" value=order.meter_at_generation|money %}
+        {% include "partials/locked_field.html" with label="Theo chu kỳ/tần suất" value=order.meter_frequency|money %}
       </div>
     </div>
     <div class="tab-pane{% if active_tab == 'email' %} active{% endif %}" id="pane-email" role="tabpanel" aria-labelledby="tab-email">

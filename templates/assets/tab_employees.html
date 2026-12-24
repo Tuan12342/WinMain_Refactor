@@ -1,0 +1,27 @@
+<div id="employees-block"{% if swapped %} data-focus="staff_employees"{% endif %}>
+  {% if form %}
+  <form class="group-picker" hx-post="{% url 'assets:employees' asset.pk %}" hx-target="#employees-block" hx-swap="outerHTML" hx-disabled-elt="find button" novalidate>
+    {% include "partials/form_field.html" with field=form.employees %}
+    <button class="btn" type="submit">Lưu người dùng</button>
+  </form>
+  {% endif %}
+  {% if result %}<p class="lines-result" role="status">{{ result }}</p>{% endif %}
+  {% if people %}
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng người dùng tài sản">
+    <table class="table data-table line-table">
+      <thead><tr><th scope="col">Tên</th><th scope="col">Điện thoại công ty</th><th scope="col">Email</th><th scope="col">Phòng/ban</th><th scope="col">Quản lý</th></tr></thead>
+      <tbody>
+        {% for person in people %}
+        <tr>
+          <td data-label="Tên">{{ person.name }}</td>
+          <td data-label="Điện thoại công ty">{{ person.work_phone|default:"–" }}</td>
+          <td data-label="Email">{{ person.work_email|default:"–" }}</td>
+          <td data-label="Phòng/ban">{{ person.department|default:"–" }}</td>
+          <td data-label="Quản lý">{{ person.manager|default:"–" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="chatter-note">Chưa có người dùng nào.</p>{% endif %}
+</div>

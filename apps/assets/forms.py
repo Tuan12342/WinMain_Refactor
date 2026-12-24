@@ -9,14 +9,9 @@ from apps.accounts.models import User
 from apps.core.forms import AuditedModelForm
 from apps.core.lists.lookups import LookupSelect
 
-from .fields import ScopedModelChoiceField
+from .fields import CategoryChoiceField, ScopedModelChoiceField
 from .models import Asset, AssetCategory, Site
-from .services import create_asset, create_category
-
-
-class CategoryChoiceField(forms.ModelChoiceField):  # type: ignore[type-arg]
-    def label_from_instance(self, obj: Any) -> str:
-        return str(obj.indented_name)
+from .services import create_category
 
 
 class AssetCategoryForm(AuditedModelForm):
@@ -68,38 +63,3 @@ class SiteForm(AuditedModelForm):
         users.queryset = User.objects.order_by("last_name", "first_name", "username")
         if self.instance.is_system:
             del self.fields["name"], self.fields["root"]
-
-
-class AssetImportForm(AuditedModelForm):
-    """Một dòng của file CSV tài sản."""
-
-    parent = ScopedModelChoiceField(Asset.objects.all(), label="Tài sản cha", required=False)
-
-    class Meta:
-        model = Asset
-        fields = (
-            "name",
-            "code",
-            "extra_code",
-            "category",
-            "placement",
-            "status",
-            "importance",
-            "serial",
-            "model_name",
-            "origin",
-            "barcode",
-            "managing_department",
-            "location_code",
-            "manufacturer",
-            "supplier",
-            "partner",
-            "purchase_date",
-            "in_service_date",
-            "warranty_start",
-            "warranty_end",
-            "note",
-        )
-
-    def save(self, commit: bool = True) -> Asset:
-        return create_asset(by=self.user, **self.cleaned_data)

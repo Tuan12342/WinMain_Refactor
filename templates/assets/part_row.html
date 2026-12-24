@@ -1,0 +1,3 @@
+{% load lists %}<div class="compact-line"><a href="{{ url }}">{{ item.part }}</a><span>SL {{ item.quantity|money }}{% if item.uom %} {{ item.uom }}{% endif %}</span></div>
+<div class="compact-name">{{ item.asset }}</div>
+<div class="compact-line"><span>Lắp {{ item.installed_on|date:"d-m-Y"|default:"chưa rõ ngày" }}</span><span>{{ item.price|money }}</span></div>

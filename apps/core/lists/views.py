@@ -41,7 +41,8 @@ class ListPageView(ListView):
             "tabs": [
                 (label, state.url(view=key), key == state.view)
                 for key, label in definition.views.items()
-            ],
+            ]
+            + [(label, reverse(name), False) for label, name in definition.other_views.items()],
             "presets": [
                 (preset.label, state.url(preset=[*state.presets, key], group=self.group_for(key)))
                 for key, preset in definition.presets.items()
@@ -86,7 +87,7 @@ class ListPageView(ListView):
         return reverse(name) if name and self.definition.allows(self.request.user, "add") else ""
 
     def headers(self) -> Iterator[Header]:
-        for column in self.definition.columns:
+        for column in self.definition.columns_for(self.request.user):
             yield self.header(column)
 
     def header(self, column: Column) -> Header:

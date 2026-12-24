@@ -1,0 +1,20 @@
+{% load lists %}
+{% if table.rows %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng {{ label|lower }}">
+  <table class="table data-table line-table">
+    <thead><tr><th scope="col">Vật tư</th><th scope="col">Mã phiếu</th><th scope="col" class="number">SL dự kiến</th><th scope="col" class="number">SL thực tế</th><th scope="col">ĐVT</th><th scope="col" class="number">Chi phí thực tế</th></tr></thead>
+    <tbody>
+      {% for line in table.rows %}
+      <tr>
+        <td data-label="Vật tư">{{ line.part }}</td>
+        <td data-label="Mã phiếu"><a href="{% url 'workorders:detail' line.work_order_id %}">{{ line.work_order.code }}</a></td>
+        <td class="number" data-label="SL dự kiến">{{ line.quantity|money }}</td>
+        <td class="number" data-label="SL thực tế">{{ line.actual_quantity|money }}</td>
+        <td data-label="ĐVT">{{ line.uom|default:"–" }}</td>
+        <td class="number" data-label="Chi phí thực tế">{{ line.actual_total|money }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="chatter-note">Không có vật tư nào.</p>{% endif %}

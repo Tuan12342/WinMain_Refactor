@@ -1,30 +1,12 @@
 from __future__ import annotations
 
-from typing import Any
-
-from django import forms
-from django.db.models import Q
-
-from apps.core.forms import AuditedModelForm
+from apps.core.forms import ActiveChoicesForm, moment_input
 from apps.core.lists.lookups import LookupSelect
 
-from .form_base import has_active, moment_input
 from .models import WorkOrderCost, WorkOrderPart, WorkOrderTask
 
 
-class LineForm(AuditedModelForm):
-    """Form một dòng con. Danh mục đã ngừng dùng chỉ còn chọn được nếu dòng đang dùng nó."""
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        for name, field in self.fields.items():
-            if isinstance(field, forms.ModelChoiceField) and has_active(field.queryset):
-                current = getattr(self.instance, f"{name}_id", None)
-                queryset: Any = field.queryset
-                field.queryset = queryset.filter(Q(active=True) | Q(pk=current))
-
-
-class TaskLineForm(LineForm):
+class TaskLineForm(ActiveChoicesForm):
     class Meta:
         model = WorkOrderTask
         fields = (
@@ -44,7 +26,7 @@ class TaskLineForm(LineForm):
         }
 
 
-class PartLineForm(LineForm):
+class PartLineForm(ActiveChoicesForm):
     class Meta:
         model = WorkOrderPart
         fields = (
@@ -66,7 +48,7 @@ class PartLineForm(LineForm):
         }
 
 
-class CostLineForm(LineForm):
+class CostLineForm(ActiveChoicesForm):
     class Meta:
         model = WorkOrderCost
         fields = (

@@ -1,7 +1,7 @@
 {% extends "skeleton.html" %}
 {% load icons static %}
 {% block head %}
-  <meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false, "includeIndicatorStyles": false, "selfRequestsOnly": true, "historyCacheSize": 0}'>
+  <meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false, "includeIndicatorStyles": false, "selfRequestsOnly": true, "historyCacheSize": 0, "attributesToSettle": ["class"]}'>
   <script src="{% static 'third_party/htmx/htmx.min.js' %}" defer></script>
   <script src="{% static 'third_party/tabler/tabler.min.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>

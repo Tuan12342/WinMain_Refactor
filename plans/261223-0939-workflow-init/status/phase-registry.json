@@ -35,7 +35,7 @@
     },
     "phase-05-asset-screens": {
       "spec_id": "phase-05-asset-screens",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "assignee": "",
       "claimed_at": "",
@@ -91,7 +91,6 @@
     }
   },
   "ready": [
-    "phase-05-asset-screens",
     "phase-06-repair-requests",
     "phase-07-meters",
     "phase-08-maintenance-plans-and-generation",
@@ -105,7 +104,8 @@
     "phase-01-foundation-and-login",
     "phase-02-organization-permissions-asset-tree",
     "phase-03-shared-list-framework-and-chatter",
-    "phase-04-work-orders"
+    "phase-04-work-orders",
+    "phase-05-asset-screens"
   ],
-  "generated_at": "2026-12-24T02:16:28+00:00"
+  "generated_at": "2026-12-24T03:38:21+00:00"
 }

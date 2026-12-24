@@ -8,7 +8,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.db.models import Model
 from django.utils import timezone
 
-from apps.core.models import ChangeLog
+from apps.core.models import Attachment, ChangeLog, Comment, Follower
 
 
 def snapshot(target: Model, fields: Iterable[str]) -> dict[str, str]:
@@ -59,6 +59,21 @@ def log_event(target: Model, field: str, label: str, old: str, new: str, by: Any
     ChangeLog.objects.create(
         target=target, field=field, label=label, old_value=old, new_value=new, changed_by=by
     )
+
+
+def delete_chatter(target: Model) -> list[str]:
+    """Xoá bình luận, người theo dõi, nhật ký, file của một bản ghi sắp bị xoá.
+
+    Trả tên các file để nơi gọi xoá sau khi transaction ghi xong.
+    """
+    mine = {
+        "content_type": ContentType.objects.get_for_model(target),
+        "object_id": target.pk,
+    }
+    names = [str(name) for name in Attachment.objects.filter(**mine).values_list("file", flat=True)]
+    for model in (Attachment, Comment, Follower, ChangeLog):
+        model._default_manager.filter(**mine).delete()
+    return names
 
 
 def label_of(target: Model, name: str) -> str:

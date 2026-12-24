@@ -1,0 +1,9 @@
+{% load icons %}
+{% if attachments %}
+<ul class="file-list">
+  {% for item in attachments %}
+  <li>{% icon "paperclip" %}<a href="{% url 'core:attachment' item.pk %}">{{ item.name }}</a> <span>{{ item.size|filesizeformat }}, {{ item.uploaded_by }}, {{ item.uploaded_at|date:"d-m-Y H:i" }}</span></li>
+  {% endfor %}
+</ul>
+{% else %}<p class="chatter-note">Chưa có tài liệu nào.</p>{% endif %}
+<p class="form-hint">Đính kèm file ở phần <a href="#chatter">Trao đổi</a> bên dưới.</p>

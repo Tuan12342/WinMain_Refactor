@@ -120,6 +120,7 @@ ACCESS = (
             "catalogs.uom",
             "catalogs.partner",
             "catalogs.part",
+            "catalogs.bom",
         ),
         EVERYONE,
         ADMIN,
@@ -138,7 +139,6 @@ FUTURE_MODELS = frozenset(
         "planning.eventrule",
         "meters.meter",
         "meters.meterreading",
-        "assets.assetevent",
     }
 )
 

@@ -11,6 +11,7 @@ from django.forms import CheckboxSelectMultiple, Widget, modelform_factory
 from django.urls import reverse
 
 from apps.core.forms import AuditedModelForm
+from apps.core.lines.section import LineSection
 
 
 def delete_object(item: Any) -> None:
@@ -30,6 +31,8 @@ class CatalogDefinition:
     select_related: tuple[str, ...] = ()
     delete: Callable[[Any], None] = delete_object
     """Ném ValidationError kèm lý do nếu không cho xoá."""
+    sections: tuple[LineSection, ...] = ()
+    """Bảng dòng con sửa ngay trên trang sửa danh mục."""
 
     @property
     def noun(self) -> str:

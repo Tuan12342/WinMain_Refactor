@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import setting_views, views
 from .chatter import views as chatter
+from .crud import line_views as crud_lines
 from .crud import views as crud
 from .imports import views as imports
 from .lists import data_views, group_views, saved_views
@@ -22,6 +23,16 @@ urlpatterns = [
         "catalogs/<slug:slug>/<int:pk>/delete/",
         crud.CatalogDeleteView.as_view(),
         name="catalog_delete",
+    ),
+    path(
+        "catalogs/<slug:slug>/<int:pk>/lines/<slug:section>/",
+        crud_lines.CatalogLineListView.as_view(),
+        name="catalog_lines",
+    ),
+    path(
+        "catalogs/<slug:slug>/<int:pk>/lines/<slug:section>/<int:line>/",
+        crud_lines.CatalogLineView.as_view(),
+        name="catalog_line",
     ),
     path("lists/<slug:key>/", lists.ListPageView.as_view(), name="list"),
     path("lists/<slug:key>/group/", group_views.ListGroupView.as_view(), name="list_group"),

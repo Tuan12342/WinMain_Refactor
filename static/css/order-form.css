@@ -266,6 +266,10 @@
     white-space: normal;
   }
 
+  .data-table.line-table .number {
+    text-align: left;
+  }
+
   .line-table td[data-label]:not(:first-child)::before {
     content: attr(data-label) ": ";
     color: var(--tblr-secondary-color);

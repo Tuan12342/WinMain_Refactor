@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load icons static %}
+{% block title %}Cây tài sản · WinMain CMMS{% endblock %}
+{% block heading %}Cây tài sản{% endblock %}
+{% block scripts %}<script src="{% static 'js/line-focus.js' %}" defer></script>{% endblock %}
+{% block content %}
+<div class="list-head">
+  <nav class="view-tabs" aria-label="Cách xem">
+    <a href="{{ list_url }}?view=list">Danh sách</a>
+    <a href="{% url 'assets:tree' %}" aria-current="true">Cây</a>
+  </nav>
+  <div class="list-actions">
+    {% if create_url %}<a class="btn btn-primary" href="{{ create_url }}">{% icon "plus" %}Thêm tài sản</a>{% endif %}
+  </div>
+</div>
+<form class="list-filter" method="get" role="search">
+  <div class="filter-row">
+    <input class="form-control filter-search" type="search" name="q" value="{{ query }}" aria-label="Tìm tài sản" placeholder="Tìm theo tên, mã, serial">
+    <button class="btn btn-primary" type="submit">Tìm</button>
+    {% if query %}<a class="btn" href="{% url 'assets:tree' %}">Về cây</a>{% endif %}
+  </div>
+</form>
+{% if query %}
+{% if found %}
+<p class="list-count">{% if found_count > max_found %}Hiện {{ max_found }} trong {{ found_count }} tài sản khớp. Gõ rõ hơn để thu hẹp.{% else %}{{ found_count }} tài sản khớp{% endif %}</p>
+<div class="tree">{% include "assets/tree_nodes.html" with nodes=found %}</div>
+{% else %}
+<div class="empty-state"><h2>Không có tài sản nào khớp “{{ query }}”</h2><p>Thử tên ngắn hơn, hoặc tìm theo mã.</p></div>
+{% endif %}
+{% elif nodes %}
+<div class="tree">{% include "assets/tree_nodes.html" %}</div>
+{% else %}
+<div class="empty-state"><h2>Chưa có tài sản nào</h2><p>Bạn chỉ thấy tài sản thuộc Site được gán. Nếu thiếu, hãy báo quản trị kiểm tra Site của bạn.</p></div>
+{% endif %}
+{% endblock %}

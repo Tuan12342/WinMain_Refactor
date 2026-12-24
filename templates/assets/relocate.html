@@ -1,0 +1,16 @@
+{% load icons %}
+<form hx-post="{{ relocate_url }}" hx-target="#move-dialog" hx-disabled-elt="find button[type=submit]" novalidate>
+  <h2 id="move-title" tabindex="-1">Đổi vị trí {{ asset.name }}</h2>
+  <p>{% if count == 1 %}Chuyển 1 tài sản: chỉ tài sản này, bên trong không có gì.{% else %}Chuyển <strong>{{ count }} tài sản</strong>: tài sản này và mọi thứ bên trong nó.{% endif %}</p>
+  <p>Nếu vị trí đích thuộc Site khác thì phiếu công việc và dữ liệu của các tài sản này cũng chuyển sang Site đó. Người của Site cũ sẽ không còn thấy chúng, và phiếu thôi gắn với dự án của Site cũ.</p>
+  <dl class="record-fields">
+    <div><dt>Vị trí hiện tại</dt><dd>{{ asset.parent_name|default:"– (cấp cao nhất)" }}</dd></div>
+    <div><dt>Mã vị trí hiện tại</dt><dd>{{ asset.location_code|default:"–" }}</dd></div>
+  </dl>
+  {% if form.non_field_errors %}<div class="alert alert-danger" role="alert" tabindex="-1">{% icon "alert-circle" %}<div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div></div>{% endif %}
+  {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Đổi vị trí</button>
+    <button class="btn" type="button" data-close>Huỷ</button>
+  </div>
+</form>

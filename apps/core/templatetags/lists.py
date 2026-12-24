@@ -14,8 +14,9 @@ from apps.core.lists.definition import ListDefinition
 register = template.Library()
 
 
-@register.simple_tag
-def list_row(definition: ListDefinition, item: Any) -> SafeString:
+@register.simple_tag(takes_context=True)
+def list_row(context: Any, definition: ListDefinition, item: Any) -> SafeString:
+    columns = definition.columns_for(context["request"].user)
     return render_to_string(
         "core/lists/row.html",
         {
@@ -23,7 +24,7 @@ def list_row(definition: ListDefinition, item: Any) -> SafeString:
             "tone": definition.tone(item),
             "url": definition.item_url(item),
             "compact": definition.row_template,
-            "cells": [(column, column.value(item)) for column in definition.columns],
+            "cells": [(column, column.value(item)) for column in columns],
         },
     )
 

@@ -61,6 +61,14 @@ def assert_page_ok(page: Page, name: str) -> None:
     assert viewport is not None
     folder = Path("test-results")
     folder.mkdir(exist_ok=True)
+    # Hộp thoại hiện dần; chụp giữa chừng thì ảnh và độ tương phản đều sai.
+    # Có hiệu ứng không bao giờ báo xong nên chỉ chờ tối đa 1 giây.
+    page.evaluate(
+        """() => Promise.race([
+            new Promise(done => setTimeout(done, 1000)),
+            Promise.allSettled(document.getAnimations().map(a => a.finished)),
+        ]).then(() => null)"""
+    )
     page.screenshot(path=folder / f"{name}-{viewport['width']}.png")
 
     _expect_errors.append(True)
@@ -105,14 +113,14 @@ def refused_requests() -> Iterator[None]:
         _expect_errors.clear()
 
 
-def choose(page: Page, field: str, text: str, option: str) -> None:
+def choose(page: Page, field: str, text: str, option: str, prefix: str = "id_") -> None:
     """Chọn trong ô Tom Select: gõ để tìm rồi bấm vào lựa chọn."""
-    box = page.locator(f"#id_{field}-ts-control")
-    if page.locator(f"#id_{field}[data-lookup]").count():
+    box = page.locator(f"#{prefix}{field}-ts-control")
+    if page.locator(f"#{prefix}{field}[data-lookup]").count():
         # Bấm trước khi máy chủ trả lời thì danh sách bị vẽ lại sau đó, giữa lúc axe đang quét.
         with page.expect_response(lambda reply: reply.url.endswith(f"?q={quote(text)}")):
             box.fill(text)
     else:
         box.fill(text)
-    options = page.locator(f"#id_{field}-ts-dropdown").get_by_role("option")
+    options = page.locator(f"#{prefix}{field}-ts-dropdown").get_by_role("option")
     options.filter(has_text=option).first.click()

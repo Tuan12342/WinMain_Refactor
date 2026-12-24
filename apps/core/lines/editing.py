@@ -4,23 +4,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.http import Http404
 from django.utils import timezone
 
 from apps.core.lists.definition import Column
 from apps.core.templatetags.lists import money
 
-from .lines import SECTIONS, LineSection
-
-
-def section_or_404(key: str) -> LineSection:
-    if key not in SECTIONS:
-        raise Http404
-    return SECTIONS[key]
+from .section import LineSection
 
 
 def make_form(section: LineSection, user: Any, instance: Any, data: Any = None, **kw: Any) -> Any:
-    # Trên trang còn form phiếu với các ô cùng tên, nên id của ô phải có tiền tố.
+    # Trên trang còn form chính với các ô cùng tên, nên id của ô phải có tiền tố.
     return section.form_class(data, instance=instance, user=user, auto_id=f"{section.key}_%s", **kw)
 
 
@@ -61,6 +54,8 @@ def shown(column: Column, line: Any) -> str:
         return ""
     if column.kind == "money":
         return money(value)
+    if column.kind == "date":
+        return f"{value:%d-%m-%Y}"
     if column.kind == "datetime":
         return f"{timezone.localtime(value):%d-%m-%Y %H:%M}"
     return str(value)

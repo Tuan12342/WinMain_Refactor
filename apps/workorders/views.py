@@ -1,19 +1,28 @@
 from __future__ import annotations
 
 import mimetypes
-from typing import Any
+from typing import Any, NoReturn
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.http import FileResponse, Http404, HttpRequest, HttpResponse, HttpResponseBase
+from django.http import (
+    FileResponse,
+    Http404,
+    HttpRequest,
+    HttpResponse,
+    HttpResponseBase,
+    QueryDict,
+)
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views import View
 from django.views.generic import CreateView
 
+from apps.assets.services import lock_asset_tree
 from apps.core.scope import Scope
+from apps.core.stale import merge_stale, stale_message
 
 from .changes import OrderEdit
 from .detail_context import TABS, detail_context, detail_queryset
@@ -61,6 +70,7 @@ class WorkOrderDetailView(View):
 
     scope = Scope.SITE
     user: Any
+    clashes: list[str]
 
     def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseBase:
         if not request.user.has_perm("workorders.view_workorder"):
@@ -79,8 +89,13 @@ class WorkOrderDetailView(View):
         problems: list[str] = []
         try:
             with transaction.atomic():
+                # Người khác không đổi vị trí tài sản được trong lúc phiếu đang gắn dự án.
+                lock_asset_tree()
                 order = lock_work_order(pk, self.user)
-                form = self.make_form(order, request)
+                data: QueryDict = request.POST
+                if stale := data.get("version") != order.updated_at.isoformat():
+                    data, self.clashes = merge_stale(data, self.make_form(order))
+                form = self.make_form(order, data)
                 if form is None and action in {SAVE, NOTIFY}:
                     raise PermissionDenied
                 if form is not None:
@@ -88,7 +103,8 @@ class WorkOrderDetailView(View):
                     valid = form.is_valid()
                 else:
                     edit, valid = None, True
-                self.check_version(order, form)
+                if stale:
+                    self.refuse_stale(order, form)
                 if valid:
                     if edit is not None:
                         edit.save()
@@ -120,31 +136,22 @@ class WorkOrderDetailView(View):
             else:
                 messages.success(self.request, f"Đã gửi email cho {count} người.")
 
-    def make_form(self, order: WorkOrder, request: HttpRequest | None = None) -> Any:
+    def make_form(self, order: WorkOrder, data: Any = None) -> Any:
         """None khi người xem không có quyền sửa phiếu."""
         if not self.user.has_perm("workorders.change_workorder"):
             return None
-        if request is None:
-            return WorkOrderForm(instance=order, user=self.user)
-        return WorkOrderForm(
-            request.POST,
-            request.FILES,
-            instance=order,
-            user=self.user,
-            shown=shown_fields(request),
-        )
+        given: dict[str, Any] = {}
+        if data is not None:
+            shown = shown_fields(self.request)
+            given = {"data": data, "files": self.request.FILES, "shown": shown}
+        form: Any = WorkOrderForm(instance=order, user=self.user, **given)
+        form.version = order.updated_at.isoformat()
+        return form
 
-    def check_version(self, order: WorkOrder, form: WorkOrderForm | None) -> None:
-        # Form đã ghi đè các ô nhập vào `order`, nhưng không đụng tới `updated_at`.
-        if self.request.POST.get("version") == order.updated_at.isoformat():
-            return
+    def refuse_stale(self, order: WorkOrder, form: WorkOrderForm | None) -> NoReturn:
         message = "Phiếu vừa được người khác sửa, nên chưa lưu gì."
-        if form is not None and form.changed_data:
-            labels = ", ".join(str(form.fields[name].label) for name in form.changed_data)
-            message += (
-                f" Dữ liệu bạn đang nhập còn nguyên và khác bản đang lưu ở: {labels}. "
-                "Kiểm lại các ô này rồi lưu, hoặc tải lại trang để lấy bản mới."
-            )
+        if form is not None:
+            message = stale_message(message, form, self.clashes)
         shown = shown_fields(self.request)
         locked = locked_fields(order.status.code)
         base = WorkOrderForm.base_fields

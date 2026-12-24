@@ -1,0 +1,33 @@
+{% load lists %}
+{% if shows_orders %}
+<p>Tổng chi phí thực tế: <strong>{{ total_cost|money }}</strong></p>
+<h3>Phiếu đang mở ({{ open_orders.count }})</h3>
+{% include "assets/history_orders.html" with table=open_orders label="Phiếu đang mở" %}
+<h3>Phiếu đã xong ({{ closed_orders.count }})</h3>
+{% include "assets/history_orders.html" with table=closed_orders label="Phiếu đã xong" shows_cost=True %}
+<h3>Vật tư đã dùng ({{ used_parts.count }})</h3>
+{% include "assets/history_parts.html" with table=used_parts label="Vật tư đã dùng" %}
+<h3>Vật tư dự kiến ({{ planned_parts.count }})</h3>
+{% include "assets/history_parts.html" with table=planned_parts label="Vật tư dự kiến" %}
+{% endif %}
+<h3>Thay đổi vị trí ({{ moves.count }})</h3>
+{% if moves.rows %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng thay đổi vị trí">
+  <table class="table data-table line-table">
+    <thead><tr><th scope="col">Ngày</th><th scope="col">Vị trí nguồn</th><th scope="col">Vị trí đích</th><th scope="col">Mã vị trí</th><th scope="col">Chịu trách nhiệm</th><th scope="col">Lý do</th></tr></thead>
+    <tbody>
+      {% for move in moves.rows %}
+      <tr>
+        <td data-label="Ngày"><span class="nowrap">{{ move.moved_at|date:"d-m-Y H:i" }}</span></td>
+        <td data-label="Vị trí nguồn">{{ move.source_label|default:"(cấp cao nhất)" }}</td>
+        <td data-label="Vị trí đích">{{ move.target_label }}</td>
+        <td data-label="Mã vị trí">{{ move.from_code|default:"–" }} → {{ move.to_code|default:"–" }}</td>
+        <td data-label="Chịu trách nhiệm">{{ move.responsible|default:"–" }}</td>
+        <td data-label="Lý do">{{ move.reason|default:"–" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="chatter-note">Chưa đổi vị trí lần nào.</p>{% endif %}
+<p class="form-hint">Mỗi bảng hiện {{ max_rows }} dòng mới nhất. Yêu cầu sửa chữa và kế hoạch sẽ có ở bản sau.</p>

@@ -69,7 +69,7 @@ class ListExportView(ListView):
         items = items.select_related(None).prefetch_related(*definition.select_related)
         name = f"{self.definition.key}-{timezone.localtime():%Y%m%d-%H%M}.xlsx"
         return FileResponse(
-            write_workbook(self.definition, items),
+            write_workbook(self.definition, items, request.user),
             as_attachment=True,
             filename=name,
             content_type=CONTENT_TYPE,

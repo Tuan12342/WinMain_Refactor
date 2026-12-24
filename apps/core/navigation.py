@@ -52,6 +52,20 @@ NAV_SECTIONS = (
         ),
     ),
     NavSection(
+        "Tài sản",
+        tuple(
+            NavItem(label, "core:list", icon, "assets.view_asset", (key,))
+            for label, icon, key in (
+                ("Tất cả tài sản", "list", "assets"),
+                ("Cơ sở vật chất/Vị trí", "map-pin", "asset-locations"),
+                ("Thiết bị", "engine", "asset-equipment"),
+                ("Công cụ dụng cụ", "tools", "asset-tools"),
+                ("Phụ tùng trên thiết bị", "components", "asset-parts"),
+                ("Lịch sử thay đổi vị trí", "arrows-move", "asset-moves"),
+            )
+        ),
+    ),
+    NavSection(
         "Cấu hình",
         (
             NavItem("Người dùng", "accounts:user_list", "users", "accounts.view_user"),

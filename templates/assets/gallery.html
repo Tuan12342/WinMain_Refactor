@@ -1,0 +1,22 @@
+{% load icons %}
+<div id="gallery"{% if focus %} data-focus="image-{{ focus }}"{% endif %}>
+<div class="gallery">
+  {% for slot in slots %}
+  <figure class="gallery-slot">
+    {% if slot.image %}
+    <a href="{{ slot.url }}" target="_blank" rel="noopener"><img src="{{ slot.url }}?size=thumb&amp;v={{ slot.image.pk }}" alt="Ảnh {{ slot.number }} của {{ asset.name }}" loading="lazy"></a>
+    {% else %}<div class="gallery-empty">Chưa có ảnh {{ slot.number }}</div>{% endif %}
+    {% if slot.form %}
+    <figcaption>
+      <form hx-post="{{ slot.url }}" hx-encoding="multipart/form-data" hx-target="#gallery" hx-swap="outerHTML" hx-trigger="change from:find input">
+        <label class="btn btn-sm gallery-pick">{% icon "upload" %}{% if slot.image %}Thay ảnh{% else %}Chọn ảnh{% endif %}<input class="visually-hidden" type="file" name="file" id="image-{{ slot.number }}" accept="image/jpeg,image/png,image/webp" aria-label="Ảnh {{ slot.number }}"></label>
+      </form>
+      {% if slot.image %}<button class="btn btn-sm btn-icon" type="button" hx-post="{{ slot.url }}" hx-vals='{"action": "delete"}' hx-target="#gallery" hx-swap="outerHTML" hx-confirm="Bỏ ảnh {{ slot.number }}? Không lấy lại được." data-confirm-label="Bỏ ảnh" aria-label="Bỏ ảnh {{ slot.number }}">{% icon "trash" %}</button>{% endif %}
+    </figcaption>
+    {% endif %}
+    {% if slot.problem %}<div class="form-error" role="alert"><p>{{ slot.problem }}</p></div>{% endif %}
+  </figure>
+  {% endfor %}
+</div>
+{% if slots and slots.0.form %}<p class="form-hint">Tối đa 4 ảnh JPG, PNG hoặc WebP, mỗi ảnh không quá 5 MB.</p>{% endif %}
+</div>
