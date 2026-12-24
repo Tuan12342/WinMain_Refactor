@@ -27,3 +27,9 @@
 **Tốt:** tester và reviewer độc lập tìm ra tên Site cũ bị lộ sau khi chuyển tài sản và lần lưu thứ hai đè mất dữ liệu người khác. Bỏ khoá thử thì hai test tranh chấp mới đều đỏ, có deadlock thật.
 **Chưa tốt:** tab Vật tư lồng vào chính nó mà e2e không thấy, vì chỉ bấm nút BOM chứ không sửa dòng. Bản sửa khoá đầu tiên lại sinh ra khoá chéo khi nhập CSV.
 **Lần sau:** mỗi bảng sửa tại chỗ phải có e2e thêm và sửa một dòng; thêm khoá mới thì xét cả đường gọi nhiều lần trong một transaction; `evaluate` trong test trình duyệt luôn có hạn chờ.
+
+## Cook Reflexion: phase 6, yêu cầu sửa chữa (2026-12-24)
+
+**Tốt:** test trình duyệt "chập chờn" được truy tới cùng, ra lỗi thật: bảng dòng con kéo con trỏ khỏi ô người dùng vừa sang. Reviewer chứng minh ngày năm 0001 lưu được rồi làm hỏng cả danh sách, trong khi tester chỉ xếp mức Thấp.
+**Chưa tốt:** test bấm hai lần vẫn xanh khi bỏ khoá dòng, vì khoá cây đã xếp hàng giúp. Email theo người phát hiện quên xét Site.
+**Lần sau:** lỗi 500 do dữ liệu nhập thì kiểm luôn dòng đó có lưu được không; mỗi khoá phải có test riêng cho đúng khoá đó; email cũng là một đường lộ dữ liệu, xét Site như màn hình. Chạy test trình duyệt song song với test máy chủ được nếu đặt `APP_DB_NAME` khác.

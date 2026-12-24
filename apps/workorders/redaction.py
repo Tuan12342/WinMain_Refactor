@@ -1,4 +1,4 @@
-"""Che tên của Site khác trong nhật ký phiếu.
+"""Che tên của Site khác trong nhật ký phiếu và yêu cầu sửa chữa.
 
 Phiếu đi theo tài sản. Tài sản sang Site mới thì người ở đó đọc được nhật ký, trong đó có đường dẫn
 tài sản và tên dự án của Site cũ. Che lúc hiện chứ không sửa nhật ký.
@@ -14,13 +14,14 @@ from apps.assets.scoping import sees_all_sites, site_root_paths
 
 if TYPE_CHECKING:
     from apps.core.models import ChangeLog
+    from apps.repair_requests.models import RepairRequest
 
     from .models import WorkOrder
 
 OTHER_SITE = "(thuộc Site khác)"
 
 
-def redact_log(order: WorkOrder, changes: Iterable[ChangeLog], user: Any) -> None:
+def redact_log(record: WorkOrder | RepairRequest, changes: Iterable[ChangeLog], user: Any) -> None:
     """Sửa trong bộ nhớ các giá trị `user` không được đọc. Không chắc thì che."""
     named = [row for row in changes if row.field in {"asset", "project"}]
     if not named or sees_all_sites(user):
@@ -29,8 +30,9 @@ def redact_log(order: WorkOrder, changes: Iterable[ChangeLog], user: Any) -> Non
         Asset.objects.filter(path__in=site_root_paths(user)).values_list("full_name", flat=True)
     )
     projects = set(Project.objects.all().visible_to(user).values_list("name", flat=True))
-    if order.project:
-        projects.add(order.project.name)
+    # Yêu cầu sửa chữa không có dự án.
+    if project := getattr(record, "project", None):
+        projects.add(project.name)
 
     def readable(field: str, value: str) -> bool:
         if not value:

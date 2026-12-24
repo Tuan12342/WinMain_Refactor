@@ -1,6 +1,6 @@
 # Kiến trúc dự án
 
-Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
+Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5), yêu cầu sửa chữa (phase 6). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
 
 `Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose.
 
@@ -24,6 +24,7 @@
 | `apps/workorders/transition_table.py`, `transitions.py` | Bảng chuyển trạng thái và hàm `apply`; mọi đường đổi trạng thái đều qua đây |
 | `apps/workorders/field_locks.py` | Trường nào khoá ở trạng thái nào; form, dòng con, file đính kèm cùng đọc bảng này |
 | `apps/workorders/side_lists.py` | Phân tích công việc, phân tích vật tư, lịch sử dừng máy |
+| `apps/repair_requests/` | Yêu cầu sửa chữa: `states.py` (trạng thái, khoá trường), `actions.py` (nút nào, ai bấm), `services.py` (sinh phiếu, đóng mở theo phiếu) |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
 | `apps/assets/relocation.py` | Đổi vị trí cả nhánh, ghi `LocationHistory`, gỡ dự án của Site cũ khỏi phiếu |
 | `apps/assets/images.py` | Ảnh tài sản: vẽ lại để bỏ metadata, thu về 2.560 px, tạo ảnh nhỏ |
@@ -33,10 +34,11 @@
 - Quyền có hai lớp, view phải qua cả hai: Django permission cho hành động, `visible_to(user)` cho dữ liệu. Không viết lọc Site riêng.
 - Ô chọn bản ghi có phạm vi dùng `ScopedModelChoiceField`; trang chi tiết dùng `ScopedDetailMixin`.
 - Ghi cây tài sản chỉ qua `services.py`: khoá cây → đọc lại nút → kiểm tra → ghi. Đổi tài sản cha chỉ qua `relocate`.
-- Tên lưu sẵn (nhật ký, lịch sử vị trí) có thể thuộc Site khác sau khi tài sản đổi Site. Hiện ra phải che: `LocationHistory.visible_to`, `WorkOrder.redact_log`.
+- Tên lưu sẵn (nhật ký, lịch sử vị trí) có thể thuộc Site khác sau khi tài sản đổi Site. Hiện ra phải che: `LocationHistory.visible_to`, `WorkOrder.redact_log`, `RepairRequest.redact_log`.
 - Mọi view có dữ liệu phải khai `scope`; mọi bảng mới phải phân loại trong `tests/scoping.py`. Quên thì test đỏ.
 - Trạng thái danh sách nằm trọn trong URL; tham số lạ bị bỏ, giá trị sai thì bỏ và báo. Dữ liệu luôn bắt đầu từ `visible_to(người đang xem)`.
 - Thay đổi trường ghi nhật ký bằng `record_changes` ở `services.py`, không dùng signal.
+- Liên kết yêu cầu và phiếu chỉ lưu ở `WorkOrder.repair_request`. Phiếu vào hoặc rời 7, 8 thì gọi `sync_from_work_order`. Thứ tự khoá: cây tài sản, phiếu, yêu cầu, bộ đếm.
 - Trường bị khoá thì bị bỏ khỏi form ở máy chủ, nên giá trị gửi lên cho nó không được đọc.
 - Lưu form và chuyển trạng thái nằm trong một transaction, trên bản phiếu đang giữ khoá. Form mang `updated_at` để phát hiện người khác vừa sửa.
 - Email của phiếu gửi sau khi commit; gửi lỗi chỉ ghi log. Cần `EMAIL_HOST` và bật trong Cấu hình chung.

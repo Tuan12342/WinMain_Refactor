@@ -7,10 +7,7 @@ from django.core.validators import FileExtensionValidator
 from django.db.models import Q
 
 from apps.accounts.models import Employee
-from apps.assets.fields import (
-    ScopedModelMultipleChoiceField,
-    replace_visible,
-)
+from apps.assets.fields import ScopedModelMultipleChoiceField
 from apps.assets.models import Asset
 from apps.core.chatter.files import validate_upload
 from apps.core.forms import moment_input
@@ -18,7 +15,7 @@ from apps.core.lists.lookups import LookupSelect, LookupSelectMultiple
 
 from .downtime import REQUIRED
 from .field_locks import locked_fields
-from .form_base import DATE_PAIRS, BaseWorkOrderForm
+from .form_base import DATE_PAIRS, BaseWorkOrderForm, RelatedAssetsMixin
 from .models import WorkOrder
 from .services import create_work_order
 from .statuses import Status
@@ -62,7 +59,7 @@ class WorkOrderDraftForm(BaseWorkOrderForm):
         return create_work_order(status=Status.DRAFT, by=self.user, **self.cleaned_data)
 
 
-class WorkOrderForm(BaseWorkOrderForm):
+class WorkOrderForm(RelatedAssetsMixin, BaseWorkOrderForm):
     """Form sửa phiếu.
 
     Trường bị khoá ở trạng thái hiện tại bị bỏ khỏi form, nên giá trị gửi lên cho nó không tới được
@@ -134,12 +131,6 @@ class WorkOrderForm(BaseWorkOrderForm):
         form, nếu không nó bị hiểu là ô để trống.
         """
         order: WorkOrder = kwargs["instance"]
-        initial = {
-            "related_assets": list(
-                order.related_assets.all().visible_to(kwargs["user"])  # type: ignore[attr-defined]
-            )
-        }
-        kwargs["initial"] = initial | (kwargs.get("initial") or {})
         super().__init__(*args, **kwargs)
         for name in locked_fields(order.status.code) & self.fields.keys():
             del self.fields[name]
@@ -172,12 +163,6 @@ class WorkOrderForm(BaseWorkOrderForm):
         if data.get("clear_image") and "image" not in self.changed_data:
             data["image"] = False  # Django hiểu False là xoá giá trị
         return data
-
-    def _save_m2m(self) -> None:
-        related = self.cleaned_data.pop("related_assets", None)
-        super()._save_m2m()  # type: ignore[misc]
-        if related is not None:
-            replace_visible(self.instance.related_assets, related, self.user)
 
 
 def validate_new_file(upload: Any) -> None:

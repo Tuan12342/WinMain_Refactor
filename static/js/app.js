@@ -31,9 +31,11 @@ window.addEventListener("load", () => {
 
 // Bấm hai lần không gửi hai lần. Quay lại trang bằng nút Back thì nút dùng lại được.
 document.querySelectorAll("form[data-submit-once]").forEach((form) => {
-  const button = form.querySelector("[type=submit]");
-  form.addEventListener("submit", () => { button.disabled = true; });
-  window.addEventListener("pageshow", () => { button.disabled = false; });
+  const buttons = form.querySelectorAll("[type=submit]");
+  // Chờ một nhịp: nút bị khoá ngay thì trình duyệt không gửi tên nút vừa bấm.
+  const lock = (locked) => buttons.forEach((button) => { button.disabled = locked; });
+  form.addEventListener("submit", () => { setTimeout(() => lock(true)); });
+  window.addEventListener("pageshow", () => lock(false));
 });
 
 // HTMX không báo gì khi máy chủ lỗi hoặc mất mạng. Báo ngay tại chỗ, giữ nguyên phần đang nhập.

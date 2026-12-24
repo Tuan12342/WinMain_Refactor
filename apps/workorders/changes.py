@@ -16,6 +16,9 @@ from .forms import WorkOrderForm
 from .redaction import OTHER_SITE
 
 if TYPE_CHECKING:
+    from apps.accounts.models import User
+    from apps.repair_requests.models import RepairRequest
+
     from .models import WorkOrder
 
 # Hai trường này không ghi giá trị vào nhật ký: đường dẫn file không có nghĩa với người đọc, còn tên
@@ -29,8 +32,22 @@ def sites_of(asset: Asset) -> set[int]:
     return {pk for pk, path in roots if asset.path.startswith(str(path))}
 
 
-def related_ids(order: WorkOrder) -> set[int]:
-    return set(order.related_assets.values_list("pk", flat=True))
+def related_ids(record: WorkOrder | RepairRequest) -> set[int]:
+    return set(record.related_assets.values_list("pk", flat=True))
+
+
+def log_related(record: WorkOrder | RepairRequest, before: set[int], by: User) -> None:
+    """Chỉ ghi số lượng, vì tên tài sản có thể thuộc Site mà người đọc không được xem."""
+    after = related_ids(record)
+    if after != before:
+        log_event(
+            record,
+            "related_assets",
+            "Tài sản liên quan",
+            f"{len(before)} tài sản",
+            f"{len(after)} tài sản (thêm {len(after - before)}, bớt {len(before - after)})",
+            by,
+        )
 
 
 class OrderEdit:
@@ -73,14 +90,4 @@ class OrderEdit:
                 "Hình mới" if self.order.image else "",
                 by,
             )
-        related = related_ids(self.order)
-        if related != self.related:
-            log_event(
-                self.order,
-                "related_assets",
-                "Tài sản liên quan",
-                f"{len(self.related)} tài sản",
-                f"{len(related)} tài sản (thêm {len(related - self.related)}, "
-                f"bớt {len(self.related - related)})",
-                by,
-            )
+        log_related(self.order, self.related, by)

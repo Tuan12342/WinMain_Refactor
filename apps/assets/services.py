@@ -172,7 +172,8 @@ def update_asset(asset: Asset, *, by: User, **fields: Any) -> Asset:
 
 @transaction.atomic
 def delete_asset(asset: Asset, *, by: User) -> None:
-    """Chỉ xoá được tài sản nhập nhầm: chưa có gì bên trong và chưa phiếu nào nhắc tới."""
+    """Chỉ xoá được tài sản nhập nhầm: chưa có gì bên trong và chưa phiếu, yêu cầu nào
+    nhắc tới."""
     lock_asset_tree()
     # Chờ người đang ghi phiếu, ảnh, dòng con của tài sản này xong rồi mới kiểm.
     Asset.objects.select_for_update().filter(pk=asset.pk).first()
@@ -181,6 +182,8 @@ def delete_asset(asset: Asset, *, by: User) -> None:
         raise ValidationError(f"Còn tài sản khác nằm bên trong. {RETIRE_INSTEAD}")
     if current.work_orders.exists() or current.related_work_orders.exists():
         raise ValidationError(f"Đã có phiếu công việc gắn với tài sản này. {RETIRE_INSTEAD}")
+    if current.repair_requests.exists() or current.related_repair_requests.exists():
+        raise ValidationError(f"Đã có yêu cầu sửa chữa gắn với tài sản này. {RETIRE_INSTEAD}")
     files = [name for image in current.images.all() for name in (image.file, image.thumbnail)]
     names = [str(file.name) for file in files] + delete_chatter(current)
     try:

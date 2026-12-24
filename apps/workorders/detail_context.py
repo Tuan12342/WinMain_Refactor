@@ -10,6 +10,7 @@ from django.urls import reverse
 from apps.core.lists.definition import find_list
 from apps.core.models import GeneralSetting
 from apps.core.stale import original_values
+from apps.repair_requests.models import RepairRequest
 
 from .durations import duration_text
 from .lines import make_panel
@@ -79,6 +80,13 @@ def detail_queryset(user: Any) -> QuerySet[WorkOrder]:
     )
 
 
+def source_request(order: WorkOrder, user: Any) -> RepairRequest | None:
+    """Yêu cầu sinh ra phiếu. Tài sản của nó có thể đã sang Site người này không thấy."""
+    if order.repair_request_id is None or not user.has_perm("repair_requests.view_repairrequest"):
+        return None
+    return RepairRequest.objects.visible_to(user).filter(pk=order.repair_request_id).first()
+
+
 def detail_context(
     order: WorkOrder, form: Any, user: Any, tab: str, problems: list[str]
 ) -> dict[str, Any]:
@@ -111,6 +119,7 @@ def detail_context(
             place: [item for item in actions if item.placement == place]
             for place in ("main", "side", "more")
         },
+        "source_request": source_request(order, user),
         "related_assets": order.related_assets.all().visible_to(user),  # type: ignore[attr-defined]
         "panels": {key: make_panel(order, key, user) for key in ("tasks", "parts", "costs")},
         "group_form": TaskGroupForm.for_order(order, user),

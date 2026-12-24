@@ -65,7 +65,7 @@ def _line_sum(model: type[models.Model], amount: str, price: str) -> Coalesce:
 class WorkOrder(AuditedModel):
     """Phiếu công việc. Tạo qua `services.create_work_order` để có mã.
 
-    Liên kết tới yêu cầu, thông số, kế hoạch và luật được thêm ở phase 6, 7, 8.
+    Liên kết tới thông số, kế hoạch và luật được thêm ở phase 7, 8.
     """
 
     code = models.CharField("mã", max_length=32, unique=True, editable=False)
@@ -78,6 +78,15 @@ class WorkOrder(AuditedModel):
         blank=True,
         related_name="related_work_orders",
         verbose_name="tài sản liên quan",
+    )
+    repair_request = models.OneToOneField(
+        "repair_requests.RepairRequest",
+        models.PROTECT,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="work_order",
+        verbose_name="tham chiếu yêu cầu",
     )
     status = models.ForeignKey(
         "catalogs.WorkOrderStatus",

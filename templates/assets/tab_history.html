@@ -10,6 +10,10 @@
 <h3>Vật tư dự kiến ({{ planned_parts.count }})</h3>
 {% include "assets/history_parts.html" with table=planned_parts label="Vật tư dự kiến" %}
 {% endif %}
+{% if requests %}
+<h3>Yêu cầu sửa chữa ({{ requests.count }})</h3>
+{% include "assets/history_requests.html" with table=requests %}
+{% endif %}
 <h3>Thay đổi vị trí ({{ moves.count }})</h3>
 {% if moves.rows %}
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng thay đổi vị trí">
@@ -30,4 +34,4 @@
   </table>
 </div>
 {% else %}<p class="chatter-note">Chưa đổi vị trí lần nào.</p>{% endif %}
-<p class="form-hint">Mỗi bảng hiện {{ max_rows }} dòng mới nhất. Yêu cầu sửa chữa và kế hoạch sẽ có ở bản sau.</p>
+<p class="form-hint">Mỗi bảng hiện {{ max_rows }} dòng mới nhất. Kế hoạch bảo trì sẽ có ở bản sau.</p>

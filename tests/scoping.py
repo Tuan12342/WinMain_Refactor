@@ -44,6 +44,7 @@ from apps.core.models import (
     SavedFilter,
     UsedImport,
 )
+from apps.repair_requests.models import RepairRequest, RepairRequestPart
 from apps.workorders.models import (
     DowntimeHistory,
     WorkOrder,
@@ -52,7 +53,7 @@ from apps.workorders.models import (
     WorkOrderTask,
 )
 
-from .factories import UserFactory, make_asset, make_site, make_work_order
+from .factories import UserFactory, make_asset, make_repair_request, make_site, make_work_order
 
 
 @dataclass(frozen=True)
@@ -76,7 +77,9 @@ def make_viewer() -> User:
     """Có mọi quyền xem, để test chỉ còn phụ thuộc vào phạm vi Site."""
     user = UserFactory.create()
     user.user_permissions.add(
-        *Permission.objects.filter(codename__in=["view_asset", "view_workorder"])
+        *Permission.objects.filter(
+            codename__in=["view_asset", "view_workorder", "view_repairrequest"]
+        )
     )
     return User.objects.get(pk=user.pk)
 
@@ -128,6 +131,10 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
     ),
     DowntimeHistory: lambda site: DowntimeHistory.objects.create(
         work_order=order_in(site), downtime_from=timezone.now(), downtime_to=timezone.now()
+    ),
+    RepairRequest: lambda site: make_repair_request(root_of(site)),
+    RepairRequestPart: lambda site: RepairRequestPart.objects.create(
+        repair_request=make_repair_request(root_of(site)), part=Part.objects.create(name="Vòng bi")
     ),
     Comment: lambda site: Comment.objects.create(
         target=order_in(site), author=member_of(site), body="Đã xem"

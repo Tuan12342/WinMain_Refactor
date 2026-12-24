@@ -11,6 +11,7 @@ from django.db import transaction
 
 from apps.catalogs.models import WorkOrderStatus
 from apps.core.chatter.services import record_changes, snapshot
+from apps.repair_requests.services import sync_from_work_order
 
 from .downtime import check_downtime, record_downtime, void_downtime
 from .notifications import notify_after_commit
@@ -91,8 +92,10 @@ def on_closed(wo: WorkOrder, *, by: User) -> None:
         record_downtime(wo, by=by)
     else:
         void_downtime(wo, by=by)
+    sync_from_work_order(wo, by=by)
 
 
 def on_leave_closed(wo: WorkOrder, *, by: User) -> None:
     """Phiếu vừa rời 7 hoặc 8."""
     void_downtime(wo, by=by)
+    sync_from_work_order(wo, by=by)

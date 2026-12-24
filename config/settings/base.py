@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "apps.catalogs",
     "apps.assets",
     "apps.workorders",
+    "apps.repair_requests",
 ]
 
 # Thứ tự có ý nghĩa: hai middleware của accounts cần request.htmx và request.user.

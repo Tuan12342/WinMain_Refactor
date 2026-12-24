@@ -4,6 +4,7 @@ from typing import Any
 
 from django import forms
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.http import FileResponse, Http404, HttpRequest, HttpResponse, HttpResponseBase
 from django.shortcuts import get_object_or_404, render
 from django.views import View
@@ -92,20 +93,26 @@ class AttachmentCreateView(ChatterView):
         meta = self.target._meta
         if not request.user.has_perm(f"{meta.app_label}.change_{meta.model_name}"):
             raise PermissionDenied
-        if not accepts_files(self.target):
-            # Trạng thái vừa đổi ở phiên khác: khối trao đổi mới không còn ô đính kèm.
-            return self.show()
         form = AttachmentForm(request.POST, request.FILES)
-        if not form.is_valid():
-            return self.show(attachment_form=form)
-        upload = form.cleaned_data["file"]
-        Attachment.objects.create(
-            target=self.target,
-            file=upload,
-            name=upload.name,
-            size=upload.size,
-            uploaded_by=self.user,
-        )
+        valid = form.is_valid()
+        with transaction.atomic():
+            # Giữ khoá bản ghi để trạng thái không đổi giữa lúc kiểm và lúc ghi file.
+            manager: Any = type(self.target)._default_manager
+            manager.select_for_update().filter(pk=self.target.pk).first()
+            self.target = get_object_or_404(manager.all().visible_to(self.user), pk=self.target.pk)
+            if not accepts_files(self.target):
+                # Trạng thái vừa đổi ở phiên khác: khối trao đổi mới không còn ô đính kèm.
+                return self.show()
+            if not valid:
+                return self.show(attachment_form=form)
+            upload = form.cleaned_data["file"]
+            Attachment.objects.create(
+                target=self.target,
+                file=upload,
+                name=upload.name,
+                size=upload.size,
+                uploaded_by=self.user,
+            )
         return self.show()
 
 

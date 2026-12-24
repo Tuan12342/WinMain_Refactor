@@ -115,3 +115,9 @@ Bạn chốt 23/12/2026:
 8. Mỗi lần đổi trạng thái gửi một email cho người nhận đã chọn, người giải quyết và người nghiệm thu, nếu bật trong Cấu hình chung.
 9. Đơn vị giờ/phút trong Cấu hình chung áp cho các khoảng thời gian tính ra trên form phiếu. Ô nhập, danh sách và Excel luôn dùng giờ.
 10. Sửa nguyên nhân, giải pháp sau khi đóng phiếu thì dòng lịch sử dừng máy còn hiệu lực đổi theo.
+11. Yêu cầu sửa chữa: mọi vai trò bảo trì được gửi; tạo phiếu, huỷ, nhập phần giải quyết cần từ Nhân viên bảo trì (quyền lập phiếu). Người gửi tự đưa được yêu cầu của mình từ chờ duyệt về nháp.
+12. Yêu cầu đã huỷ không mở lại được, giống site cũ: không có nút nào.
+13. Mỗi lần yêu cầu đổi tình trạng gửi email cho người được chọn, người phát hiện và người giải quyết, nếu bật trong Cấu hình chung.
+14. Sinh phiếu không chép file đính kèm; phiếu có liên kết về yêu cầu để xem ảnh.
+15. Email của phiếu và yêu cầu bỏ qua người có tài khoản nhưng không thấy tài sản đó. Nhân viên không có tài khoản vẫn nhận.
+16. Ai có quyền sửa, kể cả Khách, sửa và gửi được yêu cầu của người khác trong cùng Site, như site cũ (bạn chốt 24/12/2026).

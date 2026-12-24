@@ -1,0 +1,18 @@
+{% if table.rows %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng yêu cầu sửa chữa">
+  <table class="table data-table line-table">
+    <thead><tr><th scope="col">Tên</th><th scope="col">Tình trạng</th><th scope="col">Ngày phát sinh</th><th scope="col">Loại lỗi</th><th scope="col">Người phát hiện</th></tr></thead>
+    <tbody>
+      {% for item in table.rows %}
+      <tr>
+        <td data-label="Tên"><a href="{% url 'repair_requests:detail' item.pk %}">{{ item.name }}</a></td>
+        <td data-label="Tình trạng"><span class="badge status-{{ item.state }}">{{ item.state_badge }}</span></td>
+        <td data-label="Ngày phát sinh"><span class="nowrap">{{ item.arising_at|date:"d-m-Y H:i" }}</span></td>
+        <td data-label="Loại lỗi">{{ item.error_type }}</td>
+        <td data-label="Người phát hiện">{{ item.detected_by }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="chatter-note">Chưa có yêu cầu nào.</p>{% endif %}

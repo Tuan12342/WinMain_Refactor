@@ -28,8 +28,8 @@ Công nghệ theo ADR-001: Python 3.13, Django 5.2 LTS, HTMX 2, PostgreSQL 18, D
 | 2 | [Tổ chức, quyền, cây tài sản, Site](phase-02-organization-permissions-asset-tree.md) | 001, 002, 010, 011, 074 | Vừa | 1 | Completed |
 | 3 | [Khung danh sách và trao đổi](phase-03-shared-list-framework-and-chatter.md) + **chốt HTMX: danh sách** | 070, 071, 030, 039 | Lớn | 2 | Completed |
 | 4 | [Phiếu công việc](phase-04-work-orders.md) + **chốt HTMX: form** | 031–038, 072 | Lớn | 3 | Completed |
-| 5 | [Màn hình tài sản](phase-05-asset-screens.md) | 012–016 | Vừa | 4 | Pending |
-| 6 | [Yêu cầu sửa chữa](phase-06-repair-requests.md) | 020–024 | Nhỏ | 4 | Pending |
+| 5 | [Màn hình tài sản](phase-05-asset-screens.md) | 012–016 | Vừa | 4 | Completed |
+| 6 | [Yêu cầu sửa chữa](phase-06-repair-requests.md) | 020–024 | Nhỏ | 4 | Completed |
 | 7 | [Thông số vận hành](phase-07-meters.md) | 050, 051 | Nhỏ | 4 | Pending |
 | 8 | [Kế hoạch và sinh phiếu](phase-08-maintenance-plans-and-generation.md) | 040–046 | Vừa | 5, 7 | Pending |
 | 9 | [Báo cáo, in, bảng làm việc](phase-09-reports-print-dashboard.md) | 060–062, 073 | Vừa | 4, 5 | Pending |

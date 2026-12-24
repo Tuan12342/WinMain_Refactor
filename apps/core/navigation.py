@@ -30,6 +30,33 @@ class NavSection:
 NAV_SECTIONS = (
     NavSection("", (NavItem("Bảng làm việc", "core:home", "layout-dashboard"),)),
     NavSection(
+        "Yêu cầu sửa chữa",
+        (
+            NavItem(
+                "Gửi yêu cầu",
+                "repair_requests:create",
+                "message",
+                "repair_requests.add_repairrequest",
+            ),
+            # Ai lập được phiếu thì giải quyết được yêu cầu.
+            NavItem(
+                "Giải quyết yêu cầu",
+                "core:list",
+                "circle-check",
+                "workorders.add_workorder",
+                ("repair-requests",),
+                "waiting",
+            ),
+            NavItem(
+                "Tất cả yêu cầu",
+                "core:list",
+                "list-details",
+                "repair_requests.view_repairrequest",
+                ("repair-requests",),
+            ),
+        ),
+    ),
+    NavSection(
         "Bảo trì",
         tuple(
             NavItem(label, "core:list", icon, "workorders.view_workorder", ("work-orders",), preset)

@@ -5,12 +5,16 @@ from typing import Any
 import factory
 import factory.django
 from django.contrib.auth.models import Group, Permission
+from django.utils import timezone
 from django.utils.crypto import get_random_string
 
-from apps.accounts.models import User
+from apps.accounts.models import Employee, User
 from apps.accounts.roles import ROLES
 from apps.assets.models import Asset, AssetCategory, AssetClass, Site
 from apps.assets.services import create_asset
+from apps.catalogs.models import ErrorType
+from apps.repair_requests.models import RepairRequest
+from apps.repair_requests.states import State
 from apps.workorders.models import WorkOrder
 from apps.workorders.services import create_work_order
 from apps.workorders.statuses import Status
@@ -62,3 +66,15 @@ def make_work_order(
 ) -> WorkOrder:
     fields.setdefault("by", None)
     return create_work_order(asset=asset, name=name, status=status, **fields)
+
+
+def make_repair_request(
+    asset: Asset, name: str = "Bơm rung mạnh", state: str = State.NEW, **fields: Any
+) -> RepairRequest:
+    fields.setdefault("arising_at", timezone.now())
+    fields.setdefault("detail", "Rung và nóng")
+    if "detected_by" not in fields:
+        fields["detected_by"] = Employee.objects.get_or_create(name="Người trực")[0]
+    if "error_type" not in fields:
+        fields["error_type"] = ErrorType.objects.get_or_create(name="Phần Cơ khí")[0]
+    return RepairRequest.objects.create(asset=asset, name=name, state=state, **fields)

@@ -30,6 +30,8 @@ Cây, danh sách và form tài sản, cùng thao tác Thay đổi vị trí có 
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -40,6 +42,8 @@ Cây, danh sách và form tài sản, cùng thao tác Thay đổi vị trí có 
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -77,6 +81,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -85,6 +91,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -127,6 +135,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 ## Implementation Steps
 1. `ListDefinition` cho 4 danh sách tài sản, cột và bộ lọc theo `screen-catalog.md` mục 375–378.
 2. Cây nạp dần, chuyển qua lại với dạng bảng.
@@ -150,6 +160,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-START -->
 ### UI Validation Checklist
 
@@ -160,6 +172,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - [ ] Verify domain outcome: Audit state survives queue transitions.
 - [ ] Verify domain outcome: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-END -->
+
+
 
 
 
@@ -200,6 +214,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
 
@@ -210,6 +226,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

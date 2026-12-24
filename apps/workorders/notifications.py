@@ -14,6 +14,11 @@ from apps.assets.scoping import visible_assets
 from apps.core.models import GeneralSetting
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from apps.accounts.models import Employee
+    from apps.assets.models import Asset
+
     from .models import WorkOrder
 
 logger = logging.getLogger(__name__)
@@ -35,13 +40,24 @@ def mail_problem() -> str:
 def recipients(order: WorkOrder) -> list[str]:
     """Người nhận đã chọn, người giải quyết và người nghiệm thu; bỏ trùng, bỏ người thiếu email,
     người đã nghỉ và người không còn thấy phiếu."""
-    addresses = [person.work_email for person in order.email_recipients.filter(active=True)]
-    if order.assignee and order.assignee.active:
-        addresses.append(order.assignee.work_email)
+    addresses = work_emails([*order.email_recipients.all(), order.assignee], order.asset)
     # Tài khoản bị khoá thì không thấy tài sản nào.
     if order.approver and visible_assets(order.approver).filter(pk=order.asset.pk).exists():
         addresses.append(order.approver.email)
     return list(dict.fromkeys(address for address in addresses if address))
+
+
+def work_emails(people: Iterable[Employee | None], asset: Asset) -> list[str]:
+    """Email của người đang làm. Ai có tài khoản thì tài khoản đó phải thấy tài sản: thư nêu đường
+    dẫn tài sản, có thể đã sang Site khác."""
+    return [
+        person.work_email
+        for person in people
+        if person
+        and person.active
+        and person.work_email
+        and (person.user is None or visible_assets(person.user).filter(pk=asset.pk).exists())
+    ]
 
 
 def notify_work_order(order: WorkOrder) -> int:
@@ -51,12 +67,17 @@ def notify_work_order(order: WorkOrder) -> int:
     addresses = recipients(order)
     if not addresses:
         raise MailProblem("Chưa có người nhận nào có địa chỉ email.")
-    try:
-        build_message(order, addresses).send()
-    except (SMTPException, OSError) as error:
-        logger.exception("Không gửi được email của phiếu %s", order.code)
-        raise MailProblem("Máy chủ email không nhận thư. Thử lại sau.") from error
+    deliver(build_message(order, addresses), f"phiếu {order.code}")
     return len(addresses)
+
+
+def deliver(message: EmailMessage, source: str) -> None:
+    """`source` là mã để ghi log; không ghi tiêu đề thư vì nó chứa nội dung người dùng nhập."""
+    try:
+        message.send()
+    except (SMTPException, OSError) as error:
+        logger.exception("Không gửi được email của %s", source)
+        raise MailProblem("Máy chủ email không nhận thư. Thử lại sau.") from error
 
 
 def notify_after_commit(pk: int) -> None:

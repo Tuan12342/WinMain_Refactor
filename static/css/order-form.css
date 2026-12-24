@@ -127,7 +127,8 @@
   color: var(--app-danger);
 }
 
-.tab-pane > h3:first-child {
+.tab-pane > h3:first-child,
+.order-panel > h3:first-child {
   margin-top: 0;
 }
 

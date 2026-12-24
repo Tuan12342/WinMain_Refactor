@@ -33,13 +33,15 @@ def merge_stale(data: QueryDict, current: Any) -> tuple[QueryDict, list[str]]:
         return merged, []
     try:
         original = json.loads(data.get(FIELD, ""))
-    except ValueError:
+    except (ValueError, RecursionError):
         original = None
     if not isinstance(original, dict):
         return merged, []
     clashes = []
     for name, theirs in _stored(current).items():
         if name not in original:
+            # Ô vừa mở khoá, người này chưa từng thấy: giữ giá trị đang lưu.
+            merged.setlist(name, theirs)
             continue
         field = current.fields[name]
         base = _plain(original[name])
@@ -49,6 +51,23 @@ def merge_stale(data: QueryDict, current: Any) -> tuple[QueryDict, list[str]]:
         elif theirs not in (base, mine):
             clashes.append(_describe(current, name))
     return merged, clashes
+
+
+def locked_meanwhile(data: QueryDict, form_class: Any, open_names: set[str]) -> list[str]:
+    """Nhãn các ô người dùng đã sửa nhưng nay không còn trên form."""
+    try:
+        original = json.loads(data.get(FIELD, ""))
+    except (ValueError, RecursionError):
+        return []
+    if not isinstance(original, dict):
+        return []
+    return [
+        str(field.label)
+        for name, field in form_class.base_fields.items()
+        if name in original
+        and name not in open_names
+        and _plain(field.widget.value_from_datadict(data, {}, name)) != _plain(original[name])
+    ]
 
 
 def stale_message(start: str, form: Any, clashes: list[str]) -> str:

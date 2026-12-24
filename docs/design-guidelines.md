@@ -40,6 +40,14 @@ FINISH: soát bằng `/web-design-guidelines` trước khi xong mỗi phase có 
 | 13, 14 (bị từ chối) | cam |
 | 7 / 8 | xám đậm / xám viền |
 
+| Tình trạng yêu cầu | Kiểu badge |
+|---|---|
+| Bản nháp | xám nhạt |
+| Yêu cầu mới, chờ duyệt | xanh dương nhạt |
+| Chờ thực hiện | xanh lá nhạt |
+| Đang thực hiện (chỉ dữ liệu cũ) | xanh dương đậm |
+| Đã hoàn thành / Đã huỷ | xám đậm / xám viền |
+
 Quá hạn là badge riêng có chữ "Quá hạn", màu đỏ hoặc tím theo `reference-rules.md` mục 4 của kế hoạch P1.
 
 ## Layer 3: Mẫu màn hình

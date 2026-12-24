@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+from datetime import date, datetime, time
 from typing import TYPE_CHECKING, Any
 
 from django import forms
+from django.core.validators import MinValueValidator
 from django.db.models import Q, QuerySet
+from django.utils import timezone
 
 if TYPE_CHECKING:
     from apps.accounts.models import User
@@ -17,6 +20,21 @@ def widget_class(widget: forms.Widget) -> str:
     return "form-control"
 
 
+EARLIEST = date(1900, 1, 1)
+
+
+def refuse_ancient(field: forms.DateField | forms.DateTimeField) -> None:
+    """Chặn năm gõ nhầm như 0001: đổi sang múi giờ khác thì vượt giới hạn, và một dòng như vậy
+    làm hỏng cả danh sách."""
+    first: date = EARLIEST
+    if isinstance(field, forms.DateTimeField):
+        first = timezone.make_aware(datetime.combine(EARLIEST, time.min))
+    field.validators = [*field.validators, MinValueValidator(first, "Năm phải từ 1900 trở đi.")]
+    given = field.widget.attrs.get("type")
+    if given in {"date", "datetime-local"}:
+        field.widget.attrs["min"] = "1900-01-01" + ("T00:00" if given == "datetime-local" else "")
+
+
 class StyledFormMixin(forms.Form):
     """Gắn class của Tabler vào ô nhập, để template không phải biết loại widget."""
 
@@ -27,6 +45,8 @@ class StyledFormMixin(forms.Form):
             field.widget.attrs.setdefault("class", widget_class(field.widget))
             if isinstance(field.widget, forms.Textarea):
                 field.widget.attrs["rows"] = 3
+            if isinstance(field, forms.DateField | forms.DateTimeField):
+                refuse_ancient(field)
 
 
 class AuditedModelForm(StyledFormMixin, forms.ModelForm):  # type: ignore[type-arg]

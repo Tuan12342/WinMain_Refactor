@@ -1,7 +1,7 @@
 # Project Context Snapshot
 
-- Generated: `2026-12-24T03:38:22+00:00`
-- Source: `session-init`
+- Generated: `2026-12-24T05:03:34+00:00`
+- Source: `workflow-status-sync`
 - Work item: `261223-0939-workflow-init`
 
 # Project Context
@@ -144,14 +144,14 @@
 - work_item_state: `validation`
 - handoff_status: `ready_for_plan`
 - lifecycle_stage: `validation`
-- lifecycle_status: `ready_for_test`
+- lifecycle_status: `ready_for_git`
 - active_command: ``
-- last_heartbeat_at: `2026-12-24T03:38:06+00:00`
-- recovery_command: `/quality --strict`
+- last_heartbeat_at: `2026-12-24T04:57:16+00:00`
+- recovery_command: `/git`
 
 ## Plan Progress Snapshot
 
 - plan_status_path: `plans\261223-0939-workflow-init\plan-status.yaml`
 - plan_status: `in-progress`
-- progress_pct: `46.34`
-- active_phase: `06` (not-started)
+- progress_pct: `53.66`
+- active_phase: `07` (not-started)

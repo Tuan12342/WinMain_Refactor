@@ -1,9 +1,10 @@
-"""Tab Lịch sử: chỉ đọc. Yêu cầu sửa chữa và kế hoạch được thêm ở phase 6, 8."""
+"""Tab Lịch sử: chỉ đọc. Kế hoạch được thêm ở phase 8."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from apps.repair_requests.models import RepairRequest
 from apps.workorders.models import WorkOrder, WorkOrderPart
 from apps.workorders.statuses import FINISHED
 
@@ -21,6 +22,11 @@ def history_context(asset: Asset, user: Any) -> dict[str, Any]:
         .select_related("from_code", "to_code", "responsible")
     )
     context: dict[str, Any] = {"asset": asset, "max_rows": MAX_ROWS, "moves": first(moves)}
+    if user.has_perm("repair_requests.view_repairrequest"):
+        requests = RepairRequest.objects.visible_to(user).filter(asset=asset)
+        context["requests"] = first(
+            requests.select_related("detected_by", "error_type").order_by("-arising_at", "-pk")
+        )
     if not user.has_perm("workorders.view_workorder"):
         return context
     orders = (

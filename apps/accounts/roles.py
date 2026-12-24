@@ -132,7 +132,6 @@ ACCESS = (
 # Bảng của phase sau. Phase nào tạo bảng thì xoá dòng tương ứng ở đây; test sẽ nhắc nếu quên.
 FUTURE_MODELS = frozenset(
     {
-        "repair_requests.repairrequest",
         "planning.maintenanceplan",
         "planning.timerule",
         "planning.meterrule",

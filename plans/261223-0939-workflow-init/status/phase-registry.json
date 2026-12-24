@@ -43,7 +43,7 @@
     },
     "phase-06-repair-requests": {
       "spec_id": "phase-06-repair-requests",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "assignee": "",
       "claimed_at": "",
@@ -91,7 +91,6 @@
     }
   },
   "ready": [
-    "phase-06-repair-requests",
     "phase-07-meters",
     "phase-08-maintenance-plans-and-generation",
     "phase-09-reports-print-dashboard",
@@ -105,7 +104,8 @@
     "phase-02-organization-permissions-asset-tree",
     "phase-03-shared-list-framework-and-chatter",
     "phase-04-work-orders",
-    "phase-05-asset-screens"
+    "phase-05-asset-screens",
+    "phase-06-repair-requests"
   ],
-  "generated_at": "2026-12-24T03:38:21+00:00"
+  "generated_at": "2026-12-24T05:03:34+00:00"
 }
