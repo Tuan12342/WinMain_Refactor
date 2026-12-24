@@ -1,19 +1,31 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import PurePath
 from typing import Any, Self
+from uuid import uuid4
 
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import DecimalField, F, OuterRef, Q, Subquery, Sum, Value
-from django.db.models.functions import Coalesce
+from django.db.models.functions import Coalesce, Extract
+from django.utils import timezone
 
 from apps.assets.scoping import SiteScopedQuerySet
 from apps.core.models import AuditedModel
 
+from .field_locks import is_locked
+
 NOT_NEGATIVE = [MinValueValidator(0)]
 MONEY = DecimalField(max_digits=24, decimal_places=2)
+HOURS = DecimalField(max_digits=14, decimal_places=2)
+
+
+def image_path(work_order: Any, filename: str) -> str:
+    """Tên trên đĩa sinh ngẫu nhiên, chỉ giữ đuôi file."""
+    suffix = PurePath(filename).suffix.lower()
+    return f"work-orders/{timezone.now():%Y/%m}/{uuid4().hex}{suffix}"
 
 
 def catalog_key(model: str, label: str) -> Any:
@@ -92,6 +104,9 @@ class WorkOrder(AuditedModel):
         default=0,
         validators=[MinValueValidator(0), MaxValueValidator(100)],
     )
+
+    # Không dùng ImageField: nội dung file được kiểm bằng `core.chatter.files`.
+    image = models.FileField("hình ảnh", upload_to=image_path, blank=True)
 
     maintenance_type = catalog_key("catalogs.MaintenanceType", "loại bảo trì")
     priority = catalog_key("catalogs.Priority", "độ ưu tiên")
@@ -177,19 +192,35 @@ class WorkOrder(AuditedModel):
     def __str__(self) -> str:
         return f"{self.code} · {self.name}"
 
+    def accepts_files(self) -> bool:
+        """Khối trao đổi hỏi trước khi cho đính kèm tài liệu."""
+        return not is_locked("files", self.status.code)
+
 
 class WorkOrderLineQuerySet[M: models.Model](SiteScopedQuerySet[M]):
     asset_path = "work_order__asset"
 
 
 class WorkOrderLine(AuditedModel):
-    """Dòng con của phiếu; thấy phiếu thì thấy dòng."""
-
-    objects = WorkOrderLineQuerySet.as_manager()
+    """Dòng con của phiếu; thấy phiếu thì thấy dòng. Bảng con khai `objects` riêng."""
 
     class Meta:
         abstract = True
         ordering = ["pk"]
+
+
+def _product(amount: str, price: str) -> Any:
+    return models.ExpressionWrapper(F(amount) * F(price), output_field=MONEY)
+
+
+class WorkOrderTaskQuerySet(WorkOrderLineQuerySet["WorkOrderTask"]):
+    def with_difference(self) -> Self:
+        """`hours_difference` = thực tế − dự kiến; trống khi thiếu một trong hai."""
+        return self.annotate(
+            hours_difference=models.ExpressionWrapper(
+                F("actual_hours") - F("estimate_hours"), output_field=HOURS
+            )
+        )
 
 
 class WorkOrderTask(WorkOrderLine):
@@ -209,8 +240,22 @@ class WorkOrderTask(WorkOrderLine):
         verbose_name = "công việc của phiếu"
         verbose_name_plural = "công việc của phiếu"
 
+    objects = WorkOrderTaskQuerySet.as_manager()
+
     def __str__(self) -> str:
         return str(self.task)
+
+    @property
+    def done_label(self) -> str:
+        return "Đã xong" if self.done else "Chưa xong"
+
+
+class WorkOrderPartQuerySet(WorkOrderLineQuerySet["WorkOrderPart"]):
+    def with_totals(self) -> Self:
+        return self.annotate(
+            planned_total=_product("quantity", "price"),
+            actual_total=_product("actual_quantity", "price"),
+        )
 
 
 class WorkOrderPart(WorkOrderLine):
@@ -238,8 +283,22 @@ class WorkOrderPart(WorkOrderLine):
         verbose_name = "vật tư của phiếu"
         verbose_name_plural = "vật tư của phiếu"
 
+    objects = WorkOrderPartQuerySet.as_manager()
+
     def __str__(self) -> str:
         return str(self.part)
+
+    @property
+    def usage_label(self) -> str:
+        return str(self.Usage(self.usage).label)
+
+
+class WorkOrderCostQuerySet(WorkOrderLineQuerySet["WorkOrderCost"]):
+    def with_totals(self) -> Self:
+        return self.annotate(
+            planned_total=_product("estimated_quantity", "estimated_price"),
+            actual_total=_product("actual_quantity", "actual_price"),
+        )
 
 
 class WorkOrderCost(WorkOrderLine):
@@ -256,8 +315,18 @@ class WorkOrderCost(WorkOrderLine):
         verbose_name = "chi phí khác của phiếu"
         verbose_name_plural = "chi phí khác của phiếu"
 
+    objects = WorkOrderCostQuerySet.as_manager()
+
     def __str__(self) -> str:
         return self.name
+
+
+class DowntimeQuerySet(WorkOrderLineQuerySet["DowntimeHistory"]):
+    def with_hours(self) -> Self:
+        seconds = Extract(F("downtime_to") - F("downtime_from"), "epoch")
+        return self.annotate(
+            downtime_hours=models.functions.Cast(seconds / Value(3600.0), output_field=HOURS)
+        )
 
 
 class DowntimeHistory(WorkOrderLine):
@@ -283,5 +352,11 @@ class DowntimeHistory(WorkOrderLine):
             )
         ]
 
+    objects = DowntimeQuerySet.as_manager()
+
     def __str__(self) -> str:
-        return f"{self.work_order.code}: {self.downtime_from:%d-%m-%Y}"
+        return f"{self.work_order.code}: {timezone.localtime(self.downtime_from):%d-%m-%Y}"
+
+    @property
+    def void_label(self) -> str:
+        return "Vô hiệu" if self.is_void else ""

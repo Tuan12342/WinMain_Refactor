@@ -41,6 +41,14 @@ NAV_SECTIONS = (
                 ("Quá hạn", "clock", "overdue"),
                 ("Theo ngày", "calendar", "today"),
             )
+        )
+        + tuple(
+            NavItem(label, "core:list", icon, "workorders.view_workorder", (key,))
+            for label, icon, key in (
+                ("Phân tích công việc", "chart-bar", "work-order-tasks"),
+                ("Phân tích vật tư", "package", "work-order-parts"),
+                ("Lịch sử dừng máy", "alert-circle", "downtime"),
+            )
         ),
     ),
     NavSection(
@@ -58,6 +66,9 @@ NAV_SECTIONS = (
             # Ai xem được danh mục nào thì cũng xem được danh mục trạng thái phiếu.
             NavItem(
                 "Danh mục", "core:catalog_index", "list-details", "catalogs.view_workorderstatus"
+            ),
+            NavItem(
+                "Cấu hình chung", "core:general_settings", "settings", "core.change_generalsetting"
             ),
         ),
     ),

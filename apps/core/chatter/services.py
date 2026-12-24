@@ -54,6 +54,13 @@ def record_changes(
     return len(changes)
 
 
+def log_event(target: Model, field: str, label: str, old: str, new: str, by: Any) -> None:
+    """Ghi một thay đổi không nằm ở trường của chính `target`, ví dụ thêm một dòng con."""
+    ChangeLog.objects.create(
+        target=target, field=field, label=label, old_value=old, new_value=new, changed_by=by
+    )
+
+
 def label_of(target: Model, name: str) -> str:
     label = str(getattr(target._meta.get_field(name), "verbose_name", name))
     return label[:1].upper() + label[1:]

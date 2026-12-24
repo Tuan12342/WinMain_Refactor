@@ -139,7 +139,6 @@ FUTURE_MODELS = frozenset(
         "meters.meter",
         "meters.meterreading",
         "assets.assetevent",
-        "core.generalsetting",
     }
 )
 

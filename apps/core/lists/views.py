@@ -15,8 +15,11 @@ from apps.core.models import SavedFilter
 from .base_view import GroupNode, Header, ListView
 from .dates import next_period, parse_day
 from .definition import Column
-from .grouping import groups_of, narrow
+from .grouping import groups_of, narrow, with_empty_groups
 from .state import ListState
+
+MAX_BARS = 20
+"""Nhóm theo tài sản có thể ra hàng nghìn cột; biểu đồ vẽ các cột lớn nhất, bảng dưới có đủ."""
 
 
 class ListPageView(ListView):
@@ -48,6 +51,7 @@ class ListPageView(ListView):
             "saved_filters": saved_filters.filter(list_key=definition.key),
             "export_url": self.export_url(),
             "import_url": self.import_url(),
+            "create_url": self.create_url(),
         }
         context |= getattr(self, f"{state.view}_context")(items)
         return render(request, "core/lists/page.html", context)
@@ -77,6 +81,10 @@ class ListPageView(ListView):
             return ""
         return reverse("core:import", args=[spec.key])
 
+    def create_url(self) -> str:
+        name = self.definition.create_url_name
+        return reverse(name) if name and self.definition.allows(self.request.user, "add") else ""
+
     def headers(self) -> Iterator[Header]:
         for column in self.definition.columns:
             yield self.header(column)
@@ -104,7 +112,15 @@ class ListPageView(ListView):
         by = self.definition.group_by(self.definition.kanban_group)
         assert by is not None  # noqa: S101 (lỗi khai báo, không phải dữ liệu vào)
         columns = []
-        for group in groups_of(self.definition, items, by, with_totals=False):
+        groups = groups_of(self.definition, items, by, with_totals=False)
+        if self.definition.kanban_targets is not None:
+            groups = with_empty_groups(
+                self.definition,
+                by,
+                groups,
+                self.definition.kanban_targets(self.request.user, [g.value for g in groups]),
+            )
+        for group in groups:
             page, more = self.cards(narrow(items, by, group.value), [group.value])
             columns.append(GroupNode(group, "", page, more))
         return {"columns": columns}
@@ -119,8 +135,9 @@ class ListPageView(ListView):
     def chart_context(self, items: QuerySet[Any]) -> dict[str, Any]:
         by = self.definition.group_by(self.definition.chart_group)
         assert by is not None  # noqa: S101
-        bars = []
-        for group in groups_of(self.definition, items, by, with_totals=False):
+        bars: list[dict[str, Any]] = []
+        total_key = self.definition.chart_total
+        for group in groups_of(self.definition, items, by, with_totals=bool(total_key)):
             url = ""
             if start := parse_day(group.value):
                 last = next_period(by.kind, start) - timedelta(days=1)
@@ -132,5 +149,17 @@ class ListPageView(ListView):
                         date_from=start.isoformat(),
                         date_to=last.isoformat(),
                     )
-            bars.append({"label": group.label, "count": group.count, "url": url})
-        return {"bars": bars, "chart_label": by.label}
+            value: Any = group.count
+            if total_key:
+                value = group.totals[list(self.definition.totals).index(total_key)]
+            bars.append(
+                {"label": group.label, "count": group.count, "value": float(value), "url": url}
+            )
+        if by.kind == "value":
+            bars.sort(key=lambda bar: bar["value"], reverse=True)
+        return {
+            "bars": bars,
+            "drawn": bars[:MAX_BARS] if by.kind == "value" else bars,
+            "chart_label": by.label,
+            "chart_measure": self.definition.totals.get(total_key) or f"Số {self.definition.noun}",
+        }

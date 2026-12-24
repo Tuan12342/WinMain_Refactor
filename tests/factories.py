@@ -4,7 +4,7 @@ from typing import Any
 
 import factory
 import factory.django
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import Group, Permission
 from django.utils.crypto import get_random_string
 
 from apps.accounts.models import User
@@ -32,6 +32,12 @@ def grant_role(user: User, *keys: str) -> User:
     """Cần fixture `roles`."""
     user.groups.add(*Group.objects.filter(name__in=[ROLES[key].group_name for key in keys]))
     # has_perm nhớ kết quả trong đối tượng; trả bản mới để không dùng quyền cũ.
+    return User.objects.get(pk=user.pk)
+
+
+def grant_workflow(user: User) -> User:
+    """Mọi quyền chuyển trạng thái phiếu. Chúng được cấp riêng từng người, không theo vai trò."""
+    user.user_permissions.add(*Permission.objects.filter(codename__startswith="wo_"))
     return User.objects.get(pk=user.pk)
 
 

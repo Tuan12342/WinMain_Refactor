@@ -1,0 +1,3 @@
+{% load lists %}<div class="compact-line"><a href="{{ url }}">{{ item.work_order.code }}</a><span class="badge status-{{ item.work_order.status.code }}">{{ item.work_order.status }}</span></div>
+<div class="compact-name">{{ item.task }}</div>
+<div class="compact-line"><span>{{ item.assignee|default:"Chưa giao" }}</span><span>{{ item.actual_hours|money }} / {{ item.estimate_hours|money }} giờ</span></div>

@@ -33,7 +33,9 @@ def build_panel(
     meta = target._meta
     followers = list(Follower.objects.for_object(target).select_related("user"))
     entries = history(target)
-    can_attach = user.has_perm(f"{meta.app_label}.change_{meta.model_name}")
+    can_attach = accepts_files(target) and user.has_perm(
+        f"{meta.app_label}.change_{meta.model_name}"
+    )
     return {
         "target": target,
         "kind": meta.model_name,
@@ -47,6 +49,12 @@ def build_panel(
         "comment_form": comment_form or CommentForm(),
         "attachment_form": (attachment_form or AttachmentForm()) if can_attach else None,
     }
+
+
+def accepts_files(target: Any) -> bool:
+    """Bảng nào có lúc khoá tài liệu thì khai hàm `accepts_files`; không khai là luôn nhận."""
+    check = getattr(target, "accepts_files", None)
+    return check is None or bool(check())
 
 
 def history(target: Any) -> list[Entry]:

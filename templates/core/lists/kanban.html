@@ -1,9 +1,11 @@
 <p class="list-count">{{ total }} {{ definition.noun }}</p>
-<div class="kanban" tabindex="0" role="region" aria-label="Bảng kanban">
+{% if definition.cards_move %}<div id="board-notice" role="alert"></div>{% endif %}
+<div class="kanban{% if definition.cards_move %} is-movable{% endif %}" tabindex="0" role="region" aria-label="Bảng kanban">
   {% for column in columns %}
   <section class="kanban-column" aria-label="{{ column.group.label }}">
-    <h2>{{ column.group.label }} <span>{{ column.group.count }}</span></h2>
-    <div class="kanban-cards">{% include "core/lists/cards.html" with rows=column.rows next_url=column.next_url %}</div>
+    <h2>{{ column.group.label }} <span data-count>{{ column.group.count }}</span></h2>
+    <div class="kanban-cards" data-column="{{ column.group.value }}">{% include "core/lists/cards.html" with rows=column.rows next_url=column.next_url %}</div>
   </section>
   {% endfor %}
 </div>
+{% if definition.cards_move %}{% include "partials/confirm_dialog.html" %}{% endif %}

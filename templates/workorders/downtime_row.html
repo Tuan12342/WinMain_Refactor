@@ -1,0 +1,3 @@
+{% load lists %}<div class="compact-line"><a href="{{ url }}">{{ item.work_order.code }}</a>{% if item.void_label %}<span>{{ item.void_label }}</span>{% endif %}</div>
+<div class="compact-name">{{ item.work_order.asset.name }}</div>
+<div class="compact-line"><span>{{ item.downtime_from|date:"d-m-Y H:i" }}</span><span>{{ item.downtime_hours|money }} giờ</span></div>

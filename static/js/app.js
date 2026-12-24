@@ -13,6 +13,13 @@ function startToast(toast) {
   toast.querySelector("[data-toast-close]").addEventListener("click", () => toast.remove());
 }
 
+function showToast(text) {
+  const toast = document.getElementById("toast-template").content.firstElementChild.cloneNode(true);
+  toast.querySelector("span").textContent = text;
+  document.getElementById("toasts").append(toast);
+  startToast(toast);
+}
+
 // Trình đọc màn hình chỉ đọc nội dung thêm vào vùng aria-live sau khi trang đã tải.
 window.addEventListener("load", () => {
   const region = document.getElementById("toasts");

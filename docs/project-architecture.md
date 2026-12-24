@@ -1,6 +1,6 @@
 # Kiến trúc dự án
 
-Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
+Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
 
 `Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose.
 
@@ -19,6 +19,9 @@
 | `apps/core/numbering.py` | Số chứng từ chạy tiếp, không trùng khi nhiều người cùng tạo |
 | `apps/catalogs/` | Bảng danh mục |
 | `apps/workorders/` | Phiếu công việc; định nghĩa "chưa xong, quá hạn" chỉ nằm ở `statuses.py`; tạo phiếu qua `services.py` |
+| `apps/workorders/transition_table.py`, `transitions.py` | Bảng chuyển trạng thái và hàm `apply`; mọi đường đổi trạng thái đều qua đây |
+| `apps/workorders/field_locks.py` | Trường nào khoá ở trạng thái nào; form, dòng con, file đính kèm cùng đọc bảng này |
+| `apps/workorders/side_lists.py` | Phân tích công việc, phân tích vật tư, lịch sử dừng máy |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
 | `static/third_party/` | HTMX, Tabler, font. Đổi phiên bản trong `scripts/update_third_party.py` rồi chạy lại |
 
@@ -29,6 +32,10 @@
 - Mọi view có dữ liệu phải khai `scope`; mọi bảng mới phải phân loại trong `tests/scoping.py`. Quên thì test đỏ.
 - Trạng thái danh sách nằm trọn trong URL; tham số lạ bị bỏ, giá trị sai thì bỏ và báo. Dữ liệu luôn bắt đầu từ `visible_to(người đang xem)`.
 - Thay đổi trường ghi nhật ký bằng `record_changes` ở `services.py`, không dùng signal.
+- Trường bị khoá thì bị bỏ khỏi form ở máy chủ, nên giá trị gửi lên cho nó không được đọc.
+- Lưu form và chuyển trạng thái nằm trong một transaction, trên bản phiếu đang giữ khoá. Form mang `updated_at` để phát hiện người khác vừa sửa.
+- Email của phiếu gửi sau khi commit; gửi lỗi chỉ ghi log. Cần `EMAIL_HOST` và bật trong Cấu hình chung.
+- 12 quyền quy trình `accounts.wo_*` được cấp riêng cho từng người, không đi theo vai trò.
 - File đính kèm nằm ở volume `media`, chỉ tải được qua view có kiểm quyền. Sao lưu phải gồm cả volume này.
 - CSP cấm script và style nội tuyến, cấm nguồn ngoài.
 - Ứng dụng dùng tài khoản PostgreSQL riêng, không phải superuser.

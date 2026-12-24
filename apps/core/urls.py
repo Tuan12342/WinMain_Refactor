@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import setting_views, views
 from .chatter import views as chatter
 from .crud import views as crud
 from .imports import views as imports
@@ -13,6 +13,7 @@ app_name = "core"
 urlpatterns = [
     path("", views.home, name="home"),
     path("healthz", views.healthz, name="healthz"),
+    path("settings/", setting_views.GeneralSettingView.as_view(), name="general_settings"),
     path("catalogs/", crud.CatalogIndexView.as_view(), name="catalog_index"),
     path("catalogs/<slug:slug>/", crud.CatalogListView.as_view(), name="catalog_list"),
     path("catalogs/<slug:slug>/new/", crud.CatalogCreateView.as_view(), name="catalog_create"),

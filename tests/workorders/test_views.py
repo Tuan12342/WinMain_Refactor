@@ -74,7 +74,8 @@ def test_kanban_loads_more_cards(client: Client, plant: Plant) -> None:
     for number in range(25):
         make_work_order(plant.machine, f"Loạt {number}")
     client.force_login(plant.manager)
-    (column,) = client.get(f"{LIST_URL}?view=kanban&q=Loạt").context["columns"]
+    columns = client.get(f"{LIST_URL}?view=kanban&q=Loạt").context["columns"]
+    (column,) = [column for column in columns if column.group.count]
     assert (column.group.count, len(column.rows)) == (25, 20)
     more = client.get(column.next_url)
     assert len(more.context["rows"]) == 5
@@ -196,7 +197,7 @@ def test_project_must_belong_to_the_site_of_the_asset(plant: Plant) -> None:
 
 @pytest.mark.fr("FR-030")
 @pytest.mark.django_db(transaction=True, serialized_rollback=True)
-def test_concurrent_creation_gives_distinct_codes() -> None:
+def test_concurrent_creation_unique_codes() -> None:
     asset = make_asset("Máy")
 
     def create(_: int) -> str:

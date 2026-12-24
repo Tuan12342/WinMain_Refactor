@@ -1,6 +1,7 @@
 ---
 spec_id: phase-04-work-orders
-status: pending
+status: completed
+claimed_at: ""
 tags: [backend, frontend, critical]
 acceptance_criteria:
   - "FR-030 đến FR-038 và FR-072 có test đạt; FR-037 gắn dòng công việc vào phiếu đúng"
@@ -28,6 +29,8 @@ Trung tâm của hệ thống. Phần danh sách đã chốt ở phase 3; cuối
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -38,6 +41,8 @@ Trung tâm của hệ thống. Phần danh sách đã chốt ở phase 3; cuối
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -75,6 +80,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -83,6 +90,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -117,6 +126,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 ## Implementation Steps
 1. Bảng chuyển trạng thái, bảng khoá trường, dịch vụ `apply`. Viết test theo bảng trước.
 2. `create_work_order` và cấp số.
@@ -129,6 +140,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 9. Danh sách phụ: Phân tích công việc nhân viên, Phân tích vật tư (dùng khung phase 3).
 10. Bật kéo thả kanban: cột đích không hợp lệ hoặc thiếu quyền thì thẻ quay về và báo lý do.
 11. **Điểm dừng ADR-001**: đối chiếu form nhiều tab, sửa dòng con tại chỗ, kéo thả kanban với đặc tả; bổ sung `reports/adr-001-checkpoint.md`, trình người dùng.
+
+
 
 
 
@@ -157,6 +170,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 ## Nối từ phase 2
 - `related_assets` và mọi M2M có phạm vi phải lưu bằng `replace_visible` (`apps/assets/fields.py`). `save_m2m` mặc định xoá mất liên kết mà người sửa không thấy.
 
@@ -165,21 +180,25 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - `templates/workorders/detail.html` đang chỉ đọc, thay bằng form; giữ `{% chatter object %}` ở cuối.
 - Thêm `WorkOrder.image`. Thêm SortableJS và bật kéo thả kanban; mỗi thẻ có menu chuyển trạng thái cho bàn phím.
 - Sửa phiếu và chuyển trạng thái phải gọi `record_changes`.
-- **Hỏi người dùng trước khi làm form:** ai được chọn làm người nghiệm thu? `WorkOrderDraftForm` nhận mọi tài khoản đang hoạt động, nên người có quyền tạo phiếu dò được tên đăng nhập qua nhập CSV.
-- **Hỏi người dùng:** Site con có được thấy tên dự án của Site cha không? `check_project` đang cho phiếu của Site con gắn dự án của Site cha.
+- **Người nghiệm thu (người dùng chốt 2026-12-24):** chỉ chọn được người cùng Site và người được xem mọi Site. Giới hạn trong `WorkOrderDraftForm.__init__` để form phiếu và nhập CSV cùng theo; hiện form còn nhận mọi tài khoản đang hoạt động nên dò được tên đăng nhập qua nhập CSV.
+- **Dự án của Site cha (người dùng chốt 2026-12-24):** phiếu của Site con được gắn dự án của Site cha, người ở Site con thấy tên dự án đó. Giữ `check_project` như hiện tại, ghi rõ điều này trong docstring.
 
 ## Success Criteria
-- [ ] `test_transition_matrix`: 15 trạng thái × mọi hành động, đúng đích hoặc bị từ chối; thiếu quyền nhận 403.
-- [ ] `test_field_locks_matrix`: gửi giá trị cho trường khoá, DB không đổi.
-- [ ] `test_code_continues_across_year`, `test_concurrent_creation_unique_codes` (hai kết nối thật).
-- [ ] `test_request_close_requires_actual_dates`, `test_end_before_start_rejected`.
-- [ ] `test_close_reopen_close_single_downtime_row`.
-- [ ] `test_update_tasks_from_groups_attaches_and_is_repeatable` (FR-037).
-- [ ] `test_email_disabled_by_default`, `test_smtp_failure_keeps_transition` (FR-072).
-- [ ] `test_related_asset_moved_to_other_site_is_hidden`.
-- [ ] `test_costs_match_legacy_sample`: vật tư 200,000/300,000, chi phí khác 500,000/450,000, tổng 700,000/750,000 như bản thử trên site cũ.
-- [ ] E2E: tạo phiếu → kiểm tra → mở → thực hiện → gửi đóng → từ chối → làm lại → đóng.
-- [ ] Người dùng xác nhận biên bản điểm dừng.
+- [x] `test_transition_matrix`: 15 trạng thái × mọi hành động, đúng đích hoặc bị từ chối; thiếu quyền nhận 403.
+- [x] `test_field_locks_matrix`: gửi giá trị cho trường khoá, DB không đổi.
+- [x] `test_code_continues_across_year`, `test_concurrent_creation_unique_codes` (hai kết nối thật).
+- [x] `test_request_close_requires_actual_dates`, `test_end_before_start_rejected`.
+- [x] `test_close_reopen_close_single_downtime_row`.
+- [x] `test_update_tasks_from_groups_attaches_and_is_repeatable` (FR-037).
+- [x] `test_email_disabled_by_default`, `test_smtp_failure_keeps_transition` (FR-072).
+- [x] `test_related_asset_moved_to_other_site_is_hidden`.
+- [x] `test_approver_limited_to_site_members`: form và nhập CSV từ chối người ngoài Site, báo lỗi giống hệt tên không tồn tại; nhận người được xem mọi Site.
+- [x] `test_child_site_order_accepts_parent_site_project`.
+- [x] `test_costs_match_legacy_sample`: vật tư 200,000/300,000, chi phí khác 500,000/450,000, tổng 700,000/750,000 như bản thử trên site cũ.
+- [x] E2E: tạo phiếu → kiểm tra → mở → thực hiện → gửi đóng → từ chối → làm lại → đóng.
+- [x] Người dùng xác nhận biên bản điểm dừng.
+
+
 
 
 
@@ -199,6 +218,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

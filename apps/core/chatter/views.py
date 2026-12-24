@@ -13,7 +13,7 @@ from apps.core.models import Attachment, Comment, Follower
 from apps.core.scope import Scope
 
 from .files import ALLOWED, validate_upload
-from .panel import build_panel
+from .panel import accepts_files, build_panel
 from .registry import find_chatter_model
 from .scoping import view_permission
 
@@ -92,6 +92,9 @@ class AttachmentCreateView(ChatterView):
         meta = self.target._meta
         if not request.user.has_perm(f"{meta.app_label}.change_{meta.model_name}"):
             raise PermissionDenied
+        if not accepts_files(self.target):
+            # Trạng thái vừa đổi ở phiên khác: khối trao đổi mới không còn ô đính kèm.
+            return self.show()
         form = AttachmentForm(request.POST, request.FILES)
         if not form.is_valid():
             return self.show(attachment_form=form)

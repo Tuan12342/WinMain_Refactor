@@ -43,6 +43,43 @@ class AuditedModel(models.Model):
         abstract = True
 
 
+class GeneralSetting(AuditedModel):
+    """Cấu hình chung, đúng một dòng. Đọc bằng `GeneralSetting.current()`."""
+
+    ONLY_ID = 1
+
+    class TimeUnit(models.TextChoices):
+        HOURS = "hours", "Giờ"
+        MINUTES = "minutes", "Phút"
+
+    unit_of_time = models.CharField(
+        "đơn vị thời gian dừng máy, thời gian thực hiện",
+        max_length=8,
+        choices=TimeUnit,
+        default=TimeUnit.HOURS,
+    )
+    send_mail = models.BooleanField(
+        "gửi email thông báo của phiếu",
+        default=False,
+        help_text="Gửi khi phiếu đổi trạng thái và khi bấm nút Gửi email thông báo.",
+    )
+
+    class Meta:
+        verbose_name = "cấu hình chung"
+        verbose_name_plural = "cấu hình chung"
+        constraints = [
+            models.CheckConstraint(condition=Q(pk=1), name="general_setting_single_row"),
+        ]
+
+    def __str__(self) -> str:
+        return "Cấu hình chung"
+
+    @classmethod
+    def current(cls) -> GeneralSetting:
+        """Chưa ai lưu lần nào thì trả giá trị mặc định."""
+        return cls.objects.filter(pk=cls.ONLY_ID).first() or cls(pk=cls.ONLY_ID)
+
+
 class DocumentCounter(models.Model):
     """Số cuối cùng đã cấp của từng loại chứng từ. Chỉ ghi qua `numbering.next_number`."""
 

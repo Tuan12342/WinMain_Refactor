@@ -98,7 +98,7 @@ def test_filter_group_and_save(signed_in: Page) -> None:
 def test_kanban_calendar_and_chart(signed_in: Page) -> None:
     page = signed_in
     page.goto(f"{LIST_URL}?view=kanban")
-    expect(page.locator(".kanban-column")).to_have_count(4)
+    expect(page.locator(".kanban-cards:has(.card-item)")).to_have_count(4)
     assert_page_ok(page, "orders-kanban")
     views = page.get_by_label("Cách xem")
     views.get_by_role("link", name="Lịch").click()
@@ -121,12 +121,12 @@ def test_detail_and_chatter(signed_in: Page) -> None:
     expect(page.locator(".history")).to_contain_text("Đã đặt dầu, chờ giao")
     page.get_by_role("button", name="Theo dõi", exact=True).click()
     expect(page.get_by_role("button", name="Bỏ theo dõi")).to_be_visible()
-    page.locator("input[type=file]").set_input_files(
+    page.locator("#chatter input[type=file]").set_input_files(
         {"name": "bien-ban.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.7 thu"}
     )
     page.get_by_role("button", name="Đính kèm file").click()
     expect(page.get_by_role("link", name="bien-ban.pdf")).to_be_visible()
-    page.locator("input[type=file]").set_input_files(
+    page.locator("#chatter input[type=file]").set_input_files(
         {"name": "gia.pdf", "mimeType": "application/pdf", "buffer": b"MZ"}
     )
     page.get_by_role("button", name="Đính kèm file").click()

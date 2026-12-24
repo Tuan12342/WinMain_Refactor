@@ -1,0 +1,281 @@
+/* Form phiếu: đầu phiếu, tab, dòng con, hộp hỏi lại */
+.order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.order-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.order-actions .dropdown > .btn .icon {
+  margin: 0 -0.25rem 0 0.375rem;
+}
+
+.order-panel {
+  margin-bottom: 1rem;
+}
+
+.order-problems {
+  display: flex;
+  gap: 0.625rem;
+  color: var(--tblr-body-color);
+  background: #fff1f1;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0 1.5rem;
+}
+
+.field-grid > * {
+  min-width: 0;
+}
+
+.field-grid > .is-wide {
+  grid-column: 1 / -1;
+  max-width: 60rem;
+}
+
+.is-locked .form-label {
+  display: block;
+  color: var(--tblr-secondary-color);
+}
+
+.is-locked p {
+  margin: 0;
+  padding: 0.25rem 0;
+}
+
+.order-image {
+  display: block;
+  max-width: 100%;
+  max-height: 12rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+}
+
+.order-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: 1rem 0 0;
+}
+
+.order-costs > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.order-costs dt {
+  color: var(--tblr-secondary-color);
+  font-weight: 400;
+}
+
+.order-costs dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: -0.5rem 0 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--app-line);
+}
+
+.order-tabs button {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--tblr-secondary-color);
+}
+
+.order-tabs button:hover {
+  color: var(--tblr-body-color);
+}
+
+.order-tabs button.active {
+  border-bottom-color: var(--tblr-primary);
+  color: var(--tblr-body-color);
+  font-weight: 600;
+}
+
+.order-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+
+.tab-error {
+  color: var(--app-danger);
+}
+
+.tab-pane > h3:first-child {
+  margin-top: 0;
+}
+
+/* Dòng con */
+.group-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.group-picker .form-field {
+  flex: 1 1 18rem;
+  max-width: 32rem;
+  margin: 0;
+}
+
+.line-table .line-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.line-table .is-editing > td {
+  padding: 1rem;
+  background: #f4f4f4;
+}
+
+/* Chữ ẩn cho trình đọc màn hình đặt absolute; không có mốc này thì nó kéo rộng cả trang. */
+.lines .table-scroll {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.lines-total {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hộp hỏi lại */
+.confirm-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+  color: var(--tblr-body-color);
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Kanban kéo thả */
+.kanban.is-movable .card-item {
+  cursor: grab;
+}
+
+.kanban.is-movable .kanban-cards {
+  min-height: 6rem;
+  align-content: start;
+}
+
+.kanban .sortable-ghost {
+  opacity: 0.5;
+}
+
+.card-item.is-moving {
+  opacity: 0.6;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.board-refused {
+  color: var(--tblr-body-color);
+}
+
+@media (max-width: 767.98px) {
+  .order-actions {
+    position: fixed;
+    z-index: 1020;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.5rem 1rem;
+    background: var(--app-surface);
+    border-top: 1px solid var(--app-line);
+  }
+
+  .order-actions > .btn-primary {
+    flex: 1 1 auto;
+  }
+
+  .app-main:has(.order-actions) {
+    padding-bottom: 8rem;
+  }
+
+  .app:has(.order-actions) .app-toasts {
+    bottom: 8rem;
+  }
+
+  .order-tabs button {
+    min-height: 2.75rem;
+  }
+
+  /* Mỗi dòng con thành một khối; ô trống không hiện. */
+  .line-table thead,
+  .line-table .is-empty {
+    display: none;
+  }
+
+  .line-table tr,
+  .line-table td {
+    display: block;
+  }
+
+  .line-table tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--app-line);
+  }
+
+  .line-table td {
+    border: 0;
+    padding: 0.25rem 0.5rem;
+    max-width: none;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .line-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label) ": ";
+    color: var(--tblr-secondary-color);
+  }
+
+  .line-table td:first-child {
+    font-weight: 600;
+  }
+
+  .line-table .is-editing > td {
+    font-weight: 400;
+  }
+}

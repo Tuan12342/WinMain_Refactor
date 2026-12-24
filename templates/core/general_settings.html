@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Cấu hình chung · WinMain CMMS{% endblock %}
+{% block heading %}Cấu hình chung{% endblock %}
+{% block content %}
+<form method="post" class="panel panel-form" novalidate>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+  <button class="btn btn-primary" type="submit">Lưu cấu hình</button>
+</form>
+{% endblock %}

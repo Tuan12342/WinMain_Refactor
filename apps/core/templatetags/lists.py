@@ -28,11 +28,20 @@ def list_row(definition: ListDefinition, item: Any) -> SafeString:
     )
 
 
-@register.simple_tag
-def list_card(definition: ListDefinition, item: Any) -> SafeString:
+@register.simple_tag(takes_context=True)
+def list_card(context: Any, definition: ListDefinition, item: Any) -> SafeString:
+    return render_card(definition, item, context["request"].user)
+
+
+def render_card(definition: ListDefinition, item: Any, user: Any) -> SafeString:
     return render_to_string(
         definition.card_template,
-        {"item": item, "tone": definition.tone(item), "url": definition.item_url(item)},
+        {
+            "item": item,
+            "tone": definition.tone(item),
+            "url": definition.item_url(item),
+            **definition.card_extra(item, user),
+        },
     )
 
 

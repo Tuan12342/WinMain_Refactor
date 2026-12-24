@@ -13,6 +13,8 @@ SAMPLE_ARGS = {
     "key": "work-orders",
     "lookup": "assets",
     "kind": "workorder",
+    "section": "tasks",
+    "line": 1,
 }
 
 

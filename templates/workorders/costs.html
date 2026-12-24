@@ -1,0 +1,4 @@
+{% load lists %}<dl class="order-costs" id="order-costs"{% if swap_costs %} hx-swap-oob="true"{% endif %}>
+  <div><dt>Chi phí dự kiến</dt><dd>{{ order.estimated_cost|money }}</dd></div>
+  <div><dt>Chi phí thực tế</dt><dd>{{ order.actual_cost|money }}</dd></div>
+</dl>

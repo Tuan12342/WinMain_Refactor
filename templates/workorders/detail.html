@@ -1,28 +1,89 @@
 {% extends "base.html" %}
-{% load chatter lists %}
-{% block title %}{{ object.code }} · WinMain CMMS{% endblock %}
-{% block heading %}{{ object.code }}{% endblock %}
+{% load chatter icons lists order_form static %}
+{% block title %}{{ order.code }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ order.code }}{% endblock %}
+{% block scripts %}
+{% include "partials/select_assets.html" %}
+<script src="{% static 'js/confirm.js' %}" defer></script>
+<script src="{% static 'js/order-form.js' %}" defer></script>
+{% endblock %}
 {% block content %}
 {% include "partials/back_link.html" %}
-<section class="panel" aria-label="Thông tin phiếu">
-  <h2 class="record-name">{{ object.name }}</h2>
-  <p><span class="badge status-{{ object.status.code }}">{{ object.status }}</span>{% if tone.label %} <span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}</p>
+<form class="order-head" id="order-form" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="version" value="{{ version }}">
+  <input type="hidden" name="shown" value="{{ shown }}">
+  <input type="hidden" name="tab" value="{{ active_tab }}">
+  {# Bấm Enter trong một ô thì trình duyệt dùng nút gửi đầu tiên; nút đó phải là Lưu. #}
+  {% if form %}<button type="submit" name="action" value="save" hidden></button>{% endif %}
+  <div class="order-title">
+    <h2 class="record-name">{{ order.name }}</h2>
+    <p><span class="badge status-{{ order.status.code }}">{{ order.status }}</span>{% if tone.label %} <span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}</p>
+  </div>
+  {% include "workorders/action_bar.html" %}
+</form>
+{% if problems %}
+<div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<div>{% for problem in problems %}<p>{{ problem }}</p>{% endfor %}</div></div>
+{% elif form.errors %}
+<div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<p>Chưa lưu phiếu. Sửa các ô được đánh dấu rồi lưu lại:{% for field in form %}{% if field.errors %} <a href="#{{ field.id_for_label }}">{{ field.label }}</a>{% endif %}{% endfor %}.</p></div>
+{% endif %}
+<section class="panel order-panel" aria-label="Thông tin chung">
+  <div class="field-grid">
+    <div class="is-wide">{% order_field "name" %}</div>
+    <div>{% order_field "asset" %}</div>
+    <div>{% order_field "related_assets" %}</div>
+    <div>{% order_field "progress" %}</div>
+    <div>
+      {% if order.image %}<img class="order-image" src="{% url 'workorders:image' order.pk %}" alt="Hình ảnh của phiếu {{ order.code }}">{% endif %}
+      {% if form.image %}{% order_field "image" %}{% if form.clear_image %}{% order_field "clear_image" %}{% endif %}
+      {% elif not order.image %}<div class="form-field is-locked"><span class="form-label">Hình ảnh</span><p>–</p></div>{% endif %}
+    </div>
+  </div>
   <dl class="record-fields">
-    <div><dt>Tài sản</dt><dd>{{ object.asset }}</dd></div>
-    <div><dt>Mã tài sản</dt><dd>{{ object.asset.code|default:"–" }}</dd></div>
-    <div><dt>Người giải quyết</dt><dd>{{ object.assignee|default:"–" }}</dd></div>
-    <div><dt>Người nghiệm thu</dt><dd>{{ object.approver|default:"–" }}</dd></div>
-    <div><dt>Độ ưu tiên</dt><dd>{{ object.priority|default:"–" }}</dd></div>
-    <div><dt>Loại bảo trì</dt><dd>{{ object.maintenance_type|default:"–" }}</dd></div>
-    <div><dt>Bắt đầu dự kiến</dt><dd>{{ object.planned_start|date:"d-m-Y H:i"|default:"–" }}</dd></div>
-    <div><dt>Kết thúc dự kiến</dt><dd>{{ object.planned_end|date:"d-m-Y H:i"|default:"–" }}</dd></div>
-    <div><dt>Bắt đầu thực tế</dt><dd>{{ object.actual_start|date:"d-m-Y H:i"|default:"–" }}</dd></div>
-    <div><dt>Kết thúc thực tế</dt><dd>{{ object.actual_end|date:"d-m-Y H:i"|default:"–" }}</dd></div>
-    <div><dt>Chi phí dự kiến</dt><dd>{{ object.estimated_cost|money }}</dd></div>
-    <div><dt>Chi phí thực tế</dt><dd>{{ object.actual_cost|money }}</dd></div>
+    <div><dt>Mã tài sản</dt><dd>{{ order.asset.code|default:"–" }}</dd></div>
+    <div><dt>Mức quan trọng</dt><dd>{{ order.asset.importance|default:"–" }}</dd></div>
+    <div><dt>Mã vị trí</dt><dd>{{ order.asset.location_code|default:"–" }}</dd></div>
+    <div><dt>Bộ phận quản lý/sử dụng</dt><dd>{{ order.asset.managing_department|default:"–" }}</dd></div>
+    <div><dt>Người tạo</dt><dd>{{ order.created_by|default:"Hệ thống" }}</dd></div>
   </dl>
-  {% if object.overview %}<h3>Tổng quan</h3><p class="long-text">{{ object.overview }}</p>{% endif %}
-  {% if object.description %}<h3>Hướng dẫn công việc</h3><p class="long-text">{{ object.description }}</p>{% endif %}
+  {% include "workorders/costs.html" %}
+</section>
+<section class="panel order-panel" aria-label="Chi tiết phiếu">
+  <div class="order-tabs" role="tablist" aria-label="Các phần của phiếu">
+    {% for tab in tabs %}
+    <button type="button" role="tab" id="tab-{{ tab.key }}" data-tab="{{ tab.key }}" data-bs-toggle="tab" data-bs-target="#pane-{{ tab.key }}" aria-controls="pane-{{ tab.key }}" aria-selected="{% if tab.key == active_tab %}true{% else %}false{% endif %}"{% if tab.key != active_tab %} tabindex="-1"{% endif %} class="{% if tab.key == active_tab %}active{% endif %}">{{ tab.label }}{% if tab.has_error %} <span class="tab-error">(có lỗi)</span>{% endif %}</button>
+    {% endfor %}
+  </div>
+  <div class="tab-content">
+    <div class="tab-pane{% if active_tab == 'general' %} active{% endif %}" id="pane-general" role="tabpanel" aria-labelledby="tab-general">{% include "workorders/tab_general.html" %}</div>
+    <div class="tab-pane{% if active_tab == 'completion' %} active{% endif %}" id="pane-completion" role="tabpanel" aria-labelledby="tab-completion">
+      <div class="field-grid">
+        <div class="is-wide">{% order_field "completion_notes" %}</div>
+        <div class="is-wide">{% order_field "problem" %}</div>
+        <div class="is-wide">{% order_field "cause" %}</div>
+        <div class="is-wide">{% order_field "solution" %}</div>
+      </div>
+    </div>
+    <div class="tab-pane{% if active_tab == 'tasks' %} active{% endif %}" id="pane-tasks" role="tabpanel" aria-labelledby="tab-tasks">{% include "workorders/lines.html" with panel=panels.tasks %}</div>
+    <div class="tab-pane{% if active_tab == 'parts' %} active{% endif %}" id="pane-parts" role="tabpanel" aria-labelledby="tab-parts">{% include "workorders/lines.html" with panel=panels.parts %}</div>
+    <div class="tab-pane{% if active_tab == 'costs' %} active{% endif %}" id="pane-costs" role="tabpanel" aria-labelledby="tab-costs">{% include "workorders/lines.html" with panel=panels.costs %}</div>
+    <div class="tab-pane{% if active_tab == 'meters' %} active{% endif %}" id="pane-meters" role="tabpanel" aria-labelledby="tab-meters">
+      <div class="field-grid">
+        <div>{% order_field "meter_when_done" %}</div>
+        {% include "workorders/locked_field.html" with label="Thông số đạt (khi sinh phiếu)" value=order.meter_at_generation|money %}
+        {% include "workorders/locked_field.html" with label="Theo chu kỳ/tần suất" value=order.meter_frequency|money %}
+      </div>
+    </div>
+    <div class="tab-pane{% if active_tab == 'email' %} active{% endif %}" id="pane-email" role="tabpanel" aria-labelledby="tab-email">
+      {% order_field "email_recipients" %}
+      <p class="form-hint">Người giải quyết và người nghiệm thu cũng nhận email nếu tài khoản của họ có địa chỉ.</p>
+      {% if can_notify %}
+      <button class="btn" type="submit" form="order-form" name="action" value="notify"{% if mail_problem %} disabled aria-describedby="mail-problem"{% endif %}>{% icon "mail" %}Gửi email thông báo</button>
+      <p class="form-hint" id="mail-problem">{{ mail_problem|default:"Phiếu được lưu trước khi gửi." }}</p>
+      {% endif %}
+    </div>
+  </div>
 </section>
 {% chatter object %}
+{% include "partials/confirm_dialog.html" %}
 {% endblock %}

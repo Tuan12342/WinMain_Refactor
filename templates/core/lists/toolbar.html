@@ -6,6 +6,7 @@
     {% endfor %}
   </nav>
   <div class="list-actions">
+    {% if create_url %}<a class="btn btn-primary" href="{{ create_url }}">{% icon "plus" %}Thêm {{ definition.noun }}</a>{% endif %}
     <div class="dropdown">
       <button class="btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">{% icon "bookmark" %}Bộ lọc đã lưu</button>
       <div class="dropdown-menu dropdown-menu-end saved-menu">

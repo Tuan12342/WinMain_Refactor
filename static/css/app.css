@@ -4,6 +4,7 @@
 @import url("list-toolbar.css");
 @import url("data-lists.css");
 @import url("records.css");
+@import url("order-form.css");
 
 /* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
 :root,
@@ -78,6 +79,8 @@ p:last-child {
 /* Khung */
 .app {
   display: flex;
+  /* Tabler đặt body cao đúng một màn hình, làm menu trái bị cụt khi trang dài hơn. */
+  height: auto;
   min-height: 100dvh;
 }
 

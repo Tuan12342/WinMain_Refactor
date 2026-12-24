@@ -22,6 +22,8 @@ from apps.core.lists.definition import (
 )
 from apps.core.lists.lookups import Lookup, register_lookup
 
+from . import side_lists  # noqa: F401 (import để đăng ký ba danh sách phụ)
+from .board import card_extra, reachable_columns
 from .filters import WorkOrderFilterSet, people_on_orders
 from .forms import WorkOrderDraftForm
 from .models import WorkOrder
@@ -146,12 +148,16 @@ register_list(
         ),
         default_sort="-code",
         detail_url="workorders:detail",
+        create_url_name="workorders:create",
+        card_extra=card_extra,
+        kanban_targets=reachable_columns,
         tone=tone,
         kanban_group="status",
         card_template="workorders/card.html",
         row_template="workorders/row.html",
         calendar=CalendarSource("planned_start", "planned_end"),
         chart_group="start_month",
+        chart_title="Số phiếu theo tháng bắt đầu dự kiến",
     )
 )
 

@@ -55,6 +55,7 @@
   </div>
 
   <div class="app-toasts" id="toasts" role="status" aria-live="polite"></div>
+  <template id="toast-template"><div class="app-toast" data-toast>{% icon "circle-check" %}<span></span><button class="btn btn-icon btn-ghost-secondary" type="button" data-toast-close aria-label="Đóng thông báo">{% icon "x" %}</button></div></template>
   <div id="pending-toasts" hidden>
     {% for message in messages %}
     <div class="app-toast{% if message.level_tag == "error" %} is-error{% endif %}" data-toast>

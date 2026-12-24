@@ -15,3 +15,9 @@
 **Tốt:** gỡ từng bản sửa rồi chạy lại test mới, test nào cũng đỏ. Ghi lại từng lệnh gọi của Tom Select cho thấy test "chập chờn" là hai lỗi thật.
 **Chưa tốt:** hai phiên Claude cùng làm một phase, phá test của nhau. Test đếm "16 kiểu nhóm" che việc thiếu 3 kiểu, vì chú thích ghi sai lý do. Sửa con trỏ của Tom Select hai lần theo suy đoán trước khi đo.
 **Lần sau:** kiểm phiên khác trước khi bắt đầu; đối chiếu site cũ theo tên, không theo số lượng; đo trước rồi mới sửa.
+
+## Cook Reflexion: phase 4, phiếu công việc (2026-12-24)
+
+**Tốt:** test trình duyệt lộ ra JS kéo thả chưa từng được nạp, dù mọi test máy chủ đều xanh. Tester tái hiện bằng hai kết nối thật lỗi khoá dòng mà reviewer chỉ suy luận.
+**Chưa tốt:** bản đầu của `lock_work_order` khoá bằng câu có nối bảng, nên người chờ khoá mất phiếu. Chạy lại cả bộ test chỉ vì vài lỗi import.
+**Lần sau:** khoá dòng không nối bảng, đọc lại sau; mọi thao tác ghi có khoá phải có test hai kết nối; chạy lint và mypy trước khi chạy test.

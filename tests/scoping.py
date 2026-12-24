@@ -35,6 +35,7 @@ from apps.core.models import (
     Comment,
     DocumentCounter,
     Follower,
+    GeneralSetting,
     SavedFilter,
     UsedImport,
 )
@@ -127,6 +128,7 @@ GLOBAL_MODELS: set[type[Model]] = {
     ImportanceLevel,
     LocationCode,
     DocumentCounter,
+    GeneralSetting,
     UsedImport,
 }
 

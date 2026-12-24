@@ -66,6 +66,21 @@ def groups_of(
     return [merged[value] for value in sorted(merged, key=lambda v: order.get(v, len(order)))]
 
 
+def with_empty_groups(
+    definition: ListDefinition, group: GroupBy, groups: list[Group], extra: list[Any]
+) -> list[Group]:
+    """Thêm nhóm chưa có dòng nào, giữ đúng thứ tự hiện. Chỉ dùng cho nhóm theo khoá ngoại."""
+    found = {item.value: item for item in groups}
+    missing = [value for value in extra if str(value) not in found]
+    if not missing:
+        return groups
+    labels = labels_of(definition.model, group, [*filter(None, found), *missing])
+    listed = [
+        found.get(str(value)) or Group(str(value), label, 0, []) for value, label in labels.items()
+    ]
+    return [*listed, *(item for item in groups if not item.value)]
+
+
 def narrow(items: QuerySet[Any], group: GroupBy, value: str) -> QuerySet[Any]:
     """Chỉ giữ các dòng của một nhóm."""
     items = prepare(items, group)

@@ -24,7 +24,14 @@ from apps.core.lists.definition import ListDefinition, find_list
 from apps.core.lists.state import ListState
 from apps.workorders.models import WorkOrder, WorkOrderCost, WorkOrderPart
 from apps.workorders.statuses import Status, start_of_today
-from tests.factories import UserFactory, grant_role, make_asset, make_site, make_work_order
+from tests.factories import (
+    UserFactory,
+    grant_role,
+    grant_workflow,
+    make_asset,
+    make_site,
+    make_work_order,
+)
 
 LIST_URL = "/lists/work-orders/"
 
@@ -66,7 +73,9 @@ class Plant:
 
 @pytest.fixture
 def plant(roles: None) -> Plant:
-    manager = grant_role(UserFactory.create(username="quanly"), "maintenance_manager")
+    manager = grant_workflow(
+        grant_role(UserFactory.create(username="quanly"), "maintenance_manager")
+    )
     employee = Employee.objects.create(name="Nguyễn Văn Thợ", user=manager)
     department = Department.objects.create(name="Xưởng cơ điện")
     partner = catalogs.Partner.objects.create(name="Công ty Bơm")

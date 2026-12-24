@@ -16,6 +16,12 @@ x-app: &app
     APP_DB_NAME: ${APP_DB_NAME:?Thiếu APP_DB_NAME trong .env}
     APP_DB_USER: ${APP_DB_USER:?Thiếu APP_DB_USER trong .env}
     APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Thiếu APP_DB_PASSWORD trong .env}
+    EMAIL_HOST: ${EMAIL_HOST:-}
+    EMAIL_PORT: ${EMAIL_PORT:-587}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+    EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    EMAIL_USE_TLS: ${EMAIL_USE_TLS:-True}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-cmms@localhost}
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
   volumes: ["media:/data/media"]

@@ -13,6 +13,10 @@
 <script src="{% static 'third_party/fullcalendar/theme-classic.js' %}" defer></script>
 <script src="{% static 'third_party/fullcalendar/locale-vi.js' %}" defer></script>
 <script src="{% static 'js/calendar.js' %}" defer></script>
+{% elif state.view == "kanban" and definition.cards_move %}
+<script src="{% static 'third_party/sortablejs/sortable.min.js' %}" defer></script>
+<script src="{% static 'js/confirm.js' %}" defer></script>
+<script src="{% static 'js/kanban.js' %}" defer></script>
 {% elif state.view == "chart" %}
 <script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
 <script src="{% static 'js/chart.js' %}" defer></script>

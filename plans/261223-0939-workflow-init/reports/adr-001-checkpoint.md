@@ -54,3 +54,39 @@ Nguồn: `discovery/site/screen-catalog.md`, mục 383, phần search view.
 
 - Lịch hiện tối đa 3.000 phiếu trong khoảng đang xem, chưa báo khi bị cắt.
 - DB phát triển tạo trước khi sửa dữ liệu mẫu: 2.498 phiếu mẫu đang gắn dự án của Site khác. Phiếu mới bị chặn; dữ liệu mẫu cũ chưa sửa.
+
+---
+
+# Điểm dừng ADR-001: phần form phiếu công việc
+
+Ngày 2026-12-24. Trạng thái: **người dùng đã xác nhận ngày 2026-12-24**.
+
+**Đề xuất: giữ Django + HTMX.** Ba phần khó nhất của form đều làm được, không cần framework giao diện khác.
+
+| Phần cần chứng minh | Kết quả | Bằng chứng |
+|---|---|---|
+| Form nhiều tab, trường khoá theo trạng thái | Làm được. Trường khoá hiện thành chữ; máy chủ bỏ qua giá trị gửi lên | `test_field_locks_matrix`, `test_server_ignores_values_sent_for_locked_fields` (15 trạng thái) |
+| Sửa dòng con tại chỗ | Làm được bằng HTMX: chọn vật tư thì điền sẵn giá, ĐVT; tổng tiền đổi ngay | `test_lines_are_edited_in_place` trên trình duyệt |
+| Kéo thả thẻ kanban | Làm được bằng SortableJS. Sai trạng thái thì thẻ quay về, kèm lý do; bàn phím dùng menu trên thẻ | `test_board_moves_cards_by_drag_and_by_menu`, `test_refused_card_returns_with_the_reason` |
+
+## Khác với thiết kế ban đầu
+
+- Không có tab Tài liệu riêng: file đính kèm nằm ở khối Trao đổi cuối trang, có khoá theo trạng thái.
+- Lưu dòng con là lưu ngay, tách khỏi nút Lưu phiếu.
+- `generation_enabled` của Cấu hình chung để tới phase 8, khi có luật sinh phiếu đọc nó.
+
+## Quyết định của người dùng (2026-12-24)
+
+1. Giữ Django + HTMX cho phần form, đóng phase 4.
+2. Đồng ý cả năm giả định 6 đến 10 ở `reference-rules.md` mục 6.
+
+## Kiểm tra (2026-12-24)
+
+- `scripts/check.sh`: 8/8 mục đạt. Trình duyệt thật: 37 đạt, 1 bỏ qua (kéo bằng chuột ở bề ngang điện thoại).
+- Review độc lập 8,1/10, không có lỗi nghiêm trọng. Đã sửa cả 8 cảnh báo; điểm này chấm trước khi sửa.
+- Ảnh màn hình ở bề ngang 1366 và 375: `reports/ui-verify/`. Bộ dò thiết kế không chạy được trên máy này (exit 3).
+
+## Giới hạn đã biết
+
+- Email gửi ngay trong lúc xử lý yêu cầu. Máy chủ thư treo thì người bấm chờ khoảng 10 giây; nên chuyển sang tác vụ nền trước khi bật email.
+- Ảnh tải lên kèm một lần chuyển trạng thái bị từ chối vẫn nằm lại trên đĩa.

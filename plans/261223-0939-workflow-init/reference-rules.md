@@ -55,7 +55,7 @@ Trạng thái 3 và 10 không có nút dẫn tới; giữ trong danh mục để
 
 | Trường | Khoá ở |
 |---|---|
-| Tên, tài sản | 1, 3, 6–9, 11–16 |
+| Tên, tài sản, tài sản liên quan ⚠️ | 1, 3, 6–9, 11–16 |
 | Ảnh, tiến độ | 3, 7–9, 11–16 |
 | Hai ô tự động liên kết | 1, 3, 7, 8, 11–14 |
 | Dự án | 3, 7–9, 11–14 |
@@ -110,3 +110,8 @@ Bạn chốt 23/12/2026:
 3. Bộ lọc "Công việc hàng ngày, tuần, tháng, năm" lấy phiếu có ngày bắt đầu dự kiến trong ngày, tuần, tháng, năm hiện tại.
 4. Bình luận và theo dõi chỉ cần quyền xem; đính kèm file cần quyền sửa.
 5. Các dòng ⚠️ ở mục 2 (phân công lại, trạng thái 16, `close_history`).
+6. Tài sản liên quan không có trong bảng khoá của site cũ; cho khoá cùng lúc với Tài sản.
+7. Lịch sử dừng máy chỉ ghi khi phiếu sang 7 (Hoàn thành). Huỷ phiếu (8) không ghi, và vô hiệu dòng đã có.
+8. Mỗi lần đổi trạng thái gửi một email cho người nhận đã chọn, người giải quyết và người nghiệm thu, nếu bật trong Cấu hình chung.
+9. Đơn vị giờ/phút trong Cấu hình chung áp cho các khoảng thời gian tính ra trên form phiếu. Ô nhập, danh sách và Excel luôn dùng giờ.
+10. Sửa nguyên nhân, giải pháp sau khi đóng phiếu thì dòng lịch sử dừng máy còn hiệu lực đổi theo.

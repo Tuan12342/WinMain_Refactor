@@ -27,7 +27,7 @@
     },
     "phase-04-work-orders": {
       "spec_id": "phase-04-work-orders",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "assignee": "",
       "claimed_at": "",
@@ -91,7 +91,6 @@
     }
   },
   "ready": [
-    "phase-04-work-orders",
     "phase-05-asset-screens",
     "phase-06-repair-requests",
     "phase-07-meters",
@@ -105,7 +104,8 @@
   "completed": [
     "phase-01-foundation-and-login",
     "phase-02-organization-permissions-asset-tree",
-    "phase-03-shared-list-framework-and-chatter"
+    "phase-03-shared-list-framework-and-chatter",
+    "phase-04-work-orders"
   ],
-  "generated_at": "2026-12-24T01:06:34+00:00"
+  "generated_at": "2026-12-24T02:16:28+00:00"
 }

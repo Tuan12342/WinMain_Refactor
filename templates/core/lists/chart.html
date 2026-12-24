@@ -1,13 +1,14 @@
 {% load lists %}
 <p class="list-count">{{ total }} {{ definition.noun }}</p>
 <div class="panel chart-panel">
-  <h2>Số {{ definition.noun }} theo {{ chart_label|lower }} bắt đầu dự kiến</h2>
-  <div class="chart" id="chart" data-bars="{{ bars|as_json }}" aria-hidden="true"></div>
+  <h2>{{ definition.chart_title }}</h2>
+  {% if drawn|length < bars|length %}<p class="chatter-note">Biểu đồ vẽ {{ drawn|length }} mục lớn nhất; bảng dưới có đủ {{ bars|length }} mục.</p>{% endif %}
+  <div class="chart" id="chart" data-bars="{{ drawn|as_json }}" data-measure="{{ chart_measure }}" aria-hidden="true"></div>
   <table class="table data-table chart-table">
-    <thead><tr><th scope="col">{{ chart_label }}</th><th scope="col" class="number">Số {{ definition.noun }}</th></tr></thead>
+    <thead><tr><th scope="col">{{ chart_label }}</th><th scope="col" class="number">{{ chart_measure }}</th></tr></thead>
     <tbody>
       {% for bar in bars %}
-      <tr><td>{% if bar.url %}<a href="{{ bar.url }}">{{ bar.label }}</a>{% else %}{{ bar.label }}{% endif %}</td><td class="number">{{ bar.count }}</td></tr>
+      <tr><td>{% if bar.url %}<a href="{{ bar.url }}">{{ bar.label }}</a>{% else %}{{ bar.label }}{% endif %}</td><td class="number">{{ bar.value|money }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -81,4 +81,12 @@ function enhance(select) {
   select.setAttribute("aria-hidden", "true");
 }
 
-document.querySelectorAll("select[data-lookup], select[data-choices]").forEach(enhance);
+const PICKERS = "select[data-lookup], select[data-choices]";
+document.querySelectorAll(PICKERS).forEach(enhance);
+
+// Phần trang do HTMX thay cũng cần nâng cấp; sự kiện này bắn cả cho phần đã có sẵn lúc đầu.
+document.addEventListener("htmx:load", ({ detail: { elt } }) => {
+  elt.querySelectorAll(PICKERS).forEach((select) => {
+    if (!select.tomselect) enhance(select);
+  });
+});

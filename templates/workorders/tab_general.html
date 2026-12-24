@@ -1,0 +1,40 @@
+{% load order_form %}
+<h3>Phân công</h3>
+<div class="field-grid">
+  <div>{% order_field "assignee" %}</div>
+  <div>{% order_field "approver" %}</div>
+  <div>{% order_field "supplier" %}</div>
+  <div>{% order_field "project" %}</div>
+</div>
+<h3>Phân loại</h3>
+<div class="field-grid">
+  <div>{% order_field "maintenance_type" %}</div>
+  <div>{% order_field "priority" %}</div>
+  <div>{% order_field "work_order_type" %}</div>
+  <div>{% order_field "error_type" %}</div>
+  <div>{% order_field "error_level" %}</div>
+</div>
+<h3>Nội dung</h3>
+<div class="field-grid">
+  <div class="is-wide">{% order_field "overview" %}</div>
+  <div class="is-wide">{% order_field "description" %}</div>
+</div>
+<h3>Thời gian</h3>
+<div class="field-grid">
+  <div>{% order_field "planned_start" %}</div>
+  <div>{% order_field "planned_end" %}</div>
+  {% include "workorders/locked_field.html" with label="Thời gian dự kiến" value=planned_duration %}
+  <div>{% order_field "actual_start" %}</div>
+  <div>{% order_field "actual_end" %}</div>
+  {% include "workorders/locked_field.html" with label="Thời gian thực hiện" value=actual_duration %}
+</div>
+<h3>Dừng máy</h3>
+<div class="field-grid">
+  <div class="is-wide">{% order_field "records_downtime" %}</div>
+  <div class="is-wide">{% order_field "records_breakdown_analysis" %}</div>
+  <div>{% order_field "downtime_type" %}</div>
+  <div>{% order_field "repair_time" %}</div>
+  <div>{% order_field "downtime_from" %}</div>
+  <div>{% order_field "downtime_to" %}</div>
+  {% include "workorders/locked_field.html" with label="Thời gian dừng máy" value=downtime_duration %}
+</div>

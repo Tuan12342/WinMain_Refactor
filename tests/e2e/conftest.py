@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pytest
-from playwright.sync_api import Browser, Page, Request, sync_playwright
+from playwright.sync_api import Browser, ConsoleMessage, Page, Request, sync_playwright
 
 AXE = Path(__file__).parent / "third_party" / "axe.min.js"
 VIEWPORTS = {"desktop": (1366, 768), "mobile": (375, 812)}
@@ -42,7 +42,12 @@ def page(request: pytest.FixtureRequest, browser: Browser, live_server: object) 
         if not request.url.startswith((str(live_server), "data:")):
             record(f"gọi ra ngoài: {request.url}")
 
-    opened.on("console", lambda message: record(message.text) if message.type == "error" else None)
+    def check_console(message: ConsoleMessage) -> None:
+        # URL rỗng là script do test chèn vào: axe còn chèn style sau khi đã quét xong.
+        if message.type == "error" and message.location["url"]:
+            record(message.text)
+
+    opened.on("console", check_console)
     opened.on("pageerror", lambda error: record(str(error)))
     opened.on("request", check_request)
     yield opened
@@ -87,6 +92,16 @@ def network_down(page: Page, pattern: str, status: int = 0) -> Iterator[None]:
         yield
     finally:
         page.unroute(pattern)
+        _expect_errors.clear()
+
+
+@contextmanager
+def refused_requests() -> Iterator[None]:
+    """Máy chủ cố ý trả mã 4xx; trình duyệt ghi mỗi lần thành một lỗi console."""
+    _expect_errors.append(True)
+    try:
+        yield
+    finally:
         _expect_errors.clear()
 
 

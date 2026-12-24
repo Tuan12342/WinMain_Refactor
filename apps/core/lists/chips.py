@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from django.db.models import Model
+from django.forms import ChoiceField, ModelChoiceField
 
 if TYPE_CHECKING:
     from .state import ListState
@@ -25,7 +26,11 @@ def chips_of(state: ListState) -> list[Chip]:
         chips.append(Chip(state.definition.presets[key].label, state.url(preset=rest)))
     form = state.filterset.form
     for name in state.filters:
+        field = form.fields[name]
         value = describe(form.cleaned_data[name])
+        if isinstance(field, ChoiceField) and not isinstance(field, ModelChoiceField):
+            choices: Any = field.choices
+            value = str(dict(choices).get(value, value))
         chips.append(Chip(f"{form.fields[name].label}: {value}", state.url(**{name: ""})))
     if state.date_from or state.date_to:
         days = [

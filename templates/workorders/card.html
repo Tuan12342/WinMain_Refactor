@@ -1,5 +1,16 @@
-<article class="card-item{% if tone %} {{ tone.css }}{% endif %}">
-  <a href="{{ url }}">{{ item.code }}</a>
+{% load icons %}
+<article class="card-item{% if tone %} {{ tone.css }}{% endif %}" data-move-url="{% url 'workorders:move' item.pk %}" data-source="{{ item.status_id }}">
+  <div class="card-head">
+    <a href="{{ url }}">{{ item.code }}</a>
+    {% if transitions %}
+    <div class="dropdown">
+      <button class="btn btn-icon btn-ghost-secondary" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy": "fixed"}' aria-expanded="false" aria-label="Chuyển trạng thái {{ item.code }}">{% icon "dots" %}</button>
+      <div class="dropdown-menu dropdown-menu-end">
+        {% for transition in transitions %}<button class="dropdown-item{% if transition.confirm %} text-danger{% endif %}" type="button" data-move-action="{{ transition.key }}">{{ transition.label }}</button>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
   <p class="card-name">{{ item.name }}</p>
   <p>{{ item.asset.name }}</p>
   <p>{{ item.assignee|default:"Chưa giao" }}</p>

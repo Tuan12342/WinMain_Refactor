@@ -1,0 +1,3 @@
+{% load lists %}<div class="compact-line"><a href="{{ url }}">{{ item.work_order.code }}</a><span>{{ item.usage_label }}</span></div>
+<div class="compact-name">{{ item.part }}</div>
+<div class="compact-line"><span>SL {{ item.actual_quantity|money }} / {{ item.quantity|money }}</span><span>{{ item.actual_total|money }}</span></div>

@@ -100,6 +100,24 @@ class ListDefinition:
     """Cách hiện một dòng trên màn hình hẹp."""
     calendar: CalendarSource | None = None
     chart_group: str = ""
+    chart_title: str = ""
+    chart_total: str = ""
+    """Cột trong `totals` được vẽ. Để trống thì vẽ số dòng."""
+    permission_model: type[Model] | None = None
+    """Bảng dùng để xét quyền, khi `model` là dòng con không có quyền riêng."""
+    detail_pk: str = "pk"
+    """Thuộc tính đưa vào `detail_url`; dòng con thì trỏ về phiếu của nó."""
+    create_url_name: str = ""
+    card_extra: Callable[[Any, Any], dict[str, Any]] = lambda item, user: {}
+    """Biến thêm cho `card_template`, nhận dòng và người đang xem."""
+    kanban_targets: Callable[[Any, list[Any]], list[Any]] | None = None
+    """Có thì thẻ kéo thả được. Nhận người xem và các cột đang hiện, trả thêm các cột trống mà họ
+    thả được vào."""
+
+    @property
+    def cards_move(self) -> bool:
+        """Dùng trong template: Django tự gọi `kanban_targets` vì nó là hàm."""
+        return self.kanban_targets is not None
 
     def queryset(self, user: Any) -> QuerySet[Any]:
         manager: Any = self.model._default_manager
@@ -111,9 +129,10 @@ class ListDefinition:
         return shown
 
     def allows(self, user: Any, action: str = "view") -> bool:
+        model = self.permission_model or self.model
         if action == "view":
-            return bool(user.has_perm(view_permission(self.model)))
-        meta = self.model._meta
+            return bool(user.has_perm(view_permission(model)))
+        meta = model._meta
         return bool(user.has_perm(f"{meta.app_label}.{action}_{meta.model_name}"))
 
     def group_by(self, key: str) -> GroupBy | None:
@@ -134,7 +153,9 @@ class ListDefinition:
         return reverse("core:list", args=[self.key])
 
     def item_url(self, item: Any) -> str:
-        return reverse(self.detail_url, args=[item.pk]) if self.detail_url else ""
+        if not self.detail_url:
+            return ""
+        return reverse(self.detail_url, args=[getattr(item, self.detail_pk)])
 
 
 _registry: dict[str, ListDefinition] = {}

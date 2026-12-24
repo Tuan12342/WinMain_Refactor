@@ -9,7 +9,7 @@ if (target) {
   chart.setOption({
     animation: false,
     textStyle: { fontFamily: style.getPropertyValue("--tblr-font-sans-serif"), color: ink },
-    grid: { left: 48, right: 16, top: 24, bottom: 40 },
+    grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
     // richText: chú giải dạng HTML dùng style nội tuyến nên bị CSP chặn.
     tooltip: { trigger: "axis", renderMode: "richText", axisPointer: { type: "shadow" } },
     xAxis: {
@@ -19,13 +19,13 @@ if (target) {
       axisLine: { lineStyle: { color: line } },
       axisLabel: { color: ink },
     },
-    yAxis: { type: "value", minInterval: 1, splitLine: { lineStyle: { color: line } }, axisLabel: { color: ink } },
+    yAxis: { type: "value", minInterval: bars.every((bar) => Number.isInteger(bar.value)) ? 1 : 0, splitLine: { lineStyle: { color: line } }, axisLabel: { color: ink } },
     series: [
       {
         type: "bar",
-        name: "Số phiếu",
+        name: target.dataset.measure,
         barMaxWidth: 32,
-        data: bars.map((bar) => bar.count),
+        data: bars.map((bar) => bar.value),
         itemStyle: { color: style.getPropertyValue("--tblr-primary").trim(), borderRadius: [4, 4, 0, 0] },
       },
     ],
