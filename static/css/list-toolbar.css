@@ -211,7 +211,8 @@ details[open] > summary > .icon:first-child {
     padding-inline: 0.625rem;
   }
 
-  .list-actions .btn .icon {
+  .list-actions > .btn .icon,
+  .list-actions > .dropdown > .btn .icon {
     display: none;
   }
 

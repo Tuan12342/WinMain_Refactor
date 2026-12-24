@@ -50,6 +50,9 @@ urlpatterns = [
         saved_views.SavedFilterDeleteView.as_view(),
         name="saved_filter_delete",
     ),
+    path(
+        "filters/<int:pk>/pin/", saved_views.SavedFilterPinView.as_view(), name="saved_filter_pin"
+    ),
     path("lookup/<slug:lookup>/", LookupView.as_view(), name="lookup"),
     path("import/<slug:key>/", imports.ImportView.as_view(), name="import"),
     path("chatter/<slug:kind>/<int:pk>/", chatter.ChatterView.as_view(), name="chatter"),

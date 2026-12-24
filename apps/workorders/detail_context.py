@@ -17,6 +17,7 @@ from .durations import duration_text
 from .lines import make_panel
 from .models import WorkOrder
 from .notifications import mail_problem
+from .printing import may_print
 from .removal import may_delete
 from .task_groups import TaskGroupForm
 from .transitions import available
@@ -135,6 +136,7 @@ def detail_context(
         "source_plan": source_plan(order, user),
         "source_rule": order.time_rule or order.meter_rule or order.event_rule,
         "can_delete": may_delete(order, user),
+        "can_print": may_print(order),
         "related_assets": order.related_assets.all().visible_to(user),  # type: ignore[attr-defined]
         "panels": {key: make_panel(order, key, user) for key in ("tasks", "parts", "costs")},
         "group_form": TaskGroupForm.for_order(order, user),

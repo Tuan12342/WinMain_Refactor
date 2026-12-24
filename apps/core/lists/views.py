@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from datetime import timedelta
 from typing import Any
 
 from django.db.models import QuerySet
@@ -12,15 +11,12 @@ from django.urls import reverse
 from apps.core.imports.spec import find_import
 from apps.core.models import SavedFilter
 
+from .bars import bars_of
 from .base_view import GroupNode, Header, ListView
-from .dates import next_period, parse_day
 from .definition import Column
 from .grouping import groups_of, narrow, with_empty_groups
 from .state import ListState
 from .timeline import MAX_SERIES, series_keys
-
-MAX_BARS = 20
-"""Nhóm theo tài sản có thể ra hàng nghìn cột; biểu đồ vẽ các cột lớn nhất, bảng dưới có đủ."""
 
 
 class ListPageView(ListView):
@@ -140,7 +136,7 @@ class ListPageView(ListView):
     def chart_context(self, items: QuerySet[Any]) -> dict[str, Any]:
         if self.definition.timeline is not None:
             return self.timeline_context(items)
-        return self.bar_context(items)
+        return bars_of(self.state, items)
 
     def timeline_context(self, items: QuerySet[Any]) -> dict[str, Any]:
         """Bảng dưới biểu đồ có cùng bộ lọc, phân trang như danh sách."""
@@ -150,36 +146,4 @@ class ListPageView(ListView):
         return self.table_context(items) | {
             "timeline_url": "" if crowded else f"{url}?{self.state.query_string()}",
             "max_series": MAX_SERIES,
-        }
-
-    def bar_context(self, items: QuerySet[Any]) -> dict[str, Any]:
-        by = self.definition.group_by(self.definition.chart_group)
-        assert by is not None  # noqa: S101
-        bars: list[dict[str, Any]] = []
-        total_key = self.definition.chart_total
-        for group in groups_of(self.definition, items, by, with_totals=bool(total_key)):
-            url = ""
-            if start := parse_day(group.value):
-                last = next_period(by.kind, start) - timedelta(days=1)
-                # Chỉ có một khoảng ngày trên URL; đang lọc sẵn thì link này sẽ làm rộng thêm.
-                if not (self.state.date_from or self.state.date_to):
-                    url = self.state.url(
-                        view="list",
-                        date_field=by.field,
-                        date_from=start.isoformat(),
-                        date_to=last.isoformat(),
-                    )
-            value: Any = group.count
-            if total_key:
-                value = group.totals[list(self.definition.totals).index(total_key)]
-            bars.append(
-                {"label": group.label, "count": group.count, "value": float(value), "url": url}
-            )
-        if by.kind == "value":
-            bars.sort(key=lambda bar: bar["value"], reverse=True)
-        return {
-            "bars": bars,
-            "drawn": bars[:MAX_BARS] if by.kind == "value" else bars,
-            "chart_label": by.label,
-            "chart_measure": self.definition.totals.get(total_key) or f"Số {self.definition.noun}",
         }

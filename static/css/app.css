@@ -8,6 +8,8 @@
 @import url("assets.css");
 @import url("meters.css");
 @import url("planning.css");
+@import url("dashboard.css");
+@import url("reports.css");
 
 /* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
 :root,

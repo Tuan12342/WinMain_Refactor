@@ -11,7 +11,7 @@ from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
-from .chatter.scoping import ChatterQuerySet, SavedFilterQuerySet
+from .chatter.scoping import ChatterQuerySet, ExportLogQuerySet, SavedFilterQuerySet
 
 
 class AuditedModel(models.Model):
@@ -100,13 +100,24 @@ class DocumentCounter(models.Model):
 
 
 class SavedFilter(models.Model):
-    """Bộ lọc của riêng một người. `params` được kiểm lại mỗi lần mở, nên không cần tin nó."""
+    """Bộ lọc của riêng một người. `params` được kiểm lại mỗi lần mở, nên không cần tin nó.
+
+    Bộ lọc được ghim là một ô trên Bảng làm việc; ghim, bỏ ghim, sắp xếp qua `dashboard.py`.
+    """
+
+    class Display(models.TextChoices):
+        LIST = "list", "Danh sách rút gọn"
+        COUNT = "count", "Số đếm"
+        CHART = "chart", "Biểu đồ"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name="saved_filters")
     list_key = models.CharField("danh sách", max_length=64)
     name = models.CharField("tên bộ lọc", max_length=64)
     params = models.JSONField("tham số", default=dict)
     is_default = models.BooleanField("mở mặc định", default=False)
+    is_pinned = models.BooleanField("ghim ra Bảng làm việc", default=False)
+    pin_order = models.PositiveIntegerField("thứ tự ô", default=0)
+    pin_display = models.CharField("cách hiện", max_length=8, choices=Display, default=Display.LIST)
 
     objects = SavedFilterQuerySet.as_manager()
 
@@ -223,6 +234,27 @@ class Attachment(ChatterRecord):
 
     def __str__(self) -> str:
         return self.name
+
+
+class ExportLog(models.Model):
+    """Ai đã xuất file gì, lúc nào, với điều kiện nào. Ghi bằng `export_log.log_export`."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, models.PROTECT, related_name="+", verbose_name="người xuất"
+    )
+    title = models.CharField("nội dung", max_length=128)
+    detail = models.TextField("điều kiện", blank=True)
+    row_count = models.PositiveIntegerField("số dòng", default=0)
+    exported_at = models.DateTimeField("thời điểm", default=timezone.now, db_index=True)
+
+    objects = ExportLogQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "lần xuất file"
+        verbose_name_plural = "nhật ký xuất file"
+
+    def __str__(self) -> str:
+        return self.title
 
 
 class UsedImport(models.Model):

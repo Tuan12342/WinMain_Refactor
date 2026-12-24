@@ -13,6 +13,7 @@ dependencies = [
     "gunicorn==27.0.1",
     "pillow==13.0.0",
     "psycopg[binary]==3.3.10",
+    "weasyprint==70.0",
     "whitenoise==6.12.0",
     "xlsxwriter==3.3.7",
 ]
@@ -25,6 +26,7 @@ dev = [
     "openpyxl==3.1.5",
     "pip-audit==2.10.1",
     "playwright==1.66.1",
+    "pypdf==7.4.2",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-django==4.14.0",
@@ -62,7 +64,7 @@ exclude = ["/migrations/"]
 django_settings_module = "config.settings.test"
 
 [[tool.mypy.overrides]]
-module = ["factory.*", "environ.*", "treebeard.*", "django_filters.*", "xlsxwriter.*"]
+module = ["factory.*", "environ.*", "treebeard.*", "django_filters.*", "xlsxwriter.*", "weasyprint.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
@@ -74,6 +76,11 @@ disable_error_code = ["django-manager-missing"]
 [[tool.mypy.overrides]]
 # django-filter không có kiểu.
 module = ["apps.core.lists.filters"]
+disallow_subclassing_any = false
+
+[[tool.mypy.overrides]]
+# WeasyPrint không có kiểu.
+module = ["apps.reports.pdf"]
 disallow_subclassing_any = false
 
 [[tool.mypy.overrides]]

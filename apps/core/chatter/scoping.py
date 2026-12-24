@@ -4,6 +4,8 @@ from typing import Any, Self
 
 from django.db.models import Model, Q, QuerySet
 
+from apps.accounts.roles import VIEW_ALL_SITES
+
 
 class ChatterQuerySet[M: Model](QuerySet[M]):
     def visible_to(self, user: Any) -> Self:
@@ -33,6 +35,14 @@ class ChatterQuerySet[M: Model](QuerySet[M]):
 
 class SavedFilterQuerySet[M: Model](QuerySet[M]):
     def visible_to(self, user: Any) -> Self:
+        return self.filter(user=user.pk)
+
+
+class ExportLogQuerySet[M: Model](QuerySet[M]):
+    def visible_to(self, user: Any) -> Self:
+        """Điều kiện xuất có tên tài sản, nên chỉ người thấy mọi Site mới xem của người khác."""
+        if user.is_active and user.has_perm(VIEW_ALL_SITES):
+            return self.all()
         return self.filter(user=user.pk)
 
 

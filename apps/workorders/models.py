@@ -226,6 +226,14 @@ class WorkOrder(AuditedModel):
     def __str__(self) -> str:
         return f"{self.code} · {self.name}"
 
+    @property
+    def planned_hours(self) -> Decimal | None:
+        """`estimate_labor` của site cũ: số giờ giữa hai ngày dự kiến."""
+        if self.planned_start is None or self.planned_end is None:
+            return None
+        seconds = Decimal((self.planned_end - self.planned_start).total_seconds())
+        return round(seconds / 3600, 2)
+
     def accepts_files(self) -> bool:
         """Khối trao đổi hỏi trước khi cho đính kèm tài liệu."""
         return not is_locked("files", self.status.code)

@@ -191,6 +191,7 @@ def test_period_presets_contain_today(plant: Plant) -> None:
         "by_time",
         "by_meter",
         "by_event",
+        "awaiting_me",
     }
 
 

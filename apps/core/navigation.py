@@ -124,6 +124,18 @@ NAV_SECTIONS = (
         ),
     ),
     NavSection(
+        "Báo cáo",
+        tuple(
+            NavItem(label, "reports:report", icon, "workorders.view_workorder", (key,))
+            for label, icon, key in (
+                ("Việc chưa hoàn thành", "report", "m3"),
+                ("Danh sách công việc", "clipboard-list", "m4"),
+                ("Việc đã hoàn thành", "clipboard-check", "m5"),
+                ("Tuổi thọ thiết bị", "engine", "lifetime"),
+            )
+        ),
+    ),
+    NavSection(
         "Cấu hình",
         (
             NavItem("Người dùng", "accounts:user_list", "users", "accounts.view_user"),
@@ -141,6 +153,13 @@ NAV_SECTIONS = (
             ),
             NavItem(
                 "Cấu hình chung", "core:general_settings", "settings", "core.change_generalsetting"
+            ),
+            NavItem(
+                "Nhật ký xuất file",
+                "core:list",
+                "download",
+                "core.view_exportlog",
+                ("export-logs",),
             ),
         ),
     ),

@@ -39,6 +39,7 @@ from apps.core.models import (
     ChangeLog,
     Comment,
     DocumentCounter,
+    ExportLog,
     Follower,
     GeneralSetting,
     SavedFilter,
@@ -210,6 +211,7 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
     SavedFilter: lambda site: SavedFilter.objects.create(
         user=member_of(site), list_key="work-orders", name="Của tôi"
     ),
+    ExportLog: lambda site: ExportLog.objects.create(user=member_of(site), title="M4"),
 }
 
 

@@ -1,0 +1,39 @@
+{% load icons lists %}
+<section class="panel tile" id="tile-{{ tile.saved.pk }}" aria-labelledby="tile-name-{{ tile.saved.pk }}">
+  <div class="tile-head">
+    <h2 id="tile-name-{{ tile.saved.pk }}"><a href="{{ tile.url }}">{{ tile.saved.name }}</a></h2>
+    {% if tile.display != "count" %}<span>{{ tile.total }} {{ tile.definition.noun }}</span>{% endif %}
+  </div>
+  {% if is_editing %}
+  <form class="tile-edit" method="post" action="{% url 'core:saved_filter_pin' tile.saved.pk %}">
+    {% csrf_token %}
+    <button class="btn btn-icon" type="submit" name="action" value="up" aria-label="Đưa {{ tile.saved.name }} lên"{% if is_first %} disabled{% endif %}>{% icon "arrow-up" %}</button>
+    <button class="btn btn-icon" type="submit" name="action" value="down" aria-label="Đưa {{ tile.saved.name }} xuống"{% if is_last %} disabled{% endif %}>{% icon "arrow-down" %}</button>
+    <button class="btn" type="submit" name="action" value="unpin">Bỏ ghim</button>
+  </form>
+  <form class="tile-edit" method="post" action="{% url 'core:saved_filter_pin' tile.saved.pk %}">
+    {% csrf_token %}
+    <select class="form-select" name="display" aria-label="Cách hiện {{ tile.saved.name }}">
+      {% for value, label in tile.displays.items %}<option value="{{ value }}"{% if value == tile.display %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <button class="btn" type="submit" name="action" value="pin">Đổi cách hiện</button>
+  </form>
+  {% endif %}
+  {% if tile.ignored %}<p class="form-hint">Bỏ qua điều kiện không còn dùng được: {{ tile.ignored|join:", " }}.</p>{% endif %}
+  {% if tile.display == "count" %}
+  <p class="tile-count"><strong>{{ tile.total }}</strong> {{ tile.definition.noun }}</p>
+  {% elif not tile.total %}
+  <p class="tile-empty">Không có {{ tile.definition.noun }} nào.</p>
+  {% elif tile.display == "chart" %}
+  <div class="chart tile-chart" data-bars="{{ tile.drawn|as_json }}" data-measure="{{ tile.chart_measure }}" aria-hidden="true"></div>
+  <p class="form-hint">{{ tile.definition.chart_title|default:tile.chart_label }}{% if tile.drawn|length < tile.bars|length %}, {{ tile.drawn|length }} mục lớn nhất trong {{ tile.bars|length }}{% endif %}</p>
+  <p class="tile-more"><a href="{{ tile.figures_url }}">Xem số liệu</a></p>
+  {% else %}
+  <ul class="tile-rows">
+    {% for row in tile.rows %}
+    <li{% if row.tone %} class="{{ row.tone.css }}"{% endif %}>{% if tile.definition.row_template %}{% include tile.definition.row_template with item=row.item url=row.url tone=row.tone %}{% elif row.url %}<a href="{{ row.url }}">{{ row.text }}</a>{% else %}{{ row.text }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% if tile.rows|length < tile.total %}<p class="tile-more"><a href="{{ tile.url }}">Xem tất cả {{ tile.total }} {{ tile.definition.noun }}</a></p>{% endif %}
+  {% endif %}
+</section>

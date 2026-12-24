@@ -51,18 +51,23 @@ class ListState:
         self._read_filters(given)
 
     @staticmethod
-    def from_saved(saved: SavedFilter, user: Any) -> str:
-        """Chuỗi truy vấn của bộ lọc đã lưu, kiểm lại theo khai báo và quyền hiện tại.
-
-        Giá trị không còn dùng được vẫn nằm trong chuỗi, để trang danh sách báo cho người xem.
-        """
+    def of_saved(saved: SavedFilter, user: Any) -> ListState:
+        """Trạng thái của bộ lọc đã lưu, kiểm lại theo khai báo và quyền hiện tại."""
         definition = find_list(saved.list_key)
         if definition is None:
             raise ValueError(f"Không có danh sách {saved.list_key}")
         raw = QueryDict(mutable=True)
         for key, values in saved.params.items():
             raw.setlist(key, [str(value) for value in values])
-        state = ListState(definition, user, raw)
+        return ListState(definition, user, raw)
+
+    @staticmethod
+    def from_saved(saved: SavedFilter, user: Any) -> str:
+        """Chuỗi truy vấn của bộ lọc đã lưu.
+
+        Giá trị không còn dùng được vẫn nằm trong chuỗi, để trang danh sách báo cho người xem.
+        """
+        state = ListState.of_saved(saved, user)
         return state.query_string(**state.rejected)
 
     def _read_groups(self, given: Mapping[str, list[str]]) -> list[GroupBy]:

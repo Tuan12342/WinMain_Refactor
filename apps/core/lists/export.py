@@ -53,4 +53,4 @@ def write_cell(sheet: Any, row: int, index: int, value: Any, style: Any) -> None
     else:
         # Luôn ghi kiểu chuỗi: tên bắt đầu bằng `=` không được thành công thức.
         text = CONTROL_CHARACTERS.sub("", str(value))[:MAX_CELL_TEXT]
-        sheet.write_string(row, index, text)
+        sheet.write_string(row, index, text, style)

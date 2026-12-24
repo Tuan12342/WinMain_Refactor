@@ -5,12 +5,14 @@ from typing import Any
 from django import forms
 from django.contrib import messages
 from django.contrib.auth import get_user_model
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views import View
 
+from apps.core.dashboard import move, pin, unpin
 from apps.core.models import SavedFilter
 from apps.core.scope import Scope
 
@@ -22,6 +24,11 @@ class SavedFilterForm(forms.Form):
     name = forms.CharField(label="Tên bộ lọc", max_length=64)
     is_default = forms.BooleanField(label="Mở mặc định", required=False)
     params = forms.CharField(max_length=8000, required=False)
+    pin = forms.ChoiceField(
+        label="Bảng làm việc",
+        choices=[("", "Không ghim"), *SavedFilter.Display.choices],
+        required=False,
+    )
 
 
 def open_list(key: str, user: Any) -> ListDefinition:
@@ -55,14 +62,30 @@ class SavedFilterCreateView(View):
         is_default = form.cleaned_data["is_default"]
         if is_default:
             mine.filter(is_default=True).update(is_default=False)
-        SavedFilter.objects.update_or_create(
+        saved, _ = SavedFilter.objects.update_or_create(
             user=user,
             list_key=key,
             name=form.cleaned_data["name"],
             defaults={"params": dict(state.params.lists()), "is_default": is_default},
         )
-        messages.success(request, f"Đã lưu bộ lọc “{form.cleaned_data['name']}”.")
+        messages.success(request, f"Đã lưu bộ lọc “{saved}”.")
+        # Để "Không ghim" khi ghi đè thì giữ nguyên ô đã ghim; bỏ ghim có nút riêng.
+        if display := form.cleaned_data["pin"]:
+            pin_or_explain(request, saved, display)
         return redirect(state.url())
+
+
+def pin_or_explain(request: HttpRequest, saved: SavedFilter, display: str) -> None:
+    # Đọc trạng thái trước khi ghim: ô đã ghim thì chỉ đổi cách hiện.
+    success_message = (
+        "Đã đổi cách hiện “{}”." if saved.is_pinned else "Đã ghim “{}” ra Bảng làm việc."
+    )
+    try:
+        pin(saved, display)
+    except ValidationError as error:
+        messages.error(request, error.messages[0])
+    else:
+        messages.success(request, success_message.format(saved))
 
 
 class SavedFilterView(View):
@@ -96,3 +119,23 @@ class SavedFilterDeleteView(SavedFilterView):
         self.saved.delete()
         messages.success(request, f"Đã xoá bộ lọc “{self.saved}”.")
         return redirect(self.definition.url)
+
+
+class SavedFilterPinView(SavedFilterView):
+    """POST `action`: ghim, bỏ ghim, đổi cách hiện, đưa ô lên hoặc xuống."""
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        action, saved = request.POST.get("action"), self.saved
+        if action == "unpin":
+            unpin(saved)
+            messages.success(request, f"Đã bỏ “{saved}” khỏi Bảng làm việc.")
+        elif action in {"up", "down"}:
+            move(saved, -1 if action == "up" else 1, request.user)
+        else:
+            pin_or_explain(request, saved, request.POST.get("display", saved.pin_display))
+        if request.POST.get("from") == "list":
+            # Trở lại đúng những gì đang xem, không mở bộ lọc vừa ghim.
+            shown = QueryDict(request.POST.get("params", "")[:8000])
+            return redirect(ListState(self.definition, request.user, shown).url())
+        anchor = "" if action == "unpin" else f"#tile-{saved.pk}"
+        return redirect(f"{reverse('core:home')}?edit=1{anchor}")

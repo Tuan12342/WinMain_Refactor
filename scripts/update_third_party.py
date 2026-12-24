@@ -52,6 +52,18 @@ PACKAGES: list[tuple[str, str, str, dict[str, Path]]] = [
         "OFL-1.1",
         {**FONT_FILES, "LICENSE": THIRD_PARTY / "ibm-plex-sans" / "LICENSE"},
     ),
+    # Bản in PDF cần file có đủ bộ chữ: WeasyPrint ghép chữ Việt từ nhiều file thì in sai dấu.
+    (
+        "@ibm/plex-sans",
+        "1.1.0",
+        "OFL-1.1",
+        {
+            f"fonts/complete/woff2/IBMPlexSans-{style}.woff2": THIRD_PARTY
+            / "ibm-plex-sans"
+            / f"complete-{weight}.woff2"
+            for style, weight in (("Regular", 400), ("SemiBold", 600))
+        },
+    ),
     (
         "tom-select",
         "2.7.0",
@@ -109,7 +121,9 @@ TABLER_LICENSE_URL = "https://raw.githubusercontent.com/tabler/tabler/main/LICEN
 ICONS_VERSION = "3.61.0"
 ICONS = (
     "alert-circle",
+    "arrow-down",
     "arrow-left",
+    "arrow-up",
     "arrows-move",
     "bookmark",
     "calendar",
@@ -141,7 +155,10 @@ ICONS = (
     "package",
     "paperclip",
     "pencil",
+    "pin",
     "plus",
+    "refresh",
+    "report",
     "settings",
     "sitemap",
     "tool",

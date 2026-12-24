@@ -1,0 +1,9 @@
+/* Báo cáo: form lọc và bảng xem trước */
+.report-form {
+  margin-bottom: 1rem;
+}
+
+.report-table tfoot td {
+  border-top: 2px solid var(--app-line);
+  font-weight: 600;
+}

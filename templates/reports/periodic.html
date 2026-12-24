@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Phiếu bảo dưỡng định kỳ {{ order.code }} · WinMain CMMS{% endblock %}
+{% block heading %}Phiếu bảo dưỡng định kỳ{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" with label="Về phiếu" %}
+<form class="panel panel-form" method="get" action="{% url 'reports:periodic_export' order.pk %}" novalidate>
+  <h2 class="record-name">{{ order.code }} · {{ order.name }}</h2>
+  <p>Tài sản: {{ order.asset }}</p>
+  {% include "partials/form_errors.html" %}
+  {% if form.orders.field.queryset.exists %}
+  {% include "partials/form_field.html" with field=form.orders %}
+  {% else %}
+  <p class="form-hint">Tài sản này không có phiếu đột xuất nào chưa hoàn thành. File chỉ gồm phiếu {{ order.code }}.</p>
+  {% endif %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{% icon "download" %}Xuất Excel</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+  </div>
+</form>
+{% endblock %}

@@ -92,6 +92,7 @@ ACCESS = (
         ("assets.assetevent",), EVERYONE, EVENT_EDITORS, EVENT_EDITORS, ("maintenance_manager",)
     ),
     Access(("core.generalsetting",), MAINTENANCE, change=("maintenance_manager",)),
+    Access(("core.exportlog",), ADMIN),
     Access(("assets.site",), ("asset_guest", "admin"), ADMIN, ADMIN),
     Access(("accounts.user",), ADMIN, ADMIN, ADMIN),
     Access(

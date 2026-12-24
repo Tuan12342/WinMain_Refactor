@@ -36,6 +36,8 @@ Thông số gắn tài sản, nhập nhanh giá trị, lịch sử và hai biể
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -46,6 +48,8 @@ Thông số gắn tài sản, nhập nhanh giá trị, lịch sử và hai biể
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -92,6 +96,8 @@ def record_reading(meter: Meter, *, value: Decimal, read_at: datetime, notes: st
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -100,6 +106,8 @@ def record_reading(meter: Meter, *, value: Decimal, read_at: datetime, notes: st
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -154,6 +162,8 @@ def record_reading(meter: Meter, *, value: Decimal, read_at: datetime, notes: st
 
 
 
+
+
 ## Implementation Steps
 1. Model, dịch vụ, quyền; migration thêm `WorkOrder.source_reading`; nối tab Thông số vào form tài sản.
 2. Danh sách thông số (9 cột của site cũ, 4 kiểu nhóm), form có khối cập nhật nhanh; nhập liên tiếp nhiều thông số của một tài sản trên một màn hình.
@@ -161,6 +171,8 @@ def record_reading(meter: Meter, *, value: Decimal, read_at: datetime, notes: st
 4. Biểu đồ 1: đường theo thời gian của một thông số. Biểu đồ 2: nhiều thông số trên một trục thời gian; bộ lọc lưu sẵn theo cụm máy dùng `SavedFilter`. Vẽ đường ngưỡng khi phase 8 có luật.
 5. Kèm bảng số liệu dưới biểu đồ cho người dùng bàn phím và trình đọc màn hình.
 6. Nhập CSV lần đọc: thông số, ngày, giá trị, ghi chú. Khoá trước mọi thông số trong file theo thứ tự id rồi mới ghi, tránh khoá chéo với người đang nhập tay.
+
+
 
 
 
@@ -209,11 +221,15 @@ def record_reading(meter: Meter, *, value: Decimal, read_at: datetime, notes: st
 
 
 
+
+
 ## Success Criteria
 - [x] `test_readings_match_legacy_sequence`: 50, 95, 120, 210, 310, 320 cho chênh lệch 0, 45, 25, 90, 100, 10 (dòng đầu chênh lệch 0).
 - [x] `test_backdated_reading_becomes_last`, `test_disabled_meter_rejects_reading`.
 - [x] `test_edit_reading_recomputes_following`.
 - [x] Biểu đồ 2.400 điểm hiện dưới 1 giây; test cách ly Site đạt cho cả endpoint JSON.
+
+
 
 
 
@@ -243,6 +259,8 @@ def record_reading(meter: Meter, *, value: Decimal, read_at: datetime, notes: st
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

@@ -1,0 +1,190 @@
+/* Bản in M1, chỉ WeasyPrint đọc. Khổ A4, đầu trang và số trang lặp lại ở mọi trang. */
+@font-face {
+  font-family: "Print Sans";
+  font-weight: 400;
+  src: url("../third_party/ibm-plex-sans/complete-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Print Sans";
+  font-weight: 600;
+  src: url("../third_party/ibm-plex-sans/complete-600.woff2") format("woff2");
+}
+
+@page {
+  size: A4;
+  margin: 34mm 14mm 16mm;
+
+  @top-center {
+    content: element(header);
+    width: 100%;
+  }
+
+  @bottom-center {
+    content: element(footer);
+    width: 100%;
+  }
+}
+
+body {
+  margin: 0;
+  color: #000;
+  font: 400 9.5pt/1.35 "Print Sans";
+}
+
+header {
+  position: running(header);
+}
+
+footer {
+  position: running(footer);
+  display: flex;
+  justify-content: space-between;
+  font-size: 9pt;
+}
+
+.pages::after {
+  content: counter(pages);
+}
+
+.page::after {
+  content: "Trang " counter(page) "/" counter(pages);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  padding: 1mm 1.5mm;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+b,
+th {
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1.5mm;
+}
+
+header td {
+  border: 0.3mm solid #000;
+  vertical-align: middle;
+}
+
+.logo {
+  width: 46mm;
+}
+
+.logo img {
+  display: block;
+  width: 42mm;
+}
+
+.title {
+  font-size: 14pt;
+  font-weight: 600;
+  text-align: center;
+}
+
+.marks {
+  width: 42mm;
+  font-size: 9pt;
+}
+
+.marks p {
+  margin: 0;
+}
+
+.facts td {
+  width: 50%;
+  padding: 0.8mm 4mm 0.8mm 0;
+}
+
+h2 {
+  margin: 3mm 0 1mm;
+  font-size: 10pt;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+.lines {
+  margin-top: 4mm;
+}
+
+.lines td,
+.lines th {
+  border: 0.3mm solid #000;
+}
+
+.lines th {
+  text-align: center;
+}
+
+.lines tr {
+  break-inside: avoid;
+}
+
+.lines .index {
+  width: 9mm;
+  text-align: center;
+}
+
+.lines .small {
+  width: 18mm;
+}
+
+.lines .person {
+  width: 30mm;
+}
+
+.lines .number {
+  text-align: right;
+}
+
+.spare td {
+  height: 6mm;
+}
+
+.result {
+  margin-top: 4mm;
+}
+
+.box {
+  display: inline-block;
+  width: 3.5mm;
+  height: 3.5mm;
+  margin: 0 1mm 0 6mm;
+  border: 0.3mm solid #000;
+  vertical-align: -0.5mm;
+}
+
+.ruled {
+  height: 6mm;
+  border-bottom: 0.3mm dotted #000;
+}
+
+.signatures {
+  margin-top: 5mm;
+  break-inside: avoid;
+}
+
+.signed-on {
+  text-align: right;
+}
+
+.signatures td {
+  width: 33.3%;
+  height: 25mm;
+  text-align: center;
+}

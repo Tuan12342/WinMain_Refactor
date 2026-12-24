@@ -58,6 +58,12 @@ def number(value: Decimal | None) -> str:
 
 
 @register.filter
+def printed(value: Decimal | None) -> str:
+    """Số trên giấy: thiếu thì để trống cho người ta ghi tay."""
+    return "" if value is None else trimmed(Decimal(value), 3)
+
+
+@register.filter
 def pair(left: Iterable[Any], right: Iterable[Any]) -> list[tuple[Any, Any]]:
     return list(zip(left, right, strict=True))
 

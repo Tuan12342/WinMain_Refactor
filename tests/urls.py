@@ -18,6 +18,7 @@ SAMPLE_ARGS = {
     "tab": "parts",
     "slot": 1,
     "rule_kind": "time",
+    "report": "m3",
 }
 
 

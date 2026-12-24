@@ -1,6 +1,5 @@
-const target = document.getElementById("chart");
-
-if (target) {
+// Trang danh sách có một biểu đồ, Bảng làm việc có thể có nhiều.
+document.querySelectorAll("[data-bars]").forEach((target) => {
   const bars = JSON.parse(target.dataset.bars);
   const style = getComputedStyle(document.documentElement);
   const ink = style.getPropertyValue("--tblr-secondary-color").trim();
@@ -35,4 +34,4 @@ if (target) {
     if (url) window.location.assign(url);
   });
   window.addEventListener("resize", () => chart.resize());
-}
+});

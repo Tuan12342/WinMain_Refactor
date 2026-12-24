@@ -1,0 +1,62 @@
+{% load lists %}<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Phiếu thực hiện bảo trì {{ order.code }}</title>
+  <link rel="stylesheet" href="css/maintenance-sheet.css">
+</head>
+<body>
+<header>
+  <table>
+    <tr>
+      <td class="logo"><img src="img/report-logo.png" alt="VICEM Bút Sơn"></td>
+      <td class="title">PHIẾU THỰC HIỆN BẢO TRÌ</td>
+      <td class="marks">
+        <p>Ký hiệu: M1</p><p>Lần ban hành: 01</p><p>Ngày ban hành:</p><p>Tổng số trang in: <span class="pages"></span></p>
+      </td>
+    </tr>
+  </table>
+</header>
+<footer><span>Ngày in: {{ printed_at|date:"d-m-Y H:i" }}</span><span class="page"></span></footer>
+
+<table class="facts">
+  <tr><td colspan="2"><b>Tên công việc:</b> {{ order.name }}</td></tr>
+  <tr><td><b>Mã công việc:</b> {{ order.code }}</td><td><b>Ngày hoàn thành:</b> ..............................</td></tr>
+  <tr><td><b>Người thực hiện:</b> {{ order.assignee.name|default:"" }}</td><td><b>Thời gian thực hiện (h):</b> ....................</td></tr>
+  <tr><td><b>Tài sản:</b> {{ order.asset.name }}</td><td><b>Thời gian dự kiến (h):</b> {{ order.planned_hours|printed }}</td></tr>
+  <tr><td><b>Vị trí lắp đặt:</b> {{ order.asset.parent_name }}</td><td><b>Ngày thực hiện (dự kiến):</b> {{ order.planned_end|date:"d-m-Y H:i" }}</td></tr>
+</table>
+
+<h2>Mô tả chung</h2>
+<div class="text">{{ order.overview|linebreaksbr }}</div>
+<h2>Chi tiết</h2>
+<div class="text">{{ order.description|linebreaksbr }}</div>
+
+<table class="lines">
+  <thead><tr><th class="index">STT</th><th>Nội dung thực hiện</th><th>Chi tiết công việc</th><th class="small">Thời gian dự kiến (h)</th><th class="small">Thời gian thực tế (h)</th><th class="person">Người giải quyết</th><th class="small">Kết quả<br>(Y/N)</th></tr></thead>
+  <tbody>
+    {% for line in tasks %}<tr><td class="index">{{ forloop.counter }}</td><td>{{ line.task.name }}</td><td>{{ line.description|linebreaksbr }}</td><td class="number">{{ line.estimate_hours|printed }}</td><td class="number">{{ line.actual_hours|printed }}</td><td>{{ line.assignee.name|default:"" }}</td><td></td></tr>{% endfor %}
+    <tr class="spare"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="spare"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<table class="lines">
+  <thead><tr><th class="index">STT</th><th>Vật tư</th><th class="small">SL dự kiến</th><th class="small">SL thực tế</th><th class="small">ĐVT</th></tr></thead>
+  <tbody>
+    {% for line in parts %}<tr><td class="index">{{ forloop.counter }}</td><td>{{ line.part.name }}</td><td class="number">{{ line.quantity|printed }}</td><td class="number">{{ line.actual_quantity|printed }}</td><td>{{ line.uom|default_if_none:"" }}</td></tr>{% endfor %}
+    <tr class="spare"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="spare"><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p class="result"><b>Kết quả:</b> <span class="box"></span> Đã xong <span class="box"></span> Chưa xong</p>
+<p><b>Ghi chú:</b></p>
+<div class="ruled"></div><div class="ruled"></div><div class="ruled"></div>
+
+<section class="signatures">
+  <p class="signed-on">Ngày.........tháng.........năm............</p>
+  <table><tr>{% for signer in signers %}<td><b>{{ signer }}</b><br>(Ký, họ tên)</td>{% endfor %}</tr></table>
+</section>
+</body>
+</html>

@@ -32,6 +32,10 @@ class User(AbstractUser):
         help_text="Bật khi mật khẩu do người khác đặt. Tự tắt sau khi người dùng đổi mật khẩu.",
     )
 
+    offered_tiles = models.JSONField(
+        "các ô mặc định đã từng thêm vào Bảng làm việc", default=list, blank=True, editable=False
+    )
+
     objects: ClassVar[UserManager] = UserManager()
 
     class Meta(AbstractUser.Meta):
@@ -45,6 +49,11 @@ class User(AbstractUser):
     def get_full_name(self) -> str:
         """Tên tiếng Việt: họ trước, tên sau."""
         return f"{self.last_name} {self.first_name}".strip()
+
+    @property
+    def display_name(self) -> str:
+        """Tên để in ra giấy: không kèm tên đăng nhập, trừ khi chưa khai họ tên."""
+        return self.get_full_name() or self.username
 
     def __str__(self) -> str:
         full_name = self.get_full_name()

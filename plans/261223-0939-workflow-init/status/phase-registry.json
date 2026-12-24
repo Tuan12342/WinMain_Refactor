@@ -67,7 +67,7 @@
     },
     "phase-09-reports-print-dashboard": {
       "spec_id": "phase-09-reports-print-dashboard",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "assignee": "",
       "claimed_at": "",
@@ -91,7 +91,6 @@
     }
   },
   "ready": [
-    "phase-09-reports-print-dashboard",
     "phase-10-deployment-and-operations",
     "phase-11-legacy-data-migration"
   ],
@@ -105,7 +104,8 @@
     "phase-05-asset-screens",
     "phase-06-repair-requests",
     "phase-07-meters",
-    "phase-08-maintenance-plans-and-generation"
+    "phase-08-maintenance-plans-and-generation",
+    "phase-09-reports-print-dashboard"
   ],
-  "generated_at": "2026-12-24T09:30:19+00:00"
+  "generated_at": "2026-12-24T12:49:42+00:00"
 }

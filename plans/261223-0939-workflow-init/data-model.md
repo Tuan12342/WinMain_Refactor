@@ -7,7 +7,8 @@ Mọi bảng nghiệp vụ có `legacy_id` (số nguyên, duy nhất, cho phép 
 
 | App | Bảng | Trường chính (ngoài phần chung) |
 |---|---|---|
-| `core` | `SavedFilter` | user, list_key, name, params (JSON), is_default. `is_pinned` thêm ở phase 9 khi làm Bảng làm việc |
+| `core` | `SavedFilter` | user, list_key, name, params (JSON), is_default, is_pinned, pin_order, pin_display (ô trên Bảng làm việc). Ô mặc định đã thêm ghi ở `User.offered_tiles` |
+| `core` | `ExportLog` | user, title, detail (điều kiện), row_count, exported_at |
 | | `Comment`, `Follower`, `ChangeLog`, `Attachment` | gắn đối tượng bằng content type + object id (trường `target`); file đính kèm chưa có nút xoá; ChangeLog lưu trường, giá trị cũ, giá trị mới |
 | | `DocumentCounter` | key (duy nhất), last_value |
 | | `UsedImport` | id (mã lần xem trước CSV đã nhập), used_at; tự xoá sau 2 ngày |

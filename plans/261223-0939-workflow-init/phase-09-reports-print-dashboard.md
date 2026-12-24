@@ -1,6 +1,7 @@
 ---
 spec_id: phase-09-reports-print-dashboard
-status: pending
+status: completed
+claimed_at: ""
 tags: [backend, frontend]
 acceptance_criteria:
   - "SC-004: M1 đến M5 đủ mọi trường của mẫu gốc, có danh sách đối chiếu từng trường"
@@ -26,7 +27,9 @@ Mẫu gốc: `discovery/site/report-templates/`.
 | Tuổi thọ thiết bị | `equipment_time_duration.ods` | Excel | lọc theo tài sản cha, khoảng tuổi thọ (năm) |
 
 - Lọc M3–M5: từ ngày, đến ngày, trạng thái (bắt buộc), tài sản **kèm cả nhánh con** ⚠️, người giải quyết, loại bảo trì. M3 chỉ cho trạng thái ngoài 7, 8; M5 chỉ 7, 8.
-- Ngày dùng để lọc: M5 theo kết thúc thực tế, M3 và M4 theo bắt đầu dự kiến ⚠️. Mẫu gốc không ghi rõ, đối chiếu khi chạy song song.
+- Ngày dùng để lọc: M5 theo kết thúc thực tế, M3 và M4 theo bắt đầu dự kiến ⚠️. Mẫu gốc không ghi rõ, đối chiếu khi chạy song song. Người dùng duyệt cách lọc này 24/12/2026.
+
+
 
 
 
@@ -76,11 +79,15 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 ## Architecture
 - `apps/reports/definitions.py`: mỗi báo cáo gồm form lọc, hàm lấy dòng (qua `visible_to`), danh sách cột. Một bộ ghi Excel dùng chung, thêm đầu trang (tên mẫu, ký hiệu, lần ban hành, từ/đến ngày), dòng tổng, ô ký.
 - M1: template HTML + WeasyPrint, A4, font chép kèm; `url_fetcher` chỉ cho file tĩnh và ảnh của phiếu, chặn mọi địa chỉ mạng.
 - Xem trước trên màn hình trước khi xuất, dùng khung danh sách.
 - Bảng làm việc: các ô là `SavedFilter` được ghim, hiện dạng danh sách rút gọn, số đếm hoặc biểu đồ. Mặc định: Việc của tôi, Quá hạn, Chờ tôi duyệt (15, 9 khi có quyền tương ứng).
+
+
 
 
 
@@ -109,6 +116,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -169,6 +178,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 ## Implementation Steps
 1. Lập `reports/report-field-checklist.md`: từng trường của từng mẫu gốc, đánh dấu nguồn dữ liệu mới.
 2. Bộ ghi Excel chung, M3, M4, M5 + form lọc + xem trước.
@@ -177,6 +188,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 5. Tuổi thọ thiết bị: tài sản thiếu ngày thì ô trống, không lỗi; mặc định bỏ khỏi khoảng lọc tuổi thọ và ghi rõ số bị bỏ.
 6. Bảng làm việc: ghim từ mọi danh sách, đổi thứ tự bằng nút lên/xuống, bỏ ghim.
 7. Menu Báo cáo, quyền xem theo vai trò bảo trì; mọi xuất file ghi nhật ký người xuất.
+
+
 
 
 
@@ -227,17 +240,21 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 ## Nối từ phase 3
 - Thêm `SavedFilter.is_pinned` để ghim bộ lọc ra Bảng làm việc.
 
 ## Success Criteria
-- [ ] `test_report_columns_match_template` cho M2–M5; danh sách đối chiếu không còn ô trống.
-- [ ] `test_m1_contains_all_fields` (trích chữ từ PDF) và xem bằng mắt bản in có "Ưỡng, Nghiệm, Quỹ".
-- [ ] `test_totals_equal_sum_of_rows`, `test_report_respects_site`.
-- [ ] `test_pin_order_unpin` (FR-073); ô ghim chạy theo phạm vi người xem.
-- [ ] `test_m2_candidates_exclude_closed`.
-- [ ] `test_lifetime_report_with_missing_dates` (site cũ trả lỗi 500).
-- [ ] M4 cho 3.000 phiếu dưới 10 giây.
+- [x] `test_report_columns_match_template` cho M2–M5; danh sách đối chiếu không còn ô trống.
+- [x] `test_m1_contains_all_fields` (trích chữ từ PDF) và xem bằng mắt bản in có "Ưỡng, Nghiệm, Quỹ".
+- [x] `test_totals_equal_sum_of_rows`, `test_report_respects_site`.
+- [x] `test_pin_order_unpin` (FR-073); ô ghim chạy theo phạm vi người xem.
+- [x] `test_m2_candidates_exclude_closed`.
+- [x] `test_lifetime_report_with_missing_dates` (site cũ trả lỗi 500).
+- [x] M4 cho 3.000 phiếu dưới 10 giây.
+
+
 
 
 
@@ -267,6 +284,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

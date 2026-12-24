@@ -96,6 +96,8 @@ Danh sách ngoại lệ của SC-001. Thêm khác biệt mới thì thêm dòng 
 | KB-07 | Phiếu đã huỷ có tiến độ dưới 100% nằm mãi trong Chưa hoàn thành, Quá hạn | Bỏ phiếu 7, 8 khỏi hai danh sách này | Bạn chốt 23/12/2026 |
 | KB-08 | Chưa rõ có buộc duyệt lại không | Sửa lịch, ngưỡng hoặc thêm luật thì kế hoạch về "chưa duyệt" | Bạn chốt 23/12/2026 |
 | KB-09 | Biểu đồ nhiều thông số vẽ chung một trục đứng, chỉ vẽ chênh lệch | Mỗi đơn vị một khung, chung trục thời gian; chọn xem giá trị hoặc chênh lệch | Đề xuất |
+| KB-10 | M5: ô "Ngày Tới Hạn" lại in ngày bắt đầu dự kiến | In ngày kết thúc dự kiến, đúng tên cột và giống M3 | Bạn chốt 24/12/2026 |
+| KB-11 | Báo cáo tuổi thọ in logo của một đơn vị khác và lỗi 500 khi tài sản thiếu ngày | In logo VICEM Bút Sơn như các mẫu khác; thiếu ngày thì để trống ô | Bạn chốt 24/12/2026 |
 
 ## 6. Quy tắc đã chốt và phần còn là giả định
 
@@ -138,3 +140,10 @@ Bạn chốt 23/12/2026:
 30. Thông số đang có luật thì không đổi tài sản, đơn vị tính.
 31. Một kỳ cộng số kỳ sinh trước tối đa 20 năm.
 32. Tài sản ở trạng thái có bật "chặn tự sinh phiếu" (mặc định: Ngừng sử dụng) thì không luật nào sinh phiếu cho nó, lý do ghi trong nhật ký; dùng lại thì tiếp tục từ kỳ chưa tới hạn gần nhất, không sinh bù kỳ đã qua. Chỉ xét chính tài sản đó, không xét tài sản cha (người dùng chốt 2026-12-24).
+33. M3, M4 lọc theo ngày bắt đầu dự kiến, M5 theo ngày kết thúc thực tế, tính cả ngày đầu và ngày cuối. Phiếu thiếu ngày đó không nằm trong báo cáo; trang xem trước và file ghi rõ số phiếu bị bỏ.
+34. M4 không bắt chọn trạng thái, như form của site cũ; để trống là mọi trạng thái. M3, M5 chọn sẵn mọi trạng thái được phép.
+35. "Số Giờ Ước Tính" (M3, M5) và "Thời gian dự kiến" ở đầu M1 = kết thúc dự kiến − bắt đầu dự kiến, tính bằng giờ, khớp file mẫu lấy từ site cũ.
+36. Báo cáo tuổi thọ gồm thiết bị và công cụ trong cả nhánh của tài sản cha, không gồm vị trí. "Đến 5 năm" lấy tới đúng 5 năm 0 tháng. "Nguồn cung cấp" lấy nhà cung cấp: site cũ đọc trường "Mục Đích Sử Dụng", trường này không có trong dữ liệu mới.
+37. Phiếu đột xuất in kèm M2 là phiếu loại "Đột xuất" của đúng tài sản đó, không gồm tài sản con.
+38. Ô "Chờ tôi duyệt" theo quyền: trạng thái 15 cho người có quyền mở phiếu, 9 cho người có quyền đóng phiếu; không xét ô Người nghiệm thu.
+39. Mọi lần xuất Excel, in PDF ghi người xuất, điều kiện, số dòng. Quản trị xem ở Cấu hình → Nhật ký xuất file.

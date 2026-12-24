@@ -9,6 +9,8 @@ from django.http import FileResponse, Http404, HttpRequest, HttpResponseBase, Js
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
+from apps.core.export_log import log_export
+
 from .base_view import ListView
 from .export import CONTENT_TYPE, write_workbook
 from .timeline import timeline_data
@@ -74,7 +76,10 @@ class ListTimelineView(ListView):
 class ListExportView(ListView):
     def get(self, request: HttpRequest) -> HttpResponseBase:
         definition = self.definition
-        items = self.state.ordered(definition.for_display(self.state.queryset()))
+        found = self.state.queryset()
+        conditions = "; ".join(chip.label for chip in self.state.chips())
+        log_export(request.user, definition.title, conditions, found.count())
+        items = self.state.ordered(definition.for_display(found))
         # Hàng nghìn dòng dùng chung vài chục mục danh mục: nạp riêng nhanh hơn nối bảng.
         items = items.select_related(None).prefetch_related(*definition.select_related)
         name = f"{self.definition.key}-{timezone.localtime():%Y%m%d-%H%M}.xlsx"

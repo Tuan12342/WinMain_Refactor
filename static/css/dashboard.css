@@ -1,0 +1,98 @@
+/* Bảng làm việc: các ô được ghim */
+.tile-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--tblr-secondary-color);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.tile {
+  min-width: 0;
+  padding: 1rem;
+  scroll-margin-top: 1rem;
+}
+
+.tile-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.tile-head h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tile-head span,
+.tile-empty {
+  flex: none;
+  color: var(--tblr-secondary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tile-edit .form-select {
+  width: auto;
+  border-color: #8d8d8d;
+}
+
+.tile-count strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-chart {
+  height: 14rem;
+}
+
+.tile-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile-rows li {
+  padding: 0.5rem 0.625rem;
+  border-top: 1px solid var(--app-line);
+  overflow-wrap: anywhere;
+}
+
+.tile-more {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--app-line);
+}
+
+.saved-item .is-pinned {
+  color: #0043ce;
+}
+
+@media (max-width: 767.98px) {
+  .tile-head h2 a,
+  .tile-rows a,
+  .tile-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

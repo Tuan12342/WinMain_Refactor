@@ -8,6 +8,7 @@ from django.db.models.functions import Length, Substr
 
 from apps.assets.models import Asset
 from apps.core.chatter.registry import register_chatter
+from apps.core.dashboard import DefaultTile, register_default_tile
 from apps.core.imports.spec import ImportSpec, register_import
 from apps.core.lists.dates import current_period, day_start
 from apps.core.lists.definition import (
@@ -40,11 +41,24 @@ def planned_today() -> Q:
     return Q(planned_start__gte=today, planned_start__lt=day_start((today + timedelta(1)).date()))
 
 
+# Trạng thái chờ duyệt → quyền của người duyệt.
+APPROVALS = {Status.CHECKED: "accounts.wo_open", Status.WAITING_CLOSE: "accounts.wo_close"}
+
+
+def approves(user: Any) -> list[int]:
+    return [status for status, permission in APPROVALS.items() if user.has_perm(permission)]
+
+
+def awaiting(user: Any) -> Q:
+    return Q(status__code__in=approves(user))
+
+
 PRESETS = {
     "mine": Preset("Của tôi", lambda user: Q(assignee__user=user.pk)),
     "unfinished": Preset("Chưa hoàn thành", lambda user: unfinished()),
     "finished": Preset("Đã hoàn thành", lambda user: finished()),
     "overdue": Preset("Quá hạn", lambda user: overdue()),
+    "awaiting_me": Preset("Chờ tôi duyệt", lambda user: awaiting(user)),
     # Bảy bộ lọc của site cũ: bốn theo ngày bắt đầu dự kiến, ba theo loại luật đã sinh ra phiếu.
     "today": Preset("Công việc hàng ngày", lambda user: planned_today()),
     "week": Preset("Công việc trong tuần", lambda user: planned_in("week")),
@@ -171,6 +185,21 @@ register_list(
         chart_group="start_month",
         chart_title="Số phiếu theo tháng bắt đầu dự kiến",
     )
+)
+
+register_default_tile(
+    DefaultTile(
+        "Việc của tôi",
+        "work-orders",
+        {"preset": ["mine", "unfinished"], "sort": ["planned_end"]},
+    ),
+    DefaultTile("Quá hạn", "work-orders", {"preset": ["overdue"], "sort": ["planned_end"]}),
+    DefaultTile(
+        "Chờ tôi duyệt",
+        "work-orders",
+        {"preset": ["awaiting_me"], "sort": ["planned_end"]},
+        lambda user: bool(approves(user)),
+    ),
 )
 
 register_chatter(WorkOrder)

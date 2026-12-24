@@ -3,6 +3,15 @@
   {% for item in actions.main %}<button class="btn btn-primary" type="submit" name="action" value="{{ item.key }}">{{ item.label }}</button>{% endfor %}
   {% if form %}<button class="btn{% if not actions.main %} btn-primary{% endif %}" type="submit" name="action" value="save">{{ save_label|default:"Lưu phiếu" }}</button>{% endif %}
   {% for item in actions.side %}<button class="btn" type="submit" name="action" value="{{ item.key }}">{{ item.label }}</button>{% endfor %}
+  {% if can_print %}
+  <div class="dropdown">
+    <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">In phiếu{% icon "chevron-down" %}</button>
+    <div class="dropdown-menu dropdown-menu-end">
+      <a class="dropdown-item" href="{% url 'reports:maintenance_sheet' order.pk %}" target="_blank">Phiếu thực hiện bảo trì (PDF)</a>
+      <a class="dropdown-item" href="{% url 'reports:periodic' order.pk %}">Phiếu bảo dưỡng định kỳ (Excel)…</a>
+    </div>
+  </div>
+  {% endif %}
   {% if actions.more %}
   <div class="dropdown">
     <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">Khác{% icon "chevron-down" %}</button>

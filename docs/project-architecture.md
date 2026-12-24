@@ -31,6 +31,9 @@
 | `apps/planning/approval.py`, `services.py`, `edits.py` | Duyệt, xem trước; ghi kế hoạch và luật, thu hồi duyệt khi lịch đổi |
 | `apps/planning/milestones.py`, `follow_ups.py` | Tính lại kỳ và mốc khi sửa luật, xong phiếu, sửa lần đọc. Duyệt lại không tính lại lịch |
 | `apps/planning/scheduler.py` | Một lượt của container `scheduler` (lệnh `run_scheduler`) và cách web biết nó còn chạy |
+| `apps/reports/` | Báo cáo: `definitions.py` khai cột và form lọc, `rows.py` lấy dòng, `workbook.py` ghi Excel; `periodic.py` là M2, `pdf.py` dựng M1 bằng WeasyPrint và chỉ đọc `static/` |
+| `apps/core/dashboard.py` | Bảng làm việc: ô là `SavedFilter` được ghim. App khác thêm ô mặc định bằng `register_default_tile` |
+| `apps/core/export_log.py` | `log_export`: mọi đường xuất file phải gọi trước khi gửi file |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
 | `apps/assets/relocation.py` | Đổi vị trí cả nhánh, ghi `LocationHistory`, gỡ dự án của Site cũ khỏi phiếu |
 | `apps/assets/images.py` | Ảnh tài sản: vẽ lại để bỏ metadata, thu về 2.560 px, tạo ảnh nhỏ |

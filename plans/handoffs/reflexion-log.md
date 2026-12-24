@@ -45,3 +45,9 @@
 **Tốt:** reviewer chạy riêng `schedule.py` nên thấy một luật nhập số quá lớn làm dừng việc sinh phiếu của mọi Site. Phần lớn lỗi quan trọng nằm ở "gõ nhầm rồi sửa lại", đường mà test theo spec không đi qua.
 **Chưa tốt:** mất ba vòng sửa cho cùng một lớp lỗi vì hai vòng đầu suy ngược mốc cũ từ dữ liệu còn lại; lưu mốc trước khi sinh phiếu thì gọn hơn và đúng ngay. Script sửa file dừng giữa chừng mà vẫn báo reviewer là đã ghi tài liệu.
 **Lần sau:** trạng thái đẩy tới tự động thì lưu luôn giá trị trước đó để quay lại; với mỗi ô nhập, thử đủ thứ tự "sửa trước, xoá sau" và ngược lại; script sửa file phải chạy hết rồi mới báo xong.
+
+## Cook Reflexion: phase 9, báo cáo, in, bảng làm việc (2026-12-24)
+
+**Tốt:** chạy cả bộ test chung một tiến trình nên lộ ra WeasyPrint tắt việc chặn ảnh tải lên bị cụt. Mở file PDF, Excel thật để xem nên thấy sai dấu tiếng Việt, điều mà test trích chữ không báo.
+**Chưa tốt:** chạy test, e2e và mypy cùng lúc làm hết RAM, sinh hàng chục lỗi giả. Lượt soát đầu bị treo gần một tiếng mới dừng. Test ô biểu đồ có `if` nên phần kiểm không bao giờ chạy.
+**Lần sau:** thư viện mới thì tìm xem nó đổi cờ toàn cục nào; test không có `if` quanh `assert`; agent không ghi gì sau 15 phút thì kiểm tra và chạy lại ngay; tối đa `-n 2`, không chạy e2e cùng lúc.

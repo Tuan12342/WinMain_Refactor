@@ -1,12 +1,26 @@
 {% extends "base.html" %}
-{% load icons planning %}
+{% load icons planning static %}
 {% block title %}Bảng làm việc · WinMain CMMS{% endblock %}
 {% block heading %}Bảng làm việc{% endblock %}
+{% block scripts %}{% if has_charts %}
+<script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
+<script src="{% static 'js/chart.js' %}" defer></script>
+{% endif %}{% endblock %}
 {% block content %}
 {% planning_alerts user %}
-<div class="empty-state">
-  {% icon "clipboard-list" %}
-  <h2>Chưa có việc nào</h2>
-  <p>Phiếu công việc giao cho bạn sẽ hiện ở đây.</p>
+{% if tiles %}
+<p class="tile-tools">
+  {% if is_editing %}<a class="btn btn-primary" href="{% url 'core:home' %}">Xong</a><span>Thay đổi được lưu ngay. Muốn thêm ô, mở một danh sách rồi bấm “Bộ lọc đã lưu”.</span>
+  {% else %}<a class="btn" href="{% url 'core:home' %}?edit=1">{% icon "settings" %}Sắp xếp ô</a>{% endif %}
+</p>
+<div class="tiles">
+  {% for tile in tiles %}{% include "core/tile.html" with is_first=forloop.first is_last=forloop.last %}{% endfor %}
 </div>
+{% else %}
+<div class="empty-state">
+  {% icon "pin" %}
+  <h2>Chưa ghim gì</h2>
+  <p>Mở một danh sách, bấm “Bộ lọc đã lưu”, lưu bộ lọc và chọn cách ghim. Nó sẽ hiện ở đây.</p>
+</div>
+{% endif %}
 {% endblock %}

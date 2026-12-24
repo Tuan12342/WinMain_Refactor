@@ -12,7 +12,13 @@
       <div class="dropdown-menu dropdown-menu-end saved-menu">
         {% for saved in saved_filters %}
         <div class="saved-item">
-          <a class="dropdown-item" href="{% url 'core:saved_filter' saved.pk %}">{{ saved.name }}{% if saved.is_default %} (mặc định){% endif %}</a>
+          <a class="dropdown-item" href="{% url 'core:saved_filter' saved.pk %}">{{ saved.name }}{% if saved.is_default %} (mặc định){% endif %}{% if saved.is_pinned %} (đã ghim){% endif %}</a>
+          <form method="post" action="{% url 'core:saved_filter_pin' saved.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="from" value="list">
+            <input type="hidden" name="params" value="{{ state.query_string }}">
+            <button class="btn btn-icon btn-ghost-secondary{% if saved.is_pinned %} is-pinned{% endif %}" type="submit" name="action" value="{% if saved.is_pinned %}unpin{% else %}pin{% endif %}" aria-label="{% if saved.is_pinned %}Bỏ ghim {{ saved.name }} khỏi Bảng làm việc{% else %}Ghim {{ saved.name }} ra Bảng làm việc{% endif %}">{% icon "pin" %}</button>
+          </form>
           <a class="btn btn-icon btn-ghost-secondary" href="{% url 'core:saved_filter_delete' saved.pk %}" aria-label="Xoá bộ lọc {{ saved.name }}">{% icon "x" %}</a>
         </div>
         {% empty %}
@@ -27,6 +33,13 @@
             <input class="form-check-input" type="checkbox" id="saved-default" name="is_default" value="1">
             <label class="form-check-label" for="saved-default">Mở mặc định</label>
           </div>
+          <label class="form-label" for="saved-pin">Ghim ra Bảng làm việc</label>
+          <select class="form-select" id="saved-pin" name="pin">
+            <option value="">Không ghim</option>
+            <option value="list">Danh sách rút gọn</option>
+            <option value="count">Số đếm</option>
+            {% if definition.chart_group %}<option value="chart">Biểu đồ</option>{% endif %}
+          </select>
           <button class="btn btn-primary" type="submit">Lưu bộ lọc</button>
         </form>
       </div>

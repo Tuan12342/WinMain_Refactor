@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load icons lists %}
+{% block title %}{{ report.title }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ report.title }}{% endblock %}
+{% block scripts %}{% include "partials/select_assets.html" %}{% endblock %}
+{% block content %}
+<form class="panel report-form" method="get" novalidate>
+  {% include "partials/form_errors.html" %}
+  <div class="field-grid">
+    {% for field in form %}<div>{% include "partials/form_field.html" %}</div>{% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Xem trước</button>
+    <button class="btn" type="submit" formaction="{{ export_url }}">{% icon "download" %}Xuất Excel</button>
+  </div>
+</form>
+{% if is_ready %}
+{% if left_out %}<div class="alert alert-warning list-warning" role="status">{% icon "alert-circle" %}<p>{{ left_out }}</p></div>{% endif %}
+{% if rows %}
+<p class="list-count">{{ total }} {{ report.noun }}{% if rows|length < total %}. Đang hiện {{ rows|length }} dòng đầu; file Excel có đủ.{% endif %}</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Xem trước {{ report.title }}">
+  <table class="table data-table report-table">
+    <thead><tr>{% for column in report.columns %}<th scope="col"{% if column.kind == "money" or column.kind == "number" %} class="number"{% endif %}>{{ column.label }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in rows %}{% include "core/lists/row.html" with cells=row.cells url=row.url %}{% endfor %}</tbody>
+    {% if sums %}
+    <tfoot><tr>{% for column, value in sums %}<td{% if column.kind == "money" %} class="number"{% endif %}>{% if forloop.first %}Tổng{% elif value is not None %}{{ value|money }}{% endif %}</td>{% endfor %}</tr></tfoot>
+    {% endif %}
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <h2>Không có {{ report.noun }} nào khớp</h2>
+  <p>Đổi điều kiện ở trên rồi xem lại. Bạn chỉ thấy {{ report.noun }} thuộc Site được gán.</p>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}
