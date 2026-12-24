@@ -5,13 +5,17 @@ from typing import Any
 import factory
 import factory.django
 from django.contrib.auth.models import Group
+from django.utils.crypto import get_random_string
 
 from apps.accounts.models import User
 from apps.accounts.roles import ROLES
 from apps.assets.models import Asset, AssetCategory, AssetClass, Site
 from apps.assets.services import create_asset
+from apps.workorders.models import WorkOrder
+from apps.workorders.services import create_work_order
+from apps.workorders.statuses import Status
 
-PASSWORD = "Bao-Tri-2026!"
+PASSWORD = get_random_string(20)
 
 
 class UserFactory(factory.django.DjangoModelFactory[User]):
@@ -45,3 +49,10 @@ def make_site(name: str, root: Asset | None, *users: User) -> Site:
     site = Site.objects.create(name=name, root=root)
     site.users.add(*users)
     return site
+
+
+def make_work_order(
+    asset: Asset, name: str = "Thay dầu", status: int = Status.OPEN, **fields: Any
+) -> WorkOrder:
+    fields.setdefault("by", None)
+    return create_work_order(asset=asset, name=name, status=status, **fields)

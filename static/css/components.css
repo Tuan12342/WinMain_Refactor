@@ -88,6 +88,18 @@
   color: var(--app-danger);
 }
 
+.request-failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.request-failure p {
+  margin: 0;
+}
+
 .empty-state {
   display: grid;
   justify-items: center;

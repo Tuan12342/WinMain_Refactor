@@ -1,0 +1,7 @@
+<article class="card-item{% if tone %} {{ tone.css }}{% endif %}">
+  <a href="{{ url }}">{{ item.code }}</a>
+  <p class="card-name">{{ item.name }}</p>
+  <p>{{ item.asset.name }}</p>
+  <p>{{ item.assignee|default:"Chưa giao" }}</p>
+  <div class="compact-line"><span>Hạn {{ item.planned_end|date:"d-m-Y"|default:"chưa có" }}</span>{% if tone.label %}<span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}</div>
+</article>

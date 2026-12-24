@@ -1,0 +1,5 @@
+<p class="list-count">{{ total }} {{ definition.noun }}{% if undated %}, trong đó {{ undated }} chưa có ngày bắt đầu dự kiến nên không hiện trên lịch{% endif %}</p>
+<div class="panel calendar-panel">
+  <div class="alert alert-danger" role="alert" id="calendar-error" hidden><p></p></div>
+  <div id="calendar" data-events="{{ events_url }}"></div>
+</div>

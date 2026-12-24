@@ -1,7 +1,7 @@
 # Project Context Snapshot
 
-- Generated: `2026-12-23T08:32:11+00:00`
-- Source: `workflow-heartbeat:/cook`
+- Generated: `2026-12-24T01:06:34+00:00`
+- Source: `workflow-status-sync`
 - Work item: `261223-0939-workflow-init`
 
 # Project Context
@@ -141,17 +141,17 @@
 
 ## Operational Runtime Snapshot
 
-- work_item_state: `implementation`
+- work_item_state: `validation`
 - handoff_status: `ready_for_plan`
-- lifecycle_stage: `implementation`
-- lifecycle_status: `in_progress`
-- active_command: `/cook`
-- last_heartbeat_at: `2026-12-23T08:32:11+00:00`
-- recovery_command: `/cook --resume`
+- lifecycle_stage: `validation`
+- lifecycle_status: `ready_for_git`
+- active_command: ``
+- last_heartbeat_at: `2026-12-24T01:06:33+00:00`
+- recovery_command: `/git`
 
 ## Plan Progress Snapshot
 
 - plan_status_path: `plans\261223-0939-workflow-init\plan-status.yaml`
 - plan_status: `in-progress`
-- progress_pct: `13.75`
-- active_phase: `03` (not-started)
+- progress_pct: `23.75`
+- active_phase: `04` (not-started)

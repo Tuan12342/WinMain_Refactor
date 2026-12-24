@@ -19,6 +19,8 @@ from apps.assets.fields import (
 from apps.assets.models import Asset, Project, Site
 from apps.assets.scoping import site_root_paths, visible_assets
 from apps.core.crud.definition import CatalogDefinition, all_definitions, register
+from apps.workorders.models import WorkOrder
+from apps.workorders.services import check_project
 from tests.factories import UserFactory, make_asset, make_site
 from tests.scoping import (
     GLOBAL_APPS,
@@ -203,6 +205,17 @@ def test_site_filter_uses_index_on_demo_data(settings) -> None:  # type: ignore[
     assert "Index Cond" in plan, plan
     assert "Seq Scan" not in plan, plan
 
+    # Dùng chung dữ liệu ở trên vì tạo lại mất nhiều giây.
+    counts = (Asset.objects.count(), User.objects.count(), WorkOrder.objects.count())
+    assert counts[2] == 5000
+    orders = WorkOrder.objects.exclude(project=None).select_related("asset", "project__site__root")
+    assert len(orders) > 3000
+    for order in orders:
+        check_project(order.project, order.asset)
+    with pytest.raises(CommandError):
+        call_command("seed_demo", stdout=StringIO())
+    assert (Asset.objects.count(), User.objects.count(), WorkOrder.objects.count()) == counts
+
 
 def test_generated_catalog_forms_use_scoped_fields() -> None:
     """Form sinh bằng modelform_factory không nằm trong module `apps.` nên test trên bỏ qua."""
@@ -215,16 +228,9 @@ def test_generated_catalog_forms_use_scoped_fields() -> None:
                 assert hasattr(field, "scope_to"), f"{definition.slug}.{name}"
 
 
-def test_seed_demo_refuses_without_debug_and_on_second_run(settings) -> None:  # type: ignore[no-untyped-def]
+def test_seed_demo_refuses_without_debug(settings) -> None:  # type: ignore[no-untyped-def]
     settings.DEBUG = False
     with pytest.raises(CommandError):
         call_command("seed_demo", stdout=StringIO())
     assert not Asset.objects.exists()
     assert not User.objects.exists()
-
-    settings.DEBUG = True
-    call_command("seed_demo", stdout=StringIO())
-    counts = (Asset.objects.count(), User.objects.count(), Site.objects.count())
-    with pytest.raises(CommandError):
-        call_command("seed_demo", stdout=StringIO())
-    assert (Asset.objects.count(), User.objects.count(), Site.objects.count()) == counts

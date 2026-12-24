@@ -3,10 +3,8 @@ from __future__ import annotations
 from typing import Any, ClassVar, Self
 
 from django.conf import settings
-from django.contrib.postgres.indexes import GinIndex, OpClass
 from django.core.exceptions import ValidationError
 from django.db import models
-from django.db.models.functions import Upper
 from treebeard.mp_tree import MP_Node, MP_NodeManager, MP_NodeQuerySet
 
 from apps.catalogs.models import CatalogItem
@@ -150,6 +148,14 @@ class Asset(MP_Node, AuditedModel):
         related_name="supplied_assets",
         verbose_name="nhà cung cấp",
     )
+    partner = models.ForeignKey(
+        "catalogs.Partner",
+        models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="supported_assets",
+        verbose_name="đối tác (hỗ trợ,...)",
+    )
     purchase_date = models.DateField("ngày mua", null=True, blank=True)
     manufactured_date = models.DateField("ngày sản xuất", null=True, blank=True)
     in_service_date = models.DateField("sử dụng từ ngày", null=True, blank=True)
@@ -167,11 +173,6 @@ class Asset(MP_Node, AuditedModel):
     class Meta:
         verbose_name = "tài sản"
         verbose_name_plural = "tài sản"
-        indexes = [
-            # Khớp với SQL của `icontains`: UPPER(cột) LIKE UPPER('%...%').
-            GinIndex(OpClass(Upper("name"), "gin_trgm_ops"), name="asset_name_trgm"),
-            GinIndex(OpClass(Upper("code"), "gin_trgm_ops"), name="asset_code_trgm"),
-        ]
 
     def __str__(self) -> str:
         return self.full_name

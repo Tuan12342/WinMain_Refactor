@@ -20,12 +20,14 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "csp",
+    "django_filters",
     "django_htmx",
     "treebeard",
     "apps.core",
     "apps.accounts",
     "apps.catalogs",
     "apps.assets",
+    "apps.workorders",
 ]
 
 # Thứ tự có ý nghĩa: hai middleware của accounts cần request.htmx và request.user.
@@ -100,6 +102,10 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# File người dùng tải lên. Không có MEDIA_URL: chỉ tải về được qua view kiểm quyền.
+MEDIA_ROOT = env.str("DJANGO_MEDIA_ROOT", default="/data/media")
+ATTACHMENT_MAX_BYTES = 20 * 1024 * 1024
 
 # Không cho script hay style nội tuyến. data: chỉ để hiện biểu tượng nhúng trong CSS của Tabler.
 CONTENT_SECURITY_POLICY = {

@@ -1,7 +1,17 @@
 from __future__ import annotations
 
+from pathlib import PurePath
+from typing import Any
+from uuid import uuid4
+
 from django.conf import settings
+from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.models import ContentType
 from django.db import models
+from django.db.models import Q
+from django.utils import timezone
+
+from .chatter.scoping import ChatterQuerySet, SavedFilterQuerySet
 
 
 class AuditedModel(models.Model):
@@ -31,3 +41,153 @@ class AuditedModel(models.Model):
 
     class Meta:
         abstract = True
+
+
+class DocumentCounter(models.Model):
+    """Số cuối cùng đã cấp của từng loại chứng từ. Chỉ ghi qua `numbering.next_number`."""
+
+    key = models.CharField("loại", max_length=32, unique=True)
+    last_value = models.PositiveBigIntegerField("số cuối", default=0)
+
+    class Meta:
+        verbose_name = "bộ đếm"
+        verbose_name_plural = "bộ đếm"
+
+    def __str__(self) -> str:
+        return f"{self.key}: {self.last_value}"
+
+
+class SavedFilter(models.Model):
+    """Bộ lọc của riêng một người. `params` được kiểm lại mỗi lần mở, nên không cần tin nó."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name="saved_filters")
+    list_key = models.CharField("danh sách", max_length=64)
+    name = models.CharField("tên bộ lọc", max_length=64)
+    params = models.JSONField("tham số", default=dict)
+    is_default = models.BooleanField("mở mặc định", default=False)
+
+    objects = SavedFilterQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "bộ lọc đã lưu"
+        verbose_name_plural = "bộ lọc đã lưu"
+        ordering = ["name", "pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "list_key", "name"], name="saved_filter_unique_name"
+            ),
+            models.UniqueConstraint(
+                fields=["user", "list_key"],
+                condition=Q(is_default=True),
+                name="saved_filter_one_default",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class ChatterRecord(models.Model):
+    """Dòng gắn vào một đối tượng bất kỳ. Ai xem được đối tượng thì xem được dòng của nó."""
+
+    content_type = models.ForeignKey(ContentType, models.CASCADE, related_name="+")
+    object_id = models.PositiveBigIntegerField()
+    target = GenericForeignKey("content_type", "object_id")
+
+    objects = ChatterQuerySet.as_manager()
+
+    class Meta:
+        abstract = True
+
+
+class Comment(ChatterRecord):
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL, models.PROTECT, related_name="+", verbose_name="người viết"
+    )
+    body = models.TextField("nội dung", max_length=5000)
+    created_at = models.DateTimeField("thời điểm", default=timezone.now)
+
+    class Meta:
+        verbose_name = "bình luận"
+        verbose_name_plural = "bình luận"
+        indexes = [models.Index(fields=["content_type", "object_id"], name="comment_target")]
+
+    def __str__(self) -> str:
+        return self.body[:50]
+
+
+class Follower(ChatterRecord):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, models.CASCADE, related_name="+", verbose_name="người theo dõi"
+    )
+
+    class Meta:
+        verbose_name = "người theo dõi"
+        verbose_name_plural = "người theo dõi"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["content_type", "object_id", "user"], name="follower_unique"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return str(self.user)
+
+
+class ChangeLog(ChatterRecord):
+    """Một trường đổi giá trị. Các dòng của cùng một lần lưu có chung `changed_at`."""
+
+    field = models.CharField("trường", max_length=64)
+    label = models.CharField("tên trường", max_length=128)
+    old_value = models.TextField("giá trị cũ", blank=True)
+    new_value = models.TextField("giá trị mới", blank=True)
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        models.PROTECT,
+        null=True,
+        related_name="+",
+        verbose_name="người sửa",
+        help_text="Trống khi hệ thống tự sửa.",
+    )
+    changed_at = models.DateTimeField("thời điểm", default=timezone.now)
+
+    class Meta:
+        verbose_name = "thay đổi"
+        verbose_name_plural = "thay đổi"
+        indexes = [models.Index(fields=["content_type", "object_id"], name="changelog_target")]
+
+    def __str__(self) -> str:
+        return f"{self.label}: {self.old_value} → {self.new_value}"
+
+
+def attachment_path(attachment: Any, filename: str) -> str:
+    """Tên trên đĩa sinh ngẫu nhiên; tên gốc chỉ nằm trong DB."""
+    return f"attachments/{timezone.now():%Y/%m}/{uuid4().hex}{PurePath(filename).suffix.lower()}"
+
+
+class Attachment(ChatterRecord):
+    file = models.FileField("file", upload_to=attachment_path)
+    name = models.CharField("tên file", max_length=255)
+    size = models.PositiveIntegerField("dung lượng")
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, models.PROTECT, related_name="+", verbose_name="người gửi"
+    )
+    uploaded_at = models.DateTimeField("thời điểm", default=timezone.now)
+
+    class Meta:
+        verbose_name = "file đính kèm"
+        verbose_name_plural = "file đính kèm"
+        indexes = [models.Index(fields=["content_type", "object_id"], name="attachment_target")]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class UsedImport(models.Model):
+    """Lần xem trước CSV đã được nhập, xem `imports/receipts.py`."""
+
+    id = models.UUIDField(primary_key=True)
+    used_at = models.DateTimeField("thời điểm", default=timezone.now)
+
+    def __str__(self) -> str:
+        return str(self.pk)

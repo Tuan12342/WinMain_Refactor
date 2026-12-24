@@ -1,0 +1,20 @@
+:root {
+  --fc-classic-button: #393939;
+  --fc-classic-button-border: #393939;
+  --fc-classic-button-strong: #161616;
+  --fc-classic-button-strong-border: #161616;
+  --fc-classic-primary: #0f62fe;
+  --fc-classic-faint-foreground: #525252;
+  --fc-classic-muted-foreground: #525252;
+  --fc-classic-foreground: var(--tblr-body-color);
+  --fc-classic-border: var(--app-line);
+}
+
+.calendar-panel {
+  overflow-x: auto;
+}
+
+/* Tiếng Việt trả tên tháng viết thường. */
+.calendar-title::first-letter {
+  text-transform: uppercase;
+}

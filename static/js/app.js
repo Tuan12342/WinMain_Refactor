@@ -21,3 +21,44 @@ window.addEventListener("load", () => {
     startToast(toast);
   });
 });
+
+// Bấm hai lần không gửi hai lần. Quay lại trang bằng nút Back thì nút dùng lại được.
+document.querySelectorAll("form[data-submit-once]").forEach((form) => {
+  const button = form.querySelector("[type=submit]");
+  form.addEventListener("submit", () => { button.disabled = true; });
+  window.addEventListener("pageshow", () => { button.disabled = false; });
+});
+
+// HTMX không báo gì khi máy chủ lỗi hoặc mất mạng. Báo ngay tại chỗ, giữ nguyên phần đang nhập.
+const failureNotes = new WeakMap();
+
+function showFailure({ detail: { elt } }) {
+  const note = document.createElement("div");
+  note.className = "alert alert-danger request-failure";
+  note.setAttribute("role", "alert");
+  const text = document.createElement("p");
+  note.append(text);
+  if (elt.matches("details")) {
+    text.textContent = "Không tải được nhóm này. Kiểm tra mạng rồi thử lại.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn";
+    retry.textContent = "Thử lại";
+    retry.addEventListener("click", () => {
+      retry.disabled = true;
+      htmx.trigger(elt, "retry");
+    });
+    note.append(retry);
+    elt.querySelector(":scope > .group-body").replaceChildren(note);
+    return;
+  }
+  text.textContent = "Chưa thực hiện được. Kiểm tra mạng rồi bấm lại.";
+  failureNotes.get(elt)?.remove();
+  failureNotes.set(elt, note);
+  if (elt.matches("form")) elt.append(note);
+  else elt.before(note);
+}
+
+document.addEventListener("htmx:responseError", showFailure);
+document.addEventListener("htmx:sendError", showFailure);
+document.addEventListener("htmx:beforeRequest", ({ detail: { elt } }) => failureNotes.get(elt)?.remove());

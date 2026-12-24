@@ -235,6 +235,18 @@ wheels = [
 ]
 
 [[package]]
+name = "django-filter"
+version = "26.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/07/ee/c0f950fe24f3e0b69d054ad957f9229632b50bdc78e968f966d8b4efe16a/django_filter-26.2.tar.gz", hash = "sha256:fd5cc83995fbe9f5f07fb5dcda16fde0f04de1ecf8ef82628b6c0ec921b751af", size = 144828, upload-time = "2026-10-03T12:01:01.007Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/92/6b098caa5b980a9d13a8db4825b7670410fa572e9195e39648f7700f2a37/django_filter-26.2-py3-none-any.whl", hash = "sha256:df8f737841d6359df00b84dda9b5ab59067fe60292091f1bdae1e3e6281cedb0", size = 94077, upload-time = "2026-10-03T12:00:59.162Z" },
+]
+
+[[package]]
 name = "django-htmx"
 version = "1.29.0"
 source = { registry = "https://pypi.org/simple" }
@@ -290,6 +302,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/9b/4b/6b24126d565f360630accb6089da7cd20665d75b8510d269527d497a996d/django_treebeard-7.0.3.tar.gz", hash = "sha256:eb25678a4e79bdcc315c3cf2158c33a8ade5f51cf4df220909abc603bbd62681", size = 234709, upload-time = "2026-10-21T06:20:45.594Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ea/8f/8f1e02f1da570cd4fb11dbec986b55ef5a9f0310bbe6240296d8766e045d/django_treebeard-7.0.3-py3-none-any.whl", hash = "sha256:7f1ddcad9cc4ee214c708d9496d574d9d92c155e59c1f335807ef5b0a83aad55", size = 81571, upload-time = "2026-10-21T06:20:44.017Z" },
+]
+
+[[package]]
+name = "et-xmlfile"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/38/af70d7ab1ae9d4da450eeec1fa3918940a5fafb9055e934af8d6eb0c2313/et_xmlfile-2.0.0.tar.gz", hash = "sha256:dab3f4764309081ce75662649be815c4c9081e88f0837825f90fd28317d4da54", size = 17234, upload-time = "2024-10-25T17:25:40.039Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl", hash = "sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa", size = 18059, upload-time = "2024-10-25T17:25:39.051Z" },
 ]
 
 [[package]]
@@ -488,6 +509,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz", hash = "sha256:c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51", size = 6566, upload-time = "2026-11-03T16:26:33.692Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b5/99/7b1adac7e97ce7bbda34792dc6e9b2f5cc5cffd1875883f78a818b2a2687/mypy_extensions-1.2.0-py3-none-any.whl", hash = "sha256:993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768", size = 5114, upload-time = "2026-11-03T16:26:32.731Z" },
+]
+
+[[package]]
+name = "openpyxl"
+version = "3.1.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "et-xmlfile" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz", hash = "sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050", size = 186464, upload-time = "2024-06-28T14:03:44.161Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", size = 250910, upload-time = "2024-06-28T14:03:41.161Z" },
 ]
 
 [[package]]
@@ -829,6 +862,15 @@ wheels = [
 ]
 
 [[package]]
+name = "types-openpyxl"
+version = "3.1.5.20261223"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/85/b012d973a605bea8cfb77572a2097a786d5d9793442dd943e9fde9cc276c/types_openpyxl-3.1.5.20261223.tar.gz", hash = "sha256:6c1b433b090727a0471e689d8c7c3175705c23a4eddb681ef6d7a5c00597bcfc", size = 103396, upload-time = "2026-12-23T07:58:38.918Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2b/71/54d7af5e5a6a398bde0d835ca94ed4735711b7410be8ed5b6dce2c5c2f0f/types_openpyxl-3.1.5.20261223-py3-none-any.whl", hash = "sha256:c6ddcda10d499243d4cf0d549969128ef47a8106f66a05ad1f31d77cf151b044", size = 167011, upload-time = "2026-12-23T07:58:38.081Z" },
+]
+
+[[package]]
 name = "types-pyyaml"
 version = "6.0.12.20261220"
 source = { registry = "https://pypi.org/simple" }
@@ -881,11 +923,13 @@ dependencies = [
     { name = "django" },
     { name = "django-csp" },
     { name = "django-environ" },
+    { name = "django-filter" },
     { name = "django-htmx" },
     { name = "django-treebeard" },
     { name = "gunicorn" },
     { name = "psycopg", extra = ["binary"] },
     { name = "whitenoise" },
+    { name = "xlsxwriter" },
 ]
 
 [package.dev-dependencies]
@@ -893,6 +937,7 @@ dev = [
     { name = "django-stubs", extra = ["compatible-mypy"] },
     { name = "factory-boy" },
     { name = "mypy" },
+    { name = "openpyxl" },
     { name = "pip-audit" },
     { name = "playwright" },
     { name = "pytest" },
@@ -900,6 +945,7 @@ dev = [
     { name = "pytest-django" },
     { name = "pytest-xdist" },
     { name = "ruff" },
+    { name = "types-openpyxl" },
 ]
 
 [package.metadata]
@@ -907,11 +953,13 @@ requires-dist = [
     { name = "django", specifier = "==5.2.20" },
     { name = "django-csp", specifier = "==4.0" },
     { name = "django-environ", specifier = "==0.14.0" },
+    { name = "django-filter", specifier = "==26.2" },
     { name = "django-htmx", specifier = "==1.29.0" },
     { name = "django-treebeard", specifier = "==7.0.3" },
     { name = "gunicorn", specifier = "==27.0.1" },
     { name = "psycopg", extras = ["binary"], specifier = "==3.3.10" },
     { name = "whitenoise", specifier = "==6.12.0" },
+    { name = "xlsxwriter", specifier = "==3.3.7" },
 ]
 
 [package.metadata.requires-dev]
@@ -919,6 +967,7 @@ dev = [
     { name = "django-stubs", extras = ["compatible-mypy"], specifier = "==6.1.3" },
     { name = "factory-boy", specifier = "==3.3.3" },
     { name = "mypy" },
+    { name = "openpyxl", specifier = "==3.1.5" },
     { name = "pip-audit", specifier = "==2.10.1" },
     { name = "playwright", specifier = "==1.66.1" },
     { name = "pytest", specifier = "==9.2.0" },
@@ -926,4 +975,14 @@ dev = [
     { name = "pytest-django", specifier = "==4.14.0" },
     { name = "pytest-xdist", specifier = "==3.9.0" },
     { name = "ruff", specifier = "==0.17.8" },
+    { name = "types-openpyxl", specifier = "==3.1.5.20261223" },
+]
+
+[[package]]
+name = "xlsxwriter"
+version = "3.3.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1b/46/2ab9447c2a7487fff33d8cf004108b64e65dc6c450317f565df672c3eb6a/xlsxwriter-3.3.7.tar.gz", hash = "sha256:2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e", size = 242339, upload-time = "2026-12-19T00:03:03.309Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ec/ae/fff452ce6310e87e8b94ea9b941123320b0b1567367466afab7c9ef8d60c/xlsxwriter-3.3.7-py3-none-any.whl", hash = "sha256:84de3a3305e003b4d5a8dfaa48af9b62dc0f3c8a216bda967d032e9e6ec738ae", size = 194569, upload-time = "2026-12-19T00:03:02.077Z" },
 ]

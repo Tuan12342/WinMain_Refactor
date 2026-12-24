@@ -1,0 +1,14 @@
+{% load lists %}
+<p class="list-count">{{ total }} {{ definition.noun }}</p>
+<div class="panel chart-panel">
+  <h2>Số {{ definition.noun }} theo {{ chart_label|lower }} bắt đầu dự kiến</h2>
+  <div class="chart" id="chart" data-bars="{{ bars|as_json }}" aria-hidden="true"></div>
+  <table class="table data-table chart-table">
+    <thead><tr><th scope="col">{{ chart_label }}</th><th scope="col" class="number">Số {{ definition.noun }}</th></tr></thead>
+    <tbody>
+      {% for bar in bars %}
+      <tr><td>{% if bar.url %}<a href="{{ bar.url }}">{{ bar.label }}</a>{% else %}{{ bar.label }}{% endif %}</td><td class="number">{{ bar.count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

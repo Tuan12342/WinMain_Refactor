@@ -9,3 +9,9 @@
 **Tốt:** bỏ thử khoá cây thì test tranh chấp đỏ, nên biết test có giá trị. Tester và reviewer độc lập tìm ra số người dùng của Site đếm sai và các lỗ của test quét phạm vi.
 **Chưa tốt:** chạy test trình duyệt cùng lúc với tester, hai bên dùng chung tên DB test nên hỏng cả lượt.
 **Lần sau:** mỗi lúc chỉ một tiến trình pytest; test canh lỗi phải thử với code sai trước khi tin.
+
+## Cook Reflexion: phase 3, khung danh sách và trao đổi (2026-12-23)
+
+**Tốt:** gỡ từng bản sửa rồi chạy lại test mới, test nào cũng đỏ. Ghi lại từng lệnh gọi của Tom Select cho thấy test "chập chờn" là hai lỗi thật.
+**Chưa tốt:** hai phiên Claude cùng làm một phase, phá test của nhau. Test đếm "16 kiểu nhóm" che việc thiếu 3 kiểu, vì chú thích ghi sai lý do. Sửa con trỏ của Tom Select hai lần theo suy đoán trước khi đo.
+**Lần sau:** kiểm phiên khác trước khi bắt đầu; đối chiếu site cũ theo tên, không theo số lượng; đo trước rồi mới sửa.

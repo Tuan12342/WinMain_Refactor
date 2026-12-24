@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{% if object %}Sửa Site{% else %}Thêm Site{% endif %} · WinMain CMMS{% endblock %}
 {% block heading %}{% if object %}Sửa Site{% else %}Thêm Site{% endif %}{% endblock %}
+{% block scripts %}{% include "partials/select_assets.html" %}{% endblock %}
 {% block content %}
 {% include "partials/back_link.html" %}
 <form method="post" class="panel panel-form" novalidate>

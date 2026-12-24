@@ -1,0 +1,15 @@
+{% load icons lists %}
+<div class="group-list">
+  {% for node in nodes %}
+  <details class="group" hx-get="{{ node.url }}" hx-trigger="toggle once, retry consume" hx-target="find .group-body">
+    <summary>
+      {% icon "chevron-right" %}
+      <span class="group-label">{{ node.group.label }}</span>
+      <span class="group-count">{{ node.group.count }} {{ definition.noun }}</span>
+      {% for label, total in definition.totals.values|pair:node.group.totals %}<span class="group-total"><span>{{ label }}</span> {{ total|money }}</span>{% endfor %}
+    </summary>
+    <div class="group-body"><p class="loading">Đang tải…</p></div>
+  </details>
+  {% endfor %}
+</div>
+{% if more_url %}<button class="btn group-more" type="button" hx-get="{{ more_url }}" hx-target="this" hx-swap="outerHTML">Xem thêm nhóm (còn {{ hidden_count }})</button>{% endif %}

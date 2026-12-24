@@ -1,0 +1,47 @@
+{% load icons %}
+<section class="panel chatter" id="chatter" aria-label="Trao đổi">
+  <div class="chatter-head">
+    <h2>Trao đổi</h2>
+    <form hx-post="{% url 'core:follow' kind target.pk %}" hx-target="#chatter" hx-swap="outerHTML" hx-disabled-elt="find button">
+      <input type="hidden" name="follow" value="{{ is_following|yesno:'0,1' }}">
+      <button class="btn" id="follow-button" type="submit">{% if is_following %}Bỏ theo dõi{% else %}Theo dõi{% endif %}</button>
+    </form>
+  </div>
+  <p class="chatter-note">{% if followers %}Người theo dõi: {% for follower in followers %}{{ follower.user }}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}Chưa có người theo dõi.{% endif %}</p>
+
+  <form hx-post="{% url 'core:comment' kind target.pk %}" hx-target="#chatter" hx-swap="outerHTML" hx-disabled-elt="find button" novalidate>
+    {% include "partials/form_field.html" with field=comment_form.body %}
+    <button class="btn btn-primary" id="comment-button" type="submit">Gửi bình luận</button>
+  </form>
+
+  <h3>File đính kèm</h3>
+  {% if attachments %}
+  <ul class="file-list">
+    {% for item in attachments %}
+    <li>{% icon "paperclip" %}<a href="{% url 'core:attachment' item.pk %}">{{ item.name }}</a> <span>{{ item.size|filesizeformat }}, {{ item.uploaded_by }}, {{ item.uploaded_at|date:"d-m-Y H:i" }}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="chatter-note">Chưa có file nào.</p>{% endif %}
+  {% if attachment_form %}
+  <form class="attach-form" hx-post="{% url 'core:attach' kind target.pk %}" hx-encoding="multipart/form-data" hx-target="#chatter" hx-swap="outerHTML" hx-disabled-elt="find button" novalidate>
+    {% include "partials/form_field.html" with field=attachment_form.file %}
+    <button class="btn" id="attach-button" type="submit">Đính kèm file</button>
+  </form>
+  {% endif %}
+
+  <h3>Lịch sử</h3>
+  {% if entries %}
+  <ol class="history">
+    {% for entry in entries %}
+    <li>
+      <p class="history-meta"><strong>{{ entry.who|default:"Hệ thống" }}</strong> <time datetime="{{ entry.at|date:'c' }}">{{ entry.at|date:"d-m-Y H:i" }}</time></p>
+      {% if entry.body %}<p class="long-text">{{ entry.body }}</p>{% endif %}
+      {% if entry.changes %}
+      <ul>{% for change in entry.changes %}<li>{{ change.label }}: {{ change.old_value|default:"(trống)" }} → {{ change.new_value|default:"(trống)" }}</li>{% endfor %}</ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% if hidden_count %}<button class="btn" type="button" hx-get="{% url 'core:chatter' kind target.pk %}?all=1" hx-target="#chatter" hx-swap="outerHTML">Xem thêm {{ hidden_count }} mục cũ hơn</button>{% endif %}
+  {% else %}<p class="chatter-note">Chưa có bình luận hay thay đổi nào.</p>{% endif %}
+</section>

@@ -1,0 +1,22 @@
+{% load icons lists %}
+<div class="table-scroll{% if not in_group %} is-main{% endif %}" tabindex="0" role="region" aria-label="Danh sách {{ definition.noun }}">
+  <table class="table data-table{% if definition.row_template %} has-compact{% endif %}">
+    <thead>
+      <tr>
+        {% for header in headers %}
+        <th scope="col"{% if header.kind == "money" %} class="number"{% endif %}{% if header.direction %} aria-sort="{{ header.direction }}"{% endif %}>
+          {% if header.sort_url %}<a href="{{ header.sort_url }}">{{ header.label }}{% if header.direction %}<span class="sort-mark {{ header.direction }}">{% icon "chevron-down" %}</span>{% endif %}</a>{% else %}{{ header.label }}{% endif %}
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in rows %}{% list_row definition item %}{% endfor %}
+    </tbody>
+  </table>
+</div>
+<nav class="list-footer" aria-label="Phân trang">
+  <span>{{ rows.start_index }}–{{ rows.end_index }} trong {{ rows.paginator.count }}</span>
+  {% if previous_url %}<a class="btn" {% if in_group %}href="#" role="button" hx-get="{{ previous_url }}" hx-target="closest .group-body"{% else %}href="{{ previous_url }}"{% endif %}>Trang trước</a>{% endif %}
+  {% if next_url %}<a class="btn" {% if in_group %}href="#" role="button" hx-get="{{ next_url }}" hx-target="closest .group-body"{% else %}href="{{ next_url }}"{% endif %}>Trang sau</a>{% endif %}
+</nav>

@@ -1,0 +1,38 @@
+const target = document.getElementById("chart");
+
+if (target) {
+  const bars = JSON.parse(target.dataset.bars);
+  const style = getComputedStyle(document.documentElement);
+  const ink = style.getPropertyValue("--tblr-secondary-color").trim();
+  const line = style.getPropertyValue("--app-line").trim();
+  const chart = echarts.init(target);
+  chart.setOption({
+    animation: false,
+    textStyle: { fontFamily: style.getPropertyValue("--tblr-font-sans-serif"), color: ink },
+    grid: { left: 48, right: 16, top: 24, bottom: 40 },
+    // richText: chú giải dạng HTML dùng style nội tuyến nên bị CSP chặn.
+    tooltip: { trigger: "axis", renderMode: "richText", axisPointer: { type: "shadow" } },
+    xAxis: {
+      type: "category",
+      data: bars.map((bar) => bar.label.replace("Tháng ", "")),
+      axisTick: { show: false },
+      axisLine: { lineStyle: { color: line } },
+      axisLabel: { color: ink },
+    },
+    yAxis: { type: "value", minInterval: 1, splitLine: { lineStyle: { color: line } }, axisLabel: { color: ink } },
+    series: [
+      {
+        type: "bar",
+        name: "Số phiếu",
+        barMaxWidth: 32,
+        data: bars.map((bar) => bar.count),
+        itemStyle: { color: style.getPropertyValue("--tblr-primary").trim(), borderRadius: [4, 4, 0, 0] },
+      },
+    ],
+  });
+  chart.on("click", (event) => {
+    const { url } = bars[event.dataIndex];
+    if (url) window.location.assign(url);
+  });
+  window.addEventListener("resize", () => chart.resize());
+}

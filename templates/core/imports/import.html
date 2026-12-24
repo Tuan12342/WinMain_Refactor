@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Nhập {{ spec.title }} từ CSV · WinMain CMMS{% endblock %}
+{% block heading %}Nhập {{ spec.title }} từ CSV{% endblock %}
+{% block content %}
+{% if spec.back_url_name != "core:import" %}{% include "partials/back_link.html" %}{% endif %}
+{% if problem %}<div class="alert alert-danger list-warning" role="alert">{% icon "alert-circle" %}<p>{{ problem }}</p></div>{% endif %}
+{% if table %}
+  {% if table.error_count %}
+  <div class="alert alert-danger list-warning" role="alert">{% icon "alert-circle" %}<p>{{ table.error_count }} trong {{ table.rows|length }} dòng có lỗi, chưa nhập dòng nào. Sửa file rồi tải lên lại.</p></div>
+  {% else %}
+  <form method="post" enctype="multipart/form-data" class="import-confirm" data-submit-once>
+    {% csrf_token %}
+    <input type="hidden" name="token" value="{{ token }}">
+    <input type="hidden" name="content" value="{{ content }}">
+    <p>{{ table.rows|length }} dòng hợp lệ, chưa ghi vào hệ thống.</p>
+    <button class="btn btn-primary" type="submit">Nhập {{ table.rows|length }} {{ spec.title }}</button>
+    <a class="btn" href="{% url 'core:import' spec.key %}">Huỷ</a>
+  </form>
+  {% endif %}
+  <div class="table-scroll import-table" tabindex="0" role="region" aria-label="Xem trước">
+    <table class="table data-table">
+      <thead><tr><th scope="col">Dòng</th>{% if table.error_count %}<th scope="col">Lỗi</th>{% endif %}{% for header in table.headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr{% if row.errors %} class="row-error"{% endif %}>
+          <td>{{ row.number }}</td>
+          {% if table.error_count %}<td>{% for error in row.errors %}<p>{{ error }}</p>{% endfor %}</td>{% endif %}
+          {% for value in row.values %}<td>{{ value }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if not table or table.error_count %}
+<form method="post" enctype="multipart/form-data" class="panel panel-form import-upload" novalidate>
+  {% csrf_token %}
+  {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+  <button class="btn btn-primary" type="submit">Xem trước</button>
+</form>
+<section class="panel panel-form">
+  <h2>Cách chuẩn bị file</h2>
+  <ul>
+    <li>Lưu dạng “CSV UTF-8”, tối đa {{ max_rows }} dòng và 1 MB. <a href="{% url 'core:import' spec.key %}?template">Tải file mẫu</a></li>
+    <li>Chỉ thêm mới, không sửa dòng đã có. Nhập lại cùng một file sẽ tạo dòng trùng.</li>
+    <li>Ngày ghi dạng 31-12-2026 hoặc 31-12-2026 08:30. Số lẻ dùng dấu chấm.</li>
+    <li>Cột chọn từ danh mục ghi mã hoặc tên. Để trống thì dùng giá trị mặc định.</li>
+    {% if spec.note %}<li>{{ spec.note }}</li>{% endif %}
+  </ul>
+  <h3>Các cột</h3>
+  <p>{% for label, required in columns %}{{ label }}{% if required %} (bắt buộc){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+</section>
+{% endif %}
+{% endblock %}

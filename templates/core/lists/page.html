@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load icons static %}
+{% block title %}{{ definition.title }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ definition.title }}{% endblock %}
+{% block scripts %}
+{% include "partials/select_assets.html" %}
+{% if state.view == "calendar" %}
+<link rel="stylesheet" href="{% static 'third_party/fullcalendar/skeleton.css' %}">
+<link rel="stylesheet" href="{% static 'third_party/fullcalendar/theme-classic.css' %}">
+<link rel="stylesheet" href="{% static 'third_party/fullcalendar/palette-classic.css' %}">
+<link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+<script src="{% static 'third_party/fullcalendar/fullcalendar.js' %}" defer></script>
+<script src="{% static 'third_party/fullcalendar/theme-classic.js' %}" defer></script>
+<script src="{% static 'third_party/fullcalendar/locale-vi.js' %}" defer></script>
+<script src="{% static 'js/calendar.js' %}" defer></script>
+{% elif state.view == "chart" %}
+<script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
+<script src="{% static 'js/chart.js' %}" defer></script>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% include "core/lists/toolbar.html" %}
+{% if state.ignored %}
+<div class="alert alert-warning list-warning" role="alert">{% icon "alert-circle" %}<p>Giá trị không dùng được nên đã bỏ qua: {{ state.ignored|join:", " }}.</p></div>
+{% endif %}
+{% if state.is_filtered %}
+<ul class="chip-list" aria-label="Điều kiện đang áp dụng">
+  {% for chip in state.chips %}
+  <li class="chip"><span>{{ chip.label }}</span><a href="{{ chip.remove_url }}" aria-label="Bỏ điều kiện {{ chip.label }}">{% icon "x" %}</a></li>
+  {% endfor %}
+  <li><a class="chip-clear" href="{{ definition.url }}?view={{ state.view }}">Xoá bộ lọc</a></li>
+</ul>
+{% endif %}
+{% if not total %}
+<div class="empty-state">
+  {% if state.is_filtered %}
+  <h2>Không có {{ definition.noun }} nào khớp</h2>
+  <p>Bỏ bớt điều kiện ở trên, hoặc xoá bộ lọc để xem tất cả.</p>
+  <p><a class="btn" href="{{ definition.url }}?view={{ state.view }}">Xoá bộ lọc</a></p>
+  {% else %}
+  <h2>Chưa có {{ definition.noun }} nào</h2>
+  <p>Bạn chỉ thấy {{ definition.noun }} thuộc Site được gán. Nếu thiếu, hãy báo quản trị kiểm tra Site của bạn.</p>
+  {% endif %}
+</div>
+{% elif state.view == "kanban" %}{% include "core/lists/kanban.html" %}
+{% elif state.view == "calendar" %}{% include "core/lists/calendar.html" %}
+{% elif state.view == "chart" %}{% include "core/lists/chart.html" %}
+{% elif state.groups %}
+<p class="list-count">{{ total }} {{ definition.noun }}</p>
+{% include "core/lists/groups.html" %}
+{% else %}{% include "core/lists/table.html" %}
+{% endif %}
+{% endblock %}

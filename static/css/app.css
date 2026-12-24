@@ -1,6 +1,9 @@
 @import url("fonts.css");
 @import url("components.css");
 @import url("lists.css");
+@import url("list-toolbar.css");
+@import url("data-lists.css");
+@import url("records.css");
 
 /* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
 :root,

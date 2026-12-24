@@ -1,0 +1,3 @@
+<div class="compact-line"><a href="{{ url }}">{{ item.code }}</a><span class="badge status-{{ item.status.code }}">{{ item.status }}</span></div>
+<div class="compact-name">{{ item.name }}</div>
+<div class="compact-line"><span>Hạn {{ item.planned_end|date:"d-m-Y"|default:"chưa có" }}</span>{% if tone.label %}<span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}</div>

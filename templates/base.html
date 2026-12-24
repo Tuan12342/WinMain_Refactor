@@ -5,6 +5,7 @@
   <script src="{% static 'third_party/htmx/htmx.min.js' %}" defer></script>
   <script src="{% static 'third_party/tabler/tabler.min.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
 {% endblock %}
 {% block body %}
 <body class="app" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
@@ -56,8 +57,8 @@
   <div class="app-toasts" id="toasts" role="status" aria-live="polite"></div>
   <div id="pending-toasts" hidden>
     {% for message in messages %}
-    <div class="app-toast" data-toast>
-      {% icon "circle-check" %}<span>{{ message }}</span>
+    <div class="app-toast{% if message.level_tag == "error" %} is-error{% endif %}" data-toast>
+      {% if message.level_tag == "error" %}{% icon "alert-circle" %}{% else %}{% icon "circle-check" %}{% endif %}<span>{{ message }}</span>
       <button class="btn btn-icon btn-ghost-secondary" type="button" data-toast-close aria-label="Đóng thông báo">{% icon "x" %}</button>
     </div>
     {% endfor %}

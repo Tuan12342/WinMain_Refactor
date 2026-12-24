@@ -1,0 +1,85 @@
+{% load icons %}
+<div class="list-head">
+  <nav class="view-tabs" aria-label="Cách xem">
+    {% for label, url, current in tabs %}
+    <a href="{{ url }}"{% if current %} aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <div class="list-actions">
+    <div class="dropdown">
+      <button class="btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">{% icon "bookmark" %}Bộ lọc đã lưu</button>
+      <div class="dropdown-menu dropdown-menu-end saved-menu">
+        {% for saved in saved_filters %}
+        <div class="saved-item">
+          <a class="dropdown-item" href="{% url 'core:saved_filter' saved.pk %}">{{ saved.name }}{% if saved.is_default %} (mặc định){% endif %}</a>
+          <a class="btn btn-icon btn-ghost-secondary" href="{% url 'core:saved_filter_delete' saved.pk %}" aria-label="Xoá bộ lọc {{ saved.name }}">{% icon "x" %}</a>
+        </div>
+        {% empty %}
+        <p class="saved-note">Chưa lưu bộ lọc nào.</p>
+        {% endfor %}
+        <form class="saved-form" method="post" action="{% url 'core:saved_filter_create' definition.key %}">
+          {% csrf_token %}
+          <input type="hidden" name="params" value="{{ state.query_string }}">
+          <label class="form-label" for="saved-name">Lưu bộ lọc đang xem</label>
+          <input class="form-control" id="saved-name" name="name" maxlength="64" required placeholder="Tên bộ lọc">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="saved-default" name="is_default" value="1">
+            <label class="form-check-label" for="saved-default">Mở mặc định</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Lưu bộ lọc</button>
+        </form>
+      </div>
+    </div>
+    <a class="btn" href="{{ export_url }}">{% icon "download" %}Xuất Excel</a>
+    {% if import_url %}<a class="btn" href="{{ import_url }}">{% icon "upload" %}Nhập CSV</a>{% endif %}
+  </div>
+</div>
+<form class="list-filter" method="get" action="{{ definition.url }}" role="search">
+  <input type="hidden" name="view" value="{{ state.view }}">
+  {% if state.sort %}<input type="hidden" name="sort" value="{{ state.sort }}">{% endif %}
+  {% for key in state.presets %}<input type="hidden" name="preset" value="{{ key }}">{% endfor %}
+  <div class="filter-row">
+    <input class="form-control filter-search" type="search" name="q" value="{{ state.query }}" aria-label="Tìm {{ definition.noun }}" placeholder="Tìm theo mã, tên">
+    {% if definition.date_fields %}
+    <fieldset class="filter-dates">
+      <legend class="visually-hidden">Khoảng ngày</legend>
+      <select class="form-select" name="date_field" aria-label="Loại ngày">
+        {% for key, label in definition.date_fields.items %}<option value="{{ key }}"{% if key == state.date_field %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <input class="form-control" type="date" name="date_from" value="{{ state.date_from|date:'Y-m-d' }}" aria-label="Từ ngày">
+      <span aria-hidden="true">–</span>
+      <input class="form-control" type="date" name="date_to" value="{{ state.date_to|date:'Y-m-d' }}" aria-label="Đến ngày">
+    </fieldset>
+    {% endif %}
+    <button class="btn btn-primary" type="submit">Tìm</button>
+  </div>
+  {# Không tự mở khi đang lọc: điều kiện đã hiện thành chip, mở ra sẽ đẩy kết quả xuống. #}
+  <details class="filter-more">
+    <summary>{% icon "chevron-right" %}Bộ lọc và nhóm</summary>
+    {% if presets %}
+    <div class="preset-row" role="group" aria-label="Bộ lọc sẵn">
+      {% for label, url in presets %}<a class="btn btn-sm" href="{{ url }}">{{ label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if definition.group_bys %}
+    <fieldset class="group-row">
+      <legend>Nhóm theo</legend>
+      {% for number, chosen in group_levels %}
+      <select class="form-select" name="group" aria-label="Nhóm cấp {{ number }}">
+        <option value="">{% if number == 1 %}Không nhóm{% else %}Không nhóm thêm{% endif %}</option>
+        {% for group in definition.group_bys %}<option value="{{ group.key }}"{% if group.key == chosen %} selected{% endif %}>{{ group.label }}</option>{% endfor %}
+      </select>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    <div class="filter-grid">
+      {% for field in state.filterset.form %}
+      <div class="filter-field">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      </div>
+      {% endfor %}
+    </div>
+    <button class="btn btn-primary" type="submit">Áp dụng</button>
+  </details>
+</form>

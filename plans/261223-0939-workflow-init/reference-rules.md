@@ -107,4 +107,6 @@ Bạn chốt 23/12/2026:
 ⚠️ Còn là giả định, sửa ở một chỗ nếu sai:
 1. Luật thời gian động: kỳ kế tiếp tính từ ngày kết thúc thực tế; còn phiếu chưa đóng thì chưa sinh tiếp. Phiếu bị huỷ hoặc xoá thì tính từ lúc huỷ hoặc xoá.
 2. Tên phiếu sinh từ luật lấy tên luật.
-3. Các dòng ⚠️ ở mục 2 (phân công lại, trạng thái 16, `close_history`).
+3. Bộ lọc "Công việc hàng ngày, tuần, tháng, năm" lấy phiếu có ngày bắt đầu dự kiến trong ngày, tuần, tháng, năm hiện tại.
+4. Bình luận và theo dõi chỉ cần quyền xem; đính kèm file cần quyền sửa.
+5. Các dòng ⚠️ ở mục 2 (phân công lại, trạng thái 16, `close_history`).

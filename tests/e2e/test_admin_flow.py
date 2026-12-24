@@ -10,7 +10,7 @@ from apps.accounts.models import User
 from apps.assets.models import Site
 from tests.factories import PASSWORD, UserFactory, grant_role, make_asset
 
-from .conftest import assert_page_ok
+from .conftest import assert_page_ok, choose
 from .test_login_flow import log_in
 
 pytestmark = [
@@ -46,7 +46,7 @@ def test_admin_creates_site_then_user(signed_in: Page) -> None:
     assert_page_ok(page, "sites")
     page.get_by_role("link", name="Thêm Site").click()
     page.get_by_label("Tên Site").fill("Site Xi măng")
-    page.get_by_label("Tài sản gốc").select_option(label="Xưởng Xi măng")
+    choose(page, "root", "xi mang", "Xưởng Xi măng")
     assert_page_ok(page, "site-form")
     page.get_by_role("button", name="Lưu Site").click()
     expect(page.get_by_role("status")).to_contain_text("Đã lưu Site")

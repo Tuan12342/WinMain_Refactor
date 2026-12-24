@@ -26,6 +26,7 @@ acceptance_criteria:
 2. Sao lưu hằng ngày: `pg_dump -Fc` + file đính kèm, giữ 14 bản ngày và 8 bản tuần, chép ra nơi thứ hai do người dùng chọn.
 3. `scripts/restore-test.sh`: phục hồi vào DB nháp bằng `pg_restore --exit-on-error`, so số dòng các bảng chính.
 4. Quy trình cập nhật: bật trang bảo trì, dừng `scheduler` (chặn ghi) → sao lưu → dựng image → migrate → kiểm `/healthz` → mở lại. Lỗi ứng dụng: chỉ quay lại image cũ. **Chỉ phục hồi DB khi migration hỏng và chưa mở lại cho người dùng**, vì phục hồi sau đó sẽ mất dữ liệu vừa nhập.
+   nginx đặt `client_max_body_size 25m`: Django chỉ kiểm 20 MB sau khi đã nhận hết file.
 5. Log có mã yêu cầu, không ghi mật khẩu hay nội dung form; trang trạng thái cho Quản trị: phiên bản, heartbeat, lần sao lưu cuối, dung lượng.
 6. `manage.py check --deploy`, quét secret, `pip-audit`.
 7. Đo tải: 10 người dùng đồng thời trên danh sách, form, cây với `seed_demo`; p95 dưới 2 giây.

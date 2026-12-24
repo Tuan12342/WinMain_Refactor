@@ -62,6 +62,9 @@ def build_work_order(plan, rule, *, scheduled_for, **source) -> WorkOrder | None
 7. Danh sách kế hoạch, tab Lịch sử phiếu, trang nhật ký sinh phiếu cho Quản lý.
 8. Cảnh báo: heartbeat cũ hơn 25 phút, hoặc có dòng `failed` hết lượt thử, thì hiện thông báo cho Quản trị. Healthcheck riêng của container `scheduler`; `/healthz` chỉ kiểm web và DB.
 
+## Nối từ phase 3
+- Thêm vào `apps/workorders/list_definitions.py` ba kiểu nhóm và ba bộ lọc sẵn theo luật thời gian, thông số, sự kiện (thành 22 kiểu nhóm: 19 kiểu của site cũ đã có từ phase 3, thêm 3 kiểu đi kèm bộ lọc theo luật; đủ 7 bộ lọc của site cũ), rồi thêm ba khoá mới vào `test_list_has_every_legacy_group`.
+
 ## Success Criteria
 - [ ] `test_weekly_rule_matches_legacy`: dựng lại chuỗi luật 2993, hạn 01/12, 08/12, 15/12, 22/12, 29/12, mỗi phiếu tạo trước 7 ngày.
 - [ ] `test_unapproved_plan_generates_nothing` [T], `test_inactive_rule_generates_nothing`.

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from io import StringIO
+from pathlib import Path
+from typing import Any
 
 import pytest
 from django.core.management import call_command
@@ -8,6 +10,12 @@ from django.core.management import call_command
 from apps.accounts.models import User
 
 from .factories import UserFactory, grant_role
+
+
+@pytest.fixture(autouse=True)
+def media_folder(settings: Any, tmp_path: Path) -> None:
+    """File đính kèm của test không được lẫn vào file thật."""
+    settings.MEDIA_ROOT = tmp_path
 
 
 @pytest.fixture

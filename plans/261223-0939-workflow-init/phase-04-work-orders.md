@@ -26,6 +26,8 @@ Trung tâm của hệ thống. Phần danh sách đã chốt ở phase 3; cuối
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -36,6 +38,8 @@ Trung tâm của hệ thống. Phần danh sách đã chốt ở phase 3; cuối
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -69,6 +73,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -77,6 +83,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -107,6 +115,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 ## Implementation Steps
 1. Bảng chuyển trạng thái, bảng khoá trường, dịch vụ `apply`. Viết test theo bảng trước.
 2. `create_work_order` và cấp số.
@@ -119,6 +129,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 9. Danh sách phụ: Phân tích công việc nhân viên, Phân tích vật tư (dùng khung phase 3).
 10. Bật kéo thả kanban: cột đích không hợp lệ hoặc thiếu quyền thì thẻ quay về và báo lý do.
 11. **Điểm dừng ADR-001**: đối chiếu form nhiều tab, sửa dòng con tại chỗ, kéo thả kanban với đặc tả; bổ sung `reports/adr-001-checkpoint.md`, trình người dùng.
+
+
 
 
 
@@ -143,8 +155,18 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 ## Nối từ phase 2
 - `related_assets` và mọi M2M có phạm vi phải lưu bằng `replace_visible` (`apps/assets/fields.py`). `save_m2m` mặc định xoá mất liên kết mà người sửa không thấy.
+
+## Nối từ phase 3
+- `DocumentCounter`, `next_number`, `create_work_order` đã có; form phiếu dùng lại, không viết hàm tạo thứ hai.
+- `templates/workorders/detail.html` đang chỉ đọc, thay bằng form; giữ `{% chatter object %}` ở cuối.
+- Thêm `WorkOrder.image`. Thêm SortableJS và bật kéo thả kanban; mỗi thẻ có menu chuyển trạng thái cho bàn phím.
+- Sửa phiếu và chuyển trạng thái phải gọi `record_changes`.
+- **Hỏi người dùng trước khi làm form:** ai được chọn làm người nghiệm thu? `WorkOrderDraftForm` nhận mọi tài khoản đang hoạt động, nên người có quyền tạo phiếu dò được tên đăng nhập qua nhập CSV.
+- **Hỏi người dùng:** Site con có được thấy tên dự án của Site cha không? `check_project` đang cho phiếu của Site con gắn dự án của Site cha.
 
 ## Success Criteria
 - [ ] `test_transition_matrix`: 15 trạng thái × mọi hành động, đúng đích hoặc bị từ chối; thiếu quyền nhận 403.
@@ -165,6 +187,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
 
@@ -175,6 +199,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

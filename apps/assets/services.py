@@ -13,6 +13,7 @@ from django.db import transaction
 from django.db.models import F, Value
 from django.db.models.functions import Concat, Substr
 
+from apps.core.chatter.services import record_changes, snapshot
 from apps.core.locks import advisory_xact_lock
 
 from .models import Asset, AssetCategory
@@ -75,6 +76,7 @@ def rename_asset(asset: Asset, name: str, *, by: User) -> None:
     current = visible_assets(by).filter(pk=asset.pk).first()
     if current is None:
         raise ValidationError("Tài sản không còn, hoặc nằm ngoài Site của bạn.")
+    before = snapshot(current, ["name"])
     old_full_name = current.full_name
     new_full_name = old_full_name[: len(old_full_name) - len(current.name)] + name
     current.name = name
@@ -83,6 +85,7 @@ def rename_asset(asset: Asset, name: str, *, by: User) -> None:
     Asset.objects.filter(path__startswith=current.path).update(
         full_name=Concat(Value(new_full_name), Substr(F("full_name"), len(old_full_name) + 1))
     )
+    record_changes(current, before, snapshot(current, ["name"]), by)
     asset.refresh_from_db()
 
 

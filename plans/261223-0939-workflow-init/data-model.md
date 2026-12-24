@@ -7,9 +7,10 @@ Mọi bảng nghiệp vụ có `legacy_id` (số nguyên, duy nhất, cho phép 
 
 | App | Bảng | Trường chính (ngoài phần chung) |
 |---|---|---|
-| `core` | `SavedFilter` | user, list_key, name, params (JSON), is_default, is_pinned |
-| | `Comment`, `Follower`, `ChangeLog`, `Attachment` | gắn đối tượng bằng content type + object id; ChangeLog lưu trường, giá trị cũ, giá trị mới |
+| `core` | `SavedFilter` | user, list_key, name, params (JSON), is_default. `is_pinned` thêm ở phase 9 khi làm Bảng làm việc |
+| | `Comment`, `Follower`, `ChangeLog`, `Attachment` | gắn đối tượng bằng content type + object id (trường `target`); file đính kèm chưa có nút xoá; ChangeLog lưu trường, giá trị cũ, giá trị mới |
 | | `DocumentCounter` | key (duy nhất), last_value |
+| | `UsedImport` | id (mã lần xem trước CSV đã nhập), used_at; tự xoá sau 2 ngày |
 | | `GeneralSetting` | đúng 1 dòng: unit_of_time (`hours`/`minutes`), send_mail (mặc định tắt), generation_enabled (công tắc chung của mọi luật sinh phiếu) |
 | `accounts` | `User` | kế thừa AbstractUser + must_change_password |
 | | `Employee` | code, name, user (1–1, trống được), department, job, manager, work_email, work_phone, mobile, active |
@@ -37,6 +38,7 @@ Tên gói `requests` trùng thư viện Python phổ biến, nên app đặt là
 - `asset_class` (1 vị trí, 2 thiết bị, 3 dụng cụ) chép từ gốc của `AssetCategory`.
 - `code` **không** duy nhất: dữ liệu cũ có 16 tài sản không mã và 11 mã trùng. Form chỉ cảnh báo trùng.
 - `placement`: `part_of` / `located_at`. `image1..4`. `purchase_date`, `manufactured_date`, `in_service_date`, `depreciation_years`, `warranty_start/end`, `calibration_cycle`.
+- `partner` (đối tác) là trường tìm của danh sách phiếu cũ.
 - Tuổi thọ và thời gian sử dụng tính khi đọc, không lưu.
 
 **WorkOrder**
@@ -47,6 +49,7 @@ Tên gói `requests` trùng thư viện Python phổ biến, nên app đặt là
 - Khoá ngoại tới bảng của phase sau được thêm bằng migration của phase đó: `repair_request` (6), `source_reading` (7), `plan`, các luật, `source_event` (8).
 - Xoá luật thì phiếu vẫn còn: các khoá luật dùng `SET_NULL`, `plan` dùng `PROTECT`. Người dùng quen lập luật dùng một lần rồi xoá (2.561/3.000 phiếu cũ có kế hoạch, không còn luật).
 - Ràng buộc DB: `actual_end >= actual_start`, `downtime_to >= downtime_from`. Dữ liệu cũ vi phạm xử lý ở phase 11.
+- `image` thêm ở phase 4 cùng form.
 - Tiền: `Decimal(18,2)`; số lượng `Decimal(14,3)`. Tổng chi phí tính bằng truy vấn, không lưu.
 
 **DowntimeHistory** – `work_order` duy nhất (đóng lại không tạo trùng), `is_void` (mở lại phiếu thì bật).

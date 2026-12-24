@@ -19,7 +19,7 @@
     },
     "phase-03-shared-list-framework-and-chatter": {
       "spec_id": "phase-03-shared-list-framework-and-chatter",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "assignee": "",
       "claimed_at": "",
@@ -91,7 +91,6 @@
     }
   },
   "ready": [
-    "phase-03-shared-list-framework-and-chatter",
     "phase-04-work-orders",
     "phase-05-asset-screens",
     "phase-06-repair-requests",
@@ -105,7 +104,8 @@
   "blocked": [],
   "completed": [
     "phase-01-foundation-and-login",
-    "phase-02-organization-permissions-asset-tree"
+    "phase-02-organization-permissions-asset-tree",
+    "phase-03-shared-list-framework-and-chatter"
   ],
-  "generated_at": "2026-12-23T08:32:11+00:00"
+  "generated_at": "2026-12-24T01:06:34+00:00"
 }

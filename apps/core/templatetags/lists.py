@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import json
+from collections.abc import Iterable
+from decimal import Decimal
+from typing import Any
+
+from django import template
+from django.template.loader import render_to_string
+from django.utils.safestring import SafeString
+
+from apps.core.lists.definition import ListDefinition
+
+register = template.Library()
+
+
+@register.simple_tag
+def list_row(definition: ListDefinition, item: Any) -> SafeString:
+    return render_to_string(
+        "core/lists/row.html",
+        {
+            "item": item,
+            "tone": definition.tone(item),
+            "url": definition.item_url(item),
+            "compact": definition.row_template,
+            "cells": [(column, column.value(item)) for column in definition.columns],
+        },
+    )
+
+
+@register.simple_tag
+def list_card(definition: ListDefinition, item: Any) -> SafeString:
+    return render_to_string(
+        definition.card_template,
+        {"item": item, "tone": definition.tone(item), "url": definition.item_url(item)},
+    )
+
+
+@register.filter
+def money(value: Decimal | None) -> str:
+    """1234567.50 → 1,234,567.5; số nguyên thì không có phần lẻ."""
+    if value is None:
+        return "–"
+    text = f"{value:,.2f}"
+    return text.rstrip("0").rstrip(".")
+
+
+@register.filter
+def pair(left: Iterable[Any], right: Iterable[Any]) -> list[tuple[Any, Any]]:
+    return list(zip(left, right, strict=True))
+
+
+@register.filter
+def as_json(value: Any) -> str:
+    """Để trong thuộc tính data-*; template tự thoát ký tự đặc biệt."""
+    return json.dumps(value, ensure_ascii=False)

@@ -23,6 +23,8 @@ Cây, danh sách và form tài sản, cùng thao tác Thay đổi vị trí có 
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -33,6 +35,8 @@ Cây, danh sách và form tài sản, cùng thao tác Thay đổi vị trí có 
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -58,6 +62,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -66,6 +72,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -96,6 +104,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 ## Implementation Steps
 1. `ListDefinition` cho 4 danh sách tài sản, cột và bộ lọc theo `screen-catalog.md` mục 375–378.
 2. Cây nạp dần, chuyển qua lại với dạng bảng.
@@ -106,6 +116,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 7. Hộp thoại Thay đổi vị trí và `relocate`.
 8. Tab sự kiện: ghi `AssetEvent`; phase 8 nối sinh phiếu.
 9. Xoá tài sản: chặn khi còn tài sản con hoặc phiếu (phase 6–8 thêm yêu cầu, thông số, kế hoạch bằng khoá ngoại `PROTECT`); gợi ý chuyển "Ngừng sử dụng".
+
+
 
 
 
@@ -130,8 +142,14 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 
 
 
+
+
 ## Nối từ phase 2
 - Không lưu tài sản bằng `AuditedModelForm.save()`: nó ghi mọi cột, đè `path`, `numchild`, `full_name` mà phiên khác vừa đổi. Viết `update_asset(asset, *, by, **fields)` trong `services.py`: khoá cây, đọc lại, đặt lại `asset_class` theo danh mục, lưu bằng `update_fields`.
+
+## Nối từ phase 3
+- `back_url` của nhập CSV tài sản đang trỏ về chính trang nhập; đổi sang danh sách tài sản.
+- Tài sản đã đăng ký trao đổi, form tài sản chỉ cần `{% chatter object %}`. Hàm sửa, chuyển vị trí gọi `record_changes`.
 
 ## Success Criteria
 - [ ] `test_years_months`: 23/06/2021 → `5.06`; 22/06 và 24/06; năm nhuận; ngày tương lai.
@@ -140,6 +158,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - [ ] `test_concurrent_nested_relocations`: hai kết nối chuyển hai nhánh lồng nhau, `Asset.find_problems()` rỗng.
 - [ ] Mở gốc cây với 3.600 tài sản dưới 1 giây; mở form dưới 1 giây.
 - [ ] Danh sách, cây, form, ảnh, tab lịch sử qua test cách ly Site.
+
+
 
 
 
@@ -157,6 +177,8 @@ def relocate(asset: Asset, *, target: Asset, location_code: LocationCode | None,
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

@@ -18,6 +18,7 @@ x-app: &app
     APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Thiếu APP_DB_PASSWORD trong .env}
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
+  volumes: ["media:/data/media"]
   networks: [backend]
 
 services:
@@ -70,6 +71,7 @@ services:
 
 volumes:
   pgdata:
+  media:
 
 networks:
   backend:

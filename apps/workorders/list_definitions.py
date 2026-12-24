@@ -1,0 +1,180 @@
+from __future__ import annotations
+
+from datetime import timedelta
+from typing import Any
+
+from django.db.models import Q
+from django.db.models.functions import Length, Substr
+
+from apps.assets.models import Asset
+from apps.core.chatter.registry import register_chatter
+from apps.core.imports.spec import ImportSpec, register_import
+from apps.core.lists.dates import current_period, day_start
+from apps.core.lists.definition import (
+    CalendarSource,
+    Column,
+    GroupBy,
+    GroupKind,
+    ListDefinition,
+    Preset,
+    Tone,
+    register_list,
+)
+from apps.core.lists.lookups import Lookup, register_lookup
+
+from .filters import WorkOrderFilterSet, people_on_orders
+from .forms import WorkOrderDraftForm
+from .models import WorkOrder
+from .statuses import FINISHED, Status, finished, overdue, start_of_today, unfinished
+
+
+def planned_in(kind: GroupKind) -> Q:
+    start, end = current_period(kind)
+    return Q(planned_start__gte=start, planned_start__lt=end)
+
+
+def planned_today() -> Q:
+    today = start_of_today()
+    return Q(planned_start__gte=today, planned_start__lt=day_start((today + timedelta(1)).date()))
+
+
+PRESETS = {
+    "mine": Preset("Của tôi", lambda user: Q(assignee__user=user.pk)),
+    "unfinished": Preset("Chưa hoàn thành", lambda user: unfinished()),
+    "finished": Preset("Đã hoàn thành", lambda user: finished()),
+    "overdue": Preset("Quá hạn", lambda user: overdue()),
+    # Bốn bộ lọc theo ngày bắt đầu dự kiến. Ba bộ lọc theo loại luật thêm ở phase 8.
+    "today": Preset("Công việc hàng ngày", lambda user: planned_today()),
+    "week": Preset("Công việc trong tuần", lambda user: planned_in("week")),
+    "month": Preset("Công việc trong tháng", lambda user: planned_in("month"), "start_month"),
+    "year": Preset("Công việc trong năm", lambda user: planned_in("year"), "start_month"),
+}
+
+
+def parent_labels(paths: list[Any]) -> dict[Any, str]:
+    return {asset.path: str(asset) for asset in Asset.objects.filter(path__in=paths)}
+
+
+# Đủ 19 kiểu nhóm của site cũ. Phase 8 thêm ba kiểu theo luật, đi kèm ba bộ lọc sẵn theo luật.
+GROUP_BYS = (
+    GroupBy("assignee", "Người thực hiện", "assignee"),
+    GroupBy("approver", "Người nghiệm thu", "approver"),
+    GroupBy("priority", "Độ ưu tiên", "priority"),
+    GroupBy("status", "Tình trạng", "status"),
+    GroupBy("maintenance_type", "Loại bảo trì", "maintenance_type"),
+    GroupBy("project", "Dự án", "project"),
+    GroupBy("error_type", "Loại lỗi/mảng bảo trì", "error_type"),
+    GroupBy("error_level", "Mức độ lỗi", "error_level"),
+    GroupBy("start_month", "Tháng", "planned_start", kind="month"),
+    GroupBy("asset_name", "Tài sản", "asset__name"),
+    GroupBy("asset", "Tài sản (có đường dẫn)", "asset"),
+    GroupBy(
+        "asset_parent",
+        "Tài sản cha",
+        "parent_path",
+        expression=Substr("asset__path", 1, Length("asset__path") - Asset.steplen),
+        labels=parent_labels,
+    ),
+    GroupBy("asset_location", "Mã vị trí chi tiết", "asset__location_code"),
+    GroupBy("asset_department", "Bộ phận quản lý/sử dụng", "asset__managing_department"),
+    GroupBy("asset_category", "Nhóm tài sản", "asset__category"),
+    GroupBy("downtime_type", "Loại ngừng máy", "downtime_type"),
+    GroupBy("work_order_type", "Loại WO", "work_order_type"),
+    GroupBy("supplier", "Nhà cung cấp", "supplier"),
+    GroupBy("asset_partner", "Đối tác của tài sản", "asset__partner"),
+)
+
+
+def tone(work_order: WorkOrder) -> Tone | None:
+    """Màu dòng theo reference-rules.md mục 4."""
+    code = work_order.status.code
+    if code == Status.REQUESTED:
+        return Tone("tone-requested")
+    due = work_order.planned_end
+    late = due is not None and due <= start_of_today()
+    if code == Status.OPEN and work_order.generated_open and due is not None and not late:
+        return Tone("tone-generated", "Tự sinh")
+    if not late or code in FINISHED:
+        return None
+    if work_order.generated_open:
+        return Tone("tone-overdue-generated", "Quá hạn, tự sinh")
+    return Tone("tone-overdue", "Quá hạn")
+
+
+register_list(
+    ListDefinition(
+        key="work-orders",
+        model=WorkOrder,
+        title="Phiếu công việc",
+        noun="phiếu",
+        columns=(
+            Column("code", "Mã", "code"),
+            Column("name", "Tên", "name"),
+            Column("status", "Trạng thái", "status__code", "badge"),
+            Column("asset.name", "Tài sản", "asset__name"),
+            Column("asset.code", "Mã tài sản", "asset__code"),
+            Column("assignee", "Người giải quyết", "assignee__name"),
+            Column("priority", "Độ ưu tiên", "priority__value"),
+            Column("maintenance_type", "Loại bảo trì", "maintenance_type__code"),
+            Column("planned_start", "Bắt đầu dự kiến", "planned_start", "datetime"),
+            Column("planned_end", "Kết thúc dự kiến", "planned_end", "datetime"),
+            Column("actual_start", "Bắt đầu thực tế", "actual_start", "datetime"),
+            Column("actual_end", "Kết thúc thực tế", "actual_end", "datetime"),
+            Column("project", "Dự án", "project__name"),
+            Column("estimated_cost", "Chi phí dự kiến", kind="money"),
+            Column("actual_cost", "Chi phí thực tế", kind="money"),
+        ),
+        filterset=WorkOrderFilterSet,
+        search=("code", "name", "asset__code", "asset__name"),
+        group_bys=GROUP_BYS,
+        presets=PRESETS,
+        date_fields={
+            "planned_start": "Bắt đầu dự kiến",
+            "planned_end": "Kết thúc dự kiến",
+            "actual_start": "Bắt đầu thực tế",
+            "actual_end": "Kết thúc thực tế",
+        },
+        totals={"estimated_cost": "Chi phí dự kiến", "actual_cost": "Chi phí thực tế"},
+        annotate=lambda items: items.with_costs(),
+        select_related=(
+            "status",
+            "asset",
+            "assignee",
+            "priority",
+            "maintenance_type",
+            "project",
+        ),
+        default_sort="-code",
+        detail_url="workorders:detail",
+        tone=tone,
+        kanban_group="status",
+        card_template="workorders/card.html",
+        row_template="workorders/row.html",
+        calendar=CalendarSource("planned_start", "planned_end"),
+        chart_group="start_month",
+    )
+)
+
+register_chatter(WorkOrder)
+
+register_lookup(
+    Lookup(
+        "users",
+        "workorders.view_workorder",
+        people_on_orders,
+        ("username", "last_name", "first_name"),
+    )
+)
+
+register_import(
+    ImportSpec(
+        key="work-orders",
+        title="phiếu nháp",
+        permission="workorders.add_workorder",
+        form_class=WorkOrderDraftForm,
+        back_url_name="core:list",
+        back_url_key="work-orders",
+        note="Mỗi dòng thành một phiếu nháp, mã do hệ thống cấp. "
+        "Ở cột Tài sản, ghi mã hoặc tên đầy đủ (Cha / Con).",
+    )
+)

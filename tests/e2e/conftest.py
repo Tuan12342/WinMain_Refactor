@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 from playwright.sync_api import Browser, Page, Request, sync_playwright
 
 AXE = Path(__file__).parent / "third_party" / "axe.min.js"
 VIEWPORTS = {"desktop": (1366, 768), "mobile": (375, 812)}
-# axe tự chèn style nên bị CSP chặn; lỗi đó không phải của trang.
-_axe_running: list[bool] = []
+# Khi khác rỗng thì bỏ qua lỗi console: axe tự chèn style nên bị CSP chặn, hoặc test cố ý cắt mạng.
+_expect_errors: list[bool] = []
 
 
 @pytest.fixture(scope="session")
@@ -33,7 +35,7 @@ def page(request: pytest.FixtureRequest, browser: Browser, live_server: object) 
     problems: list[str] = []
 
     def record(problem: str) -> None:
-        if not _axe_running:
+        if not _expect_errors:
             problems.append(problem)
 
     def check_request(request: Request) -> None:
@@ -56,7 +58,7 @@ def assert_page_ok(page: Page, name: str) -> None:
     folder.mkdir(exist_ok=True)
     page.screenshot(path=folder / f"{name}-{viewport['width']}.png")
 
-    _axe_running.append(True)
+    _expect_errors.append(True)
     try:
         page.evaluate(AXE.read_text(encoding="utf-8"))
         violations = page.evaluate(
@@ -68,6 +70,34 @@ def assert_page_ok(page: Page, name: str) -> None:
         with page.expect_console_message(lambda message: message.text == "axe-done"):
             page.evaluate("console.error('axe-done')")
     finally:
-        _axe_running.clear()
+        _expect_errors.clear()
     assert violations == []
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@contextmanager
+def network_down(page: Page, pattern: str, status: int = 0) -> Iterator[None]:
+    """Cắt mạng các yêu cầu khớp `pattern`, hoặc trả mã lỗi `status`.
+
+    Trình duyệt ghi lỗi console cho chúng là đúng ý.
+    """
+    _expect_errors.append(True)
+    page.route(pattern, lambda route: route.fulfill(status=status) if status else route.abort())
+    try:
+        yield
+    finally:
+        page.unroute(pattern)
+        _expect_errors.clear()
+
+
+def choose(page: Page, field: str, text: str, option: str) -> None:
+    """Chọn trong ô Tom Select: gõ để tìm rồi bấm vào lựa chọn."""
+    box = page.locator(f"#id_{field}-ts-control")
+    if page.locator(f"#id_{field}[data-lookup]").count():
+        # Bấm trước khi máy chủ trả lời thì danh sách bị vẽ lại sau đó, giữa lúc axe đang quét.
+        with page.expect_response(lambda reply: reply.url.endswith(f"?q={quote(text)}")):
+            box.fill(text)
+    else:
+        box.fill(text)
+    options = page.locator(f"#id_{field}-ts-dropdown").get_by_role("option")
+    options.filter(has_text=option).first.click()

@@ -45,6 +45,7 @@ Quá hạn là badge riêng có chữ "Quá hạn", màu đỏ hoặc tím theo 
 ## Layer 3: Mẫu màn hình
 - **Khung**: sidebar trái theo nhóm menu cũ (Bảng làm việc, Tài sản, Bảo trì, Quản lý sử dụng, Tiện ích, Báo cáo, Cấu hình); mục không có quyền thì ẩn; dưới 992px thu thành menu trượt.
 - **Danh sách**: ô tìm + chip bộ lọc + Nhóm theo + khoảng ngày + bộ lọc đã lưu + Xuất Excel. Tiêu đề bảng dính. Trạng thái lọc nằm trong URL.
+- **Bộ lọc nâng cao và Nhóm theo**: nằm trong khối gập, không tự mở khi đang lọc vì chip đã nêu điều kiện.
 - **Form phiếu**: đầu trang gồm mã, tên, badge trạng thái, các nút đúng trạng thái và quyền, nút ít dùng vào menu "Khác". Dưới là tab: Tổng quát, Hoàn thành, Công việc, Vật tư, Chi phí khác, Thông số, Tài liệu, Email. Trao đổi ở cuối.
 - **Trường bị khoá**: hiện dạng chữ, không dùng ô xám.
 - **Dưới 768px**: danh sách phiếu thành hàng hai dòng (mã + trạng thái, tên + hạn); nút hành động chính dính đáy.

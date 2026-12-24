@@ -12,8 +12,10 @@ from dataclasses import dataclass
 from typing import Any
 
 from django import forms
+from django.contrib.auth.models import Permission
 from django.db.models import Model
 from django.test import Client
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.assets.fields import ScopedModelChoiceField, ScopedModelMultipleChoiceField
@@ -26,8 +28,25 @@ from apps.assets.models import (
     Project,
     Site,
 )
+from apps.catalogs.models import Part, Task
+from apps.core.models import (
+    Attachment,
+    ChangeLog,
+    Comment,
+    DocumentCounter,
+    Follower,
+    SavedFilter,
+    UsedImport,
+)
+from apps.workorders.models import (
+    DowntimeHistory,
+    WorkOrder,
+    WorkOrderCost,
+    WorkOrderPart,
+    WorkOrderTask,
+)
 
-from .factories import UserFactory, make_asset, make_site
+from .factories import UserFactory, make_asset, make_site, make_work_order
 
 
 @dataclass(frozen=True)
@@ -41,10 +60,28 @@ class TwoSites:
 
 
 def make_two_sites() -> TwoSites:
-    user_a, user_b = UserFactory.create(), UserFactory.create()
+    user_a, user_b = make_viewer(), make_viewer()
     site_a = make_site("Site A", make_asset("Xưởng A"), user_a)
     site_b = make_site("Site B", make_asset("Xưởng B"), user_b)
     return TwoSites(site_a, site_b, user_a, user_b)
+
+
+def make_viewer() -> User:
+    """Có mọi quyền xem, để test chỉ còn phụ thuộc vào phạm vi Site."""
+    user = UserFactory.create()
+    user.user_permissions.add(
+        *Permission.objects.filter(codename__in=["view_asset", "view_workorder"])
+    )
+    return User.objects.get(pk=user.pk)
+
+
+def order_in(site: Site) -> WorkOrder:
+    assert site.root is not None
+    return make_work_order(site.root)
+
+
+def member_of(site: Site) -> User:
+    return site.users.get()
 
 
 # Cách tạo một bản ghi thuộc Site cho trước, theo từng bảng.
@@ -52,6 +89,33 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
     Asset: lambda site: make_asset("Máy", site.root),
     Site: lambda site: site,
     Project: lambda site: Project.objects.create(name="Dự án", site=site),
+    WorkOrder: order_in,
+    WorkOrderTask: lambda site: WorkOrderTask.objects.create(
+        work_order=order_in(site), task=Task.objects.create(name="Bôi trơn")
+    ),
+    WorkOrderPart: lambda site: WorkOrderPart.objects.create(
+        work_order=order_in(site), part=Part.objects.create(name="Vòng bi")
+    ),
+    WorkOrderCost: lambda site: WorkOrderCost.objects.create(
+        work_order=order_in(site), name="Thuê ngoài"
+    ),
+    DowntimeHistory: lambda site: DowntimeHistory.objects.create(
+        work_order=order_in(site), downtime_from=timezone.now(), downtime_to=timezone.now()
+    ),
+    Comment: lambda site: Comment.objects.create(
+        target=order_in(site), author=member_of(site), body="Đã xem"
+    ),
+    Follower: lambda site: Follower.objects.create(target=order_in(site), user=member_of(site)),
+    ChangeLog: lambda site: ChangeLog.objects.create(
+        target=site.root, field="name", label="Tên", new_value="Mới"
+    ),
+    Attachment: lambda site: Attachment.objects.create(
+        target=order_in(site), file="x.pdf", name="x.pdf", size=1, uploaded_by=member_of(site)
+    ),
+    # Không gắn Site nhưng là của riêng từng người.
+    SavedFilter: lambda site: SavedFilter.objects.create(
+        user=member_of(site), list_key="work-orders", name="Của tôi"
+    ),
 }
 
 
@@ -62,6 +126,8 @@ GLOBAL_MODELS: set[type[Model]] = {
     AssetStatus,
     ImportanceLevel,
     LocationCode,
+    DocumentCounter,
+    UsedImport,
 }
 
 

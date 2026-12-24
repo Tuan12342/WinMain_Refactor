@@ -7,7 +7,13 @@ from collections.abc import Iterator
 from django.urls import get_resolver, reverse
 from django.urls.resolvers import URLPattern, URLResolver
 
-SAMPLE_ARGS = {"slug": "jobs", "pk": 1}
+SAMPLE_ARGS = {
+    "slug": "jobs",
+    "pk": 1,
+    "key": "work-orders",
+    "lookup": "assets",
+    "kind": "workorder",
+}
 
 
 def all_patterns() -> Iterator[tuple[str, URLPattern]]:

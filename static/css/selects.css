@@ -1,0 +1,36 @@
+/* Tom Select theo token của ứng dụng */
+.ts-wrapper .ts-control {
+  min-height: 2.25rem;
+  background: var(--app-surface);
+  border-color: #8d8d8d;
+  border-radius: 4px;
+  color: var(--tblr-body-color);
+}
+
+.ts-wrapper.focus .ts-control {
+  border-color: var(--tblr-primary);
+  box-shadow: none;
+  outline: 2px solid var(--tblr-primary);
+  outline-offset: 1px;
+}
+
+.ts-wrapper.multi .ts-control > .item {
+  background: #e0e0e0;
+  color: var(--tblr-body-color);
+}
+
+.ts-dropdown {
+  z-index: 1050;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  color: var(--tblr-body-color);
+}
+
+.ts-dropdown .active {
+  background: #edf5ff;
+  color: var(--tblr-body-color);
+}
+
+.ts-dropdown .no-results {
+  color: var(--tblr-secondary-color);
+}

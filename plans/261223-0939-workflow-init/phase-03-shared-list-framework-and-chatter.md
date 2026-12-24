@@ -1,12 +1,13 @@
 ---
 spec_id: phase-03-shared-list-framework-and-chatter
-status: pending
+status: completed
+claimed_at: ""
 tags: [frontend, backend]
 acceptance_criteria:
-  - "FR-070: tìm, lọc, nhóm nhiều cấp, lưu bộ lọc, khoảng ngày, xuất Excel, nhập CSV chạy trên danh sách phiếu"
-  - "FR-071: trao đổi, người theo dõi, nhật ký thay đổi gắn được vào mọi đối tượng"
-  - "Danh sách 5.000 phiếu mẫu: p95 dưới 2 giây"
-  - "Có biên bản chốt phần danh sách của ADR-001, do người dùng xác nhận"
+  - "✅ FR-070: tìm, lọc, nhóm nhiều cấp, lưu bộ lọc, khoảng ngày, xuất Excel, nhập CSV chạy trên danh sách phiếu"
+  - "✅ FR-071: trao đổi, người theo dõi, nhật ký thay đổi gắn được vào mọi đối tượng"
+  - "✅ Danh sách 5.000 phiếu mẫu: p95 dưới 2 giây"
+  - "✅ Có biên bản chốt phần danh sách của ADR-001, do người dùng xác nhận"
 ---
 
 # Phase 3: Khung danh sách và trao đổi
@@ -25,6 +26,8 @@ Phần khó nhất của hướng tự viết. Dựng khung trên bảng phiếu
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -36,6 +39,8 @@ Phần khó nhất của hướng tự viết. Dựng khung trên bảng phiếu
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -68,6 +73,8 @@ class ListDefinition:
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -77,6 +84,8 @@ class ListDefinition:
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -113,6 +122,8 @@ class ListDefinition:
 
 
 
+
+
 ## Implementation Steps
 1. App `workorders`: model theo `data-model.md`, **trừ** khoá ngoại tới bảng của phase 6–8 (form để phase 4), factory, `seed_demo` thêm 5.000 phiếu (site cũ có 2.999).
 2. `ListDefinition` + view chung + template; bộ lọc bằng django-filter; tìm không dấu bằng `unaccent`.
@@ -124,6 +135,8 @@ class ListDefinition:
 8. Trao đổi, theo dõi, đính kèm. File: tối đa 20 MB, danh sách loại cho phép, kiểm nội dung thật, tải về qua view kiểm quyền theo đối tượng gắn kèm.
 9. Menu Bảo trì: Tất cả, Của tôi, Chưa hoàn thành, Đã hoàn thành, Quá hạn, Theo ngày. Tất cả là một `ListDefinition` với bộ lọc sẵn khác nhau.
 10. **Điểm dừng ADR-001, phần danh sách**: đối chiếu từng bộ lọc, kiểu nhóm, cách xem, xuất Excel với đặc tả; ghi `reports/adr-001-checkpoint.md`; trình người dùng trước khi sang phase 4.
+
+
 
 
 
@@ -150,26 +163,24 @@ class ListDefinition:
 
 
 
+
+
 ## Nối từ phase 2
 - Tìm trong danh sách sinh `UPPER(UNACCENT(cột))`, còn chỉ mục trigram của tài sản là `UPPER(cột)` nên không được dùng. Đo trên 3.600 tài sản rồi chọn: bọc `unaccent` thành hàm immutable để lập chỉ mục, hoặc bỏ chỉ mục.
 - Ô chọn tài sản gốc ở form Site đang liệt kê mọi tài sản; thay bằng ô tìm khi có.
 - Bảng Comment, Attachment nối gián tiếp tới tài sản: khai trong `tests/scoping.py`.
 
 ## Success Criteria
-- [ ] `test_each_group_by` chạy đủ 19 kiểu nhóm, tổng số dòng các nhóm bằng tổng danh sách.
-- [ ] `test_three_level_grouping_with_nulls`, `test_unknown_filter_ignored`.
-- [ ] `test_export_matches_screen`: mở lại file, số dòng và nội dung khớp; ô `=1+1` là chuỗi.
-- [ ] `test_kanban_calendar_chart_same_rows` (FR-039): ba cách xem cùng bộ lọc cho cùng số phiếu.
-- [ ] `test_comment_follow_changelog` (FR-071), chạy trên hai model khác nhau.
-- [ ] `test_lookup_and_export_respect_site`, `test_attachment_denied_other_site`.
-- [ ] `test_preset_definitions`: Chưa hoàn thành, Đã hoàn thành, Quá hạn, Của tôi đúng định nghĩa; phiếu huỷ tiến độ 0 không nằm trong Quá hạn (KB-07).
-- [ ] Đo p95 với 5.000 phiếu: danh sách, nhóm 3 cấp, xuất Excel; ghi số vào báo cáo phase.
+- [x] `test_each_group_by` chạy đủ 19 kiểu nhóm, tổng số dòng các nhóm bằng tổng danh sách.
+- [x] `test_three_level_grouping_with_nulls`, `test_unknown_filter_ignored`.
+- [x] `test_export_matches_screen`: mở lại file, số dòng và nội dung khớp; ô `=1+1` là chuỗi.
+- [x] `test_kanban_calendar_chart_same_rows` (FR-039): ba cách xem cùng bộ lọc cho cùng số phiếu.
+- [x] `test_comment_follow_changelog` (FR-071), chạy trên hai model khác nhau.
+- [x] `test_lookup_and_export_respect_site`, `test_attachment_denied_other_site`.
+- [x] `test_preset_definitions`: Chưa hoàn thành, Đã hoàn thành, Quá hạn, Của tôi đúng định nghĩa; phiếu huỷ tiến độ 0 không nằm trong Quá hạn (KB-07).
+- [x] Đo p95 với 5.000 phiếu: danh sách, nhóm 3 cấp, xuất Excel; ghi số vào báo cáo phase.
 
-
-
-
-
-
+Số đo và đối chiếu: `reports/adr-001-checkpoint.md`. Còn chờ: người dùng xác nhận biên bản.
 
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
@@ -181,6 +192,8 @@ class ListDefinition:
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

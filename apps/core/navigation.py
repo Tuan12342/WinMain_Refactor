@@ -17,6 +17,8 @@ class NavItem:
     permission: str | None = None
     """Không có quyền này thì ẩn mục. Ẩn chỉ để gọn menu; view vẫn tự kiểm quyền."""
     args: tuple[str, ...] = ()
+    preset: str = ""
+    """Mở danh sách với bộ lọc sẵn này."""
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,20 @@ class NavSection:
 
 NAV_SECTIONS = (
     NavSection("", (NavItem("Bảng làm việc", "core:home", "layout-dashboard"),)),
+    NavSection(
+        "Bảo trì",
+        tuple(
+            NavItem(label, "core:list", icon, "workorders.view_workorder", ("work-orders",), preset)
+            for label, icon, preset in (
+                ("Tất cả phiếu", "clipboard-list", ""),
+                ("Của tôi", "user-check", "mine"),
+                ("Chưa hoàn thành", "tool", "unfinished"),
+                ("Đã hoàn thành", "clipboard-check", "finished"),
+                ("Quá hạn", "clock", "overdue"),
+                ("Theo ngày", "calendar", "today"),
+            )
+        ),
+    ),
     NavSection(
         "Cấu hình",
         (
@@ -59,7 +75,8 @@ def navigation(request: HttpRequest) -> dict[str, Any]:
             {
                 "label": item.label,
                 "icon": item.icon,
-                "url": reverse(item.url_name, args=item.args),
+                "url": reverse(item.url_name, args=item.args)
+                + (f"?view=list&preset={item.preset}" if item.preset else ""),
                 "current": False,
             }
             for item in section.items
@@ -69,10 +86,17 @@ def navigation(request: HttpRequest) -> dict[str, Any]:
             sections.append({"label": section.label, "items": items})
             links += items
     # Trang con (thêm, sửa) sáng mục có địa chỉ khớp dài nhất.
-    matches = [link for link in links if is_under(request.path, str(link["url"]))]
+    matches = [link for link in links if is_current(request, str(link["url"]))]
     if matches:
         max(matches, key=lambda link: len(str(link["url"])))["current"] = True
     return {"nav_sections": sections}
+
+
+def is_current(request: HttpRequest, url: str) -> bool:
+    path, _, query = url.partition("?")
+    if not is_under(request.path, path):
+        return False
+    return not query or request.GET.getlist("preset") == [query.rpartition("=")[2]]
 
 
 def is_under(path: str, url: str) -> bool:

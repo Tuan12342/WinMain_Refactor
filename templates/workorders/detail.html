@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load chatter lists %}
+{% block title %}{{ object.code }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ object.code }}{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<section class="panel" aria-label="Thông tin phiếu">
+  <h2 class="record-name">{{ object.name }}</h2>
+  <p><span class="badge status-{{ object.status.code }}">{{ object.status }}</span>{% if tone.label %} <span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}</p>
+  <dl class="record-fields">
+    <div><dt>Tài sản</dt><dd>{{ object.asset }}</dd></div>
+    <div><dt>Mã tài sản</dt><dd>{{ object.asset.code|default:"–" }}</dd></div>
+    <div><dt>Người giải quyết</dt><dd>{{ object.assignee|default:"–" }}</dd></div>
+    <div><dt>Người nghiệm thu</dt><dd>{{ object.approver|default:"–" }}</dd></div>
+    <div><dt>Độ ưu tiên</dt><dd>{{ object.priority|default:"–" }}</dd></div>
+    <div><dt>Loại bảo trì</dt><dd>{{ object.maintenance_type|default:"–" }}</dd></div>
+    <div><dt>Bắt đầu dự kiến</dt><dd>{{ object.planned_start|date:"d-m-Y H:i"|default:"–" }}</dd></div>
+    <div><dt>Kết thúc dự kiến</dt><dd>{{ object.planned_end|date:"d-m-Y H:i"|default:"–" }}</dd></div>
+    <div><dt>Bắt đầu thực tế</dt><dd>{{ object.actual_start|date:"d-m-Y H:i"|default:"–" }}</dd></div>
+    <div><dt>Kết thúc thực tế</dt><dd>{{ object.actual_end|date:"d-m-Y H:i"|default:"–" }}</dd></div>
+    <div><dt>Chi phí dự kiến</dt><dd>{{ object.estimated_cost|money }}</dd></div>
+    <div><dt>Chi phí thực tế</dt><dd>{{ object.actual_cost|money }}</dd></div>
+  </dl>
+  {% if object.overview %}<h3>Tổng quan</h3><p class="long-text">{{ object.overview }}</p>{% endif %}
+  {% if object.description %}<h3>Hướng dẫn công việc</h3><p class="long-text">{{ object.description }}</p>{% endif %}
+</section>
+{% chatter object %}
+{% endblock %}

@@ -1,0 +1,229 @@
+/* Khung danh sách: bảng, nhóm, kanban, biểu đồ */
+/* Bảng chính tự cuộn để tiêu đề luôn nhìn thấy. */
+.table-scroll.is-main {
+  max-height: calc(100dvh - 15rem);
+  min-height: 16rem;
+  overflow: auto;
+}
+
+.table-scroll.is-main thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: #f4f4f4;
+}
+
+.data-table thead a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.sort-mark .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.sort-mark.ascending .icon {
+  transform: rotate(180deg);
+}
+
+.data-table .number {
+  text-align: right;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Cột mã và ngày không xuống dòng; tên và trạng thái đủ rộng để đọc. */
+.has-compact .cell-full:nth-child(3) {
+  min-width: 13rem;
+}
+
+.table-scroll .cell-full.kind-badge {
+  min-width: 11rem;
+}
+
+.table-scroll .cell-full > a {
+  white-space: nowrap;
+}
+
+.cell-compact {
+  display: none;
+}
+
+.compact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+}
+
+.compact-name {
+  margin: 0.125rem 0;
+}
+
+/* Nhóm */
+.group-list {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+}
+
+.group + .group {
+  border-top: 1px solid var(--app-line);
+}
+
+.group summary {
+  flex-wrap: wrap;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+}
+
+.group summary:hover {
+  background: #f0f0f0;
+}
+
+.group summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.group-label {
+  flex: 1 1 10rem;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.group-count,
+.group-total {
+  color: var(--tblr-secondary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-count {
+  min-width: 6rem;
+  text-align: right;
+}
+
+.group-total {
+  min-width: 13rem;
+  text-align: right;
+}
+
+.group-body {
+  padding: 0 0.75rem 0.75rem 1.5rem;
+}
+
+.loading {
+  color: var(--tblr-secondary-color);
+}
+
+.group-more {
+  margin: 0.75rem 0;
+}
+
+/* Kanban */
+.kanban {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.kanban-column {
+  flex: 0 0 17rem;
+}
+
+.kanban-column h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.kanban-column h2 span {
+  color: var(--tblr-secondary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.kanban-cards {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.card-item {
+  padding: 0.625rem 0.75rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+}
+
+.card-item p {
+  margin: 0.125rem 0;
+  overflow-wrap: anywhere;
+}
+
+.card-item .card-name {
+  font-weight: 600;
+}
+
+/* Biểu đồ */
+.chart-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chart {
+  width: 100%;
+  height: 20rem;
+}
+
+.chart-table {
+  max-width: 28rem;
+}
+
+@media (max-width: 767.98px) {
+  .has-compact thead,
+  .has-compact .cell-full {
+    display: none;
+  }
+
+  .has-compact .cell-compact {
+    display: block;
+    max-width: none;
+  }
+
+  .has-compact .cell-compact a,
+  .card-item a,
+  .chip a,
+  .chip-clear {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .table-scroll.is-main {
+    max-height: none;
+  }
+
+  .group summary {
+    min-height: 2.75rem;
+  }
+
+  .group-count,
+  .group-total {
+    min-width: 0;
+  }
+
+  .group-body {
+    padding-left: 0.75rem;
+  }
+}

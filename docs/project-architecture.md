@@ -1,6 +1,6 @@
 # Kiến trúc dự án
 
-Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
+Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
 
 `Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose.
 
@@ -13,7 +13,12 @@
 | `apps/accounts/` | `User`, đăng nhập, khoá sau 5 lần sai (`lockout.py`), buộc đổi mật khẩu (`middleware.py`) |
 | `apps/accounts/roles.py` | Bảng vai trò và quyền; `sync_roles` ghi vào DB, chạy sau mỗi lần `migrate` |
 | `apps/core/crud/` | Màn hình danh mục khai báo bằng `CatalogDefinition` trong `catalog_definitions.py` của từng app |
+| `apps/core/lists/` | Khung danh sách: khai `ListDefinition` trong `list_definitions.py` của app là có tìm, lọc, nhóm, 4 cách xem, bộ lọc đã lưu, Excel |
+| `apps/core/imports/` | Nhập CSV: xem trước, báo lỗi từng dòng, ghi tất cả hoặc không ghi gì |
+| `apps/core/chatter/` | `{% chatter object %}`: bình luận, theo dõi, nhật ký, file đính kèm cho mọi đối tượng đã đăng ký |
+| `apps/core/numbering.py` | Số chứng từ chạy tiếp, không trùng khi nhiều người cùng tạo |
 | `apps/catalogs/` | Bảng danh mục |
+| `apps/workorders/` | Phiếu công việc; định nghĩa "chưa xong, quá hạn" chỉ nằm ở `statuses.py`; tạo phiếu qua `services.py` |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
 | `static/third_party/` | HTMX, Tabler, font. Đổi phiên bản trong `scripts/update_third_party.py` rồi chạy lại |
 
@@ -22,9 +27,12 @@
 - Ô chọn bản ghi có phạm vi dùng `ScopedModelChoiceField`; trang chi tiết dùng `ScopedDetailMixin`.
 - Ghi cây tài sản chỉ qua `services.py`: khoá cây → đọc lại nút → kiểm tra → ghi.
 - Mọi view có dữ liệu phải khai `scope`; mọi bảng mới phải phân loại trong `tests/scoping.py`. Quên thì test đỏ.
+- Trạng thái danh sách nằm trọn trong URL; tham số lạ bị bỏ, giá trị sai thì bỏ và báo. Dữ liệu luôn bắt đầu từ `visible_to(người đang xem)`.
+- Thay đổi trường ghi nhật ký bằng `record_changes` ở `services.py`, không dùng signal.
+- File đính kèm nằm ở volume `media`, chỉ tải được qua view có kiểm quyền. Sao lưu phải gồm cả volume này.
 - CSP cấm script và style nội tuyến, cấm nguồn ngoài.
 - Ứng dụng dùng tài khoản PostgreSQL riêng, không phải superuser.
-- FullCalendar 7.2.0 đã thử bằng thẻ script dưới CSP này: chạy được (`all/global.js` + theme classic + locale `vi`). Cần trình duyệt có `Temporal`.
+- FullCalendar 7.2.0 đã thử bằng thẻ script dưới CSP này: chạy được (`all/global.js` + theme classic + locale `vi`). Cần trình duyệt có `Temporal`; thiếu thì trang lịch báo và mời xem dạng Danh sách.
 
 ## Chạy và kiểm tra
 
@@ -32,7 +40,7 @@
 cp .env.example .env        # rồi điền các giá trị trống
 docker compose up -d        # http://localhost:8000
 docker compose exec web python manage.py createsuperuser
-docker compose exec web python manage.py seed_demo   # dữ liệu mẫu, in mật khẩu ra màn hình
+docker compose exec web python manage.py seed_demo   # 3.600 tài sản, 5.000 phiếu mẫu, in mật khẩu ra màn hình
 bash scripts/check.sh       # ruff, mypy, migration, pip-audit, gitleaks, pytest
 docker compose --profile e2e run --rm e2e pytest -m e2e   # trình duyệt thật
 ```

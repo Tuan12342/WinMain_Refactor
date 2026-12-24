@@ -1,7 +1,12 @@
 from django.urls import path
 
 from . import views
+from .chatter import views as chatter
 from .crud import views as crud
+from .imports import views as imports
+from .lists import data_views, group_views, saved_views
+from .lists import views as lists
+from .lists.lookups import LookupView
 
 app_name = "core"
 
@@ -17,4 +22,30 @@ urlpatterns = [
         crud.CatalogDeleteView.as_view(),
         name="catalog_delete",
     ),
+    path("lists/<slug:key>/", lists.ListPageView.as_view(), name="list"),
+    path("lists/<slug:key>/group/", group_views.ListGroupView.as_view(), name="list_group"),
+    path("lists/<slug:key>/events/", data_views.ListEventsView.as_view(), name="list_events"),
+    path("lists/<slug:key>/export/", data_views.ListExportView.as_view(), name="list_export"),
+    path(
+        "lists/<slug:key>/filters/",
+        saved_views.SavedFilterCreateView.as_view(),
+        name="saved_filter_create",
+    ),
+    path("filters/<int:pk>/", saved_views.SavedFilterView.as_view(), name="saved_filter"),
+    path(
+        "filters/<int:pk>/delete/",
+        saved_views.SavedFilterDeleteView.as_view(),
+        name="saved_filter_delete",
+    ),
+    path("lookup/<slug:lookup>/", LookupView.as_view(), name="lookup"),
+    path("import/<slug:key>/", imports.ImportView.as_view(), name="import"),
+    path("chatter/<slug:kind>/<int:pk>/", chatter.ChatterView.as_view(), name="chatter"),
+    path("chatter/<slug:kind>/<int:pk>/comment/", chatter.CommentView.as_view(), name="comment"),
+    path("chatter/<slug:kind>/<int:pk>/follow/", chatter.FollowView.as_view(), name="follow"),
+    path(
+        "chatter/<slug:kind>/<int:pk>/attach/",
+        chatter.AttachmentCreateView.as_view(),
+        name="attach",
+    ),
+    path("attachments/<int:pk>/", chatter.AttachmentDownloadView.as_view(), name="attachment"),
 ]

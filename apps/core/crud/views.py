@@ -95,6 +95,7 @@ class CatalogListView(CatalogMixin, ListView):  # type: ignore[type-arg]
         ]
         if definition.allows(self.request.user, "add"):
             context["create_url"] = reverse("core:catalog_create", args=[definition.slug])
+            context["import_url"] = reverse("core:import", args=[definition.slug])
         return context
 
 
