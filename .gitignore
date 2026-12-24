@@ -28,3 +28,9 @@ htmlcov/
 # Sinh ra khi dựng, test
 /staticfiles/
 /test-results/
+
+# Dữ liệu khảo sát phần mềm cũ: chỉ giữ trên máy, không đưa lên kho công khai
+/plans/261223-0939-workflow-init/discovery/
+/plans/261223-0939-workflow-init/reports/screens/
+/plans/261223-0939-workflow-init/reports/brainstorm-261223-0945-legacy-site-analysis.md
+/docs/tai-lieu-du-an-winmain-cmms.docx

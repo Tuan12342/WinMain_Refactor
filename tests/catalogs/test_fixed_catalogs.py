@@ -11,6 +11,9 @@ from apps.catalogs.models import MaintenanceType, WorkOrderStatus
 SCREENS = settings.BASE_DIR / "plans/261223-0939-workflow-init/discovery/site/raw/screens.json"
 
 pytestmark = pytest.mark.django_db
+needs_legacy_data = pytest.mark.skipif(
+    not SCREENS.exists(), reason="dữ liệu khảo sát site cũ không nằm trong kho"
+)
 
 
 def legacy_names(model: str) -> dict[int, str]:
@@ -18,6 +21,7 @@ def legacy_names(model: str) -> dict[int, str]:
     return {row["id"]: row["name"] for row in lookups[model]}
 
 
+@needs_legacy_data
 @pytest.mark.fr("FR-031")
 def test_status_codes_equal_legacy_ids() -> None:
     statuses = dict(WorkOrderStatus.objects.values_list("code", "name"))
@@ -25,11 +29,13 @@ def test_status_codes_equal_legacy_ids() -> None:
     assert statuses == legacy_names("cmms.work.order.status")
 
 
+@needs_legacy_data
 def test_maintenance_types_equal_legacy_ids() -> None:
     types = dict(MaintenanceType.objects.values_list("code", "name"))
     assert types == legacy_names("cmms.maintenance.type")
 
 
+@needs_legacy_data
 @pytest.mark.fr("FR-016")
 def test_asset_catalogs() -> None:
     statuses = dict(AssetStatus.objects.values_list("legacy_id", "name"))
