@@ -65,6 +65,12 @@ def build_work_order(plan, rule, *, scheduled_for, **source) -> WorkOrder | None
 ## Nối từ phase 3
 - Thêm vào `apps/workorders/list_definitions.py` ba kiểu nhóm và ba bộ lọc sẵn theo luật thời gian, thông số, sự kiện (thành 22 kiểu nhóm: 19 kiểu của site cũ đã có từ phase 3, thêm 3 kiểu đi kèm bộ lọc theo luật; đủ 7 bộ lọc của site cũ), rồi thêm ba khoá mới vào `test_list_has_every_legacy_group`.
 
+## Nối từ phase 7
+- `record_reading` là điểm vào duy nhất; gọi luật ở cuối hàm, lúc đó `reading.meter` đã mang giá trị cuối và trước mới.
+- Nhập CSV: mỗi thông số chỉ xét luật với dòng cuối cùng của nó trong file (bạn chốt 24/12/2026). Cần cách báo cho `record_reading` hoãn xét luật.
+- Nhập 1.000 lần đọc đang giữ khoá cây khoảng 11 giây; đo lại sau khi thêm luật.
+- Vẽ đường ngưỡng lên biểu đồ (`static/js/timeline.js`).
+
 ## Success Criteria
 - [ ] `test_weekly_rule_matches_legacy`: dựng lại chuỗi luật 2993, hạn 01/12, 08/12, 15/12, 22/12, 29/12, mỗi phiếu tạo trước 7 ngày.
 - [ ] `test_unapproved_plan_generates_nothing` [T], `test_inactive_rule_generates_nothing`.

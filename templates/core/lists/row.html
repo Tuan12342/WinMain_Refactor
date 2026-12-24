@@ -2,12 +2,13 @@
 <tr{% if tone %} class="{{ tone.css }}"{% endif %}>
   {% if compact %}<td class="cell-compact">{% include compact %}</td>{% endif %}
   {% for column, value in cells %}
-  <td class="cell-full kind-{{ column.kind }}{% if column.kind == "money" %} number{% endif %}">
+  <td class="cell-full kind-{{ column.kind }}{% if column.kind == "money" or column.kind == "number" %} number{% endif %}">
     {% if forloop.first and url %}<a href="{{ url }}">{{ value }}</a>
     {% elif value is None or value == "" %}–
     {% elif column.kind == "date" %}<span class="nowrap">{{ value|date:"d-m-Y" }}</span>
     {% elif column.kind == "datetime" %}<span class="nowrap">{{ value|date:"d-m-Y H:i" }}</span>
     {% elif column.kind == "money" %}{{ value|money }}
+    {% elif column.kind == "number" %}{{ value|number }}
     {% elif column.kind == "badge" %}<span class="badge status-{{ value.code }}">{{ value }}</span>{% if tone.label %} <span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}
     {% else %}{{ value }}{% endif %}
   </td>

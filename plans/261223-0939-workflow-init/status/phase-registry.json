@@ -51,7 +51,7 @@
     },
     "phase-07-meters": {
       "spec_id": "phase-07-meters",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "assignee": "",
       "claimed_at": "",
@@ -91,7 +91,6 @@
     }
   },
   "ready": [
-    "phase-07-meters",
     "phase-08-maintenance-plans-and-generation",
     "phase-09-reports-print-dashboard",
     "phase-10-deployment-and-operations",
@@ -105,7 +104,8 @@
     "phase-03-shared-list-framework-and-chatter",
     "phase-04-work-orders",
     "phase-05-asset-screens",
-    "phase-06-repair-requests"
+    "phase-06-repair-requests",
+    "phase-07-meters"
   ],
-  "generated_at": "2026-12-24T05:03:34+00:00"
+  "generated_at": "2026-12-24T07:39:34+00:00"
 }

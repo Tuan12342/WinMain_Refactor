@@ -65,7 +65,7 @@ def _line_sum(model: type[models.Model], amount: str, price: str) -> Coalesce:
 class WorkOrder(AuditedModel):
     """Phiếu công việc. Tạo qua `services.create_work_order` để có mã.
 
-    Liên kết tới thông số, kế hoạch và luật được thêm ở phase 7, 8.
+    Liên kết tới kế hoạch và luật được thêm ở phase 8.
     """
 
     code = models.CharField("mã", max_length=32, unique=True, editable=False)
@@ -155,6 +155,16 @@ class WorkOrder(AuditedModel):
     )
     meter_frequency = models.DecimalField(
         "theo chu kỳ/tần suất", max_digits=18, decimal_places=3, null=True, blank=True
+    )
+    source_reading = models.ForeignKey(
+        "meters.MeterReading",
+        # Xoá lần đọc nhập sai không được đụng tới phiếu; `meter_at_generation` vẫn còn.
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="work_orders",
+        verbose_name="lần đọc sinh ra phiếu",
     )
     generated_open = models.BooleanField(
         "luật sinh phiếu với trạng thái mở", default=False, editable=False

@@ -1,0 +1,1 @@
+{% if meter.last_read_at %}<p class="form-hint reading-early" role="status" data-watch="id_read_at" data-last="{{ meter.last_read_at|date:'Y-m-d\TH:i' }}" data-text="Sớm hơn lần đọc trước ({{ meter.last_read_at|date:'d-m-Y H:i' }}). Vẫn lưu được và thành giá trị cuối."></p>{% endif %}

@@ -1,0 +1,4 @@
+{% load lists %}<div class="compact-line"><a href="{{ url }}">{{ item.meter.name }}</a><span>{{ item.value|number }} {{ item.meter.uom }}</span></div>
+<div class="compact-name">{{ item.meter.asset.name }}</div>
+<div class="compact-line"><span>{{ item.read_at|date:"d-m-Y H:i" }}{% if item.created_by %}, {{ item.created_by }}{% endif %}</span><span>Chênh lệch {{ item.difference|number }}</span></div>{% if item.notes %}
+<div class="compact-name">{{ item.notes }}</div>{% endif %}

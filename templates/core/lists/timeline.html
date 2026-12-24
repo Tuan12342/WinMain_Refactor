@@ -1,0 +1,7 @@
+<div class="panel chart-panel">
+  <h2>{{ definition.title }} theo thời gian</h2>
+  {% if timeline_url %}{% include "core/lists/timeline_chart.html" %}
+  {% else %}<p>Biểu đồ vẽ được tối đa {{ max_series }} đường. Mở “Bộ lọc và nhóm”, chọn những mục cần so sánh, rồi lưu bộ lọc để lần sau mở lại.</p>{% endif %}
+</div>
+<h2 class="table-title">Bảng số liệu</h2>
+{% include "core/lists/table.html" %}

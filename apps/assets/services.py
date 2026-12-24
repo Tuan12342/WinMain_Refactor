@@ -184,6 +184,8 @@ def delete_asset(asset: Asset, *, by: User) -> None:
         raise ValidationError(f"Đã có phiếu công việc gắn với tài sản này. {RETIRE_INSTEAD}")
     if current.repair_requests.exists() or current.related_repair_requests.exists():
         raise ValidationError(f"Đã có yêu cầu sửa chữa gắn với tài sản này. {RETIRE_INSTEAD}")
+    if current.meters.exists():
+        raise ValidationError(f"Đã có thông số gắn với tài sản này. {RETIRE_INSTEAD}")
     files = [name for image in current.images.all() for name in (image.file, image.thumbnail)]
     names = [str(file.name) for file in files] + delete_chatter(current)
     try:

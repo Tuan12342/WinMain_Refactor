@@ -54,7 +54,7 @@ Tên gói `requests` trùng thư viện Python phổ biến, nên app đặt là
 
 **DowntimeHistory** – `work_order` duy nhất (đóng lại không tạo trùng), `is_void` (mở lại phiếu thì bật).
 
-**Meter / MeterReading** – Meter: asset, name, uom, enabled, last/previous value + thời điểm, difference. Reading: meter, read_at, value, difference, notes, entered_by.
+**Meter / MeterReading** – Meter: asset, name, uom, enabled, last/previous value + thời điểm, difference. Reading: meter, read_at, value, difference, notes; người nhập là `created_by`. Thứ tự là lúc nhập (khoá chính), không phải `read_at`. Xoá lần đọc thì `WorkOrder.source_reading` thành trống, phiếu còn nguyên.
 
 **Luật**
 - Trường ghi đè để trống = dùng của kế hoạch (site cũ dùng −1).

@@ -1,4 +1,4 @@
-"""Dữ liệu của danh sách ở dạng không phải trang HTML: sự kiện cho lịch, file Excel."""
+"""Dữ liệu của danh sách không phải trang HTML: sự kiện lịch, điểm biểu đồ, file Excel."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from django.utils.dateparse import parse_datetime
 
 from .base_view import ListView
 from .export import CONTENT_TYPE, write_workbook
+from .timeline import timeline_data
 
 MAX_EVENTS = 3000
 
@@ -59,6 +60,15 @@ class ListEventsView(ListView):
             "url": self.definition.item_url(item),
             "className": tone.css if tone else "",
         }
+
+
+class ListTimelineView(ListView):
+    """Các điểm của biểu đồ đường, theo đúng bộ lọc trên URL."""
+
+    def get(self, request: HttpRequest) -> HttpResponseBase:
+        if self.definition.timeline is None:
+            raise Http404
+        return JsonResponse(timeline_data(self.definition.timeline, self.state.queryset()))
 
 
 class ListExportView(ListView):

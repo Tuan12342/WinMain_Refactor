@@ -1,0 +1,6 @@
+{% load icons %}<div class="timeline" data-timeline="{{ timeline_url }}">
+  <div class="timeline-measures" role="group" aria-label="Số liệu vẽ trên biểu đồ" data-measures hidden></div>
+  <p class="loading" role="status" data-status>Đang tải biểu đồ…</p>
+  <div class="alert alert-danger" role="alert" data-problem hidden>{% icon "alert-circle" %}<p>Không tải được biểu đồ. Kiểm tra mạng rồi thử lại.</p><button class="btn" type="button" data-retry>Thử lại</button></div>
+  <div class="timeline-canvas" data-canvas aria-hidden="true"></div>
+</div>

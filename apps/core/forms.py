@@ -4,7 +4,7 @@ from datetime import date, datetime, time
 from typing import TYPE_CHECKING, Any
 
 from django import forms
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import Q, QuerySet
 from django.utils import timezone
 
@@ -20,19 +20,26 @@ def widget_class(widget: forms.Widget) -> str:
     return "form-control"
 
 
-EARLIEST = date(1900, 1, 1)
+EARLIEST, LATEST = date(1900, 1, 1), date(2200, 12, 31)
 
 
-def refuse_ancient(field: forms.DateField | forms.DateTimeField) -> None:
-    """Chặn năm gõ nhầm như 0001: đổi sang múi giờ khác thì vượt giới hạn, và một dòng như vậy
-    làm hỏng cả danh sách."""
-    first: date = EARLIEST
+def limit_years(field: forms.DateField | forms.DateTimeField) -> None:
+    """Chặn năm gõ nhầm như 0001 hay 9999: đổi sang múi giờ khác thì vượt giới hạn, và một dòng
+    như vậy làm hỏng cả danh sách. Cùng khoảng với `parse_day` của khung danh sách."""
+    first, last = EARLIEST, LATEST
     if isinstance(field, forms.DateTimeField):
         first = timezone.make_aware(datetime.combine(EARLIEST, time.min))
-    field.validators = [*field.validators, MinValueValidator(first, "Năm phải từ 1900 trở đi.")]
+        last = timezone.make_aware(datetime.combine(LATEST, time.max))
+    field.validators = [
+        *field.validators,
+        MinValueValidator(first, "Năm phải từ 1900 trở đi."),
+        MaxValueValidator(last, "Năm phải từ 2200 trở về trước."),
+    ]
     given = field.widget.attrs.get("type")
     if given in {"date", "datetime-local"}:
-        field.widget.attrs["min"] = "1900-01-01" + ("T00:00" if given == "datetime-local" else "")
+        with_time = given == "datetime-local"
+        field.widget.attrs["min"] = "1900-01-01" + ("T00:00" if with_time else "")
+        field.widget.attrs["max"] = "2200-12-31" + ("T23:59" if with_time else "")
 
 
 class StyledFormMixin(forms.Form):
@@ -46,7 +53,7 @@ class StyledFormMixin(forms.Form):
             if isinstance(field.widget, forms.Textarea):
                 field.widget.attrs["rows"] = 3
             if isinstance(field, forms.DateField | forms.DateTimeField):
-                refuse_ancient(field)
+                limit_years(field)
 
 
 class AuditedModelForm(StyledFormMixin, forms.ModelForm):  # type: ignore[type-arg]

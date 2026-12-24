@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -22,6 +23,8 @@ class ImportSpec:
     back_url_name: str
     back_url_key: str
     note: str = ""
+    prepare: Callable[[list[Any]], None] = lambda forms: None
+    """Chạy trước dòng đầu, trong cùng transaction. Nhận form của mọi dòng, ví dụ để khoá trước."""
 
     @property
     def back_url(self) -> str:
@@ -30,10 +33,13 @@ class ImportSpec:
     def columns(self) -> dict[str, str]:
         """Tên trường → tiêu đề cột."""
         fields: dict[str, Any] = getattr(self.form_class, "base_fields", {})
+        first = [
+            name for name in getattr(self.form_class, "field_order", None) or () if name in fields
+        ]
         return {
-            name: capitalize(str(field.label or name))
-            for name, field in fields.items()
-            if is_importable(field)
+            name: capitalize(str(fields[name].label or name))
+            for name in dict.fromkeys([*first, *fields])
+            if is_importable(fields[name])
         }
 
     def requires(self, name: str) -> bool:

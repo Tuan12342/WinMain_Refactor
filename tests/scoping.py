@@ -44,6 +44,7 @@ from apps.core.models import (
     SavedFilter,
     UsedImport,
 )
+from apps.meters.models import Meter, MeterReading
 from apps.repair_requests.models import RepairRequest, RepairRequestPart
 from apps.workorders.models import (
     DowntimeHistory,
@@ -53,7 +54,14 @@ from apps.workorders.models import (
     WorkOrderTask,
 )
 
-from .factories import UserFactory, make_asset, make_repair_request, make_site, make_work_order
+from .factories import (
+    UserFactory,
+    make_asset,
+    make_meter,
+    make_repair_request,
+    make_site,
+    make_work_order,
+)
 
 
 @dataclass(frozen=True)
@@ -78,7 +86,13 @@ def make_viewer() -> User:
     user = UserFactory.create()
     user.user_permissions.add(
         *Permission.objects.filter(
-            codename__in=["view_asset", "view_workorder", "view_repairrequest"]
+            codename__in=[
+                "view_asset",
+                "view_workorder",
+                "view_repairrequest",
+                "view_meter",
+                "view_meterreading",
+            ]
         )
     )
     return User.objects.get(pk=user.pk)
@@ -135,6 +149,10 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
     RepairRequest: lambda site: make_repair_request(root_of(site)),
     RepairRequestPart: lambda site: RepairRequestPart.objects.create(
         repair_request=make_repair_request(root_of(site)), part=Part.objects.create(name="Vòng bi")
+    ),
+    Meter: lambda site: make_meter(root_of(site)),
+    MeterReading: lambda site: MeterReading.objects.create(
+        meter=make_meter(root_of(site)), read_at=timezone.now(), value=1, difference=0
     ),
     Comment: lambda site: Comment.objects.create(
         target=order_in(site), author=member_of(site), body="Đã xem"

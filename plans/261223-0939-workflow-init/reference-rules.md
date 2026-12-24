@@ -95,6 +95,7 @@ Danh sách ngoại lệ của SC-001. Thêm khác biệt mới thì thêm dòng 
 | KB-06 | Mật khẩu cũ | Đặt lại ở lần đăng nhập đầu | Không chuyển được mật khẩu |
 | KB-07 | Phiếu đã huỷ có tiến độ dưới 100% nằm mãi trong Chưa hoàn thành, Quá hạn | Bỏ phiếu 7, 8 khỏi hai danh sách này | Bạn chốt 23/12/2026 |
 | KB-08 | Chưa rõ có buộc duyệt lại không | Sửa lịch, ngưỡng hoặc thêm luật thì kế hoạch về "chưa duyệt" | Bạn chốt 23/12/2026 |
+| KB-09 | Biểu đồ nhiều thông số vẽ chung một trục đứng, chỉ vẽ chênh lệch | Mỗi đơn vị một khung, chung trục thời gian; chọn xem giá trị hoặc chênh lệch | Đề xuất |
 
 ## 6. Quy tắc đã chốt và phần còn là giả định
 
@@ -121,3 +122,8 @@ Bạn chốt 23/12/2026:
 14. Sinh phiếu không chép file đính kèm; phiếu có liên kết về yêu cầu để xem ảnh.
 15. Email của phiếu và yêu cầu bỏ qua người có tài khoản nhưng không thấy tài sản đó. Nhân viên không có tài khoản vẫn nhận.
 16. Ai có quyền sửa, kể cả Khách, sửa và gửi được yêu cầu của người khác trong cùng Site, như site cũ (bạn chốt 24/12/2026).
+17. Thông số đã có lần đọc thì không đổi tài sản, đơn vị tính (bạn chốt 24/12/2026) và không xoá được, chỉ tắt. Tài sản có thông số thì không xoá được.
+18. Một tài sản không thêm được hai thông số cùng tên, vì file CSV chỉ ra thông số bằng tài sản và tên. Dữ liệu cũ trùng tên vẫn giữ.
+19. Nhân viên tài sản nhập thêm lần đọc nhưng không sửa, xoá; sửa và xoá cần `meter_entry`. Sửa, xoá được ghi vào nhật ký thông số.
+20. Ngày đọc sớm hơn lần trước thì nhắc nhưng vẫn lưu; ngày trong tương lai không chặn, như site cũ.
+21. Nhập CSV lần đọc: mỗi thông số chỉ xét luật với giá trị cuối cùng trong file, không sinh phiếu cho các dòng trước (bạn chốt 24/12/2026, làm ở phase 8).

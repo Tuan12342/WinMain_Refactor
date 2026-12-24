@@ -23,6 +23,8 @@ def parse_day(text: str) -> date | None:
 
 
 def period_start(kind: GroupKind, day: date) -> date:
+    if kind == "day":
+        return day
     if kind == "week":
         return day - timedelta(days=day.weekday())
     if kind == "month":
@@ -31,6 +33,8 @@ def period_start(kind: GroupKind, day: date) -> date:
 
 
 def next_period(kind: GroupKind, start: date) -> date:
+    if kind == "day":
+        return start + timedelta(days=1)
     if kind == "week":
         return start + timedelta(days=7)
     if kind == "month":
@@ -39,6 +43,8 @@ def next_period(kind: GroupKind, start: date) -> date:
 
 
 def period_label(kind: GroupKind, start: date) -> str:
+    if kind == "day":
+        return f"{start:%d-%m-%Y}"
     if kind == "week":
         year, week, _ = start.isocalendar()
         return f"Tuần {week:02}/{year}"

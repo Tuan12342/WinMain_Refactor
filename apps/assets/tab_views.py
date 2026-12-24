@@ -14,6 +14,7 @@ from apps.core.chatter.services import record_changes, snapshot
 from apps.core.lines.section import LinePanel
 from apps.core.lines.views import LineActions, LineListActions, LineOwnerView
 from apps.core.models import Attachment
+from apps.meters.panels import asset_meters_context
 
 from .action_forms import BomForm, EmployeesForm, ImageForm
 from .asset_views import AssetView
@@ -40,7 +41,8 @@ class AssetTabView(AssetView):
         return parts_context(self.asset, self.user)
 
     def events_context(self) -> dict[str, Any]:
-        return {"panel": make_panel(self.asset, "events", self.user)}
+        panel = make_panel(self.asset, "events", self.user)
+        return {"panel": panel} | asset_meters_context(self.asset, self.user)
 
     def employees_context(self) -> dict[str, Any]:
         return employees_context(self.asset, self.user)

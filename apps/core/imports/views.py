@@ -67,7 +67,7 @@ class ImportView(View):
             with transaction.atomic():
                 if not claim(request.user, request.POST.get("token", "")):
                     return self.show(form, problem=ALREADY_USED)
-                saved = save_table(table)
+                saved = save_table(table, self.spec)
                 if not saved:
                     # Không ghi được gì thì trả lại mã, để người dùng xác nhận lại được.
                     transaction.set_rollback(True)

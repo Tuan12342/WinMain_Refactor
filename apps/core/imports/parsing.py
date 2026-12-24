@@ -168,10 +168,11 @@ def find_record(form_field: Any, text: str, resolver: dict[str, set[Any]]) -> An
     raise ValidationError(f"không tìm thấy “{text}”.")
 
 
-def save_table(table: ImportTable) -> bool:
+def save_table(table: ImportTable, spec: ImportSpec) -> bool:
     """Ghi tất cả hoặc không ghi gì. Trả False và ghi lỗi vào dòng nếu có dòng không lưu được."""
     try:
         with transaction.atomic():
+            spec.prepare([row.form for row in table.rows])
             for row in table.rows:
                 save_row(row)
     except ValidationError:

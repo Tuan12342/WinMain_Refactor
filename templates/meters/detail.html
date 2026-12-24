@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load chatter icons lists static %}
+{% block title %}{{ meter }} · WinMain CMMS{% endblock %}
+{% block heading %}Thông số{% endblock %}
+{% block scripts %}
+<script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
+<script src="{% static 'js/timeline.js' %}" defer></script>
+<script src="{% static 'js/readings.js' %}" defer></script>
+<script src="{% static 'js/confirm.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<div class="order-head">
+  <div class="order-title">
+    <h2 class="record-name">{{ meter.name }}</h2>
+    <p><a href="{% url 'assets:detail' meter.asset.pk %}?tab=events">{{ meter.asset.full_name }}</a> <span class="badge {% if meter.enabled %}flag-on{% else %}flag-off{% endif %}">{{ meter.enabled_label }}</span></p>
+  </div>
+  {% if can_change or entry_url %}
+  <div class="record-links">
+    {% if entry_url %}<a class="btn" href="{{ entry_url }}">{% icon "list-details" %}Nhập mọi thông số của tài sản</a>{% endif %}
+    {% if can_change %}<a class="btn" href="{% url 'meters:update' meter.pk %}">{% icon "pencil" %}Sửa thông số</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+<section class="panel order-panel" aria-labelledby="latest-title">
+  <h3 id="latest-title">Lần đọc cuối</h3>
+  <dl class="record-fields">
+    <div><dt>Giá trị cuối</dt><dd><strong class="meter-value">{{ meter.last_value|number }}</strong> {{ meter.uom }}</dd></div>
+    <div><dt>Ngày đọc cuối</dt><dd>{{ meter.last_read_at|date:"d-m-Y H:i"|default:"–" }}</dd></div>
+    <div><dt>Giá trị trước</dt><dd>{{ meter.previous_value|number }}</dd></div>
+    <div><dt>Ngày đọc trước</dt><dd>{{ meter.previous_read_at|date:"d-m-Y H:i"|default:"–" }}</dd></div>
+    <div><dt>Chênh lệch</dt><dd>{{ meter.difference|number }}</dd></div>
+  </dl>
+</section>
+{% if form %}
+<section class="panel order-panel" aria-labelledby="quick-title">
+  <h3 id="quick-title">Cập nhật nhanh</h3>
+  <form method="post" novalidate data-submit-once>
+    {% csrf_token %}
+    {% include "partials/form_errors.html" %}
+    <div class="field-grid">
+      <div>{% include "partials/form_field.html" with field=form.read_at %}{% include "meters/early_hint.html" %}</div>
+      <div>{% include "partials/form_field.html" with field=form.value %}</div>
+      <div>{% include "partials/form_field.html" with field=form.notes %}</div>
+    </div>
+    <button class="btn btn-primary" type="submit">Cập nhật</button>
+  </form>
+</section>
+{% elif not meter.enabled %}
+<p class="chatter-note">Thông số đang tắt nên không nhận lần đọc mới.</p>
+{% endif %}
+<section class="panel order-panel" aria-labelledby="history-title">
+  <h3 id="history-title">Lịch sử</h3>
+  {% if readings.paginator.count %}
+  {% include "core/lists/timeline_chart.html" %}
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng các lần đọc">
+    <table class="table data-table line-table">
+      <thead><tr><th scope="col">Ngày đọc</th><th scope="col" class="number">Giá trị</th><th scope="col" class="number">Chênh lệch</th><th scope="col">Ghi chú</th><th scope="col">Người nhập</th>{% if can_fix %}<th scope="col"><span class="visually-hidden">Thao tác</span></th>{% endif %}</tr></thead>
+      <tbody>
+        {% for item in readings %}
+        <tr id="reading-{{ item.pk }}">
+          <td data-label="Ngày đọc"><span class="nowrap">{{ item.read_at|date:"d-m-Y H:i" }}</span></td>
+          <td data-label="Giá trị" class="number">{{ item.value|number }}</td>
+          <td data-label="Chênh lệch" class="number">{{ item.difference|number }}</td>
+          <td data-label="Ghi chú"{% if not item.notes %} class="is-empty"{% endif %}>{{ item.notes|default:"–" }}</td>
+          <td data-label="Người nhập">{{ item.created_by|default:"Hệ thống" }}</td>
+          {% if can_fix %}<td class="line-actions"><a class="btn btn-icon" href="{% url 'meters:reading_update' item.pk %}" aria-label="Sửa lần đọc {{ item }}">{% icon "pencil" %}</a> <a class="btn btn-icon" href="{% url 'meters:reading_delete' item.pk %}" aria-label="Xoá lần đọc {{ item }}">{% icon "trash" %}</a></td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <nav class="list-footer" aria-label="Phân trang các lần đọc">
+    <span>{{ readings.start_index }}–{{ readings.end_index }} trong {{ readings.paginator.count }}, nhập sau xếp trước</span>
+    {% if readings.has_previous %}<a class="btn" href="?page={{ readings.previous_page_number }}#history-title">Trang trước</a>{% endif %}
+    {% if readings.has_next %}<a class="btn" href="?page={{ readings.next_page_number }}#history-title">Trang sau</a>{% endif %}
+    <a href="{{ all_url }}">Mở trong Lịch sử thông số</a>
+  </nav>
+  {% else %}<p class="chatter-note">Chưa có lần đọc nào.{% if form %} Nhập giá trị đầu tiên ở khối Cập nhật nhanh.{% endif %}</p>{% endif %}
+</section>
+{% chatter meter %}
+{% include "partials/confirm_dialog.html" %}
+{% endblock %}

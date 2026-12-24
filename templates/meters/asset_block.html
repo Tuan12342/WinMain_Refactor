@@ -1,0 +1,25 @@
+{% load icons lists %}
+{% if meters %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng thông số">
+  <table class="table data-table line-table">
+    <thead><tr><th scope="col">Tên thông số</th><th scope="col" class="number">Giá trị cuối</th><th scope="col">ĐVT</th><th scope="col">Ngày đọc cuối</th><th scope="col">Cho phép nhập</th></tr></thead>
+    <tbody>
+      {% for meter in meters %}
+      <tr>
+        <td data-label="Tên thông số"><a href="{% url 'meters:detail' meter.pk %}">{{ meter.name }}</a></td>
+        <td data-label="Giá trị cuối" class="number">{{ meter.last_value|number }}</td>
+        <td data-label="ĐVT">{{ meter.uom }}</td>
+        <td data-label="Ngày đọc cuối"><span class="nowrap">{{ meter.last_read_at|date:"d-m-Y H:i"|default:"–" }}</span></td>
+        <td data-label="Cho phép nhập">{{ meter.enabled_label }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="chatter-note">{% if can_view_meters %}Chưa có thông số nào.{% else %}Bạn không có quyền xem thông số.{% endif %}</p>{% endif %}
+{% if entry_url or create_meter_url %}
+<div class="record-links meter-links">
+  {% if entry_url %}<a class="btn" href="{{ entry_url }}">{% icon "pencil" %}Nhập giá trị</a>{% endif %}
+  {% if create_meter_url %}<a class="btn" href="{{ create_meter_url }}">{% icon "plus" %}Thêm thông số</a>{% endif %}
+</div>
+{% endif %}

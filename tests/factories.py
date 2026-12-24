@@ -12,7 +12,8 @@ from apps.accounts.models import Employee, User
 from apps.accounts.roles import ROLES
 from apps.assets.models import Asset, AssetCategory, AssetClass, Site
 from apps.assets.services import create_asset
-from apps.catalogs.models import ErrorType
+from apps.catalogs.models import ErrorType, Uom
+from apps.meters.models import Meter
 from apps.repair_requests.models import RepairRequest
 from apps.repair_requests.states import State
 from apps.workorders.models import WorkOrder
@@ -78,3 +79,8 @@ def make_repair_request(
     if "error_type" not in fields:
         fields["error_type"] = ErrorType.objects.get_or_create(name="Phần Cơ khí")[0]
     return RepairRequest.objects.create(asset=asset, name=name, state=state, **fields)
+
+
+def make_meter(asset: Asset, name: str = "Giờ chạy", uom: str = "Giờ", **fields: Any) -> Meter:
+    unit = Uom.objects.get_or_create(name=uom)[0]
+    return Meter.objects.create(asset=asset, name=name, uom=unit, **fields)

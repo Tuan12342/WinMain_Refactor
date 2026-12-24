@@ -136,8 +136,6 @@ FUTURE_MODELS = frozenset(
         "planning.timerule",
         "planning.meterrule",
         "planning.eventrule",
-        "meters.meter",
-        "meters.meterreading",
     }
 )
 

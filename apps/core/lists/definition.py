@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from django.db.models import Model, Q, QuerySet
 from django.urls import reverse
@@ -12,8 +12,11 @@ from django_filters import FilterSet
 
 from apps.core.chatter.scoping import view_permission
 
-GroupKind = Literal["value", "month", "week", "year"]
-ColumnKind = Literal["text", "date", "datetime", "money", "badge"]
+if TYPE_CHECKING:
+    from .timeline import Timeline
+
+GroupKind = Literal["value", "day", "month", "week", "year"]
+ColumnKind = Literal["text", "date", "datetime", "money", "number", "badge"]
 VIEWS = {"list": "Danh sách", "kanban": "Kanban", "calendar": "Lịch", "chart": "Biểu đồ"}
 MAX_GROUP_LEVELS = 3
 
@@ -105,6 +108,8 @@ class ListDefinition:
     chart_title: str = ""
     chart_total: str = ""
     """Cột trong `totals` được vẽ. Để trống thì vẽ số dòng."""
+    timeline: Timeline | None = None
+    """Có thì cách xem Biểu đồ vẽ đường theo thời gian thay cho cột."""
     permission_model: type[Model] | None = None
     """Bảng dùng để xét quyền, khi `model` là dòng con không có quyền riêng."""
     detail_pk: str = "pk"
@@ -153,7 +158,7 @@ class ListDefinition:
             "list": True,
             "kanban": bool(self.kanban_group),
             "calendar": self.calendar is not None,
-            "chart": bool(self.chart_group),
+            "chart": bool(self.chart_group) or self.timeline is not None,
         }
         return {key: label for key, label in VIEWS.items() if available[key]}
 

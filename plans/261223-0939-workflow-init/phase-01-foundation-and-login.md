@@ -35,6 +35,8 @@ Dựng khung dự án chạy được trong Docker, có đăng nhập và layout
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -45,6 +47,8 @@ Dựng khung dự án chạy được trong Docker, có đăng nhập và layout
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -86,6 +90,8 @@ Dockerfile  compose.yaml  compose.override.yaml  pyproject.toml  uv.lock  script
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -94,6 +100,8 @@ Dockerfile  compose.yaml  compose.override.yaml  pyproject.toml  uv.lock  script
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -140,6 +148,8 @@ Dockerfile  compose.yaml  compose.override.yaml  pyproject.toml  uv.lock  script
 
 
 
+
+
 ## Implementation Steps
 1. `git init`, `.gitignore` (thêm `.env`, thư mục media, bản sao lưu). Hỏi người dùng trước khi tạo remote.
 2. `pyproject.toml` bằng uv, ghim phiên bản theo `reports/researcher-261223-1101-*.md`; nhóm dev: pytest, pytest-django, pytest-xdist, factory-boy, ruff, mypy, django-stubs, pip-audit, playwright.
@@ -151,6 +161,8 @@ Dockerfile  compose.yaml  compose.override.yaml  pyproject.toml  uv.lock  script
 8. `templates/base.html`: sidebar, thanh trên, vùng toast `aria-live`, `hx-headers` CSRF, thẻ `htmx-config`; CSP bằng `django-csp`, không cho script nội tuyến.
 9. Trang lỗi 403, 404, 500 tiếng Việt.
 10. `scripts/check.sh`: chạy song song ruff, mypy, kiểm tra migration thiếu, quét secret (gitleaks chạy bằng Docker), pip-audit; sau đó pytest. In rõ mục nào lỗi.
+
+
 
 
 
@@ -199,6 +211,8 @@ Dockerfile  compose.yaml  compose.override.yaml  pyproject.toml  uv.lock  script
 
 
 
+
+
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
 
@@ -209,6 +223,8 @@ Dockerfile  compose.yaml  compose.override.yaml  pyproject.toml  uv.lock  script
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

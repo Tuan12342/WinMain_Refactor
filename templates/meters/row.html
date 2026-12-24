@@ -1,0 +1,3 @@
+{% load lists %}<div class="compact-line"><a href="{{ url }}">{{ item.name }}</a>{% if not item.enabled %}<span class="badge flag-off">{{ item.enabled_label }}</span>{% endif %}</div>
+<div class="compact-name">{{ item.asset.name }}</div>
+<div class="compact-line">{% if item.last_read_at %}<span>{{ item.last_value|number }} {{ item.uom }}</span><span>{{ item.last_read_at|date:"d-m-Y H:i" }}</span>{% else %}<span>Chưa có lần đọc</span>{% endif %}</div>

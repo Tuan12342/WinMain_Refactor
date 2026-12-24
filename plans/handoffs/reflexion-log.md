@@ -33,3 +33,9 @@
 **Tốt:** test trình duyệt "chập chờn" được truy tới cùng, ra lỗi thật: bảng dòng con kéo con trỏ khỏi ô người dùng vừa sang. Reviewer chứng minh ngày năm 0001 lưu được rồi làm hỏng cả danh sách, trong khi tester chỉ xếp mức Thấp.
 **Chưa tốt:** test bấm hai lần vẫn xanh khi bỏ khoá dòng, vì khoá cây đã xếp hàng giúp. Email theo người phát hiện quên xét Site.
 **Lần sau:** lỗi 500 do dữ liệu nhập thì kiểm luôn dòng đó có lưu được không; mỗi khoá phải có test riêng cho đúng khoá đó; email cũng là một đường lộ dữ liệu, xét Site như màn hình. Chạy test trình duyệt song song với test máy chủ được nếu đặt `APP_DB_NAME` khác.
+
+## Cook Reflexion: phase 7, thông số vận hành (2026-12-24)
+
+**Tốt:** gỡ từng khoá thì đúng test của khoá đó đỏ. Reviewer đo toạ độ trên biểu đồ nên thấy hai khung lệch trục thời gian, trong khi ảnh chụp với dữ liệu cùng ngày trông vẫn đúng.
+**Chưa tốt:** sửa `timeline.js` sau lượt e2e cuối mà không chạy lại, hàm tên `top` trùng `window.top` làm hỏng mọi biểu đồ. Bảng lịch sử chỉ hiện 20 dòng nên lần đọc cũ không sửa được.
+**Lần sau:** đổi JS dù một dòng cũng chạy lại e2e của màn hình đó; danh sách bị cắt ngắn thì hỏi "dòng thứ 21 sửa ở đâu"; test biểu đồ cần dữ liệu dài ngắn khác nhau.

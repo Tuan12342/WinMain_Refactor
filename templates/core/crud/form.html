@@ -11,6 +11,7 @@
 {% include "partials/back_link.html" %}
 <form method="post" class="panel panel-form" novalidate>
   {% csrf_token %}
+  {% if original %}<input type="hidden" name="original" value="{{ original }}">{% endif %}
   {% include "partials/form_errors.html" %}
   {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
   <div class="form-actions">

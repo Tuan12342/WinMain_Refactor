@@ -8,7 +8,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.db.models import Count, F, Model, Q, QuerySet, Sum
-from django.db.models.functions import TruncMonth, TruncWeek, TruncYear
+from django.db.models.functions import TruncDay, TruncMonth, TruncWeek, TruncYear
 from django.http import Http404
 from django.utils import timezone
 
@@ -17,7 +17,7 @@ from .definition import GroupBy, ListDefinition
 from .paths import day_bound, related_model
 
 EMPTY_LABEL = "(Chưa có)"
-TRUNCATE = {"month": TruncMonth, "week": TruncWeek, "year": TruncYear}
+TRUNCATE = {"day": TruncDay, "month": TruncMonth, "week": TruncWeek, "year": TruncYear}
 
 
 @dataclass(frozen=True)

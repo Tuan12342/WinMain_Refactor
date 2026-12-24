@@ -14,7 +14,7 @@ from .definition import ListDefinition
 
 CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 FORMATS = {"date": "dd-mm-yyyy", "datetime": "dd-mm-yyyy hh:mm", "money": "#,##0.##"}
-WIDTHS = {"date": 12, "datetime": 18, "money": 16, "badge": 28, "text": 28}
+WIDTHS = {"date": 12, "datetime": 18, "money": 16, "number": 16, "badge": 28, "text": 28}
 MAX_CELL_TEXT = 32767
 CONTROL_CHARACTERS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 

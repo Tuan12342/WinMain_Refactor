@@ -37,6 +37,7 @@ urlpatterns = [
     path("lists/<slug:key>/", lists.ListPageView.as_view(), name="list"),
     path("lists/<slug:key>/group/", group_views.ListGroupView.as_view(), name="list_group"),
     path("lists/<slug:key>/events/", data_views.ListEventsView.as_view(), name="list_events"),
+    path("lists/<slug:key>/timeline/", data_views.ListTimelineView.as_view(), name="list_timeline"),
     path("lists/<slug:key>/export/", data_views.ListExportView.as_view(), name="list_export"),
     path(
         "lists/<slug:key>/filters/",

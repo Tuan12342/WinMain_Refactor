@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load lists static %}
+{% block title %}Nhập thông số {{ asset.name }} · WinMain CMMS{% endblock %}
+{% block heading %}Nhập thông số{% endblock %}
+{% block scripts %}<script src="{% static 'js/readings.js' %}" defer></script>{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" with label="Về tài sản" %}
+<h2 class="record-name">{{ asset.full_name }}</h2>
+{% if form.meters %}
+<form method="post" class="panel" novalidate data-submit-once>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  <div class="entry-date">{% include "partials/form_field.html" with field=form.read_at %}</div>
+  <p class="form-hint">Dùng chung cho mọi giá trị bên dưới. Ô để trống thì bỏ qua.</p>
+  <ul class="entry-list">
+    {% for row in form.rows %}
+    <li class="entry-row">
+      <div class="entry-meter">
+        <strong>{{ row.meter.name }}</strong>
+        <span>{% if row.meter.last_read_at %}Lần trước {{ row.meter.last_value|number }} {{ row.meter.uom }}, {{ row.meter.last_read_at|date:"d-m-Y H:i" }}{% else %}Chưa có lần đọc{% endif %}</span>
+        {% include "meters/early_hint.html" with meter=row.meter %}
+      </div>
+      <div class="form-field{% if row.value.errors %} has-error{% endif %}"><label class="form-label" for="{{ row.value.id_for_label }}">Giá trị<span class="visually-hidden"> {{ row.meter.name }}</span> ({{ row.meter.uom }})</label>{{ row.value }}{% include "partials/form_field_notes.html" with field=row.value %}</div>
+      <div class="form-field{% if row.notes.errors %} has-error{% endif %}"><label class="form-label" for="{{ row.notes.id_for_label }}">Ghi chú<span class="visually-hidden"> {{ row.meter.name }}</span></label>{{ row.notes }}{% include "partials/form_field_notes.html" with field=row.notes %}</div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Lưu các giá trị</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+  </div>
+</form>
+{% else %}
+<div class="empty-state"><h2>Không có thông số nào để nhập</h2><p>Tài sản này chưa có thông số, hoặc mọi thông số đang tắt.</p></div>
+{% endif %}
+{% endblock %}

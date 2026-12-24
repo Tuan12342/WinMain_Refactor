@@ -17,6 +17,9 @@
 <script src="{% static 'third_party/sortablejs/sortable.min.js' %}" defer></script>
 <script src="{% static 'js/confirm.js' %}" defer></script>
 <script src="{% static 'js/kanban.js' %}" defer></script>
+{% elif state.view == "chart" and definition.timeline %}
+<script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
+<script src="{% static 'js/timeline.js' %}" defer></script>
 {% elif state.view == "chart" %}
 <script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
 <script src="{% static 'js/chart.js' %}" defer></script>
@@ -48,6 +51,7 @@
 </div>
 {% elif state.view == "kanban" %}{% include "core/lists/kanban.html" %}
 {% elif state.view == "calendar" %}{% include "core/lists/calendar.html" %}
+{% elif state.view == "chart" and definition.timeline %}{% include "core/lists/timeline.html" %}
 {% elif state.view == "chart" %}{% include "core/lists/chart.html" %}
 {% elif state.groups %}
 <p class="list-count">{{ total }} {{ definition.noun }}</p>

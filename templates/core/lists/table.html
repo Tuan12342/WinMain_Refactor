@@ -4,7 +4,7 @@
     <thead>
       <tr>
         {% for header in headers %}
-        <th scope="col"{% if header.kind == "money" %} class="number"{% endif %}{% if header.direction %} aria-sort="{{ header.direction }}"{% endif %}>
+        <th scope="col"{% if header.kind == "money" or header.kind == "number" %} class="number"{% endif %}{% if header.direction %} aria-sort="{{ header.direction }}"{% endif %}>
           {% if header.sort_url %}<a href="{{ header.sort_url }}">{{ header.label }}{% if header.direction %}<span class="sort-mark {{ header.direction }}">{% icon "chevron-down" %}</span>{% endif %}</a>{% else %}{{ header.label }}{% endif %}
         </th>
         {% endfor %}

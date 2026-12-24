@@ -1,0 +1,86 @@
+/* Thông số: biểu đồ theo thời gian, nhập nhiều thông số một lượt */
+.timeline {
+  margin-bottom: 1rem;
+}
+
+.timeline-measures,
+.record-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timeline-measures {
+  margin-bottom: 0.75rem;
+}
+
+.timeline-measures [aria-pressed="true"] {
+  background: #393939;
+  color: #fff;
+}
+
+.timeline-canvas {
+  width: 100%;
+}
+
+.table-title {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+[id^="reading-"]:target > td {
+  background: #edf5ff;
+}
+
+.meter-links {
+  margin-top: 0.75rem;
+}
+
+.meter-value {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-early:not(:empty) {
+  color: #684e00;
+}
+
+.entry-date {
+  max-width: 20rem;
+}
+
+.entry-list {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 0 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--app-line);
+}
+
+.entry-meter {
+  overflow-wrap: anywhere;
+}
+
+.entry-meter span {
+  display: block;
+  color: var(--tblr-secondary-color);
+}
+
+@media (max-width: 767.98px) {
+  .entry-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .timeline-measures .btn {
+    min-height: 2.75rem;
+  }
+}

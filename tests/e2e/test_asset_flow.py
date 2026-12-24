@@ -121,7 +121,7 @@ def test_edit_tabs_images_and_parts(page: Page, machine: Asset) -> None:
     assert_page_ok(page, "asset-parts")
 
     for tab, shown in (
-        ("Thông số/Sự kiện", "Chưa dùng được"),
+        ("Thông số/Sự kiện", "Chưa có thông số nào"),
         ("Nhân viên", "Chưa có người dùng nào"),
         ("Tài liệu", "Chưa có tài liệu nào"),
         ("Lịch sử", "Thay dầu hộp số"),

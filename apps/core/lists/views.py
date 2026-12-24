@@ -17,6 +17,7 @@ from .dates import next_period, parse_day
 from .definition import Column
 from .grouping import groups_of, narrow, with_empty_groups
 from .state import ListState
+from .timeline import MAX_SERIES, series_keys
 
 MAX_BARS = 20
 """Nhóm theo tài sản có thể ra hàng nghìn cột; biểu đồ vẽ các cột lớn nhất, bảng dưới có đủ."""
@@ -102,6 +103,9 @@ class ListPageView(ListView):
     def list_context(self, items: QuerySet[Any]) -> dict[str, Any]:
         if self.state.groups:
             return self.nodes(items, [])
+        return self.table_context(items)
+
+    def table_context(self, items: QuerySet[Any]) -> dict[str, Any]:
         page = self.page_of(items)
         base = self.state.url()
         return {
@@ -134,6 +138,21 @@ class ListPageView(ListView):
         return {"events_url": f"{url}?{self.state.query_string()}", "undated": undated}
 
     def chart_context(self, items: QuerySet[Any]) -> dict[str, Any]:
+        if self.definition.timeline is not None:
+            return self.timeline_context(items)
+        return self.bar_context(items)
+
+    def timeline_context(self, items: QuerySet[Any]) -> dict[str, Any]:
+        """Bảng dưới biểu đồ có cùng bộ lọc, phân trang như danh sách."""
+        assert self.definition.timeline is not None  # noqa: S101
+        url = reverse("core:list_timeline", args=[self.definition.key])
+        crowded = len(series_keys(self.definition.timeline, items)) > MAX_SERIES
+        return self.table_context(items) | {
+            "timeline_url": "" if crowded else f"{url}?{self.state.query_string()}",
+            "max_series": MAX_SERIES,
+        }
+
+    def bar_context(self, items: QuerySet[Any]) -> dict[str, Any]:
         by = self.definition.group_by(self.definition.chart_group)
         assert by is not None  # noqa: S101
         bars: list[dict[str, Any]] = []

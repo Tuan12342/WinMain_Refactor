@@ -93,6 +93,19 @@ NAV_SECTIONS = (
         ),
     ),
     NavSection(
+        "Quản lý sử dụng",
+        (
+            NavItem("Thông số", "core:list", "gauge", "meters.view_meter", ("meters",)),
+            NavItem(
+                "Lịch sử thông số",
+                "core:list",
+                "history",
+                "meters.view_meterreading",
+                ("meter-readings",),
+            ),
+        ),
+    ),
+    NavSection(
         "Cấu hình",
         (
             NavItem("Người dùng", "accounts:user_list", "users", "accounts.view_user"),

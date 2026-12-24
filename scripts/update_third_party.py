@@ -125,6 +125,8 @@ ICONS = (
     "download",
     "engine",
     "filter",
+    "gauge",
+    "history",
     "id-badge-2",
     "key",
     "layout-dashboard",

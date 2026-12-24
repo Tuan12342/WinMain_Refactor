@@ -9,6 +9,7 @@ from django import template
 from django.template.loader import render_to_string
 from django.utils.safestring import SafeString
 
+from apps.core.formats import format_number, trimmed
 from apps.core.lists.definition import ListDefinition
 
 register = template.Library()
@@ -48,11 +49,12 @@ def render_card(definition: ListDefinition, item: Any, user: Any) -> SafeString:
 
 @register.filter
 def money(value: Decimal | None) -> str:
-    """1234567.50 → 1,234,567.5; số nguyên thì không có phần lẻ."""
-    if value is None:
-        return "–"
-    text = f"{value:,.2f}"
-    return text.rstrip("0").rstrip(".")
+    return "–" if value is None else trimmed(value, 2)
+
+
+@register.filter
+def number(value: Decimal | None) -> str:
+    return format_number(value)
 
 
 @register.filter
