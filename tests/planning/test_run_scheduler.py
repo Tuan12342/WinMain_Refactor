@@ -7,7 +7,7 @@ import signal
 import subprocess
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from io import StringIO
 from pathlib import Path
@@ -22,17 +22,21 @@ from apps.planning.models import SchedulerHeartbeat
 
 from .conftest import Mill, at, make_plan, orders_of, time_rule
 
+FAILED_RUN = "Lượt chạy của bộ định thời bị lỗi"
 real_database = pytest.mark.django_db(transaction=True, serialized_rollback=True)
 
 
 @contextmanager
 def scheduler(folder: Path, database: str) -> Iterator[subprocess.Popen[bytes]]:
     """Chỉ rõ DB test: bộ định thời ghi phiếu thật vào DB nó nối tới."""
-    process = subprocess.Popen(
-        [sys.executable, "manage.py", "run_scheduler"],
-        cwd=settings.BASE_DIR,
-        env={**os.environ, "TMPDIR": str(folder), "APP_DB_NAME": database},
-    )
+    with (folder / "output.log").open("wb") as output:
+        process = subprocess.Popen(
+            [sys.executable, "manage.py", "run_scheduler"],
+            cwd=settings.BASE_DIR,
+            env={**os.environ, "TMPDIR": str(folder), "APP_DB_NAME": database},
+            stdout=output,
+            stderr=subprocess.STDOUT,
+        )
     try:
         yield process
     finally:
@@ -40,11 +44,11 @@ def scheduler(folder: Path, database: str) -> Iterator[subprocess.Popen[bytes]]:
         process.wait()
 
 
-def wait_for_heartbeat(process: subprocess.Popen[bytes], folder: Path) -> None:
+def wait_until(process: subprocess.Popen[bytes], ready: Callable[[], bool], missing: str) -> None:
     deadline = time.monotonic() + 30
-    while not (folder / "scheduler-heartbeat").exists():
+    while not ready():
         assert process.poll() is None, "bộ định thời thoát sớm"
-        assert time.monotonic() < deadline, "không thấy heartbeat"
+        assert time.monotonic() < deadline, missing
         time.sleep(0.1)
 
 
@@ -52,7 +56,7 @@ def wait_for_heartbeat(process: subprocess.Popen[bytes], folder: Path) -> None:
 def test_scheduler_writes_heartbeat_and_stops_on_sigterm(tmp_path: Path) -> None:
     started = timezone.now()
     with scheduler(tmp_path, str(connection.settings_dict["NAME"])) as process:
-        wait_for_heartbeat(process, tmp_path)
+        wait_until(process, (tmp_path / "scheduler-heartbeat").exists, "không thấy heartbeat")
         assert SchedulerHeartbeat.objects.get().beat_at >= started
         process.send_signal(signal.SIGTERM)
         assert process.wait(timeout=10) == 0
@@ -61,7 +65,10 @@ def test_scheduler_writes_heartbeat_and_stops_on_sigterm(tmp_path: Path) -> None
 def test_broken_run_leaves_no_heartbeat_but_loop_survives(tmp_path: Path) -> None:
     """DB hỏng: tiến trình không chết, nhưng cũng không được báo là vẫn khoẻ."""
     with scheduler(tmp_path, "khong_co_db_nay") as process:
-        time.sleep(6)
+        # Chờ đúng lượt chạy hỏng, không chờ theo giờ: máy bận thì tiến trình khởi động lâu hơn.
+        log = tmp_path / "output.log"
+        wait_until(process, lambda: FAILED_RUN in log.read_text("utf-8"), "không thấy lượt hỏng")
+        time.sleep(1)
         assert process.poll() is None
         assert not (tmp_path / "scheduler-heartbeat").exists()
         process.send_signal(signal.SIGTERM)
