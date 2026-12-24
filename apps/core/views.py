@@ -4,17 +4,19 @@ import logging
 
 from django.contrib.auth.decorators import login_not_required
 from django.db import DatabaseError, connection
-from django.http import HttpRequest, HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.http import HttpRequest, JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
+from django.views.generic import TemplateView
+
+from .scope import Scope
 
 logger = logging.getLogger(__name__)
 
 
-@require_safe
-def home(request: HttpRequest) -> HttpResponse:
-    return render(request, "core/home.html")
+class HomeView(TemplateView):
+    template_name = "core/home.html"
+    scope = Scope.SITE  # cảnh báo sinh phiếu đếm theo Site của người xem
 
 
 @login_not_required

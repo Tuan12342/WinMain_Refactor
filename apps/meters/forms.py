@@ -16,6 +16,7 @@ from apps.core.forms import (
     AuditedModelForm,
     StyledFormMixin,
     moment_input,
+    trim_decimals,
     widget_class,
 )
 from apps.core.lists.lookups import LookupSelect
@@ -50,6 +51,9 @@ class MeterForm(ActiveChoicesForm):
 class ReadingForm(AuditedModelForm):
     """Nhập nhanh một lần đọc cho `meter`, hoặc sửa lần đọc đã có."""
 
+    is_last = True
+    """File CSV có nhiều dòng của một thông số thì chỉ dòng cuối được xét luật sinh phiếu."""
+
     class Meta:
         model = MeterReading
         fields = ("read_at", "value", "notes")
@@ -59,6 +63,7 @@ class ReadingForm(AuditedModelForm):
         super().__init__(*args, **kwargs)
         self.meter = meter
         self.fields["value"].widget.attrs["inputmode"] = "decimal"
+        trim_decimals(self, "value")
 
     def clean_read_at(self) -> Any:
         """Ô nhập chỉ tới phút. Không đổi phút thì giữ nguyên số giây đang lưu."""
@@ -73,7 +78,7 @@ class ReadingForm(AuditedModelForm):
             return update_reading(self.instance, by=self.user, **data)
         if self.meter is None:
             raise ValueError("Chưa biết nhập cho thông số nào")
-        return record_reading(self.meter, by=self.user, **data)
+        return record_reading(self.meter, by=self.user, runs_rules=self.is_last, **data)
 
 
 class ReadingImportForm(ReadingForm):
@@ -103,7 +108,10 @@ class ReadingImportForm(ReadingForm):
 
 
 def lock_imported(rows: list[ReadingImportForm]) -> None:
-    lock_meters({row.meter.pk for row in rows if row.meter})
+    last = {row.meter.pk: row for row in rows if row.meter}
+    for row in rows:
+        row.is_last = row.meter is not None and last[row.meter.pk] is row
+    lock_meters(last)
 
 
 @dataclass(frozen=True)
@@ -157,16 +165,17 @@ class EntryForm(StyledFormMixin):
             raise ValidationError("Nhập giá trị cho ít nhất một thông số.")
         return data
 
-    def save(self) -> int:
+    def save(self) -> list[MeterReading]:
         """Ghi tất cả hoặc không ghi gì. Lỗi thì gắn vào ô của thông số rồi ném lại."""
         data = self.cleaned_data
         chosen = [meter for meter in self.meters if data[f"value_{meter.pk}"] is not None]
+        readings = []
         with transaction.atomic():
             lock_meters(meter.pk for meter in chosen)
             for meter in chosen:
                 name = f"value_{meter.pk}"
                 try:
-                    record_reading(
+                    reading = record_reading(
                         meter,
                         value=data[name],
                         read_at=data["read_at"],
@@ -176,4 +185,5 @@ class EntryForm(StyledFormMixin):
                 except ValidationError as error:
                     self.add_error(name, error.messages)
                     raise
-        return len(chosen)
+                readings.append(reading)
+        return readings

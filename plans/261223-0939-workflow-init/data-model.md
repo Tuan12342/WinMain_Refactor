@@ -20,14 +20,14 @@ Mọi bảng nghiệp vụ có `legacy_id` (số nguyên, duy nhất, cho phép 
 | | `Uom`, `Partner`, `Part` | Part: code, name, uom, price. Bảng tối thiểu, P2 mở rộng |
 | | `Task` (method, expected_results, estimate_hours), `TaskGroup` (M2M Task) | |
 | `assets` | `Asset` (cây) | xem dưới |
-| | `AssetCategory` (cây, sys_code 1/2/3), `AssetStatus`, `ImportanceLevel`, `LocationCode` | |
+| | `AssetCategory` (cây, sys_code 1/2/3), `AssetStatus` (`blocks_generation`: chặn tự sinh phiếu), `ImportanceLevel`, `LocationCode` | |
 | | `Site` | name, root (Asset, trống được), users, is_system |
 | | `Project` | name, site, description, start/end |
 | | `AssetPart`, `Bom`, `BomLine`, `AssetPartner`, `AssetEvent`, `LocationHistory` | |
 | `workorders` | `WorkOrder`, `WorkOrderTask`, `WorkOrderPart`, `WorkOrderCost`, `DowntimeHistory` | xem dưới |
 | `requests` | `RepairRequest`, `RepairRequestPart` | liên kết 1–1 chỉ lưu ở `WorkOrder.repair_request` |
 | `meters` | `Meter`, `MeterReading` | xem dưới |
-| `planning` | `MaintenancePlan`, `TimeRule`, `MeterRule`, `EventRule`, `PlanPart`, `RulePart`, `GenerationLog` | xem dưới |
+| `planning` | `MaintenancePlan`, `TimeRule`, `MeterRule`, `EventRule`, `PlanPart`, `RulePart`, `GenerationLog`, `SchedulerHeartbeat` (1 dòng, lượt chạy gần nhất) | xem dưới |
 
 Tên gói `requests` trùng thư viện Python phổ biến, nên app đặt là `apps.repair_requests`.
 
@@ -44,9 +44,9 @@ Tên gói `requests` trùng thư viện Python phổ biến, nên app đặt là
 **WorkOrder**
 - `code` duy nhất; `status` khoá ngoại tới danh mục, code nghiệp vụ so bằng `code` (số 1–16 trong `reference-rules.md`). `system_code` của site cũ khác hẳn và trùng nhau ở 7, 8.
 - `asset`, `related_assets` (M2M), `site` tính theo cây, không lưu.
-- Nguồn: `repair_request`, `plan`, `time_rule`, `meter_rule`, `event_rule`, `generated_open` (sinh ở trạng thái Mở), `scheduled_for`, `source_reading`, `source_event`.
+- Nguồn: `repair_request`, `plan`, `time_rule`, `meter_rule`, `event_rule`, `generated_open` (sinh ở trạng thái Mở), `scheduled_for`, `source_reading`, `source_meter`, `source_event`.
 - Ràng buộc DB chống sinh trùng: duy nhất `(time_rule, scheduled_for)`, `(meter_rule, source_reading)`, `(event_rule, source_event)`.
-- Khoá ngoại tới bảng của phase sau được thêm bằng migration của phase đó: `repair_request` (6), `source_reading` (7), `plan`, các luật, `source_event` (8).
+- Khoá ngoại tới bảng của phase sau được thêm bằng migration của phase đó: `repair_request` (6), `source_reading` (7), `plan`, các luật, `source_event`, `source_meter` (8).
 - Xoá luật thì phiếu vẫn còn: các khoá luật dùng `SET_NULL`, `plan` dùng `PROTECT`. Người dùng quen lập luật dùng một lần rồi xoá (2.561/3.000 phiếu cũ có kế hoạch, không còn luật).
 - Ràng buộc DB: `actual_end >= actual_start`, `downtime_to >= downtime_from`. Dữ liệu cũ vi phạm xử lý ở phase 11.
 - `image` thêm ở phase 4 cùng form.
@@ -58,11 +58,11 @@ Tên gói `requests` trùng thư viện Python phổ biến, nên app đặt là
 
 **Luật**
 - Trường ghi đè để trống = dùng của kế hoạch (site cũ dùng −1).
-- `TimeRule`: anchor_at, frequency ≥ 1, interval_type, is_floating, periods_ahead, end_at, generate_open, next_due, last_scheduled_for (trống = chưa từng sinh), active.
-- `MeterRule`: **meter** (khoá ngoại mới), mode `every`/`when`, frequency, start_at, alarm_diff, next_value, compare `lt`/`gt`, threshold, is_floating, end_value.
+- `TimeRule`: anchor_at, frequency ≥ 1, interval_type, is_floating, periods_ahead, end_at, generate_open, next_due, last_scheduled_for (trống = chưa từng sinh), finished_at (lúc xong phiếu trước), active.
+- `MeterRule`: **meter** (khoá ngoại mới), mode `every`/`when`, frequency, start_at, alarm_diff, next_value, counted_from (giá trị đã tính tới), compare `lt`/`gt`, threshold, is_floating, end_value.
   Site cũ chỉ lưu tài sản + ĐVT, không chỉ rõ thông số nào; phase 11 dò theo cặp này và liệt kê luật không xác định được.
 - `EventRule`: asset, event_type.
-- `GenerationLog`: loại luật, id luật, nguồn (lần đọc hoặc sự kiện), kết quả `created`/`skipped`/`failed`, lý do, phiếu, số lần thử. Dòng `failed` được thử lại.
+- `GenerationLog`: loại luật, id luật, nguồn (lần đọc hoặc sự kiện), kết quả `created`/`skipped`/`failed`, lý do, phiếu, số lần thử, `counted_before` (giá trị luật đã tính tới trước phiếu này, để quay lại khi sửa lần đọc gõ nhầm). Dòng `failed` được thử lại.
 
 ## Không chuyển, không lưu
 Số CMND, hộ chiếu, ngày sinh, hôn nhân, tài khoản ngân hàng, địa chỉ nhà của nhân viên: P1 không dùng tới.

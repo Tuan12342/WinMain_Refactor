@@ -63,6 +63,11 @@ class GeneralSetting(AuditedModel):
         default=False,
         help_text="Gửi khi phiếu đổi trạng thái và khi bấm nút Gửi email thông báo.",
     )
+    generation_enabled = models.BooleanField(
+        "tự sinh phiếu từ kế hoạch",
+        default=True,
+        help_text="Công tắc chung của mọi luật thời gian, thông số và sự kiện.",
+    )
 
     class Meta:
         verbose_name = "cấu hình chung"

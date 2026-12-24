@@ -12,9 +12,11 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from apps.assets.scoping import visible_assets
+from apps.core.forms import saved
 from apps.core.stale import original_values
+from apps.planning.notices import tell_generated
 
-from .base_views import ConfirmDeleteView, MeterPageView, saved
+from .base_views import ConfirmDeleteView, MeterPageView
 from .forms import EntryForm, ReadingForm
 from .models import MeterReading
 from .panels import ADD_READING, FIX_READING, asset_meters, reading_url
@@ -36,10 +38,11 @@ class EntryView(MeterPageView):
         if not form.is_valid():
             return self.show(form)
         try:
-            count = form.save()
+            readings = form.save()
         except ValidationError:
             return self.show(form)
-        messages.success(request, f"Đã ghi {count} lần đọc.")
+        messages.success(request, f"Đã ghi {len(readings)} lần đọc.")
+        tell_generated(request, readings)
         return redirect("meters:entry", pk)
 
     def load(self, pk: int) -> None:

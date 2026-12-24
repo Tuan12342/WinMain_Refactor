@@ -41,6 +41,14 @@ def check_project(project: Project | None, asset: Asset) -> None:
         raise ValidationError(f"Dự án “{project}” không thuộc Site của tài sản.")
 
 
+def keeps_project(project: Project, branch: Asset, destination: Asset) -> bool:
+    """Dự án còn hợp lệ với tài sản trong `branch` sau khi nhánh được chuyển vào `destination`."""
+    root = project.site.root
+    return root is not None and (
+        destination.path.startswith(root.path) or root.path.startswith(branch.path)
+    )
+
+
 def release_projects(branch: Asset, destination: Asset, *, by: User) -> None:
     """Gỡ dự án không còn hợp lệ khỏi các phiếu của `branch`, sắp được chuyển vào `destination`.
 
@@ -54,11 +62,10 @@ def release_projects(branch: Asset, destination: Asset, *, by: User) -> None:
     for order in WorkOrder.objects.filter(pk__in=pks).select_related(
         "asset", "project__site__root"
     ):
-        root = order.project.site.root if order.project else None
         # Lúc chờ khoá, phiếu có thể vừa được chuyển sang tài sản ngoài nhánh.
         if order.project is None or not order.asset.path.startswith(branch.path):
             continue
-        if root and (destination.path.startswith(root.path) or root.path.startswith(branch.path)):
+        if keeps_project(order.project, branch, destination):
             continue
         # `updated_at` phải đổi để người đang mở phiếu biết nó vừa bị sửa.
         WorkOrder.objects.filter(pk=order.pk).update(project=None, updated_by=by, updated_at=now)

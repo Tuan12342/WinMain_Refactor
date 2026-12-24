@@ -45,11 +45,12 @@ LEGACY_GROUPS = {  # `group_by` trong screen-catalog.md, mục 383 → kiểu nh
     "supplier": "supplier",
     "asset_customer": "asset_partner",
 }
+RULE_GROUPS = ["event_rule", "meter_rule", "time_rule"]  # đi kèm ba bộ lọc sẵn theo luật
 
 
 def test_list_has_every_legacy_group() -> None:
     assert len(LEGACY_GROUPS) == 19
-    assert sorted(GROUP_KEYS) == sorted(LEGACY_GROUPS.values())
+    assert sorted(GROUP_KEYS) == sorted([*LEGACY_GROUPS.values(), *RULE_GROUPS])
 
 
 @pytest.mark.parametrize("key", GROUP_KEYS)

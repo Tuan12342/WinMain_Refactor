@@ -45,11 +45,20 @@ PRESETS = {
     "unfinished": Preset("Chưa hoàn thành", lambda user: unfinished()),
     "finished": Preset("Đã hoàn thành", lambda user: finished()),
     "overdue": Preset("Quá hạn", lambda user: overdue()),
-    # Bốn bộ lọc theo ngày bắt đầu dự kiến. Ba bộ lọc theo loại luật thêm ở phase 8.
+    # Bảy bộ lọc của site cũ: bốn theo ngày bắt đầu dự kiến, ba theo loại luật đã sinh ra phiếu.
     "today": Preset("Công việc hàng ngày", lambda user: planned_today()),
     "week": Preset("Công việc trong tuần", lambda user: planned_in("week")),
     "month": Preset("Công việc trong tháng", lambda user: planned_in("month"), "start_month"),
     "year": Preset("Công việc trong năm", lambda user: planned_in("year"), "start_month"),
+    "by_time": Preset(
+        "Sinh theo luật thời gian", lambda user: Q(time_rule__isnull=False), "time_rule"
+    ),
+    "by_meter": Preset(
+        "Sinh theo luật thông số", lambda user: Q(meter_rule__isnull=False), "meter_rule"
+    ),
+    "by_event": Preset(
+        "Sinh theo luật sự kiện", lambda user: Q(event_rule__isnull=False), "event_rule"
+    ),
 }
 
 
@@ -57,7 +66,7 @@ def parent_labels(paths: list[Any]) -> dict[Any, str]:
     return {asset.path: str(asset) for asset in Asset.objects.filter(path__in=paths)}
 
 
-# Đủ 19 kiểu nhóm của site cũ. Phase 8 thêm ba kiểu theo luật, đi kèm ba bộ lọc sẵn theo luật.
+# Đủ 19 kiểu nhóm của site cũ, thêm ba kiểu theo luật đi kèm ba bộ lọc sẵn theo luật.
 GROUP_BYS = (
     GroupBy("assignee", "Người thực hiện", "assignee"),
     GroupBy("approver", "Người nghiệm thu", "approver"),
@@ -84,6 +93,9 @@ GROUP_BYS = (
     GroupBy("work_order_type", "Loại WO", "work_order_type"),
     GroupBy("supplier", "Nhà cung cấp", "supplier"),
     GroupBy("asset_partner", "Đối tác của tài sản", "asset__partner"),
+    GroupBy("time_rule", "Luật thời gian", "time_rule"),
+    GroupBy("meter_rule", "Luật thông số", "meter_rule"),
+    GroupBy("event_rule", "Luật sự kiện", "event_rule"),
 )
 
 

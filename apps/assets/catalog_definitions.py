@@ -19,7 +19,13 @@ register(
         search=("name",),
         delete=delete_category,
     ),
-    CatalogDefinition("asset-statuses", AssetStatus, ASSETS),
+    CatalogDefinition(
+        "asset-statuses",
+        AssetStatus,
+        ASSETS,
+        columns=("code", "name", "description", "blocks_generation", "active"),
+        fields=("code", "name", "description", "blocks_generation", "active"),
+    ),
     CatalogDefinition("importance-levels", ImportanceLevel, ASSETS),
     CatalogDefinition("location-codes", LocationCode, ASSETS),
 )

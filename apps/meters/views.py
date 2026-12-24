@@ -11,9 +11,11 @@ from django.urls import reverse
 
 from apps.assets.scoping import visible_assets
 from apps.core.formats import format_number
+from apps.core.forms import saved
 from apps.core.stale import original_values
+from apps.planning.notices import tell_generated
 
-from .base_views import ConfirmDeleteView, MeterPageView, saved
+from .base_views import ConfirmDeleteView, MeterPageView
 from .forms import MeterForm, ReadingForm
 from .models import Meter
 from .panels import ADD_READING, detail_context
@@ -60,6 +62,7 @@ class MeterDetailView(MeterPageView):
         if reading is None:
             return render(request, "meters/detail.html", detail_context(meter, self.user, form))
         messages.success(request, f"Đã ghi {format_number(reading.value)} {meter.uom}.")
+        tell_generated(request, [reading])
         return redirect("meters:detail", pk)
 
 

@@ -31,7 +31,7 @@ Công nghệ theo ADR-001: Python 3.13, Django 5.2 LTS, HTMX 2, PostgreSQL 18, D
 | 5 | [Màn hình tài sản](phase-05-asset-screens.md) | 012–016 | Vừa | 4 | Completed |
 | 6 | [Yêu cầu sửa chữa](phase-06-repair-requests.md) | 020–024 | Nhỏ | 4 | Completed |
 | 7 | [Thông số vận hành](phase-07-meters.md) | 050, 051 | Nhỏ | 4 | Completed |
-| 8 | [Kế hoạch và sinh phiếu](phase-08-maintenance-plans-and-generation.md) | 040–046 | Vừa | 5, 7 | Pending |
+| 8 | [Kế hoạch và sinh phiếu](phase-08-maintenance-plans-and-generation.md) | 040–046 | Vừa | 5, 7 | Completed |
 | 9 | [Báo cáo, in, bảng làm việc](phase-09-reports-print-dashboard.md) | 060–062, 073 | Vừa | 4, 5 | Pending |
 | 10 | [Triển khai và vận hành](phase-10-deployment-and-operations.md) | – | Vừa | 6, 8, 9 | Pending |
 | 11 | [Chuyển dữ liệu cũ](phase-11-legacy-data-migration.md) | SC-002 | Vừa | 10 + bạn đăng nhập site cũ | Pending |

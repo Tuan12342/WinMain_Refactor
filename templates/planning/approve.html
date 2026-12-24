@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Duyệt kế hoạch · WinMain CMMS{% endblock %}
+{% block heading %}Duyệt kế hoạch{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" with label="Về kế hoạch" %}
+<form method="post" class="panel order-panel" data-submit-once>
+  {% csrf_token %}
+  <input type="hidden" name="version" value="{{ version }}">
+  {% if error %}<div class="alert alert-danger" role="alert">{% icon "alert-circle" %}<p>{{ error }}</p></div>{% endif %}
+  {% if switched_off %}<div class="alert alert-warning plan-notice" role="note">{% icon "alert-circle" %}<p>{{ switched_off }} Duyệt xong vẫn chưa có phiếu nào cho tới khi được bật lại.</p></div>{% endif %}
+  <h2 class="record-name">{{ plan.name }}</h2>
+  {% if has_rules %}
+  <p>{% if order_count %}Duyệt bây giờ sẽ sinh ngay <strong>{{ order_count }} phiếu</strong>.{% else %}Duyệt bây giờ chưa sinh phiếu nào.{% endif %}</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng các luật đang bật">
+    <table class="table data-table line-table">
+      <thead><tr><th scope="col">Luật</th><th scope="col">Điều kiện</th><th scope="col">Tài sản</th><th scope="col">Khi duyệt</th><th scope="col">Kỳ kế tiếp</th></tr></thead>
+      <tbody>
+        {% for row, item in forecasts %}
+        <tr>
+          <td data-label="Luật">{{ item.rule.name }}</td>
+          <td data-label="Điều kiện">{{ row.condition }}</td>
+          <td data-label="Tài sản">{{ row.place }}</td>
+          <td data-label="Khi duyệt">{% if item.blocked %}Không sinh. {{ item.blocked }}{% elif item.waiting %}Chờ đóng phiếu {{ item.waiting }}{% elif item.due %}Sinh phiếu cho kỳ {{ item.due|date:"d-m-Y H:i" }}{% if item.skipped %}, bỏ qua {{ item.skipped }} kỳ đã lỡ{% endif %}{% else %}Chưa sinh{% endif %}</td>
+          <td data-label="Kỳ kế tiếp"><span class="nowrap">{% if item.waiting %}Sau khi đóng phiếu{% else %}{{ item.next_due|date:"d-m-Y H:i"|default:"Hết hạn" }}{% endif %}</span></td>
+        </tr>
+        {% endfor %}
+        {% for row in instant_rows %}
+        <tr>
+          <td data-label="Luật">{{ row.rule.name }}</td>
+          <td data-label="Điều kiện">{{ row.condition }}</td>
+          <td data-label="Tài sản">{{ row.place }}</td>
+          <td data-label="Khi duyệt">{% if row.blocked %}Không sinh. {{ row.blocked }}{% else %}Chưa sinh{% endif %}</td>
+          <td data-label="Kỳ kế tiếp">{% if row.rule.kind == "meter" %}Khi nhập thông số{% else %}Khi ghi sự kiện{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{% if order_count %}Duyệt và sinh {{ order_count }} phiếu{% else %}Duyệt kế hoạch{% endif %}</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+  </div>
+  {% else %}
+  <p>Kế hoạch chưa có luật nào đang bật nên chưa duyệt được. Thêm hoặc bật một luật trước.</p>
+  <div class="form-actions"><a class="btn btn-primary" href="{{ back_url }}">Tới lịch sinh phiếu</a></div>
+  {% endif %}
+</form>
+{% endblock %}

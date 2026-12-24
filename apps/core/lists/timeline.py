@@ -23,6 +23,8 @@ class Timeline:
     """(trường, tên) của các số vẽ được; số đầu là mặc định."""
     describe: Callable[[list[Any]], dict[Any, tuple[str, str]]]
     """Khoá của các đường → (tên, đơn vị), theo thứ tự vẽ."""
+    limits: Callable[[list[Any]], dict[Any, list[float]]] = lambda keys: {}
+    """Khoá của các đường → các mức vẽ thành đường ngang trên số đo đầu tiên."""
 
 
 def series_keys(timeline: Timeline, items: QuerySet[Any]) -> list[Any]:
@@ -46,10 +48,11 @@ def timeline_data(timeline: Timeline, items: QuerySet[Any]) -> dict[str, Any]:
         # Giờ Việt Nam không kèm múi giờ, để máy đặt sai múi giờ vẫn hiện đúng.
         shown = timezone.localtime(moment).strftime("%Y-%m-%dT%H:%M:%S")
         points[key].append([shown, *(None if value is None else float(value) for value in values)])
+    limits = timeline.limits(keys)
     return {
         "measures": [label for _, label in timeline.measures],
         "series": [
-            {"name": name, "unit": unit, "points": points[key]}
+            {"name": name, "unit": unit, "points": points[key], "limits": limits.get(key, [])}
             for key, (name, unit) in timeline.describe(keys).items()
         ],
         "shown": len(rows),

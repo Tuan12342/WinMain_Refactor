@@ -1,0 +1,3 @@
+<div class="compact-line"><a href="{{ url }}">{{ item.name }}</a><span class="badge {% if item.approved %}flag-on{% else %}status-draft{% endif %}">{{ item.approved_label }}</span></div>
+<div class="compact-name">{{ item.asset.name }}</div>
+{% if item.code or item.project %}<div class="compact-line"><span>{{ item.code }}{% if item.code and item.project %}, {% endif %}{{ item.project|default:"" }}</span></div>{% endif %}

@@ -12,7 +12,7 @@ from .lists.lookups import LookupView
 app_name = "core"
 
 urlpatterns = [
-    path("", views.home, name="home"),
+    path("", views.HomeView.as_view(), name="home"),
     path("healthz", views.healthz, name="healthz"),
     path("settings/", setting_views.GeneralSettingView.as_view(), name="general_settings"),
     path("catalogs/", crud.CatalogIndexView.as_view(), name="catalog_index"),

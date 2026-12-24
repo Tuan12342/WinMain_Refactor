@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load chatter icons records static %}
+{% block title %}{{ plan.name }} · WinMain CMMS{% endblock %}
+{% block heading %}Kế hoạch bảo trì{% endblock %}
+{% block scripts %}
+{% include "partials/select_assets.html" %}
+<script src="{% static 'js/confirm.js' %}" defer></script>
+<script src="{% static 'js/line-focus.js' %}" defer></script>
+<script src="{% static 'js/tabbed-form.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<form class="order-head" id="plan-form" method="post" novalidate data-tabbed>
+  {% csrf_token %}
+  <input type="hidden" name="version" value="{{ version }}">
+  <input type="hidden" name="original" value="{{ original }}">
+  <input type="hidden" name="tab" value="{{ active_tab }}">
+  {# Bấm Enter trong một ô thì trình duyệt dùng nút gửi đầu tiên; nút đó phải là Lưu. #}
+  {% if form %}<button type="submit" name="action" value="save" hidden></button>{% endif %}
+  <div class="order-title">
+    <h2 class="record-name">{{ plan.name }}</h2>
+    <p><span class="badge {% if plan.approved %}flag-on{% else %}status-draft{% endif %}">{{ plan.approved_label }}</span>{% if plan.approved_by %} <span class="plan-approver">{{ plan.approved_by }}, {{ plan.approved_at|date:"d-m-Y H:i" }}</span>{% endif %}</p>
+  </div>
+  {% if form or actions.main or actions.side or actions.more %}{% include "workorders/action_bar.html" with save_label="Lưu kế hoạch" %}{% endif %}
+</form>
+{% if problems %}
+<div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<div>{% for problem in problems %}<p>{{ problem }}</p>{% endfor %}</div></div>
+{% elif form.errors %}
+<div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<p>Chưa lưu kế hoạch. Sửa các ô được đánh dấu rồi lưu lại:{% for field in form %}{% if field.errors %} <a href="#{{ field.id_for_label }}">{{ field.label }}</a>{% endif %}{% endfor %}.</p></div>
+{% endif %}
+{% if switched_off %}<div class="alert alert-warning plan-notice" role="note">{% icon "alert-circle" %}<p>{{ switched_off }} Kế hoạch này không sinh phiếu cho tới khi được bật lại.</p></div>{% endif %}
+<section class="panel order-panel" aria-label="Thông tin chung">
+  <div class="field-grid">
+    {% if form %}<div class="is-wide">{% record_field "name" %}</div>{% endif %}
+    <div>{% record_field "code" %}</div>
+    <div>{% record_field "asset" %}</div>
+    <div>{% if form.related_assets %}{% record_field "related_assets" %}{% else %}<div class="form-field is-locked"><span class="form-label">Tài sản liên quan</span><p>{% for asset in related_assets %}{{ asset }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</p></div>{% endif %}</div>
+  </div>
+  <dl class="record-fields">
+    <div><dt>Người tạo</dt><dd>{{ plan.created_by|default:"Hệ thống" }}</dd></div>
+    <div><dt>Ngày tạo</dt><dd>{{ plan.created_at|date:"d-m-Y H:i" }}</dd></div>
+  </dl>
+</section>
+<section class="panel order-panel" aria-label="Chi tiết kế hoạch">
+  <div class="order-tabs" role="tablist" aria-label="Các phần của kế hoạch">
+    {% for tab in tabs %}
+    <button type="button" role="tab" id="tab-{{ tab.key }}" data-tab="{{ tab.key }}" data-bs-toggle="tab" data-bs-target="#pane-{{ tab.key }}" aria-controls="pane-{{ tab.key }}" aria-selected="{% if tab.key == active_tab %}true{% else %}false{% endif %}"{% if tab.key != active_tab %} tabindex="-1"{% endif %} class="{% if tab.key == active_tab %}active{% endif %}">{{ tab.label }}{% if tab.has_error %} <span class="tab-error">(có lỗi)</span>{% endif %}</button>
+    {% endfor %}
+  </div>
+  <div class="tab-content">
+    <div class="tab-pane{% if active_tab == 'general' %} active{% endif %}" id="pane-general" role="tabpanel" aria-labelledby="tab-general">
+      <p class="form-hint">Các ô ở đây được chép sang mỗi phiếu sinh ra. Từng luật có thể ghi đè.</p>
+      <div class="field-grid">
+        <div>{% record_field "assignee" %}</div>
+        <div>{% record_field "approver" %}</div>
+        <div>{% record_field "project" %}</div>
+        <div>{% record_field "work_order_type" %}</div>
+        <div>{% record_field "priority" %}</div>
+        <div>{% record_field "error_type" %}</div>
+        <div>{% record_field "completion_days" %}</div>
+        <div class="is-wide">{% record_field "overview" %}</div>
+        <div class="is-wide">{% record_field "description" %}</div>
+      </div>
+    </div>
+    <div class="tab-pane{% if active_tab == 'rules' %} active{% endif %}" id="pane-rules" role="tabpanel" aria-labelledby="tab-rules">{% include "planning/rules.html" %}</div>
+    <div class="tab-pane{% if active_tab == 'tasks' %} active{% endif %}" id="pane-tasks" role="tabpanel" aria-labelledby="tab-tasks">
+      <p class="form-hint">Phiếu nhận mọi công việc chọn riêng cùng công việc của các nhóm, mỗi việc một dòng.</p>
+      <div class="field-grid">
+        <div class="is-wide">{% record_field "tasks" %}</div>
+        <div class="is-wide">{% record_field "task_groups" %}</div>
+      </div>
+    </div>
+    <div class="tab-pane{% if active_tab == 'parts' %} active{% endif %}" id="pane-parts" role="tabpanel" aria-labelledby="tab-parts">{% include "core/lines/table.html" %}</div>
+    <div class="tab-pane{% if active_tab == 'email' %} active{% endif %}" id="pane-email" role="tabpanel" aria-labelledby="tab-email">
+      {% record_field "email_recipients" %}
+      <p class="form-hint">Danh sách này được chép sang phiếu. Email gửi khi phiếu đổi trạng thái.</p>
+    </div>
+    <div class="tab-pane{% if active_tab == 'notes' %} active{% endif %}" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes">{% record_field "admin_note" %}</div>
+    <div class="tab-pane{% if active_tab == 'history' %} active{% endif %}" id="pane-history" role="tabpanel" aria-labelledby="tab-history">{% include "planning/history.html" %}</div>
+  </div>
+</section>
+{% chatter object %}
+{% include "partials/confirm_dialog.html" %}
+{% endblock %}

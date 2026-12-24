@@ -1,0 +1,7 @@
+{% load icons %}
+{% if silent or exhausted %}
+<div class="alert alert-danger plan-notice" role="alert">{% icon "alert-circle" %}<div>
+  {% if silent %}<p><strong>Bộ định thời đã ngừng.</strong> {% if last_beat %}Lượt gần nhất lúc {{ last_beat|date:"d-m-Y H:i" }}.{% else %}Chưa chạy lượt nào.{% endif %} Phiếu theo lịch sẽ không được sinh. Khởi động lại container scheduler trên máy chủ.</p>{% endif %}
+  {% if exhausted %}<p><strong>{{ exhausted }} lần sinh phiếu bị lỗi</strong> và đã hết lượt tự thử lại. <a href="{{ exhausted_url }}">Xem và xử lý</a></p>{% endif %}
+</div></div>
+{% endif %}

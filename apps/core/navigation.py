@@ -58,24 +58,42 @@ NAV_SECTIONS = (
     ),
     NavSection(
         "Bảo trì",
-        tuple(
-            NavItem(label, "core:list", icon, "workorders.view_workorder", ("work-orders",), preset)
-            for label, icon, preset in (
-                ("Tất cả phiếu", "clipboard-list", ""),
-                ("Của tôi", "user-check", "mine"),
-                ("Chưa hoàn thành", "tool", "unfinished"),
-                ("Đã hoàn thành", "clipboard-check", "finished"),
-                ("Quá hạn", "clock", "overdue"),
-                ("Theo ngày", "calendar", "today"),
-            )
-        )
-        + tuple(
-            NavItem(label, "core:list", icon, "workorders.view_workorder", (key,))
-            for label, icon, key in (
-                ("Phân tích công việc", "chart-bar", "work-order-tasks"),
-                ("Phân tích vật tư", "package", "work-order-parts"),
-                ("Lịch sử dừng máy", "alert-circle", "downtime"),
-            )
+        (
+            *(
+                NavItem(
+                    label, "core:list", icon, "workorders.view_workorder", ("work-orders",), preset
+                )
+                for label, icon, preset in (
+                    ("Tất cả phiếu", "clipboard-list", ""),
+                    ("Của tôi", "user-check", "mine"),
+                    ("Chưa hoàn thành", "tool", "unfinished"),
+                    ("Đã hoàn thành", "clipboard-check", "finished"),
+                    ("Quá hạn", "clock", "overdue"),
+                    ("Theo ngày", "calendar", "today"),
+                )
+            ),
+            NavItem(
+                "Kế hoạch bảo trì",
+                "core:list",
+                "refresh",
+                "planning.view_maintenanceplan",
+                ("maintenance-plans",),
+            ),
+            NavItem(
+                "Nhật ký sinh phiếu",
+                "core:list",
+                "history",
+                "planning.view_generationlog",
+                ("generation-logs",),
+            ),
+            *(
+                NavItem(label, "core:list", icon, "workorders.view_workorder", (key,))
+                for label, icon, key in (
+                    ("Phân tích công việc", "chart-bar", "work-order-tasks"),
+                    ("Phân tích vật tư", "package", "work-order-parts"),
+                    ("Lịch sử dừng máy", "alert-circle", "downtime"),
+                )
+            ),
         ),
     ),
     NavSection(

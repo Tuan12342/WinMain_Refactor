@@ -20,7 +20,7 @@ kpi_baseline:
   test_pass_rate: 0.0
   regression_reopen_rate: 0.0
 signals:
-  current_session_id: 54fc150f-cbf3-4462-9076-107a91694e8f
+  current_session_id: 91c61f99-2e34-4c3d-88f9-cf14e9b7c56d
   gate_policy: guided
   scan_completed: true
   scan_meaningful: true
@@ -33,27 +33,27 @@ signals:
   tests_passed: true
   ui_smoke_passed: true
   security_passed: true
-  last_reported_commit: 7c560a372998852fa0dd9629837ed95f05bebfa6
-  last_reported_branch: feat/phase-06-repair-requests
-  last_reported_commit_at: '2026-12-24T06:37:07+00:00'
-  commit_report_path: plans\reports\branches\feat__phase-06-repair-requests\commit-latest.md
-  commit_report_source: auto-sync
+  last_reported_commit: dd19b866485364ac2599c63952bfb0e4df65b1f7
+  last_reported_branch: feat/phase-07-meters
+  last_reported_commit_at: '2026-12-24T07:42:40+00:00'
+  commit_report_path: plans\reports\branches\feat__phase-07-meters\commit-latest.md
+  commit_report_source: status-sync
   bootstrap_completed_at: ''
   bootstrap_session_id: ''
   bootstrap_status: ''
   bootstrap_actions_run: []
   bootstrap_report: ''
-  updated_at: '2026-12-24T07:39:34+00:00'
+  updated_at: '2026-12-24T09:30:19+00:00'
   scan_mode: deep
   scan_report: plans\project-scan-report.json
-  last_heartbeat_at: '2026-12-24T07:39:34+00:00'
-  last_major_command: /quality
-  last_major_command_at: '2026-12-24T07:39:34+00:00'
+  last_heartbeat_at: '2026-12-24T09:30:19+00:00'
+  last_major_command: /code-review
+  last_major_command_at: '2026-12-24T09:30:19+00:00'
   readiness_report: plans\261223-0939-workflow-init\reports\readiness-report.json
   planning_report: plans\261223-0939-workflow-init\reports\readiness-report.json
   readiness_scope: medium
   quality_gate_report: plans\261223-0939-workflow-init\reports\quality-gate-report.json
-updated_at: '2026-12-24T07:39:34+00:00'
+updated_at: '2026-12-24T09:30:19+00:00'
 created_at: '2026-12-23T02:41:58+00:00'
 derived_evidence:
 - current_step=cooking -> phase=implementation (lifecycle-managed)

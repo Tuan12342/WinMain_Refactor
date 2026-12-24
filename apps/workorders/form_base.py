@@ -97,10 +97,14 @@ class BaseWorkOrderForm(AuditedModelForm):
         """Giá trị sau khi lưu: ô không có trên form (đang bị khoá) thì lấy của phiếu."""
         return data[name] if name in data else getattr(self.instance, name, None)
 
+    def asset_of(self, data: dict[str, Any]) -> Asset | None:
+        """Tài sản sau khi lưu, dùng để kiểm dự án và người nghiệm thu."""
+        return data.get("asset") or (self.instance.asset if self.instance.pk else None)
+
     def clean(self) -> dict[str, Any]:
         data = super().clean() or self.cleaned_data
         check_date_pairs(self, data)
-        asset = data.get("asset") or (self.instance.asset if self.instance.pk else None)
+        asset = self.asset_of(data)
         if asset is None:
             return data
         if {"asset", "project"} & set(self.changed_data):

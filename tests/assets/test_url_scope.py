@@ -7,7 +7,6 @@ from tests.urls import PATTERNS, all_view_names
 
 # Trang không đọc dữ liệu nghiệp vụ. Trang nào bắt đầu hiện dữ liệu thì bỏ khỏi đây và khai scope.
 NO_DATA = {
-    "core:home",
     "core:healthz",
     "core:catalog_index",
     "accounts:login",

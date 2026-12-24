@@ -1,0 +1,22 @@
+{% if shows_orders %}
+{% if orders %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng phiếu của kế hoạch">
+  <table class="table data-table line-table">
+    <thead><tr><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Trạng thái</th><th scope="col">Bắt đầu dự kiến</th><th scope="col">Kết thúc thực tế</th></tr></thead>
+    <tbody>
+      {% for item in orders %}
+      <tr>
+        <td data-label="Mã"><a href="{% url 'workorders:detail' item.pk %}">{{ item.code }}</a></td>
+        <td data-label="Tên">{{ item.name }}</td>
+        <td data-label="Trạng thái"><span class="badge status-{{ item.status.code }}">{{ item.status }}</span></td>
+        <td data-label="Bắt đầu dự kiến"><span class="nowrap">{{ item.planned_start|date:"d-m-Y H:i"|default:"–" }}</span></td>
+        <td data-label="Kết thúc thực tế"{% if not item.actual_end %} class="is-empty"{% endif %}><span class="nowrap">{{ item.actual_end|date:"d-m-Y H:i"|default:"–" }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="form-hint">{% if order_count > max_orders %}Đang hiện {{ max_orders }} phiếu mới nhất trong {{ order_count }}. {% endif %}<a href="{{ orders_url }}">Mở trong danh sách phiếu</a></p>
+{% else %}<p class="chatter-note">Kế hoạch chưa sinh phiếu nào.</p>{% endif %}
+{% else %}<p class="chatter-note">Bạn không có quyền xem phiếu công việc.</p>{% endif %}
+{% if logs_url %}<p><a href="{{ logs_url }}">Xem nhật ký sinh phiếu của kế hoạch</a></p>{% endif %}

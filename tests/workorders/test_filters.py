@@ -44,7 +44,8 @@ def filter_query(plant: Plant, name: str) -> str:
 def test_all_25_legacy_search_fields_are_covered() -> None:
     dates = {"planned_end", "actual_start"}
     assert dates <= set(definition().date_fields)
-    assert len(WorkOrderFilterSet.base_filters) + len(dates) == 25
+    added = {"plan"}  # site cũ không có; dùng để mở phiếu của một kế hoạch
+    assert len(set(WorkOrderFilterSet.base_filters) - added) + len(dates) == 25
 
 
 @pytest.mark.parametrize("name", WorkOrderFilterSet.base_filters)
@@ -158,6 +159,9 @@ def test_each_column_sorts(plant: Plant, column) -> None:  # type: ignore[no-unt
         # KB-07: phiếu huỷ tiến độ 0, hạn đã qua từ lâu, không nằm trong Quá hạn.
         ("overdue", {"Mở, trễ"}),
         ("today", {"Mở, hôm nay"}),
+        ("by_time", {"Mở, trễ"}),
+        ("by_meter", {"Mở, hôm nay"}),
+        ("by_event", {"Đã đóng"}),
     ],
 )
 def test_preset_definitions(plant: Plant, preset: str, expected: set[str]) -> None:
@@ -184,6 +188,9 @@ def test_period_presets_contain_today(plant: Plant) -> None:
         "week",
         "month",
         "year",
+        "by_time",
+        "by_meter",
+        "by_event",
     }
 
 

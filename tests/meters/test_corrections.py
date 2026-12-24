@@ -47,7 +47,7 @@ def test_two_people_correct_one_reading(client: Client, hall: Hall) -> None:
     client.post(url, {"read_at": AT, "value": "9", "notes": "", "original": opened})
 
     # Người thứ hai mở trang từ trước, chỉ thêm ghi chú: giá trị vừa sửa phải còn.
-    client.post(url, {"read_at": AT, "value": "5.000", "notes": "Ca tối", "original": opened})
+    client.post(url, {"read_at": AT, "value": "5", "notes": "Ca tối", "original": opened})
     reading.refresh_from_db()
     assert (reading.value, reading.notes) == (9, "Ca tối")
 

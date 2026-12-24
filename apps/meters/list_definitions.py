@@ -11,6 +11,7 @@ from apps.core.lists.dates import day_start
 from apps.core.lists.definition import Column, GroupBy, ListDefinition, Preset, register_list
 from apps.core.lists.lookups import Lookup, register_lookup
 from apps.core.lists.timeline import Timeline
+from apps.planning.limits import meter_limits
 
 from .filters import MeterFilterSet, MeterReadingFilterSet
 from .forms import MeterForm, ReadingImportForm, lock_imported
@@ -91,6 +92,7 @@ register_list(
             "read_at",
             (("value", "Giá trị"), ("difference", "Chênh lệch")),
             meter_series,
+            meter_limits,
         ),
     )
 )

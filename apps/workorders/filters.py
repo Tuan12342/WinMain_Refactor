@@ -9,6 +9,7 @@ from apps.accounts.models import Department, Employee, User
 from apps.assets.models import Asset, AssetCategory, ImportanceLevel, LocationCode, Project
 from apps.catalogs import models as catalogs
 from apps.core.lists.filters import ListFilterSet, choice_filter, text_filter
+from apps.planning.models import MaintenancePlan
 
 from .models import WorkOrder
 
@@ -48,6 +49,9 @@ class WorkOrderFilterSet(ListFilterSet):
     project = choice_filter("project", "Dự án", Project.objects.all(), lookup="projects")
     supplier = choice_filter(
         "supplier", "Nhà cung cấp", catalogs.Partner.objects.all(), lookup="partners"
+    )
+    plan = choice_filter(
+        "plan", "Kế hoạch", MaintenancePlan.objects.all(), lookup="maintenance-plans"
     )
     asset = choice_filter("asset", "Tài sản", Asset.objects.all(), lookup="assets")
     asset_name = text_filter("asset__name", "Tên tài sản")

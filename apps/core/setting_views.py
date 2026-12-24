@@ -16,7 +16,7 @@ from .scope import Scope
 class GeneralSettingForm(AuditedModelForm):
     class Meta:
         model = GeneralSetting
-        fields = ("unit_of_time", "send_mail")
+        fields = ("unit_of_time", "send_mail", "generation_enabled")
 
 
 class GeneralSettingView(PermissionRequiredMixin, UpdateView):  # type: ignore[type-arg]

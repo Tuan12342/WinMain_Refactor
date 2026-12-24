@@ -7,6 +7,7 @@
 @import url("order-form.css");
 @import url("assets.css");
 @import url("meters.css");
+@import url("planning.css");
 
 /* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
 :root,
@@ -95,6 +96,7 @@ p:last-child {
 
 .app-sidebar {
   --tblr-offcanvas-width: var(--app-sidebar-width);
+  overflow-y: auto; /* màn hình thấp không đủ chỗ cho hết menu */
   background: var(--app-surface);
 }
 

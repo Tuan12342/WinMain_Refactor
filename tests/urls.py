@@ -17,6 +17,7 @@ SAMPLE_ARGS = {
     "line": 1,
     "tab": "parts",
     "slot": 1,
+    "rule_kind": "time",
 }
 
 

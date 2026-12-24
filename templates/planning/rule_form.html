@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load icons static %}
+{% block title %}{{ title }} · WinMain CMMS{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block scripts %}
+{% include "partials/select_assets.html" %}
+{% if kind == "meter" %}<script src="{% static 'js/rule-form.js' %}" defer></script>{% endif %}
+{% if panel %}
+<script src="{% static 'js/confirm.js' %}" defer></script>
+<script src="{% static 'js/line-focus.js' %}" defer></script>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" with label="Về kế hoạch" %}
+<p class="rule-plan">Kế hoạch: <strong>{{ plan.name }}</strong> <span class="badge {% if plan.approved %}flag-on{% else %}status-draft{% endif %}">{{ plan.approved_label }}</span></p>
+<form method="post" class="panel order-panel" novalidate data-submit-once>
+  {% csrf_token %}
+  {% if original %}<input type="hidden" name="original" value="{{ original }}">{% endif %}
+  {% include "partials/form_errors.html" %}
+  {% if plan.approved %}<div class="alert alert-warning plan-notice" role="note">{% icon "alert-circle" %}<p>{% if rule %}Bật lại luật, đổi trạng thái phiếu sinh ra hoặc sửa khối “Khi nào sinh phiếu”{% else %}Thêm luật{% endif %} thì kế hoạch trở về chưa duyệt.</p></div>{% endif %}
+  <div class="field-grid">
+    {% for field in common_fields %}<div{% if forloop.first %} class="is-wide"{% endif %}>{% include "partials/form_field.html" %}</div>{% endfor %}
+  </div>
+  <h3>Khi nào sinh phiếu</h3>
+  <div class="field-grid">
+    {% for field in when_fields %}<div{% if field.name == "asset" or field.name == "meter" %} class="is-wide"{% endif %}>{% include "partials/form_field.html" %}</div>{% endfor %}
+  </div>
+  <h3>Dùng riêng cho luật này</h3>
+  <div class="field-grid">
+    {% for field in content_fields %}<div{% if field.widget_type == "textarea" or field.name == "tasks" or field.name == "task_groups" %} class="is-wide"{% endif %}>{% include "partials/form_field.html" %}</div>{% endfor %}
+  </div>
+  {% if not rule %}<p class="form-hint">Vật tư riêng của luật nhập sau khi lưu. Không có thì phiếu dùng vật tư của kế hoạch.</p>{% endif %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{% if rule %}Lưu luật{% else %}Thêm luật{% endif %}</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+    {% if rule %}<a class="btn btn-outline-danger form-actions-end" href="{% url 'planning:rule_delete' kind rule.pk %}">Xoá…</a>{% endif %}
+  </div>
+</form>
+{% if panel %}
+<section class="panel order-panel" aria-labelledby="rule-parts">
+  <h3 id="rule-parts">Vật tư riêng của luật</h3>
+  <p class="form-hint">Có dòng nào ở đây thì phiếu dùng các dòng này thay cho vật tư của kế hoạch.</p>
+  {% include "core/lines/table.html" %}
+</section>
+{% include "partials/confirm_dialog.html" %}
+{% endif %}
+{% endblock %}

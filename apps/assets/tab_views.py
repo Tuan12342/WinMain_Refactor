@@ -24,7 +24,7 @@ from .history import history_context
 from .images import remove_image, set_image
 from .lines import SECTIONS, make_panel, may
 from .models import Asset, AssetImage
-from .services import lock_asset
+from .services import lock_asset, lock_asset_tree
 
 
 class AssetTabView(AssetView):
@@ -107,6 +107,9 @@ class AssetLineOwnerView(LineOwnerView, AssetView):
         return make_panel(self.owner, key, self.user, **options)
 
     def lock(self, key: str) -> None:
+        if key == "events":
+            # Sự kiện có thể sinh phiếu, mà lập phiếu thì phải khoá cây trước khi khoá tài sản.
+            lock_asset_tree()
         self.owner = lock_or_404(self.asset, self.user)
 
     def show(self, key: str, **options: Any) -> HttpResponse:

@@ -17,6 +17,7 @@ from .redaction import OTHER_SITE
 
 if TYPE_CHECKING:
     from apps.accounts.models import User
+    from apps.planning.models import MaintenancePlan
     from apps.repair_requests.models import RepairRequest
 
     from .models import WorkOrder
@@ -32,11 +33,13 @@ def sites_of(asset: Asset) -> set[int]:
     return {pk for pk, path in roots if asset.path.startswith(str(path))}
 
 
-def related_ids(record: WorkOrder | RepairRequest) -> set[int]:
+def related_ids(record: WorkOrder | RepairRequest | MaintenancePlan) -> set[int]:
     return set(record.related_assets.values_list("pk", flat=True))
 
 
-def log_related(record: WorkOrder | RepairRequest, before: set[int], by: User) -> None:
+def log_related(
+    record: WorkOrder | RepairRequest | MaintenancePlan, before: set[int], by: User
+) -> None:
     """Chỉ ghi số lượng, vì tên tài sản có thể thuộc Site mà người đọc không được xem."""
     after = related_ids(record)
     if after != before:

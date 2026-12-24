@@ -1,9 +1,10 @@
-"""Tab Lịch sử: chỉ đọc. Kế hoạch được thêm ở phase 8."""
+"""Tab Lịch sử: chỉ đọc."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from apps.planning.models import MaintenancePlan
 from apps.repair_requests.models import RepairRequest
 from apps.workorders.models import WorkOrder, WorkOrderPart
 from apps.workorders.statuses import FINISHED
@@ -27,6 +28,9 @@ def history_context(asset: Asset, user: Any) -> dict[str, Any]:
         context["requests"] = first(
             requests.select_related("detected_by", "error_type").order_by("-arising_at", "-pk")
         )
+    if user.has_perm("planning.view_maintenanceplan"):
+        plans = MaintenancePlan.objects.visible_to(user).filter(asset=asset)
+        context["plans"] = first(plans.order_by("name", "pk"))
     if not user.has_perm("workorders.view_workorder"):
         return context
     orders = (

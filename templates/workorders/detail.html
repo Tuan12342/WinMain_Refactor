@@ -47,6 +47,7 @@
     <div><dt>Mã vị trí</dt><dd>{{ order.asset.location_code|default:"–" }}</dd></div>
     <div><dt>Bộ phận quản lý/sử dụng</dt><dd>{{ order.asset.managing_department|default:"–" }}</dd></div>
     {% if source_request %}<div><dt>Tham chiếu yêu cầu</dt><dd><a href="{% url 'repair_requests:detail' source_request.pk %}">{{ source_request }}</a></dd></div>{% endif %}
+    {% if source_plan %}<div><dt>Kế hoạch</dt><dd><a href="{% url 'planning:detail' source_plan.pk %}">{{ source_plan }}</a>{% if source_rule %}, luật {{ source_rule }}{% endif %}</dd></div>{% endif %}
     <div><dt>Người tạo</dt><dd>{{ order.created_by|default:"Hệ thống" }}</dd></div>
   </dl>
   {% include "workorders/costs.html" %}
@@ -88,5 +89,6 @@
   </div>
 </section>
 {% chatter object %}
+{% if can_delete %}<p><a class="btn btn-outline-danger" href="{% url 'workorders:delete' order.pk %}">{% icon "trash" %}Xoá phiếu…</a></p>{% endif %}
 {% include "partials/confirm_dialog.html" %}
 {% endblock %}

@@ -35,6 +35,8 @@ Người dùng báo bất thường; bảo trì xem xét rồi tạo phiếu. Ha
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -45,6 +47,8 @@ Người dùng báo bất thường; bảo trì xem xét rồi tạo phiếu. Ha
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -97,6 +101,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -105,6 +111,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -155,6 +163,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 
 
 
+
+
 ## Implementation Steps
 1. Migration thêm `WorkOrder.repair_request`; model, dịch vụ, khoá trường, quyền: Gửi mở cho mọi vai trò bảo trì; Giải quyết (tạo phiếu, huỷ, nhập người giải quyết) cho Nhân viên bảo trì trở lên ⚠️ (site cũ ẩn menu Giải quyết với Khách).
 2. Hai màn hình: "Gửi yêu cầu" (form ngắn, người phát hiện điền sẵn theo tài khoản, đính ảnh từ điện thoại) và "Giải quyết yêu cầu" (đủ trường).
@@ -162,6 +172,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 4. `create_work_order_from` khoá dòng yêu cầu, chỉ tạo khi đang `new`; bấm hai lần chỉ ra một phiếu.
 5. Nối `sync_from_work_order` vào `apply` của phase 4.
 6. Trao đổi, theo dõi, đính kèm, email (tắt mặc định).
+
+
 
 
 
@@ -206,6 +218,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 
 
 
+
+
 ## Success Criteria
 - [x] `test_copy_to_work_order` kiểm từng dòng bảng chép; mẫu so với WO2605151 của bản thử.
 - [x] `test_double_click_creates_one_work_order` (hai kết nối).
@@ -213,6 +227,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 - [x] `test_bypass_closes_request`.
 - [x] `test_required_fields`, `test_locks_by_state`.
 - [x] E2E 375px: gửi yêu cầu kèm ảnh, không cuộn ngang; test cách ly Site đạt.
+
+
 
 
 
@@ -240,6 +256,8 @@ Chép sang phiếu trạng thái 2, loại Đột xuất:
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

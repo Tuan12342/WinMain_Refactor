@@ -1,6 +1,6 @@
 # Kiến trúc dự án
 
-Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5), yêu cầu sửa chữa (phase 6), thông số vận hành (phase 7). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
+Đã có khung, đăng nhập (phase 1), phân quyền, Site, cây tài sản, danh mục (phase 2), khung danh sách và trao đổi (phase 3), form và quy trình phiếu (phase 4), màn hình tài sản (phase 5), yêu cầu sửa chữa (phase 6), thông số vận hành (phase 7), kế hoạch bảo trì và sinh phiếu (phase 8). Kế hoạch P1: `plans/261223-0939-workflow-init/plan.md`; mô hình dữ liệu: `data-model.md` cùng thư mục.
 
 `Trình duyệt → Django 5.2 (HTMX) → PostgreSQL 18`, cộng một container chạy tác vụ nền 10 phút/lần. Triển khai bằng Docker Compose.
 
@@ -9,7 +9,7 @@
 | Chỗ | Việc |
 |---|---|
 | `config/settings/` | `base`, `development`, `test`, `production`; bí mật chỉ lấy từ biến môi trường |
-| `apps/core/` | layout, menu (`navigation.py`), `/healthz`, `run_scheduler` |
+| `apps/core/` | layout, menu (`navigation.py`), `/healthz` |
 | `apps/accounts/` | `User`, đăng nhập, khoá sau 5 lần sai (`lockout.py`), buộc đổi mật khẩu (`middleware.py`) |
 | `apps/accounts/roles.py` | Bảng vai trò và quyền; `sync_roles` ghi vào DB, chạy sau mỗi lần `migrate` |
 | `apps/core/crud/` | Màn hình danh mục khai báo bằng `CatalogDefinition` trong `catalog_definitions.py` của từng app |
@@ -25,7 +25,12 @@
 | `apps/workorders/field_locks.py` | Trường nào khoá ở trạng thái nào; form, dòng con, file đính kèm cùng đọc bảng này |
 | `apps/workorders/side_lists.py` | Phân tích công việc, phân tích vật tư, lịch sử dừng máy |
 | `apps/repair_requests/` | Yêu cầu sửa chữa: `states.py` (trạng thái, khoá trường), `actions.py` (nút nào, ai bấm), `services.py` (sinh phiếu, đóng mở theo phiếu) |
-| `apps/meters/` | Thông số vận hành và lần đọc. Mọi lần đọc mới đi qua `services.record_reading`, nơi phase 8 nối sinh phiếu |
+| `apps/meters/` | Thông số vận hành và lần đọc. Mọi lần đọc mới đi qua `services.record_reading`; cuối hàm này xét luật thông số |
+| `apps/planning/schedule.py` | Tính kỳ của luật thời gian, không đụng DB |
+| `apps/planning/generation.py`, `triggers.py` | Sinh phiếu theo thời gian; theo thông số và sự kiện. Phiếu chỉ được dựng ở `builder.py`, kết quả ghi ở `journal.py` |
+| `apps/planning/approval.py`, `services.py`, `edits.py` | Duyệt, xem trước; ghi kế hoạch và luật, thu hồi duyệt khi lịch đổi |
+| `apps/planning/milestones.py`, `follow_ups.py` | Tính lại kỳ và mốc khi sửa luật, xong phiếu, sửa lần đọc. Duyệt lại không tính lại lịch |
+| `apps/planning/scheduler.py` | Một lượt của container `scheduler` (lệnh `run_scheduler`) và cách web biết nó còn chạy |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |
 | `apps/assets/relocation.py` | Đổi vị trí cả nhánh, ghi `LocationHistory`, gỡ dự án của Site cũ khỏi phiếu |
 | `apps/assets/images.py` | Ảnh tài sản: vẽ lại để bỏ metadata, thu về 2.560 px, tạo ảnh nhỏ |
@@ -39,8 +44,12 @@
 - Mọi view có dữ liệu phải khai `scope`; mọi bảng mới phải phân loại trong `tests/scoping.py`. Quên thì test đỏ.
 - Trạng thái danh sách nằm trọn trong URL; tham số lạ bị bỏ, giá trị sai thì bỏ và báo. Dữ liệu luôn bắt đầu từ `visible_to(người đang xem)`.
 - Thay đổi trường ghi nhật ký bằng `record_changes` ở `services.py`, không dùng signal.
-- Liên kết yêu cầu và phiếu chỉ lưu ở `WorkOrder.repair_request`. Phiếu vào hoặc rời 7, 8 thì gọi `sync_from_work_order`. Thứ tự khoá: cây tài sản, thông số (theo id), phiếu, yêu cầu, bộ đếm.
+- Liên kết yêu cầu và phiếu chỉ lưu ở `WorkOrder.repair_request`. Phiếu vào hoặc rời 7, 8 thì gọi `sync_from_work_order`. Thứ tự khoá: cây tài sản, thông số (theo id), phiếu, kế hoạch, luật, yêu cầu, bộ đếm.
 - Giá trị cuối của thông số là lần **nhập** sau cùng, không phải ngày đọc mới nhất. Nhiều thông số thì gọi `lock_meters` một lượt trước khi ghi.
+- Phiếu chỉ tự sinh khi bật "Tự sinh phiếu từ kế hoạch" trong Cấu hình chung, kế hoạch đã duyệt và luật đang bật. Mọi đường ghi kế hoạch, luật đều qua `lock_plan`.
+- Luật thông số hoặc sự kiện bị lỗi không làm mất lần đọc: ghi `GenerationLog` là `failed`, scheduler thử lại tối đa 5 lần rồi hiện cảnh báo ở trang chủ.
+- Trang chủ báo "Bộ định thời đã ngừng" khi quá 25 phút không có lượt nào xong. `/healthz` không kiểm việc này.
+- Phiếu vào 7, 8 hoặc bị xoá thì gọi `follow_ups.order_finished` để luật động tính kỳ kế tiếp. Xoá phiếu chỉ qua `workorders/removal.py`.
 - Trường bị khoá thì bị bỏ khỏi form ở máy chủ, nên giá trị gửi lên cho nó không được đọc.
 - Lưu form và chuyển trạng thái nằm trong một transaction, trên bản phiếu đang giữ khoá. Form mang `updated_at` để phát hiện người khác vừa sửa.
 - Email của phiếu gửi sau khi commit; gửi lỗi chỉ ghi log. Cần `EMAIL_HOST` và bật trong Cấu hình chung.
@@ -56,7 +65,7 @@
 cp .env.example .env        # rồi điền các giá trị trống
 docker compose up -d        # http://localhost:8000
 docker compose exec web python manage.py createsuperuser
-docker compose exec web python manage.py seed_demo   # 3.600 tài sản, thông số, 5.000 phiếu mẫu, in mật khẩu ra màn hình
+docker compose exec web python manage.py seed_demo   # 3.600 tài sản, thông số, kế hoạch, 5.000 phiếu mẫu, in mật khẩu ra màn hình
 bash scripts/check.sh       # ruff, mypy, migration, pip-audit, gitleaks, pytest
 docker compose --profile e2e run --rm e2e pytest -m e2e   # trình duyệt thật
 ```

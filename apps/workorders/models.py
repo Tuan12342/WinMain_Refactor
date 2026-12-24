@@ -34,6 +34,19 @@ def catalog_key(model: str, label: str) -> Any:
     )
 
 
+def source_key(model: str, label: str) -> Any:
+    """Thứ đã sinh ra phiếu. Nó bị xoá thì phiếu vẫn còn."""
+    return models.ForeignKey(
+        model,
+        models.SET_NULL,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="work_orders",
+        verbose_name=label,
+    )
+
+
 def hours_field(label: str) -> Any:
     return models.DecimalField(
         label, max_digits=10, decimal_places=2, null=True, blank=True, validators=NOT_NEGATIVE
@@ -63,10 +76,7 @@ def _line_sum(model: type[models.Model], amount: str, price: str) -> Coalesce:
 
 
 class WorkOrder(AuditedModel):
-    """Phiếu công việc. Tạo qua `services.create_work_order` để có mã.
-
-    Liên kết tới kế hoạch và luật được thêm ở phase 8.
-    """
+    """Phiếu công việc. Tạo qua `services.create_work_order` để có mã."""
 
     code = models.CharField("mã", max_length=32, unique=True, editable=False)
     name = models.CharField("tên", max_length=255)
@@ -156,16 +166,23 @@ class WorkOrder(AuditedModel):
     meter_frequency = models.DecimalField(
         "theo chu kỳ/tần suất", max_digits=18, decimal_places=3, null=True, blank=True
     )
-    source_reading = models.ForeignKey(
-        "meters.MeterReading",
-        # Xoá lần đọc nhập sai không được đụng tới phiếu; `meter_at_generation` vẫn còn.
-        models.SET_NULL,
+    plan = models.ForeignKey(
+        "planning.MaintenancePlan",
+        models.PROTECT,
         null=True,
         blank=True,
         editable=False,
         related_name="work_orders",
-        verbose_name="lần đọc sinh ra phiếu",
+        verbose_name="kế hoạch",
     )
+    time_rule = source_key("planning.TimeRule", "luật thời gian")
+    meter_rule = source_key("planning.MeterRule", "luật thông số")
+    event_rule = source_key("planning.EventRule", "luật sự kiện")
+    # Xoá lần đọc nhập sai không được đụng tới phiếu; `meter_at_generation` vẫn còn.
+    source_reading = source_key("meters.MeterReading", "lần đọc sinh ra phiếu")
+    # Luật có thể chuyển sang thông số khác, và lần đọc có thể bị xoá, khi phiếu còn mở.
+    source_meter = source_key("meters.Meter", "thông số sinh ra phiếu")
+    source_event = source_key("assets.AssetEvent", "sự kiện sinh ra phiếu")
     generated_open = models.BooleanField(
         "luật sinh phiếu với trạng thái mở", default=False, editable=False
     )
@@ -193,6 +210,16 @@ class WorkOrder(AuditedModel):
             ),
             models.CheckConstraint(
                 condition=Q(progress__gte=0, progress__lte=100), name="workorder_progress_percent"
+            ),
+            # Chặn sinh trùng ở lớp cuối cùng. Phiếu không do luật sinh thì các cột này trống.
+            models.UniqueConstraint(
+                fields=["time_rule", "scheduled_for"], name="workorder_once_per_period"
+            ),
+            models.UniqueConstraint(
+                fields=["meter_rule", "source_reading"], name="workorder_once_per_reading"
+            ),
+            models.UniqueConstraint(
+                fields=["event_rule", "source_event"], name="workorder_once_per_event"
             ),
         ]
 

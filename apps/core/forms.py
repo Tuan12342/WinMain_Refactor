@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from django import forms
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import Q, QuerySet
 from django.utils import timezone
@@ -98,3 +100,22 @@ def moment_input() -> forms.DateTimeInput:
 
 def day_input() -> forms.DateInput:
     return forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
+
+
+def saved(form: Any) -> Any:
+    """Bản ghi vừa lưu; None khi form sai hoặc dịch vụ từ chối, lỗi đã nằm trong form."""
+    if not form.is_valid():
+        return None
+    try:
+        return form.save()
+    except ValidationError as error:
+        form.add_error(None, error)
+        return None
+
+
+def trim_decimals(form: Any, *names: str) -> None:
+    """Bỏ số 0 thừa ở phần lẻ: ô nhập hiện "8.000" thì dễ đọc nhầm thành tám nghìn."""
+    for name in names:
+        value = form.initial.get(name)
+        if isinstance(value, Decimal):
+            form.initial[name] = Decimal(f"{value.normalize():f}")

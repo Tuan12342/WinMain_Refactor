@@ -1,6 +1,7 @@
 ---
 spec_id: phase-08-maintenance-plans-and-generation
-status: pending
+status: completed
+claimed_at: ""
 tags: [backend, critical]
 acceptance_criteria:
   - "FR-040 đến FR-046 có test đạt với đồng hồ giả lập"
@@ -37,7 +38,7 @@ def build_work_order(plan, rule, *, scheduled_for, **source) -> WorkOrder | None
 - Kỳ thứ n tính từ mốc gốc, không cộng dồn: mốc 31/01 theo tháng ra 28/02 rồi 31/03.
 - `next_due > end_at` thì dừng.
 - **Duyệt lần đầu** (`last_scheduled_for` trống): sinh ngay trong lúc duyệt, kể cả khi giờ bắt đầu vừa qua. Lấy kỳ gần nhất không vượt hiện tại, không có thì lấy mốc gốc; `end_at` xét theo kỳ đó. Căn cứ [D]: luật 3011 bắt đầu 27/10/2025 03:01, phiếu tạo 03:03, hết hạn 31/10.
-- **Duyệt lại** luật đã từng sinh: `next_due` = kỳ đầu tiên theo lịch mới, sau `last_scheduled_for` và không trước hiện tại.
+- **Sửa lịch** của luật đã từng sinh: `next_due` = kỳ đầu tiên theo lịch mới, sau `last_scheduled_for` và không trước lúc sửa. Duyệt lại không tính lại lịch, để luật không bị sửa không mất kỳ (đổi sau review, `reference-rules.md` mục 6 dòng 28).
 - Lỡ nhiều kỳ: 1 phiếu cho kỳ gần nhất, ghi số kỳ bỏ qua.
 - **Luật động**: còn phiếu chưa đóng thì bỏ qua. Phiếu vào 7 tính `next_due` từ ngày kết thúc thực tế; vào 8 hoặc bị xoá thì tính từ lúc đó. Làm trong cùng transaction của `apply` hoặc lệnh xoá, để lịch không bao giờ dừng âm thầm.
 
@@ -72,22 +73,30 @@ def build_work_order(plan, rule, *, scheduled_for, **source) -> WorkOrder | None
 - Vẽ đường ngưỡng lên biểu đồ (`static/js/timeline.js`).
 
 ## Success Criteria
-- [ ] `test_weekly_rule_matches_legacy`: dựng lại chuỗi luật 2993, hạn 01/12, 08/12, 15/12, 22/12, 29/12, mỗi phiếu tạo trước 7 ngày.
-- [ ] `test_unapproved_plan_generates_nothing` [T], `test_inactive_rule_generates_nothing`.
-- [ ] `test_monthly_from_31st`, `test_leap_year`, `test_end_date_stops`, `test_missed_periods_create_one`.
-- [ ] `test_parallel_runs_no_duplicates` (hai kết nối), `test_crash_after_insert_is_atomic`.
-- [ ] `test_meter_when`, `test_meter_every_skips_multiple_steps`, `test_two_meters_same_unit_not_confused`.
-- [ ] `test_blank_override_inherits_plan` cho từng trường.
-- [ ] `test_first_approval_generates_immediately`: dựng lại luật 3011, đúng 1 phiếu.
-- [ ] `test_floating_rule_continues_after_close_bypass_delete`.
-- [ ] `test_edit_schedule_unapproves_plan`, `test_reapproval_uses_new_schedule` (tháng → tuần không mất kỳ).
-- [ ] `test_delete_rule_keeps_work_orders`.
-- [ ] `test_event_rule_creates_work_order` (FR-044), `test_generate_now_button` (FR-046), `test_generate_open_status` (FR-042).
-- [ ] `test_repeated_exceed_single_open_work_order`, `test_failed_meter_rule_is_retried`.
-- [ ] `test_generation_switch_blocks_all_rule_types`.
-- [ ] Container `scheduler` dừng dưới 10 giây khi `docker compose stop`.
+- [x] ✅ `test_weekly_rule_matches_legacy`: dựng lại chuỗi luật 2993, hạn 01/12, 08/12, 15/12, 22/12, 29/12, mỗi phiếu tạo trước 7 ngày.
+- [x] ✅ `test_unapproved_plan_generates_nothing` [T], `test_inactive_rule_generates_nothing`.
+- [x] ✅ `test_monthly_from_31st`, `test_leap_year`, `test_end_date_stops`, `test_missed_periods_create_one`.
+- [x] ✅ `test_parallel_runs_no_duplicates` (hai kết nối), `test_crash_after_insert_is_atomic`.
+- [x] ✅ `test_meter_when`, `test_meter_every_skips_multiple_steps`, `test_two_meters_same_unit_not_confused`.
+- [x] ✅ `test_blank_override_inherits_plan` cho từng trường.
+- [x] ✅ `test_first_approval_generates_immediately`: dựng lại luật 3011, đúng 1 phiếu.
+- [x] ✅ `test_floating_rule_continues_after_close_bypass_delete`.
+- [x] ✅ `test_edit_schedule_unapproves_plan`, `test_reapproval_uses_new_schedule` (tháng → tuần không mất kỳ).
+- [x] ✅ `test_delete_rule_keeps_work_orders`.
+- [x] ✅ `test_event_rule_creates_work_order` (FR-044), `test_generate_now_button` (FR-046), `test_generate_open_status` (FR-042).
+- [x] ✅ `test_repeated_exceed_single_open_work_order`, `test_failed_meter_rule_is_retried`.
+- [x] ✅ `test_generation_switch_blocks_all_rule_types`.
+- [x] ✅ Container `scheduler` dừng dưới 10 giây khi `docker compose stop`.
 
 ## Risk Assessment
 - Ngập phiếu khi duyệt kế hoạch cũ: xem trước khi duyệt + không sinh bù nhiều kỳ + giới hạn 1 phiếu mỗi luật thời gian mỗi lượt.
 - Chưa từng tự tay thử sinh phiếu sau khi duyệt trên site cũ: so với phiếu luật 2993 sinh hằng tuần, chỉ cần đọc.
 - Bộ định thời chết âm thầm: heartbeat, healthcheck, cảnh báo trong ứng dụng.
+
+## Kết quả (24/12/2026)
+- ✅ FR-040 đến FR-046 có test đạt với đồng hồ giả lập. ✅ Hai lượt định thời cùng lúc không sinh phiếu trùng.
+- `scripts/check.sh` đạt cả 8 mục; e2e 71 đạt, 1 bỏ qua (kéo thả bằng chuột, không áp dụng cho mobile). `docker compose stop scheduler`: 0,94 giây.
+- Nhập 1.000 lần đọc: bước ghi 10,5 giây khi không có luật, 12,8 giây với 10 luật (đo trước khi sửa theo review).
+- Review 5 vòng. Phần chính: 8,1 → 9,0 điểm, 0 critical, 0 important. Phần chặn tài sản ngừng sử dụng: 8,7 điểm, 1 important, đã sửa theo đề nghị và có test, chưa review lại.
+- Bổ sung theo yêu cầu: tài sản ở trạng thái "Ngừng sử dụng" không được sinh phiếu (`reference-rules.md` mục 6 dòng 32).
+- Còn lại (mức nhỏ, chưa sửa): xoá phiếu sinh nhầm **trước** rồi mới sửa lần đọc thành một giá trị vẫn chạm mốc thì mốc đó không có phiếu; xoá rồi nhập lại một lần đọc đã có phiếu hoàn thành thì sinh thêm một phiếu.

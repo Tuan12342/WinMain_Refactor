@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Thêm kế hoạch · WinMain CMMS{% endblock %}
+{% block heading %}Thêm kế hoạch bảo trì{% endblock %}
+{% block scripts %}{% include "partials/select_assets.html" %}{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<form method="post" class="panel order-panel" novalidate data-submit-once>
+  {% csrf_token %}
+  {% include "partials/form_errors.html" %}
+  <p class="form-hint">Các ô này được chép sang mỗi phiếu sinh ra. Vật tư, người nhận email và lịch sinh phiếu nhập sau khi tạo.</p>
+  <div class="field-grid">
+    {% for field in form %}<div{% if field.widget_type == "textarea" or field.name == "tasks" or field.name == "task_groups" %} class="is-wide"{% endif %}>{% include "partials/form_field.html" %}</div>{% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Tạo kế hoạch</button>
+    <a class="btn" href="{{ back_url }}">Huỷ</a>
+  </div>
+</form>
+{% endblock %}

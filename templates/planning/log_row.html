@@ -1,0 +1,3 @@
+<div class="compact-line"><a href="{{ url }}">{{ item.rule_name }}</a><span class="badge log-{{ item.result }}">{{ item.result_label }}</span></div>
+<div class="compact-name">{{ item.plan.name }}</div>
+<div class="compact-line"><span>{{ item.updated_at|date:"d-m-Y H:i" }}{% if item.work_order %}, {{ item.work_order.code }}{% endif %}</span></div>

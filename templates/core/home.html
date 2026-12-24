@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% load icons %}
+{% load icons planning %}
 {% block title %}Bảng làm việc · WinMain CMMS{% endblock %}
 {% block heading %}Bảng làm việc{% endblock %}
 {% block content %}
+{% planning_alerts user %}
 <div class="empty-state">
   {% icon "clipboard-list" %}
   <h2>Chưa có việc nào</h2>

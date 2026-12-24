@@ -14,6 +14,12 @@
 <h3>Yêu cầu sửa chữa ({{ requests.count }})</h3>
 {% include "assets/history_requests.html" with table=requests %}
 {% endif %}
+{% if plans %}
+<h3>Kế hoạch bảo trì ({{ plans.count }})</h3>
+{% if plans.rows %}
+<ul class="plan-links">{% for plan in plans.rows %}<li><a href="{% url 'planning:detail' plan.pk %}">{{ plan }}</a> <span class="badge {% if plan.approved %}flag-on{% else %}status-draft{% endif %}">{{ plan.approved_label }}</span></li>{% endfor %}</ul>
+{% else %}<p class="chatter-note">Chưa có kế hoạch nào.</p>{% endif %}
+{% endif %}
 <h3>Thay đổi vị trí ({{ moves.count }})</h3>
 {% if moves.rows %}
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng thay đổi vị trí">
@@ -34,4 +40,4 @@
   </table>
 </div>
 {% else %}<p class="chatter-note">Chưa đổi vị trí lần nào.</p>{% endif %}
-<p class="form-hint">Mỗi bảng hiện {{ max_rows }} dòng mới nhất. Kế hoạch bảo trì sẽ có ở bản sau.</p>
+<p class="form-hint">Mỗi bảng hiện {{ max_rows }} dòng mới nhất.</p>

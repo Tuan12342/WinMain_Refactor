@@ -18,6 +18,21 @@ function firstGrid(series) {
   return CHART.name + (series.length > 1 ? CHART.legend : 0);
 }
 
+// Mức ngưỡng của luật bảo trì; chỉ có nghĩa trên số đo đầu tiên (giá trị).
+function limitLine(limits, ink) {
+  return {
+    symbol: "none",
+    silent: true,
+    lineStyle: { type: "dashed", width: 1.5, color: "#da1e28" },
+    label: {
+      position: "insideEndTop",
+      color: ink,
+      formatter: ({ value }) => `Ngưỡng ${numbers.format(value)}`,
+    },
+    data: limits.map((value) => ({ yAxis: value })),
+  };
+}
+
 function options(data, measure, width) {
   const style = getComputedStyle(document.documentElement);
   const ink = style.getPropertyValue("--tblr-secondary-color").trim();
@@ -28,6 +43,13 @@ function options(data, measure, width) {
   const times = data.series
     .flatMap((item) => [item.points[0][0], item.points[item.points.length - 1][0]])
     .sort();
+  // Trục chỉ tự giãn theo điểm đo; ngưỡng nằm ngoài khoảng đó thì phải nới trục mới thấy.
+  const limitsOf = (unit) =>
+    measure === 0
+      ? data.series.filter((item) => item.unit === unit).flatMap((item) => item.limits)
+      : [];
+  const bound = (unit, pick, edge) =>
+    limitsOf(unit).length ? (range) => pick(range[edge], ...limitsOf(unit)) : null;
   const place = (index) => firstGrid(data.series) + index * (CHART.plot + CHART.gap);
   return {
     animation: false,
@@ -87,6 +109,8 @@ function options(data, measure, width) {
       nameTextStyle: { color: ink, align: "left" },
       // Đường chỉ cần thấy mức thay đổi; bắt đầu từ 0 thì giờ chạy 90.000 thành đường thẳng.
       scale: true,
+      min: bound(name, Math.min, "min"),
+      max: bound(name, Math.max, "max"),
       splitLine: { lineStyle: { color: line } },
       axisLabel: { color: ink, formatter: (value) => numbers.format(value) },
     })),
@@ -99,6 +123,8 @@ function options(data, measure, width) {
       symbolSize: 8,
       showSymbol: item.points.length <= MANY_POINTS,
       lineStyle: { width: 2 },
+      markLine:
+        measure === 0 && item.limits.length ? limitLine(item.limits, ink) : undefined,
       data: item.points.map((point) => [point[0], point[measure + 1]]),
     })),
   };

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from apps.core.forms import ActiveChoicesForm, day_input, moment_input
 from apps.core.lists.lookups import LookupSelect
+from apps.planning.triggers import evaluate_event_rules
 
 from .record_models import AssetEvent, AssetPart, AssetPartner
 
@@ -25,3 +26,11 @@ class AssetEventForm(ActiveChoicesForm):
         model = AssetEvent
         fields = ("event_type", "occurred_at", "description")
         widgets = {"occurred_at": moment_input()}
+
+    def save(self, commit: bool = True) -> AssetEvent:
+        """Sự kiện mới thì xét luật sinh phiếu. Sửa sự kiện cũ thì không."""
+        adding = self.instance.pk is None
+        event: AssetEvent = super().save(commit)
+        if adding:
+            evaluate_event_rules(event)
+        return event

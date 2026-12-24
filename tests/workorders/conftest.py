@@ -22,6 +22,7 @@ from apps.assets.models import (
 from apps.catalogs import models as catalogs
 from apps.core.lists.definition import ListDefinition, find_list
 from apps.core.lists.state import ListState
+from apps.planning.models import EventRule, MaintenancePlan, MeterRule, TimeRule
 from apps.workorders.models import WorkOrder, WorkOrderCost, WorkOrderPart
 from apps.workorders.statuses import Status, start_of_today
 from tests.factories import (
@@ -29,6 +30,7 @@ from tests.factories import (
     grant_role,
     grant_workflow,
     make_asset,
+    make_meter,
     make_site,
     make_work_order,
 )
@@ -137,6 +139,21 @@ def plant(roles: None) -> Plant:
         found.orders.append(make_work_order(asset, name, status, **fields))
     make_work_order(foreign, "Của Site khác", planned_start=noon(), planned_end=noon())
     first = found.orders[0]
+    # Mỗi loại luật sinh ra một phiếu, để nhóm và lọc theo luật có gì mà chia.
+    plan = MaintenancePlan.objects.create(name="Kế hoạch", asset=machine)
+    common: dict[str, Any] = {"plan": plan, "name": "Luật"}
+    rules = {
+        "time_rule": TimeRule.objects.create(**common, anchor_at=noon(), frequency=1),
+        "meter_rule": MeterRule.objects.create(**common, meter=make_meter(machine), threshold=1),
+        "event_rule": EventRule.objects.create(
+            **common, asset=machine, event_type=catalogs.EventType.objects.create(name="Va đập")
+        ),
+    }
+    for index, (name, rule) in zip((0, 1, 3), rules.items(), strict=True):
+        order = found.orders[index]
+        setattr(order, name, rule)
+        order.plan = plan
+        order.save(update_fields=[name, "plan"])
     part = catalogs.Part.objects.create(name="Vòng bi")
     WorkOrderPart.objects.create(
         work_order=first, part=part, quantity=2, actual_quantity=3, price=100000

@@ -10,12 +10,14 @@ from django.urls import reverse
 from apps.core.lists.definition import find_list
 from apps.core.models import GeneralSetting
 from apps.core.stale import original_values
+from apps.planning.models import MaintenancePlan
 from apps.repair_requests.models import RepairRequest
 
 from .durations import duration_text
 from .lines import make_panel
 from .models import WorkOrder
 from .notifications import mail_problem
+from .removal import may_delete
 from .task_groups import TaskGroupForm
 from .transitions import available
 
@@ -76,6 +78,9 @@ def detail_queryset(user: Any) -> QuerySet[WorkOrder]:
             "work_order_type",
             "downtime_type",
             "created_by",
+            "time_rule",
+            "meter_rule",
+            "event_rule",
         )
     )
 
@@ -85,6 +90,13 @@ def source_request(order: WorkOrder, user: Any) -> RepairRequest | None:
     if order.repair_request_id is None or not user.has_perm("repair_requests.view_repairrequest"):
         return None
     return RepairRequest.objects.visible_to(user).filter(pk=order.repair_request_id).first()
+
+
+def source_plan(order: WorkOrder, user: Any) -> MaintenancePlan | None:
+    """Kế hoạch sinh ra phiếu, nếu người này xem được nó."""
+    if order.plan_id is None or not user.has_perm("planning.view_maintenanceplan"):
+        return None
+    return MaintenancePlan.objects.visible_to(user).filter(pk=order.plan_id).first()
 
 
 def detail_context(
@@ -120,6 +132,9 @@ def detail_context(
             for place in ("main", "side", "more")
         },
         "source_request": source_request(order, user),
+        "source_plan": source_plan(order, user),
+        "source_rule": order.time_rule or order.meter_rule or order.event_rule,
+        "can_delete": may_delete(order, user),
         "related_assets": order.related_assets.all().visible_to(user),  # type: ignore[attr-defined]
         "panels": {key: make_panel(order, key, user) for key in ("tasks", "parts", "costs")},
         "group_form": TaskGroupForm.for_order(order, user),

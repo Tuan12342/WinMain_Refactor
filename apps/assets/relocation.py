@@ -9,6 +9,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from apps.core.chatter.services import log_event, record_changes, snapshot
+from apps.planning.relocation import release_plan_projects
 from apps.workorders.services import release_projects
 
 from .models import SEPARATOR, Asset, LocationCode, LocationHistory
@@ -59,6 +60,7 @@ def relocate(
     if not stays:
         # Trước khi ghi cây: người đang giữ khoá phiếu có thể chờ dòng tài sản này.
         release_projects(current, destination, by=by)
+        release_plan_projects(current, destination, by=by)
         old_full_name = current.full_name
         Asset.objects.move(current, destination, "last-child")
         current = Asset.objects.get(pk=current.pk)

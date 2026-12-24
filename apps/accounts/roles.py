@@ -81,6 +81,8 @@ ACCESS = (
         ),
         MAINTENANCE,
     ),
+    # Quản trị cũng xem được để thấy cảnh báo của bộ định thời.
+    Access(("planning.generationlog",), ("maintenance_manager", "admin")),
     Access(("meters.meter", "meters.meterreading"), EVERYONE, ("asset_staff",), ("asset_staff",)),
     Access(("catalogs.task", "catalogs.taskgroup"), MAINTENANCE),
     Access(
@@ -130,14 +132,7 @@ ACCESS = (
 )
 
 # Bảng của phase sau. Phase nào tạo bảng thì xoá dòng tương ứng ở đây; test sẽ nhắc nếu quên.
-FUTURE_MODELS = frozenset(
-    {
-        "planning.maintenanceplan",
-        "planning.timerule",
-        "planning.meterrule",
-        "planning.eventrule",
-    }
-)
+FUTURE_MODELS: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)

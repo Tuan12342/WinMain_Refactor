@@ -39,3 +39,9 @@
 **Tốt:** gỡ từng khoá thì đúng test của khoá đó đỏ. Reviewer đo toạ độ trên biểu đồ nên thấy hai khung lệch trục thời gian, trong khi ảnh chụp với dữ liệu cùng ngày trông vẫn đúng.
 **Chưa tốt:** sửa `timeline.js` sau lượt e2e cuối mà không chạy lại, hàm tên `top` trùng `window.top` làm hỏng mọi biểu đồ. Bảng lịch sử chỉ hiện 20 dòng nên lần đọc cũ không sửa được.
 **Lần sau:** đổi JS dù một dòng cũng chạy lại e2e của màn hình đó; danh sách bị cắt ngắn thì hỏi "dòng thứ 21 sửa ở đâu"; test biểu đồ cần dữ liệu dài ngắn khác nhau.
+
+## Cook Reflexion: phase 8, kế hoạch và sinh phiếu (2026-12-24)
+
+**Tốt:** reviewer chạy riêng `schedule.py` nên thấy một luật nhập số quá lớn làm dừng việc sinh phiếu của mọi Site. Phần lớn lỗi quan trọng nằm ở "gõ nhầm rồi sửa lại", đường mà test theo spec không đi qua.
+**Chưa tốt:** mất ba vòng sửa cho cùng một lớp lỗi vì hai vòng đầu suy ngược mốc cũ từ dữ liệu còn lại; lưu mốc trước khi sinh phiếu thì gọn hơn và đúng ngay. Script sửa file dừng giữa chừng mà vẫn báo reviewer là đã ghi tài liệu.
+**Lần sau:** trạng thái đẩy tới tự động thì lưu luôn giá trị trước đó để quay lại; với mỗi ô nhập, thử đủ thứ tự "sửa trước, xoá sau" và ngược lại; script sửa file phải chạy hết rồi mới báo xong.

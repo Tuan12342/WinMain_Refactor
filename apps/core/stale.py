@@ -8,6 +8,7 @@ vừa sửa.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from typing import Any
 
 from django import forms
@@ -51,6 +52,20 @@ def merge_stale(data: QueryDict, current: Any) -> tuple[QueryDict, list[str]]:
         elif theirs not in (base, mine):
             clashes.append(_describe(current, name))
     return merged, clashes
+
+
+def merged_form(make_form: Callable[..., Any], data: QueryDict) -> Any:
+    """Form sửa, trong đó ô người dùng không đụng tới lấy theo bản đang lưu.
+
+    Gọi khi đang giữ khoá. Hai người cùng sửa một ô thì form báo lỗi, chưa lưu.
+    """
+    merged, clashes = merge_stale(data, make_form())
+    form = make_form(merged)
+    if form.is_valid() and clashes:
+        form.add_error(
+            None, f"Người khác cũng vừa sửa: {'; '.join(clashes)}. Kiểm lại các ô này rồi lưu."
+        )
+    return form
 
 
 def locked_meanwhile(data: QueryDict, form_class: Any, open_names: set[str]) -> list[str]:

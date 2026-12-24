@@ -64,7 +64,8 @@ def log_event(target: Model, field: str, label: str, old: str, new: str, by: Any
 def delete_chatter(target: Model) -> list[str]:
     """Xoá bình luận, người theo dõi, nhật ký, file của một bản ghi sắp bị xoá.
 
-    Trả tên các file để nơi gọi xoá sau khi transaction ghi xong.
+    Trả tên các file để nơi gọi xoá sau khi transaction ghi xong. Phiếu dùng chung file với kế hoạch
+    đã sinh ra nó, nên file còn bản ghi khác trỏ tới thì không trả.
     """
     mine = {
         "content_type": ContentType.objects.get_for_model(target),
@@ -73,7 +74,8 @@ def delete_chatter(target: Model) -> list[str]:
     names = [str(name) for name in Attachment.objects.filter(**mine).values_list("file", flat=True)]
     for model in (Attachment, Comment, Follower, ChangeLog):
         model._default_manager.filter(**mine).delete()
-    return names
+    shared = set(Attachment.objects.filter(file__in=names).values_list("file", flat=True))
+    return [name for name in names if name not in shared]
 
 
 def label_of(target: Model, name: str) -> str:

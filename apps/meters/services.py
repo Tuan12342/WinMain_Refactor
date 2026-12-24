@@ -1,7 +1,7 @@
 """Ghi thông số và lần đọc.
 
-Thứ tự khoá: cây tài sản → thông số theo id. Khoá cây trước vì phase 8 lập phiếu ngay trong
-`record_reading`, mà lập phiếu thì cần khoá cây.
+Thứ tự khoá: cây tài sản → thông số theo id. Khoá cây trước vì `record_reading` có thể sinh phiếu,
+mà lập phiếu thì cần khoá cây.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ from apps.assets.models import Asset
 from apps.assets.services import lock_asset_tree, reread_asset
 from apps.core.chatter.services import delete_chatter, log_event, record_changes, snapshot
 from apps.core.files import delete_files
+from apps.planning.follow_ups import reading_corrected
+from apps.planning.triggers import evaluate_meter_rules
 
 from .labels import reading_text
 from .models import Meter, MeterReading
@@ -47,9 +49,19 @@ def lock_meter(pk: int, by: User) -> Meter:
 
 @transaction.atomic
 def record_reading(
-    meter: Meter, *, value: Decimal, read_at: datetime, notes: str, by: User
+    meter: Meter,
+    *,
+    value: Decimal,
+    read_at: datetime,
+    notes: str,
+    by: User,
+    runs_rules: bool = True,
 ) -> MeterReading:
-    """Điểm vào duy nhất của mọi lần đọc mới: nhập nhanh, nhập nhiều thông số, CSV."""
+    """Điểm vào duy nhất của mọi lần đọc mới: nhập nhanh, nhập nhiều thông số, CSV.
+
+    `runs_rules=False` khi file CSV còn lần đọc khác của thông số này ở dưới: luật chỉ xét lần cuối
+    (người dùng chốt 2026-12-24).
+    """
     current = lock_meter(meter.pk, by)
     if not current.enabled:
         raise ValidationError(f"Thông số “{current}” đang tắt nên không nhận lần đọc mới.")
@@ -66,7 +78,8 @@ def record_reading(
     reading.clean_fields(exclude=["meter", "created_by", "updated_by"])
     reading.save()
     refresh_last(current)
-    # Phase 8 gọi luật thông số ở đây; `reading.meter` đã mang giá trị mới.
+    if runs_rules:
+        evaluate_meter_rules(reading)
     return reading
 
 
@@ -76,12 +89,14 @@ def update_reading(
 ) -> MeterReading:
     """Sửa lần đọc nhập sai. Không sinh lại phiếu."""
     meter, current = _lock_reading(reading, by)
-    before = reading_text(current)
+    before, old_value = reading_text(current), current.value
     current.value, current.read_at, current.notes = value, read_at, notes
     current.updated_by = by
     current.clean_fields(exclude=["meter", "created_by", "updated_by"])
     current.save(update_fields=["value", "read_at", "notes", "updated_by", "updated_at"])
     _rebuild_from(meter, current.pk)
+    if value != old_value:
+        reading_corrected(current, old_value, value, _value_before(meter, current.pk))
     current.refresh_from_db()
     if (after := reading_text(current)) != before:
         log_event(meter, "reading", "Lần đọc", before, after, by)
@@ -93,8 +108,14 @@ def delete_reading(reading: MeterReading, *, by: User) -> None:
     meter, current = _lock_reading(reading, by)
     pk = current.pk
     log_event(meter, "reading", "Lần đọc", reading_text(current), "", by)
+    reading_corrected(current, current.value, None, _value_before(meter, pk))
     current.delete()
     _rebuild_from(meter, pk)
+
+
+def _value_before(meter: Meter, pk: int) -> Decimal | None:
+    before = meter.readings.filter(pk__lt=pk).order_by("-pk").first()
+    return before.value if before else None
 
 
 def _lock_reading(reading: MeterReading, by: User) -> tuple[Meter, MeterReading]:
@@ -165,6 +186,9 @@ def update_meter(meter: Meter, *, by: User, **fields: Any) -> Meter:
     recounted = "uom" in fields and fields["uom"].pk != current.uom_id
     if (moved or recounted) and current.readings.exists():
         raise ValidationError("Đã có lần đọc nên không đổi tài sản hay đơn vị tính được.")
+    if (moved or recounted) and current.rules.exists():
+        # Luật trỏ tới thông số: đổi ở đây là đổi máy của phiếu mà không qua người duyệt.
+        raise ValidationError("Đang có luật bảo trì theo thông số này. Xoá luật rồi mới đổi.")
     if moved:
         fields["asset"] = reread_asset(fields["asset"], by)
     for name, value in fields.items():
@@ -183,6 +207,8 @@ def delete_meter(meter: Meter, *, by: User) -> None:
     current = lock_meter(meter.pk, by)
     if current.readings.exists():
         raise ValidationError("Đã có lần đọc nên không xoá được. Hãy tắt “Cho phép nhập”.")
+    if current.rules.exists():
+        raise ValidationError("Đang có luật bảo trì theo thông số này. Xoá luật trước.")
     files = delete_chatter(current)
     current.delete()
     transaction.on_commit(partial(delete_files, files), robust=True)

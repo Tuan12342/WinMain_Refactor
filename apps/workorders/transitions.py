@@ -8,9 +8,11 @@ from typing import TYPE_CHECKING
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.utils import timezone
 
 from apps.catalogs.models import WorkOrderStatus
 from apps.core.chatter.services import record_changes, snapshot
+from apps.planning.follow_ups import order_finished
 from apps.repair_requests.services import sync_from_work_order
 
 from .downtime import check_downtime, record_downtime, void_downtime
@@ -88,11 +90,13 @@ def apply(wo: WorkOrder, key: str, *, by: User) -> WorkOrder:
 
 def on_closed(wo: WorkOrder, *, by: User) -> None:
     """Phiếu vừa vào 7 hoặc 8. Chỉ phiếu hoàn thành mới có lịch sử dừng máy."""
-    if wo.status.code == Status.DONE and wo.records_downtime:
+    done = wo.status.code == Status.DONE
+    if done and wo.records_downtime:
         record_downtime(wo, by=by)
     else:
         void_downtime(wo, by=by)
     sync_from_work_order(wo, by=by)
+    order_finished(wo, (wo.actual_end if done else None) or timezone.now())
 
 
 def on_leave_closed(wo: WorkOrder, *, by: User) -> None:

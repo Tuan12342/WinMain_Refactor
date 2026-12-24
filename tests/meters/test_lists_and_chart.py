@@ -93,11 +93,13 @@ def test_chart_points_follow_time_and_dates(client: Client, hall: Hall) -> None:
                 "name": "Giờ chạy · Máy nghiền",
                 "unit": "Giờ",
                 "points": [["2026-12-02T08:00:00", 30.0, 20.0], ["2026-12-04T08:00:00", 10.0, 0.0]],
+                "limits": [],
             },
             {
                 "name": "Độ rung · Máy nghiền",
                 "unit": "mm/s",
                 "points": [["2026-12-03T08:00:00", 2.125, 0.0]],
+                "limits": [],
             },
         ],
         "shown": 3,

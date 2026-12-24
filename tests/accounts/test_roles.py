@@ -44,6 +44,7 @@ MATRIX = {
     "planning.timerule": (MAINTENANCE, NOBODY, NOBODY, NOBODY),
     "planning.meterrule": (MAINTENANCE, NOBODY, NOBODY, NOBODY),
     "planning.eventrule": (MAINTENANCE, NOBODY, NOBODY, NOBODY),
+    "planning.generationlog": (MANAGER | ADMIN, NOBODY, NOBODY, NOBODY),
     "meters.meter": (EVERYONE, ASSET_STAFF, ASSET_STAFF, NOBODY),
     "meters.meterreading": (EVERYONE, ASSET_STAFF, ASSET_STAFF, NOBODY),
     "catalogs.task": (MAINTENANCE, NOBODY, NOBODY, NOBODY),

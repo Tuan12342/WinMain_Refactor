@@ -1,7 +1,7 @@
 # Project Context Snapshot
 
-- Generated: `2026-12-24T07:39:34+00:00`
-- Source: `workflow-status-sync:/quality`
+- Generated: `2026-12-24T09:30:19+00:00`
+- Source: `workflow-status-sync:/code-review`
 - Work item: `261223-0939-workflow-init`
 
 # Project Context
@@ -144,14 +144,14 @@
 - work_item_state: `validation`
 - handoff_status: `ready_for_plan`
 - lifecycle_stage: `validation`
-- lifecycle_status: `ready_for_review`
+- lifecycle_status: `ready_for_test`
 - active_command: ``
-- last_heartbeat_at: `2026-12-24T07:39:34+00:00`
-- recovery_command: `/code-review`
+- last_heartbeat_at: `2026-12-24T09:30:19+00:00`
+- recovery_command: `/quality --strict`
 
 ## Plan Progress Snapshot
 
 - plan_status_path: `plans\261223-0939-workflow-init\plan-status.yaml`
 - plan_status: `in-progress`
-- progress_pct: `58.54`
-- active_phase: `08` (not-started)
+- progress_pct: `75.61`
+- active_phase: `09` (not-started)

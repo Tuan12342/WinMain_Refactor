@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-24T06:51:49+00:00",
+  "generated_at": "2026-12-24T09:06:46+00:00",
   "trigger": "session-start",
-  "session_id": "54fc150f-cbf3-4462-9076-107a91694e8f",
+  "session_id": "91c61f99-2e34-4c3d-88f9-cf14e9b7c56d",
   "command": "",
   "gate_policy": "guided",
   "bootstrap_status": "completed",
@@ -16,7 +16,7 @@
       "ok": true,
       "exit_code": 0,
       "script": "C:\\Users\\BTC\\.claude\\scripts\\workflow_status.py",
-      "stdout_tail": "  \"updated_at\": \"2026-12-24T06:51:49+00:00\",\n  \"workflow_status_path\": \"plans\\\\workflow-status.yaml\",\n  \"work_items_registry\": \"plans\\\\work-items.yaml\",\n  \"active_work_item_id\": \"261223-0939-workflow-init\",\n  \"active_work_item_path\": \"plans/261223-0939-workflow-init\",\n  \"work_item_state\": \"implementation\",\n  \"handoff_status\": \"ready_for_plan\",\n  \"lifecycle_status\": \"in_progress\",\n  \"lifecycle_active_command\": \"/cook\",\n  \"lifecycle_last_heartbeat_at\": \"2026-12-24T06:39:50+00:00\",\n  \"lifecycle_stale\": false,\n  \"auto_quality_status\": \"queued\",\n  \"gate_code_review_allowed\": false,\n  \"gate_git_allowed\": false,\n  \"gate_reason\": \"quality gate has not passed\",\n  \"recovery_command\": \"/cook --resume\",\n  \"gate_policy\": \"guided\",\n  \"bootstrap_status\": \"\",\n  \"bootstrap_actions_run\": [],\n  \"runtime_sync_phase\": \"manual\",\n  \"runtime_status_json_path\": \"\",\n  \"runtime_status_markdown_path\": \"\",\n  \"routing_enforced\": true,\n  \"work_item_resolution_reason\": \"\",\n  \"legacy_migration\": {\n    \"migrated\": 0,\n    \"active_item_id\": \"261223-0939-workflow-init\",\n    \"items\": 1\n  }\n}",
+      "stdout_tail": "  \"updated_at\": \"2026-12-24T09:06:46+00:00\",\n  \"workflow_status_path\": \"plans\\\\workflow-status.yaml\",\n  \"work_items_registry\": \"plans\\\\work-items.yaml\",\n  \"active_work_item_id\": \"261223-0939-workflow-init\",\n  \"active_work_item_path\": \"plans/261223-0939-workflow-init\",\n  \"work_item_state\": \"implementation\",\n  \"handoff_status\": \"ready_for_plan\",\n  \"lifecycle_status\": \"interrupted\",\n  \"lifecycle_active_command\": \"/cook\",\n  \"lifecycle_last_heartbeat_at\": \"2026-12-24T07:50:49+00:00\",\n  \"lifecycle_stale\": true,\n  \"auto_quality_status\": \"queued\",\n  \"gate_code_review_allowed\": false,\n  \"gate_git_allowed\": false,\n  \"gate_reason\": \"quality gate has not passed\",\n  \"recovery_command\": \"/cook --resume\",\n  \"gate_policy\": \"guided\",\n  \"bootstrap_status\": \"\",\n  \"bootstrap_actions_run\": [],\n  \"runtime_sync_phase\": \"manual\",\n  \"runtime_status_json_path\": \"\",\n  \"runtime_status_markdown_path\": \"\",\n  \"routing_enforced\": true,\n  \"work_item_resolution_reason\": \"\",\n  \"legacy_migration\": {\n    \"migrated\": 0,\n    \"active_item_id\": \"261223-0939-workflow-init\",\n    \"items\": 1\n  }\n}",
       "stderr_tail": "",
       "payload": {
         "project_type": "new-project",
@@ -39,13 +39,12 @@
         "context_snapshot_path": "plans\\261223-0939-workflow-init\\context\\project-context-snapshot.md",
         "team_phase_state": {
           "ready": [
-            "phase-08-maintenance-plans-and-generation",
             "phase-09-reports-print-dashboard",
             "phase-10-deployment-and-operations",
             "phase-11-legacy-data-migration"
           ],
           "in_progress": [
-            "phase-07-meters"
+            "phase-08-maintenance-plans-and-generation"
           ],
           "blocked": [],
           "completed": [
@@ -54,23 +53,24 @@
             "phase-03-shared-list-framework-and-chatter",
             "phase-04-work-orders",
             "phase-05-asset-screens",
-            "phase-06-repair-requests"
+            "phase-06-repair-requests",
+            "phase-07-meters"
           ],
           "total_phases": 11
         },
         "plan_status": {
           "status": "in-progress",
-          "progress_pct": 53.66,
+          "progress_pct": 58.54,
           "phase_count": 11,
           "next_phase": {
-            "phase_id": "07",
-            "phase_label": "Meters",
-            "file": "plans\\261223-0939-workflow-init\\phase-07-meters.md",
-            "status": "in-progress",
-            "checklist_open": 4
+            "phase_id": "08",
+            "phase_label": "Maintenance Plans And Generation",
+            "file": "plans\\261223-0939-workflow-init\\phase-08-maintenance-plans-and-generation.md",
+            "status": "not-started",
+            "checklist_open": 14
           }
         },
-        "plan_progress_pct": 53.66,
+        "plan_progress_pct": 58.54,
         "plan_phase_count": 11,
         "quality": {
           "quality_gate_passed": true,
@@ -82,22 +82,22 @@
           "ui_smoke_passed": true,
           "security_passed": true
         },
-        "commit_report_path": "plans\\reports\\branches\\feat__phase-06-repair-requests\\commit-latest.md",
-        "last_reported_commit": "7c560a372998852fa0dd9629837ed95f05bebfa6",
-        "last_reported_branch": "feat/phase-06-repair-requests",
-        "last_reported_commit_at": "2026-12-24T06:37:07+00:00",
+        "commit_report_path": "plans\\reports\\branches\\feat__phase-07-meters\\commit-latest.md",
+        "last_reported_commit": "dd19b866485364ac2599c63952bfb0e4df65b1f7",
+        "last_reported_branch": "feat/phase-07-meters",
+        "last_reported_commit_at": "2026-12-24T07:42:40+00:00",
         "commit_report_source": "status-sync",
-        "updated_at": "2026-12-24T06:51:49+00:00",
+        "updated_at": "2026-12-24T09:06:46+00:00",
         "workflow_status_path": "plans\\workflow-status.yaml",
         "work_items_registry": "plans\\work-items.yaml",
         "active_work_item_id": "261223-0939-workflow-init",
         "active_work_item_path": "plans/261223-0939-workflow-init",
         "work_item_state": "implementation",
         "handoff_status": "ready_for_plan",
-        "lifecycle_status": "in_progress",
+        "lifecycle_status": "interrupted",
         "lifecycle_active_command": "/cook",
-        "lifecycle_last_heartbeat_at": "2026-12-24T06:39:50+00:00",
-        "lifecycle_stale": false,
+        "lifecycle_last_heartbeat_at": "2026-12-24T07:50:49+00:00",
+        "lifecycle_stale": true,
         "auto_quality_status": "queued",
         "gate_code_review_allowed": false,
         "gate_git_allowed": false,

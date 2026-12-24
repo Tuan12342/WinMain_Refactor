@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}Nhật ký sinh phiếu · WinMain CMMS{% endblock %}
+{% block heading %}Nhật ký sinh phiếu{% endblock %}
+{% block content %}
+{% include "partials/back_link.html" %}
+<section class="panel order-panel" aria-label="Chi tiết">
+  <h2 class="record-name">{{ log.rule_name }}</h2>
+  <p><span class="badge log-{{ log.result }}">{{ log.result_label }}</span></p>
+  <dl class="record-fields">
+    <div><dt>Kế hoạch</dt><dd>{% if shows_plan %}<a href="{% url 'planning:detail' log.plan.pk %}?tab=rules">{{ log.plan }}</a>{% else %}{{ log.plan }}{% endif %}</dd></div>
+    <div><dt>Loại luật</dt><dd>{{ log.kind_label }}</dd></div>
+    {% if log.scheduled_for %}<div><dt>Kỳ</dt><dd>{{ log.scheduled_for|date:"d-m-Y H:i" }}</dd></div>{% endif %}
+    <div><dt>Phiếu</dt><dd>{% if order %}<a href="{% url 'workorders:detail' order.pk %}">{{ order.code }}</a>{% else %}–{% endif %}</dd></div>
+    <div><dt>Lý do</dt><dd>{{ log.reason|default:"–" }}</dd></div>
+    <div><dt>Số lần thử</dt><dd>{{ log.attempts }}</dd></div>
+    <div><dt>Lần đầu</dt><dd>{{ log.created_at|date:"d-m-Y H:i" }}</dd></div>
+    <div><dt>Lần cuối</dt><dd>{{ log.updated_at|date:"d-m-Y H:i" }}</dd></div>
+  </dl>
+  {% if can_retry %}
+  <form method="post" data-submit-once>
+    {% csrf_token %}
+    <p class="form-hint">{% if is_exhausted %}Hệ thống đã ngừng tự thử lại. Xử lý nguyên nhân rồi bấm thử lại.{% else %}Hệ thống tự thử lại ở lượt chạy sau.{% endif %}</p>
+    <button class="btn btn-primary" type="submit">Thử lại ngay</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

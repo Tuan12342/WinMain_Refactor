@@ -45,6 +45,16 @@ from apps.core.models import (
     UsedImport,
 )
 from apps.meters.models import Meter, MeterReading
+from apps.planning.models import (
+    EventRule,
+    GenerationLog,
+    MaintenancePlan,
+    MeterRule,
+    PlanPart,
+    RulePart,
+    SchedulerHeartbeat,
+    TimeRule,
+)
 from apps.repair_requests.models import RepairRequest, RepairRequestPart
 from apps.workorders.models import (
     DowntimeHistory,
@@ -92,6 +102,8 @@ def make_viewer() -> User:
                 "view_repairrequest",
                 "view_meter",
                 "view_meterreading",
+                "view_maintenanceplan",
+                "view_generationlog",
             ]
         )
     )
@@ -105,6 +117,16 @@ def root_of(site: Site) -> Asset:
 
 def order_in(site: Site) -> WorkOrder:
     return make_work_order(root_of(site))
+
+
+def plan_in(site: Site) -> MaintenancePlan:
+    return MaintenancePlan.objects.create(name="Kế hoạch", asset=root_of(site))
+
+
+def rule_in(site: Site) -> TimeRule:
+    return TimeRule.objects.create(
+        plan=plan_in(site), name="Tuần", frequency=1, anchor_at=timezone.now()
+    )
 
 
 def member_of(site: Site) -> User:
@@ -154,6 +176,26 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
     MeterReading: lambda site: MeterReading.objects.create(
         meter=make_meter(root_of(site)), read_at=timezone.now(), value=1, difference=0
     ),
+    MaintenancePlan: plan_in,
+    PlanPart: lambda site: PlanPart.objects.create(
+        plan=plan_in(site), part=Part.objects.create(name="Vòng bi")
+    ),
+    TimeRule: rule_in,
+    MeterRule: lambda site: MeterRule.objects.create(
+        plan=plan_in(site), name="Rung", meter=make_meter(root_of(site)), mode="when", threshold=1
+    ),
+    EventRule: lambda site: EventRule.objects.create(
+        plan=plan_in(site),
+        name="Va đập",
+        asset=root_of(site),
+        event_type=EventType.objects.create(name="Va đập"),
+    ),
+    RulePart: lambda site: RulePart.objects.create(
+        time_rule=rule_in(site), part=Part.objects.create(name="Vòng bi")
+    ),
+    GenerationLog: lambda site: GenerationLog.objects.create(
+        plan=plan_in(site), kind="time", rule_id=1, rule_name="Tuần", result="failed"
+    ),
     Comment: lambda site: Comment.objects.create(
         target=order_in(site), author=member_of(site), body="Đã xem"
     ),
@@ -181,6 +223,7 @@ GLOBAL_MODELS: set[type[Model]] = {
     DocumentCounter,
     GeneralSetting,
     UsedImport,
+    SchedulerHeartbeat,
 }
 
 

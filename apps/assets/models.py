@@ -66,6 +66,12 @@ class AssetCategory(MP_Node, AuditedModel):
 
 
 class AssetStatus(CatalogItem):
+    blocks_generation = models.BooleanField(
+        "chặn tự sinh phiếu",
+        default=False,
+        help_text="Tài sản ở trạng thái này không được sinh phiếu từ kế hoạch bảo trì.",
+    )
+
     class Meta(CatalogItem.Meta):
         verbose_name = "trạng thái tài sản"
         verbose_name_plural = "trạng thái tài sản"

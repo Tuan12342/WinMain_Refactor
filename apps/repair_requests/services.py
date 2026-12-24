@@ -138,6 +138,15 @@ def sync_from_work_order(wo: WorkOrder, *, by: User) -> None:
         finish(current, target, by)
 
 
+def release_from_work_order(wo: WorkOrder, *, by: User) -> None:
+    """Phiếu sắp bị xoá: yêu cầu đang chờ phiếu đó thì trở lại chờ duyệt để tạo phiếu khác."""
+    if wo.repair_request_id is None:
+        return
+    current = lock_request(wo.repair_request_id)
+    if current.state == State.REQUESTED:
+        finish(current, State.NEW, by)
+
+
 RUN = {
     SUBMIT.key: submit,
     TO_DRAFT.key: back_to_draft,

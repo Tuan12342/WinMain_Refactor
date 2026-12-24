@@ -7,4 +7,5 @@ urlpatterns = [
     path("work-orders/", include("apps.workorders.urls")),
     path("repair-requests/", include("apps.repair_requests.urls")),
     path("meters/", include("apps.meters.urls")),
+    path("maintenance-plans/", include("apps.planning.urls")),
 ]

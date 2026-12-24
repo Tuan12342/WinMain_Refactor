@@ -126,4 +126,15 @@ Bạn chốt 23/12/2026:
 18. Một tài sản không thêm được hai thông số cùng tên, vì file CSV chỉ ra thông số bằng tài sản và tên. Dữ liệu cũ trùng tên vẫn giữ.
 19. Nhân viên tài sản nhập thêm lần đọc nhưng không sửa, xoá; sửa và xoá cần `meter_entry`. Sửa, xoá được ghi vào nhật ký thông số.
 20. Ngày đọc sớm hơn lần trước thì nhắc nhưng vẫn lưu; ngày trong tương lai không chặn, như site cũ.
-21. Nhập CSV lần đọc: mỗi thông số chỉ xét luật với giá trị cuối cùng trong file, không sinh phiếu cho các dòng trước (bạn chốt 24/12/2026, làm ở phase 8).
+21. Nhập CSV lần đọc: mỗi thông số chỉ xét luật với giá trị cuối cùng trong file, không sinh phiếu cho các dòng trước (bạn chốt 24/12/2026).
+22. Phiếu đã hoàn thành (7) không xoá được vì là lịch sử bảo trì. Phiếu trạng thái khác thì Quản lý bảo trì xoá được; yêu cầu gốc trở về Mới.
+23. Dự án của kế hoạch không bắt buộc. Dự án không khớp Site của tài sản thì phiếu sinh ra không có dự án, lý do ghi trong nhật ký.
+24. Kế hoạch đã sinh phiếu thì không xoá được, chỉ huỷ duyệt.
+25. Đổi tài sản của kế hoạch, hoặc bật lại một luật đang tắt, cũng phải duyệt lại (mở rộng KB-08). Tắt luật thì không.
+26. Không duyệt được kế hoạch không có luật nào đang bật.
+27. Kế hoạch chưa có ảnh và giờ công dự kiến như form cũ.
+28. Lịch chỉ tính lại khi chính luật đó đổi lịch. Luật không bị sửa mà tới kỳ trong lúc kế hoạch chờ duyệt lại thì khi duyệt vẫn sinh 1 phiếu cho kỳ gần nhất; trang xem trước nêu rõ (người dùng chốt 2026-12-24).
+29. Sửa giá trị hoặc xoá lần đọc đã làm luật `mỗi` sinh phiếu thì mốc kế tiếp tính lại theo giá trị đúng. Sửa lịch của luật thời gian thì kỳ sinh nhầm nằm quá xa trong tương lai không còn giữ chỗ.
+30. Thông số đang có luật thì không đổi tài sản, đơn vị tính.
+31. Một kỳ cộng số kỳ sinh trước tối đa 20 năm.
+32. Tài sản ở trạng thái có bật "chặn tự sinh phiếu" (mặc định: Ngừng sử dụng) thì không luật nào sinh phiếu cho nó, lý do ghi trong nhật ký; dùng lại thì tiếp tục từ kỳ chưa tới hạn gần nhất, không sinh bù kỳ đã qua. Chỉ xét chính tài sản đó, không xét tài sản cha (người dùng chốt 2026-12-24).
