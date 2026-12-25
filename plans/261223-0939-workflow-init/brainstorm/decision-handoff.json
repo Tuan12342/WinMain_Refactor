@@ -3,184 +3,75 @@
   "work_item_id": "261223-0939-workflow-init",
   "status": "ready_for_plan",
   "handoff_status": "ready_for_plan",
-  "problem_statement": "Dựng lại WinMain CMMS (quản lý bảo trì, ViCem Bút Sơn, OpenERP 7) thành web app mới có tính năng như site cũ; không có source và database.",
+  "problem_statement": "D\u1ef1ng l\u1ea1i WinMain CMMS (qu\u1ea3n l\u00fd b\u1ea3o tr\u00ec, ViCem B\u00fat S\u01a1n, OpenERP 7) th\u00e0nh web app m\u1edbi c\u00f3 t\u00ednh n\u0103ng nh\u01b0 site c\u0169; kh\u00f4ng c\u00f3 source v\u00e0 database.",
   "goals": [
-    "Tính năng và quy tắc nghiệp vụ giống site cũ",
-    "Chuyển toàn bộ dữ liệu đang có"
+    "T\u00ednh n\u0103ng v\u00e0 quy t\u1eafc nghi\u1ec7p v\u1ee5 gi\u1ed1ng site c\u0169",
+    "Chuy\u1ec3n to\u00e0n b\u1ed9 d\u1eef li\u1ec7u \u0111ang c\u00f3"
   ],
   "scope_in": [
-    "P1: Site/phân quyền, tài sản, yêu cầu sửa chữa, phiếu công việc, kế hoạch, thông số, báo cáo và in",
-    "P2: vật tư, BOM, tài liệu, dự án, hướng dẫn công việc",
-    "P3: sự cố, lịch sử dừng máy, hiệu chuẩn, bảo hành, nhóm email",
-    "P4: mua hàng, kho, nhập SAP, bán hàng/CRM, kế toán, bảo hiểm, dự án/khảo sát/helpdesk (FR-080..086)"
+    "P1: Site/ph\u00e2n quy\u1ec1n, t\u00e0i s\u1ea3n, y\u00eau c\u1ea7u s\u1eeda ch\u1eefa, phi\u1ebfu c\u00f4ng vi\u1ec7c, k\u1ebf ho\u1ea1ch, th\u00f4ng s\u1ed1, b\u00e1o c\u00e1o v\u00e0 in",
+    "P2: v\u1eadt t\u01b0, BOM, t\u00e0i li\u1ec7u, d\u1ef1 \u00e1n, h\u01b0\u1edbng d\u1eabn c\u00f4ng vi\u1ec7c",
+    "P3: s\u1ef1 c\u1ed1, l\u1ecbch s\u1eed d\u1eebng m\u00e1y, hi\u1ec7u chu\u1ea9n, b\u1ea3o h\u00e0nh, nh\u00f3m email",
+    "P4: mua h\u00e0ng, kho, nh\u1eadp SAP, b\u00e1n h\u00e0ng/CRM, k\u1ebf to\u00e1n, b\u1ea3o hi\u1ec3m, d\u1ef1 \u00e1n/kh\u1ea3o s\u00e1t/helpdesk (FR-080..086)"
   ],
   "scope_out": [
-    "Công cụ quản trị riêng của OpenERP: cài module, sửa view, workflow engine"
+    "C\u00f4ng c\u1ee5 qu\u1ea3n tr\u1ecb ri\u00eang c\u1ee7a OpenERP: c\u00e0i module, s\u1eeda view, workflow engine"
   ],
   "constraints": [
-    "Một người làm (track lite)",
-    "Không dùng Odoo",
-    "Không có bản sao lưu DB; chỉ xuất phần admin đang thấy, chấp nhận thiếu",
-    "Không thử thêm và không xóa ZZTEST trên site cũ",
-    "Độc lập với Atlas CMMS ở D:/projects/cmms; không chép mã AGPL"
+    "M\u1ed9t ng\u01b0\u1eddi l\u00e0m (track lite)",
+    "Kh\u00f4ng d\u00f9ng Odoo",
+    "Kh\u00f4ng c\u00f3 b\u1ea3n sao l\u01b0u DB; ch\u1ec9 xu\u1ea5t ph\u1ea7n admin \u0111ang th\u1ea5y, ch\u1ea5p nh\u1eadn thi\u1ebfu",
+    "Kh\u00f4ng th\u1eed th\u00eam v\u00e0 kh\u00f4ng x\u00f3a ZZTEST tr\u00ean site c\u0169",
+    "\u0110\u1ed9c l\u1eadp v\u1edbi Atlas CMMS \u1edf D:/projects/cmms; kh\u00f4ng ch\u00e9p m\u00e3 AGPL"
   ],
-  "chosen_direction": "Tự viết web app mới bằng Django 5.2 LTS + HTMX + PostgreSQL 18 (ADR-001), theo thứ tự P1 → P4; mua hàng, kho, kế toán để sau.",
+  "chosen_direction": "T\u1ef1 vi\u1ebft web app m\u1edbi b\u1eb1ng Django 5.2 LTS + HTMX + PostgreSQL 18 (ADR-001), theo th\u1ee9 t\u1ef1 P1 \u2192 P4; mua h\u00e0ng, kho, k\u1ebf to\u00e1n \u0111\u1ec3 sau.",
   "architecture_decisions": [
-    "Tự viết, không dùng Odoo",
-    "Dữ liệu cách ly theo cây tài sản của Site (FR-001)",
-    "Site cũ làm sai thì sửa và ghi vào danh sách khác biệt: chặn ngày kết thúc trước ngày bắt đầu; mở lại phiếu thì vô hiệu dòng lịch sử dừng máy",
-    "Chuyển dữ liệu cũ là phase cuối của P1"
+    "T\u1ef1 vi\u1ebft, kh\u00f4ng d\u00f9ng Odoo",
+    "D\u1eef li\u1ec7u c\u00e1ch ly theo c\u00e2y t\u00e0i s\u1ea3n c\u1ee7a Site (FR-001)",
+    "Site c\u0169 l\u00e0m sai th\u00ec s\u1eeda v\u00e0 ghi v\u00e0o danh s\u00e1ch kh\u00e1c bi\u1ec7t: ch\u1eb7n ng\u00e0y k\u1ebft th\u00fac tr\u01b0\u1edbc ng\u00e0y b\u1eaft \u0111\u1ea7u; m\u1edf l\u1ea1i phi\u1ebfu th\u00ec v\u00f4 hi\u1ec7u d\u00f2ng l\u1ecbch s\u1eed d\u1eebng m\u00e1y",
+    "Chuy\u1ec3n d\u1eef li\u1ec7u c\u0169 l\u00e0 phase cu\u1ed1i c\u1ee7a P1"
   ],
   "ui_decisions": [
-    "Dùng Tabler/Bootstrap 5, không build Node",
-    "Danh sách dày, form nhiều tab, thao tác theo trạng thái ở đầu form",
-    "Giao diện tiếng Việt, ngày dd-mm-yyyy, phân cách nghìn bằng dấu phẩy"
+    "D\u00f9ng Tabler/Bootstrap 5, kh\u00f4ng build Node",
+    "Danh s\u00e1ch d\u00e0y, form nhi\u1ec1u tab, thao t\u00e1c theo tr\u1ea1ng th\u00e1i \u1edf \u0111\u1ea7u form",
+    "Giao di\u1ec7n ti\u1ebfng Vi\u1ec7t, ng\u00e0y dd-mm-yyyy, ph\u00e2n c\u00e1ch ngh\u00ecn b\u1eb1ng d\u1ea5u ph\u1ea9y"
   ],
-  "information_architecture": {
-    "navigation_model": "Sidebar theo nhóm menu của site cũ; danh sách → chi tiết nhiều tab; ẩn mục người dùng không có quyền",
-    "entry_points": [
-      "Đăng nhập → Bảng làm việc của tôi",
-      "Link trực tiếp tới phiếu/yêu cầu/tài sản"
-    ],
-    "primary_zones": [
-      {
-        "name": "filter rail",
-        "purpose": "narrows the working set fast"
-      },
-      {
-        "name": "primary canvas",
-        "purpose": "shows the highest-value table, board, or timeline"
-      },
-      {
-        "name": "inspector",
-        "purpose": "keeps details and actions near the current record"
-      }
-    ],
-    "notes": [
-      "Giữ 6 nhóm menu gốc của site cũ; các nhóm P4 đang ẩn thêm sau"
-    ]
-  },
+  "information_architecture": [
+    "Navigation model: Sidebar theo nh\u00f3m menu c\u1ee7a site c\u0169; danh s\u00e1ch \u2192 chi ti\u1ebft nhi\u1ec1u tab; \u1ea9n m\u1ee5c ng\u01b0\u1eddi d\u00f9ng kh\u00f4ng c\u00f3 quy\u1ec1n",
+    "Entry points: \u0110\u0103ng nh\u1eadp \u2192 B\u1ea3ng l\u00e0m vi\u1ec7c c\u1ee7a t\u00f4i, Link tr\u1ef1c ti\u1ebfp t\u1edbi phi\u1ebfu/y\u00eau c\u1ea7u/t\u00e0i s\u1ea3n",
+    "Gi\u1eef 6 nh\u00f3m menu g\u1ed1c c\u1ee7a site c\u0169; c\u00e1c nh\u00f3m P4 \u0111ang \u1ea9n th\u00eam sau"
+  ],
   "sitemap": [
-    {
-      "name": "Bảng làm việc",
-      "purpose": "Nhóm menu của P1.",
-      "contains": []
-    },
-    {
-      "name": "Tài sản",
-      "purpose": "Nhóm menu của P1.",
-      "contains": []
-    },
-    {
-      "name": "Bảo trì",
-      "purpose": "Nhóm menu của P1.",
-      "contains": []
-    },
-    {
-      "name": "Thông số",
-      "purpose": "Nhóm menu của P1.",
-      "contains": []
-    },
-    {
-      "name": "Báo cáo",
-      "purpose": "Nhóm menu của P1.",
-      "contains": []
-    },
-    {
-      "name": "Cấu hình",
-      "purpose": "Nhóm menu của P1.",
-      "contains": []
-    }
+    "B\u1ea3ng l\u00e0m vi\u1ec7c: Nh\u00f3m menu c\u1ee7a P1.",
+    "T\u00e0i s\u1ea3n: Nh\u00f3m menu c\u1ee7a P1.",
+    "B\u1ea3o tr\u00ec: Nh\u00f3m menu c\u1ee7a P1.",
+    "Th\u00f4ng s\u1ed1: Nh\u00f3m menu c\u1ee7a P1.",
+    "B\u00e1o c\u00e1o: Nh\u00f3m menu c\u1ee7a P1.",
+    "C\u1ea5u h\u00ecnh: Nh\u00f3m menu c\u1ee7a P1."
   ],
   "screen_inventory": [
-    {
-      "name": "Đăng nhập, đổi mật khẩu lần đầu",
-      "goal": "Brainstorm-approved screen or overlay.",
-      "blocks": []
-    },
-    {
-      "name": "Bảng làm việc của tôi",
-      "goal": "Brainstorm-approved screen or overlay.",
-      "blocks": []
-    },
-    {
-      "name": "Tài sản",
-      "goal": "cây, danh sách theo lớp, form nhiều tab, hộp thoại Thay Đổi Vị Trí",
-      "blocks": []
-    },
-    {
-      "name": "Yêu cầu sửa chữa",
-      "goal": "danh sách, form Gửi, form Giải quyết",
-      "blocks": []
-    },
-    {
-      "name": "Phiếu công việc",
-      "goal": "danh sách, kanban, lịch, biểu đồ, form nhiều tab",
-      "blocks": []
-    },
-    {
-      "name": "Kế hoạch bảo trì",
-      "goal": "danh sách, form, form luật thời gian/thông số/sự kiện",
-      "blocks": []
-    },
-    {
-      "name": "Thông số",
-      "goal": "danh sách, form cập nhật nhanh, lịch sử, 2 biểu đồ",
-      "blocks": []
-    },
-    {
-      "name": "Báo cáo",
-      "goal": "M1 đến M5, tuổi thọ thiết bị",
-      "blocks": []
-    },
-    {
-      "name": "Danh mục, người dùng, nhân viên, Site, cấu hình chung",
-      "goal": "Brainstorm-approved screen or overlay.",
-      "blocks": []
-    }
+    "\u0110\u0103ng nh\u1eadp, \u0111\u1ed5i m\u1eadt kh\u1ea9u l\u1ea7n \u0111\u1ea7u: Brainstorm-approved screen or overlay.",
+    "B\u1ea3ng l\u00e0m vi\u1ec7c c\u1ee7a t\u00f4i: Brainstorm-approved screen or overlay.",
+    "T\u00e0i s\u1ea3n: c\u00e2y, danh s\u00e1ch theo l\u1edbp, form nhi\u1ec1u tab, h\u1ed9p tho\u1ea1i Thay \u0110\u1ed5i V\u1ecb Tr\u00ed",
+    "Y\u00eau c\u1ea7u s\u1eeda ch\u1eefa: danh s\u00e1ch, form G\u1eedi, form Gi\u1ea3i quy\u1ebft",
+    "Phi\u1ebfu c\u00f4ng vi\u1ec7c: danh s\u00e1ch, kanban, l\u1ecbch, bi\u1ec3u \u0111\u1ed3, form nhi\u1ec1u tab",
+    "K\u1ebf ho\u1ea1ch b\u1ea3o tr\u00ec: danh s\u00e1ch, form, form lu\u1eadt th\u1eddi gian/th\u00f4ng s\u1ed1/s\u1ef1 ki\u1ec7n",
+    "Th\u00f4ng s\u1ed1: danh s\u00e1ch, form c\u1eadp nh\u1eadt nhanh, l\u1ecbch s\u1eed, 2 bi\u1ec3u \u0111\u1ed3",
+    "B\u00e1o c\u00e1o: M1 \u0111\u1ebfn M5, tu\u1ed5i th\u1ecd thi\u1ebft b\u1ecb",
+    "Danh m\u1ee5c, ng\u01b0\u1eddi d\u00f9ng, nh\u00e2n vi\u00ean, Site, c\u1ea5u h\u00ecnh chung: Brainstorm-approved screen or overlay."
   ],
   "primary_user_flows": [
-    {
-      "name": "Yêu cầu sửa chữa → phiếu → kiểm tra → mở → thực hiện → gửi đóng → duyệt đóng",
-      "steps": [],
-      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
-      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
-    },
-    {
-      "name": "Kế hoạch được duyệt → tự sinh phiếu theo lịch hoặc ngưỡng thông số",
-      "steps": [],
-      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
-      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
-    },
-    {
-      "name": "Nhập thông số → cập nhật lịch sử và biểu đồ",
-      "steps": [],
-      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
-      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
-    }
+    "Y\u00eau c\u1ea7u s\u1eeda ch\u1eefa \u2192 phi\u1ebfu \u2192 ki\u1ec3m tra \u2192 m\u1edf \u2192 th\u1ef1c hi\u1ec7n \u2192 g\u1eedi \u0111\u00f3ng \u2192 duy\u1ec7t \u0111\u00f3ng",
+    "K\u1ebf ho\u1ea1ch \u0111\u01b0\u1ee3c duy\u1ec7t \u2192 t\u1ef1 sinh phi\u1ebfu theo l\u1ecbch ho\u1eb7c ng\u01b0\u1ee1ng th\u00f4ng s\u1ed1",
+    "Nh\u1eadp th\u00f4ng s\u1ed1 \u2192 c\u1eadp nh\u1eadt l\u1ecbch s\u1eed v\u00e0 bi\u1ec3u \u0111\u1ed3"
   ],
-  "interaction_contract": {
-    "buttons": [
-      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
-      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
-    ],
-    "modals": [
-      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
-    ],
-    "notifications": [
-      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
-    ],
-    "state_model": [
-      "empty",
-      "loading",
-      "error",
-      "success",
-      "disabled"
-    ],
-    "contract_notes": [
-      "State model: empty, loading, error, success, disabled"
-    ]
-  },
+  "interaction_contract": [
+    "Buttons: N\u00fat chuy\u1ec3n tr\u1ea1ng th\u00e1i n\u1eb1m \u1edf \u0111\u1ea7u form, m\u00e1y ch\u1ee7 ki\u1ec3m tra l\u1ea1i quy\u1ec1n v\u00e0 tr\u1ea1ng th\u00e1i | Th\u1ee9 t\u1ef1 n\u00fat: n\u00fat ch\u00ednh tr\u01b0\u1edbc, Hu\u1ef7 sau (ng\u01b0\u1eddi d\u00f9ng Windows)",
+    "Modals: Ch\u1ec9 d\u00f9ng cho x\u00e1c nh\u1eadn h\u00e0nh \u0111\u1ed9ng kh\u00f3 \u0111\u1ea3o ng\u01b0\u1ee3c v\u00e0 Thay \u0110\u1ed5i V\u1ecb Tr\u00ed",
+    "Notifications: Toast b\u00e1o \u0111\u00e3 l\u01b0u; l\u1ed7i ch\u1eb7n thao t\u00e1c hi\u1ec7n th\u00e0nh th\u00f4ng b\u00e1o c\u1ed1 \u0111\u1ecbnh trong form",
+    "State model: empty, loading, error, success, disabled",
+    "State model: empty, loading, error, success, disabled"
+  ],
   "concept_options": [],
   "decision_checkpoints": [
     "Confirm the primary user and the riskiest task path.",
@@ -193,12 +84,12 @@
     "SC-004"
   ],
   "design_system": "",
-  "responsive_strategy": "Ưu tiên máy tính; danh sách phiếu, form phiếu, gửi yêu cầu và nhập thông số dùng được ở bề ngang 375px",
+  "responsive_strategy": "\u01afu ti\u00ean m\u00e1y t\u00ednh; danh s\u00e1ch phi\u1ebfu, form phi\u1ebfu, g\u1eedi y\u00eau c\u1ea7u v\u00e0 nh\u1eadp th\u00f4ng s\u1ed1 d\u00f9ng \u0111\u01b0\u1ee3c \u1edf b\u1ec1 ngang 375px",
   "accessibility_constraints": [
-    "Tương phản chữ 4.5:1",
-    "Dùng được bằng bàn phím, thấy rõ focus",
-    "Trạng thái luôn có chữ, không chỉ dựa vào màu",
-    "Vùng bấm tối thiểu 24px, 44px trên điện thoại"
+    "T\u01b0\u01a1ng ph\u1ea3n ch\u1eef 4.5:1",
+    "D\u00f9ng \u0111\u01b0\u1ee3c b\u1eb1ng b\u00e0n ph\u00edm, th\u1ea5y r\u00f5 focus",
+    "Tr\u1ea1ng th\u00e1i lu\u00f4n c\u00f3 ch\u1eef, kh\u00f4ng ch\u1ec9 d\u1ef1a v\u00e0o m\u00e0u",
+    "V\u00f9ng b\u1ea5m t\u1ed1i thi\u1ec3u 24px, 44px tr\u00ean \u0111i\u1ec7n tho\u1ea1i"
   ],
   "state_matrix": [
     "empty",
@@ -209,38 +100,38 @@
   ],
   "product_domain": "operations",
   "primary_user_archetypes": [
-    "Nhân viên sản xuất gửi yêu cầu sửa chữa",
-    "Nhân viên bảo trì thực hiện phiếu",
-    "Trưởng nhóm/quản lý kiểm tra, mở, duyệt đóng phiếu",
-    "Quản lý tài sản",
-    "Lãnh đạo chỉ xem và lấy báo cáo",
-    "Quản trị hệ thống"
+    "Nh\u00e2n vi\u00ean s\u1ea3n xu\u1ea5t g\u1eedi y\u00eau c\u1ea7u s\u1eeda ch\u1eefa",
+    "Nh\u00e2n vi\u00ean b\u1ea3o tr\u00ec th\u1ef1c hi\u1ec7n phi\u1ebfu",
+    "Tr\u01b0\u1edfng nh\u00f3m/qu\u1ea3n l\u00fd ki\u1ec3m tra, m\u1edf, duy\u1ec7t \u0111\u00f3ng phi\u1ebfu",
+    "Qu\u1ea3n l\u00fd t\u00e0i s\u1ea3n",
+    "L\u00e3nh \u0111\u1ea1o ch\u1ec9 xem v\u00e0 l\u1ea5y b\u00e1o c\u00e1o",
+    "Qu\u1ea3n tr\u1ecb h\u1ec7 th\u1ed1ng"
   ],
   "primary_jobs": [
-    "Tính năng và quy tắc nghiệp vụ giống site cũ",
-    "Chuyển toàn bộ dữ liệu đang có"
+    "T\u00ednh n\u0103ng v\u00e0 quy t\u1eafc nghi\u1ec7p v\u1ee5 gi\u1ed1ng site c\u0169",
+    "Chuy\u1ec3n to\u00e0n b\u1ed9 d\u1eef li\u1ec7u \u0111ang c\u00f3"
   ],
   "information_architecture_details": {
-    "navigation_model": "Sidebar theo nhóm menu của site cũ; danh sách → chi tiết nhiều tab; ẩn mục người dùng không có quyền",
+    "navigation_model": "Sidebar theo nh\u00f3m menu c\u1ee7a site c\u0169; danh s\u00e1ch \u2192 chi ti\u1ebft nhi\u1ec1u tab; \u1ea9n m\u1ee5c ng\u01b0\u1eddi d\u00f9ng kh\u00f4ng c\u00f3 quy\u1ec1n",
     "entry_points": [
-      "Đăng nhập → Bảng làm việc của tôi",
-      "Link trực tiếp tới phiếu/yêu cầu/tài sản"
+      "\u0110\u0103ng nh\u1eadp \u2192 B\u1ea3ng l\u00e0m vi\u1ec7c c\u1ee7a t\u00f4i",
+      "Link tr\u1ef1c ti\u1ebfp t\u1edbi phi\u1ebfu/y\u00eau c\u1ea7u/t\u00e0i s\u1ea3n"
     ],
     "primary_zones": [],
     "notes": [
-      "Giữ 6 nhóm menu gốc của site cũ; các nhóm P4 đang ẩn thêm sau"
+      "Gi\u1eef 6 nh\u00f3m menu g\u1ed1c c\u1ee7a site c\u0169; c\u00e1c nh\u00f3m P4 \u0111ang \u1ea9n th\u00eam sau"
     ]
   },
   "interaction_contract_details": {
     "buttons": [
-      "Nút chuyển trạng thái nằm ở đầu form, máy chủ kiểm tra lại quyền và trạng thái",
-      "Thứ tự nút: nút chính trước, Huỷ sau (người dùng Windows)"
+      "N\u00fat chuy\u1ec3n tr\u1ea1ng th\u00e1i n\u1eb1m \u1edf \u0111\u1ea7u form, m\u00e1y ch\u1ee7 ki\u1ec3m tra l\u1ea1i quy\u1ec1n v\u00e0 tr\u1ea1ng th\u00e1i",
+      "Th\u1ee9 t\u1ef1 n\u00fat: n\u00fat ch\u00ednh tr\u01b0\u1edbc, Hu\u1ef7 sau (ng\u01b0\u1eddi d\u00f9ng Windows)"
     ],
     "modals": [
-      "Chỉ dùng cho xác nhận hành động khó đảo ngược và Thay Đổi Vị Trí"
+      "Ch\u1ec9 d\u00f9ng cho x\u00e1c nh\u1eadn h\u00e0nh \u0111\u1ed9ng kh\u00f3 \u0111\u1ea3o ng\u01b0\u1ee3c v\u00e0 Thay \u0110\u1ed5i V\u1ecb Tr\u00ed"
     ],
     "notifications": [
-      "Toast báo đã lưu; lỗi chặn thao tác hiện thành thông báo cố định trong form"
+      "Toast b\u00e1o \u0111\u00e3 l\u01b0u; l\u1ed7i ch\u1eb7n thao t\u00e1c hi\u1ec7n th\u00e0nh th\u00f4ng b\u00e1o c\u1ed1 \u0111\u1ecbnh trong form"
     ],
     "state_model": [
       "empty",
@@ -254,21 +145,21 @@
     ]
   },
   "selected_concept": {
-    "name": "Tự viết web app",
-    "description": "Khung dùng chung (danh sách, lọc, nhóm, xuất Excel, phân quyền, trao đổi) làm trước, nghiệp vụ làm sau.",
-    "rationale": "Người dùng chọn ngày 2026-12-23."
+    "name": "T\u1ef1 vi\u1ebft web app",
+    "description": "Khung d\u00f9ng chung (danh s\u00e1ch, l\u1ecdc, nh\u00f3m, xu\u1ea5t Excel, ph\u00e2n quy\u1ec1n, trao \u0111\u1ed5i) l\u00e0m tr\u01b0\u1edbc, nghi\u1ec7p v\u1ee5 l\u00e0m sau.",
+    "rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-23."
   },
   "rejected_concepts": [
     {
-      "name": "Odoo Community + module CMMS (đề xuất ban đầu, người dùng không chọn)",
+      "name": "Odoo Community + module CMMS (\u0111\u1ec1 xu\u1ea5t ban \u0111\u1ea7u, ng\u01b0\u1eddi d\u00f9ng kh\u00f4ng ch\u1ecdn)",
       "reason": ""
     },
     {
-      "name": "Bản rút gọn chỉ P1",
+      "name": "B\u1ea3n r\u00fat g\u1ecdn ch\u1ec9 P1",
       "reason": ""
     }
   ],
-  "concept_rationale": "Người dùng chọn ngày 2026-12-23.",
+  "concept_rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-23.",
   "ui_readiness": {
     "scope_detected": true,
     "level": "strong",
@@ -295,11 +186,11 @@
   },
   "ui_readiness_warnings": [],
   "dependencies": [
-    "Xuất dữ liệu từ site cũ: chưa làm, cần người dùng đăng nhập"
+    "Xu\u1ea5t d\u1eef li\u1ec7u t\u1eeb site c\u0169: ch\u01b0a l\u00e0m, c\u1ea7n ng\u01b0\u1eddi d\u00f9ng \u0111\u0103ng nh\u1eadp"
   ],
-  "test_strategy": "Kiểm thử theo từng FR; P1 so sánh kết quả với hành vi đã ghi trong đặc tả (nhãn T/D). Kiểm thử chuyển trạng thái WO/WOR, sinh phiếu theo lịch, cách ly dữ liệu giữa các Site, đối chiếu số lượng sau khi chuyển dữ liệu.",
+  "test_strategy": "Ki\u1ec3m th\u1eed theo t\u1eebng FR; P1 so s\u00e1nh k\u1ebft qu\u1ea3 v\u1edbi h\u00e0nh vi \u0111\u00e3 ghi trong \u0111\u1eb7c t\u1ea3 (nh\u00e3n T/D). Ki\u1ec3m th\u1eed chuy\u1ec3n tr\u1ea1ng th\u00e1i WO/WOR, sinh phi\u1ebfu theo l\u1ecbch, c\u00e1ch ly d\u1eef li\u1ec7u gi\u1eefa c\u00e1c Site, \u0111\u1ed1i chi\u1ebfu s\u1ed1 l\u01b0\u1ee3ng sau khi chuy\u1ec3n d\u1eef li\u1ec7u.",
   "tradeoffs": [
-    "Tự do về giao diện, đổi lại phải tự làm khung dùng chung và khối lượng lớn hơn nhiều"
+    "T\u1ef1 do v\u1ec1 giao di\u1ec7n, \u0111\u1ed5i l\u1ea1i ph\u1ea3i t\u1ef1 l\u00e0m khung d\u00f9ng chung v\u00e0 kh\u1ed1i l\u01b0\u1ee3ng l\u1edbn h\u01a1n nhi\u1ec1u"
   ],
   "acceptance_criteria": [
     "SC-001",
@@ -308,59 +199,64 @@
     "SC-004"
   ],
   "risks": [
-    "Dữ liệu xuất ra thiếu các Site admin không thuộc -> người dùng đã chấp nhận",
-    "Làm tất cả với một người -> bàn giao từng nhóm P1 → P4",
-    "P4 chỉ khảo sát mức metadata, không có giao dịch đối chiếu -> đặc tả riêng từng nhóm trước khi làm",
-    "Không chuyển được mật khẩu user -> đặt lại khi đăng nhập lần đầu"
+    "D\u1eef li\u1ec7u xu\u1ea5t ra thi\u1ebfu c\u00e1c Site admin kh\u00f4ng thu\u1ed9c -> ng\u01b0\u1eddi d\u00f9ng \u0111\u00e3 ch\u1ea5p nh\u1eadn",
+    "L\u00e0m t\u1ea5t c\u1ea3 v\u1edbi m\u1ed9t ng\u01b0\u1eddi -> b\u00e0n giao t\u1eebng nh\u00f3m P1 \u2192 P4",
+    "P4 ch\u1ec9 kh\u1ea3o s\u00e1t m\u1ee9c metadata, kh\u00f4ng c\u00f3 giao d\u1ecbch \u0111\u1ed1i chi\u1ebfu -> \u0111\u1eb7c t\u1ea3 ri\u00eang t\u1eebng nh\u00f3m tr\u01b0\u1edbc khi l\u00e0m",
+    "Kh\u00f4ng chuy\u1ec3n \u0111\u01b0\u1ee3c m\u1eadt kh\u1ea9u user -> \u0111\u1eb7t l\u1ea1i khi \u0111\u0103ng nh\u1eadp l\u1ea7n \u0111\u1ea7u"
   ],
   "open_questions": [
-    "Web mới chạy trên máy chủ nào?",
-    "Khi tới P4, ai mô tả và nghiệm thu nghiệp vụ? (không chặn P1–P3)"
+    "Web m\u1edbi ch\u1ea1y tr\u00ean m\u00e1y ch\u1ee7 n\u00e0o?",
+    "Khi t\u1edbi P4, ai m\u00f4 t\u1ea3 v\u00e0 nghi\u1ec7m thu nghi\u1ec7p v\u1ee5? (kh\u00f4ng ch\u1eb7n P1\u2013P3)",
+    "Confirm explicit problem statement and expected business outcome.",
+    "Confirm in-scope vs out-of-scope boundaries for first delivery.",
+    "Confirm constraints: timeline, compliance, risk tolerance, and budget.",
+    "Clarify unknown: Production server, operating system, domain name and certificate approach have not been chosen.",
+    "Clarify unknown: When the legacy site will be accessible for export, and which sites and records its admin account cannot see.",
+    "Clarify unknown: Measurable business success metrics; project-context.md still says TBD, as it does for personas and the key user journey."
   ],
   "sources": [
+    "docs/project-spec.md",
     "docs\\project-context.md",
+    "plans/261223-0939-workflow-init/reports/brainstorm-261223-0945-legacy-site-analysis.md",
     "plans\\261223-0939-workflow-init\\brainstorm\\brainstorm-v01.md",
     "plans\\261223-0939-workflow-init\\brainstorm\\brainstorm-v02.md",
-    "plans\\project-scan-report.json",
-    "docs/project-spec.md",
-    "plans/261223-0939-workflow-init/reports/brainstorm-261223-0945-legacy-site-analysis.md"
+    "plans\\project-scan-report.json"
   ],
   "approved_by": "",
   "approved_at": "",
-  "updated_at": "2026-12-23T04:01:41+00:00",
+  "updated_at": "2026-12-25T01:35:03+00:00",
   "created_at": "2026-12-23T02:41:58+00:00",
   "brainstorm_recommendation": {
-    "recommended_depth": "deep",
-    "recommended_session_pattern": "multi-loop (>=3 options + tradeoffs + risk convergence)",
-    "score": 8,
-    "confidence": 0.9,
+    "recommended_depth": "basic",
+    "recommended_session_pattern": "single-loop (problem/scope/constraints + acceptance criteria)",
+    "score": 4,
+    "confidence": 0.78,
     "factors": [
-      "[+3] purpose_confidence=0.15 (low)",
-      "[+1] one high/critical finding detected",
-      "[+2] missing_information=11",
-      "[+1] repository_index_entries=13",
-      "[+1] architecture boundaries are still mixed/uncertain"
+      "[+2] missing_information=10",
+      "[+1] files_scanned=720",
+      "[+1] repository_index_entries=30"
     ],
     "required_clarifications": [
-      "Web mới chạy trên máy chủ nào?",
-      "Khi tới P4, ai mô tả và nghiệm thu nghiệp vụ? (không chặn P1–P3)"
+      "Clarify unknown: Production server, operating system, domain name and certificate approach have not been chosen.",
+      "Clarify unknown: When the legacy site will be accessible for export, and which sites and records its admin account cannot see.",
+      "Clarify unknown: Measurable business success metrics; project-context.md still says TBD, as it does for personas and the key user journey."
     ],
     "requires_user_confirmation": true,
     "decision_status": "pending_user_confirmation",
     "policy": "advisory-only",
-    "generated_at": "2026-12-23T02:42:43+00:00"
+    "generated_at": "2026-12-25T01:35:03+00:00"
   },
   "requirement_confirmation_required": true,
   "requirement_confirmation_status": "pending",
   "inference_policy": "advisory-only",
-  "inferred_problem_statement": "",
-  "inferred_chosen_direction": "",
+  "inferred_problem_statement": "Web qu\u1ea3n l\u00fd b\u1ea3o tr\u00ec: t\u00e0i s\u1ea3n, y\u00eau c\u1ea7u s\u1eeda ch\u1eefa, phi\u1ebfu c\u00f4ng vi\u1ec7c, k\u1ebf ho\u1ea1ch b\u1ea3o tr\u00ec, th\u00f4ng s\u1ed1 v\u1eadn h\u00e0nh, b\u00e1o c\u00e1o. Vi\u1ebft b\u1eb1ng Django 5.2, HTMX v\u00e0 PostgreSQL 18, ch\u1ea1y b\u1eb1ng Docker Compose.",
+  "inferred_chosen_direction": "API-centric server architecture with Python backend components.",
   "ba_extracted": true,
   "user_stories": [
     {
       "id": "US-001",
       "priority": "P1",
-      "story": "Là nhân viên sản xuất, tôi muốn gửi yêu cầu sửa chữa cho một tài sản để bộ phận bảo trì xử lý.",
+      "story": "L\u00e0 nh\u00e2n vi\u00ean s\u1ea3n xu\u1ea5t, t\u00f4i mu\u1ed1n g\u1eedi y\u00eau c\u1ea7u s\u1eeda ch\u1eefa cho m\u1ed9t t\u00e0i s\u1ea3n \u0111\u1ec3 b\u1ed9 ph\u1eadn b\u1ea3o tr\u00ec x\u1eed l\u00fd.",
       "requirements": [
         "FR-020",
         "FR-021",
@@ -370,7 +266,7 @@
     {
       "id": "US-002",
       "priority": "P1",
-      "story": "Là trưởng nhóm bảo trì, tôi muốn chuyển yêu cầu thành phiếu và phân công để việc có người chịu trách nhiệm.",
+      "story": "L\u00e0 tr\u01b0\u1edfng nh\u00f3m b\u1ea3o tr\u00ec, t\u00f4i mu\u1ed1n chuy\u1ec3n y\u00eau c\u1ea7u th\u00e0nh phi\u1ebfu v\u00e0 ph\u00e2n c\u00f4ng \u0111\u1ec3 vi\u1ec7c c\u00f3 ng\u01b0\u1eddi ch\u1ecbu tr\u00e1ch nhi\u1ec7m.",
       "requirements": [
         "FR-023",
         "FR-031"
@@ -379,7 +275,7 @@
     {
       "id": "US-003",
       "priority": "P1",
-      "story": "Là nhân viên bảo trì, tôi muốn ghi công việc, vật tư, thời gian rồi gửi đóng phiếu để lưu lịch sử và chi phí của máy.",
+      "story": "L\u00e0 nh\u00e2n vi\u00ean b\u1ea3o tr\u00ec, t\u00f4i mu\u1ed1n ghi c\u00f4ng vi\u1ec7c, v\u1eadt t\u01b0, th\u1eddi gian r\u1ed3i g\u1eedi \u0111\u00f3ng phi\u1ebfu \u0111\u1ec3 l\u01b0u l\u1ecbch s\u1eed v\u00e0 chi ph\u00ed c\u1ee7a m\u00e1y.",
       "requirements": [
         "FR-032",
         "FR-034",
@@ -390,7 +286,7 @@
     {
       "id": "US-004",
       "priority": "P1",
-      "story": "Là quản lý bảo trì, tôi muốn lập kế hoạch định kỳ và theo ngưỡng thông số để phiếu tự sinh đúng hạn.",
+      "story": "L\u00e0 qu\u1ea3n l\u00fd b\u1ea3o tr\u00ec, t\u00f4i mu\u1ed1n l\u1eadp k\u1ebf ho\u1ea1ch \u0111\u1ecbnh k\u1ef3 v\u00e0 theo ng\u01b0\u1ee1ng th\u00f4ng s\u1ed1 \u0111\u1ec3 phi\u1ebfu t\u1ef1 sinh \u0111\u00fang h\u1ea1n.",
       "requirements": [
         "FR-040",
         "FR-041",
@@ -401,7 +297,7 @@
     {
       "id": "US-005",
       "priority": "P1",
-      "story": "Là quản lý tài sản, tôi muốn quản lý cây tài sản và đổi vị trí có lưu vết để tra được lịch sử từng thiết bị.",
+      "story": "L\u00e0 qu\u1ea3n l\u00fd t\u00e0i s\u1ea3n, t\u00f4i mu\u1ed1n qu\u1ea3n l\u00fd c\u00e2y t\u00e0i s\u1ea3n v\u00e0 \u0111\u1ed5i v\u1ecb tr\u00ed c\u00f3 l\u01b0u v\u1ebft \u0111\u1ec3 tra \u0111\u01b0\u1ee3c l\u1ecbch s\u1eed t\u1eebng thi\u1ebft b\u1ecb.",
       "requirements": [
         "FR-010",
         "FR-014",
@@ -411,7 +307,7 @@
     {
       "id": "US-006",
       "priority": "P1",
-      "story": "Là lãnh đạo, tôi muốn xem và xuất báo cáo công việc để theo dõi tình hình bảo trì.",
+      "story": "L\u00e0 l\u00e3nh \u0111\u1ea1o, t\u00f4i mu\u1ed1n xem v\u00e0 xu\u1ea5t b\u00e1o c\u00e1o c\u00f4ng vi\u1ec7c \u0111\u1ec3 theo d\u00f5i t\u00ecnh h\u00ecnh b\u1ea3o tr\u00ec.",
       "requirements": [
         "FR-060",
         "FR-061"
@@ -423,8 +319,8 @@
     "web"
   ],
   "assumptions": [
-    "⚠️ Vai trò trong user story suy ra từ nhóm quyền và form của site cũ, chưa phỏng vấn người dùng",
-    "\"Giống hệt\" là giống tính năng và quy tắc, không bắt buộc giống từng điểm ảnh"
+    "\u26a0\ufe0f Vai tr\u00f2 trong user story suy ra t\u1eeb nh\u00f3m quy\u1ec1n v\u00e0 form c\u1ee7a site c\u0169, ch\u01b0a ph\u1ecfng v\u1ea5n ng\u01b0\u1eddi d\u00f9ng",
+    "\"Gi\u1ed1ng h\u1ec7t\" l\u00e0 gi\u1ed1ng t\u00ednh n\u0103ng v\u00e0 quy t\u1eafc, kh\u00f4ng b\u1eaft bu\u1ed9c gi\u1ed1ng t\u1eebng \u0111i\u1ec3m \u1ea3nh"
   ],
   "conflicts": [],
   "ba_readiness": {
@@ -447,7 +343,7 @@
       "runtime": "CPython 3.13",
       "framework": "Django 5.2 LTS + HTMX (server-rendered)",
       "datastore": "PostgreSQL 18",
-      "hosting": "Docker Compose, một máy chủ (chưa chọn máy)",
+      "hosting": "Docker Compose, m\u1ed9t m\u00e1y ch\u1ee7 (ch\u01b0a ch\u1ecdn m\u00e1y)",
       "package_manager": "uv",
       "ui_library": null
     },
@@ -455,15 +351,15 @@
     "adr_path": "plans/261223-0939-workflow-init/stack/ADR-001-django-web-app.md",
     "decision_path": "plans/261223-0939-workflow-init/stack/stack-decision.json",
     "revisit_triggers": [
-      "Màn hình phiếu công việc đầu tiên",
-      "Hạn hỗ trợ Django 5.2",
-      "Tốc độ danh sách và cây tài sản",
-      "Ràng buộc nơi chạy"
+      "M\u00e0n h\u00ecnh phi\u1ebfu c\u00f4ng vi\u1ec7c \u0111\u1ea7u ti\u00ean",
+      "H\u1ea1n h\u1ed7 tr\u1ee3 Django 5.2",
+      "T\u1ed1c \u0111\u1ed9 danh s\u00e1ch v\u00e0 c\u00e2y t\u00e0i s\u1ea3n",
+      "R\u00e0ng bu\u1ed9c n\u01a1i ch\u1ea1y"
     ],
     "open_questions": [
-      "HTMX có đủ cho danh sách phiếu có lọc, nhóm nhiều cấp, xuất Excel không? Chưa thử vì người dùng chọn bỏ qua spike.",
-      "Máy chủ chạy thật chưa xác định."
+      "HTMX c\u00f3 \u0111\u1ee7 cho danh s\u00e1ch phi\u1ebfu c\u00f3 l\u1ecdc, nh\u00f3m nhi\u1ec1u c\u1ea5p, xu\u1ea5t Excel kh\u00f4ng? Ch\u01b0a th\u1eed v\u00ec ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn b\u1ecf qua spike.",
+      "M\u00e1y ch\u1ee7 ch\u1ea1y th\u1eadt ch\u01b0a x\u00e1c \u0111\u1ecbnh."
     ]
   },
-  "stack_choice": "Tabler (Bootstrap 5) + HTMX, file tĩnh chép vào dự án, không build Node (người dùng chốt 2026-12-23)"
+  "stack_choice": "Tabler (Bootstrap 5) + HTMX, file t\u0129nh ch\u00e9p v\u00e0o d\u1ef1 \u00e1n, kh\u00f4ng build Node (ng\u01b0\u1eddi d\u00f9ng ch\u1ed1t 2026-12-23)"
 }

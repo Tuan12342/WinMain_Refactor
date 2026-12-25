@@ -1,58 +1,51 @@
 {
   "project_root": "D:\\projects\\WinMain_Refactor",
-  "detected_case": "greenfield",
+  "detected_case": "ready",
   "confidence": 0.95,
   "evidence": [
-    "artifact_count=0/5",
-    "existing_artifacts=none",
-    "missing_artifacts=workflow_status,scan_report,work_items,project_context,sharded_index",
-    "has_source=False",
-    "no_source_footprint_detected",
-    "workflow-status.yaml: file missing \u2192 fix: /workflow-init --apply",
-    "project-scan-report.json: file missing \u2192 fix: /document-project",
-    "work-items.yaml: file missing \u2192 fix: /workflow-init --apply",
-    "project-context.md: file missing \u2192 fix: /workflow-init --apply",
-    "docs/sharded/index.md: file missing \u2192 fix: /workflow-init --apply"
+    "artifact_count=5/5",
+    "existing_artifacts=workflow_status,scan_report,work_items,project_context,sharded_index",
+    "missing_artifacts=none",
+    "has_source=True",
+    "source_file_count>=30"
   ],
   "recommended_project_type": "new-project",
   "effective_project_type": "new-project",
   "recommended_next_actions": [
-    "Run /workflow-init --apply --project-type new-project",
-    "Run /brainstorm and capture decisions in docs/project-context.md",
-    "Run /workflow-status --sync",
-    "Run /plan"
+    "Run /workflow-status --sync"
   ],
   "execution_profile": "apply-custom",
   "apply_performed": true,
-  "next_action": "Run /workflow-status --sync.",
+  "next_action": "Run /cook in a fresh session.",
   "next_action_struct": {
-    "command": "/workflow-status --sync",
-    "reason": "Refresh workflow state before discovery.",
-    "requires_new_session": false,
-    "session_guidance": "Same session is acceptable for this step."
+    "command": "/cook",
+    "reason": "Execute approved implementation plan.",
+    "requires_new_session": true,
+    "session_guidance": "Run this step in a fresh session for cleaner context. Use /clear or open a new terminal and run claude --resume."
   },
   "interview": [],
   "user_confirmation": "assumed-explicit-apply",
   "statuses": {
-    "plans\\workflow-status.yaml": "updated",
-    "plans\\project-scan-report.json": "updated",
-    "plans\\project-scan-report.yaml": "updated",
-    "docs\\project-context.md": "updated",
-    "docs\\sharded\\index.md": "updated",
-    "CLAUDE.md": "created",
-    "AGENTS.md": "created",
-    ".claude/settings.local.json": "created",
-    ".gitignore (.claude/settings.local.json)": "created",
+    "plans\\workflow-status.yaml": "kept",
+    "plans\\project-scan-report.json": "kept",
+    "plans\\project-scan-report.yaml": "kept",
+    "docs\\project-context.md": "kept",
+    "docs\\sharded\\index.md": "kept",
+    "CLAUDE.md": "updated",
+    "AGENTS.md": "updated",
+    ".claude/settings.local.json": "kept",
+    ".gitignore (.claude/settings.local.json)": "kept",
     ".gitignore (CLAUDE.md)": "updated",
     ".gitignore (AGENTS.md)": "updated",
-    "plans\\work-items.yaml": "created",
+    ".git/hooks/pre-commit-phase-gate.cjs": "installed",
+    "plans\\work-items.yaml": "updated",
     "plans\\261223-0939-workflow-init\\context\\project-context-snapshot.md": "updated",
     "plans\\261223-0939-workflow-init\\brainstorm\\decision-handoff.json": "updated"
   },
   "workflow_init_report": "plans\\workflow-init-report.json",
   "workflow_init_report_yaml": "plans\\workflow-init-report.yaml",
   "markdown_report": null,
-  "generated_at": "2026-12-23T02:41:58+00:00",
+  "generated_at": "2026-12-25T01:33:51+00:00",
   "brainstorm_recommendation": {
     "recommended_depth": "basic",
     "recommended_session_pattern": "single-loop (problem/scope/constraints + acceptance criteria)",
@@ -78,14 +71,14 @@
     "requires_user_confirmation": true,
     "decision_status": "pending_user_confirmation",
     "policy": "advisory-only",
-    "generated_at": "2026-12-23T02:41:58+00:00"
+    "generated_at": "2026-12-25T01:33:51+00:00"
   },
   "work_items_registry": "plans\\work-items.yaml",
   "active_work_item_id": "261223-0939-workflow-init",
   "active_work_item_path": "plans/261223-0939-workflow-init",
   "legacy_migration": {
     "migrated": 0,
-    "active_item_id": "",
-    "items": 0
+    "active_item_id": "261223-0939-workflow-init",
+    "items": 1
   }
 }

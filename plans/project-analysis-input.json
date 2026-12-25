@@ -1,45 +1,231 @@
 {
-  "generated_at": "2026-12-23T02:41:58+00:00",
+  "generated_at": "2026-12-25T01:33:52+00:00",
   "root_path": "D:\\projects\\WinMain_Refactor",
   "scan_mode": "deep",
   "heuristic_summary": {
-    "project_purpose_guess": "Purpose is unclear from static signals. Run deeper discovery and inspect business modules.",
-    "purpose_confidence": 0.45,
-    "architecture_guess": "Architecture appears mixed or monolithic; deeper scan may be required for precise boundaries.",
-    "detected_stacks": [],
-    "dominant_languages": [],
+    "project_purpose_guess": "Web qu\u1ea3n l\u00fd b\u1ea3o tr\u00ec: t\u00e0i s\u1ea3n, y\u00eau c\u1ea7u s\u1eeda ch\u1eefa, phi\u1ebfu c\u00f4ng vi\u1ec7c, k\u1ebf ho\u1ea1ch b\u1ea3o tr\u00ec, th\u00f4ng s\u1ed1 v\u1eadn h\u00e0nh, b\u00e1o c\u00e1o. Vi\u1ebft b\u1eb1ng Django 5.2, HTMX v\u00e0 PostgreSQL 18, ch\u1ea1y b\u1eb1ng Docker Compose.",
+    "purpose_confidence": 0.88,
+    "architecture_guess": "API-centric server architecture with Python backend components.",
+    "detected_stacks": [
+      "Python",
+      "Django",
+      "Containerized"
+    ],
+    "dominant_languages": [
+      {
+        "language": "Python",
+        "files": 290
+      },
+      {
+        "language": "JavaScript",
+        "files": 42
+      }
+    ],
     "serious_findings": [
-      {
-        "severity": "high",
-        "message": "Missing README. Onboarding and architecture comprehension will be slow.",
-        "path": null
-      },
-      {
-        "severity": "medium",
-        "message": "No obvious automated test footprint found.",
-        "path": null
-      },
       {
         "severity": "low",
         "message": "No CI workflow directory detected (.github/workflows).",
         "path": ".github/workflows"
+      },
+      {
+        "severity": "medium",
+        "message": "Scan incomplete in deep mode. Continue with --resume for fuller context.",
+        "path": null
       }
     ]
   },
   "scan_stats": {
-    "files_scanned": 22,
-    "new_files_scanned": 12,
-    "directories_scanned": 8,
+    "files_scanned": 720,
+    "new_files_scanned": 600,
+    "directories_scanned": 100,
     "top_level_dirs": [
+      "C\uf03a",
+      "apps",
+      "certs",
+      "config",
+      "docker",
       "docs",
-      "plans"
+      "plans",
+      "scripts",
+      "static",
+      "templates",
+      "test-results",
+      "tests"
     ]
   },
   "repository_index": [
     {
       "path": "plans/261223-0939-workflow-init",
+      "files": 221,
+      "example": "plans/261223-0939-workflow-init/data-model.md",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "apps/core",
+      "files": 73,
+      "example": "apps/core/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "apps/planning",
+      "files": 44,
+      "example": "apps/planning/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "apps/workorders",
+      "files": 44,
+      "example": "apps/workorders/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "apps/assets",
+      "files": 38,
+      "example": "apps/assets/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "static/third_party",
+      "files": 33,
+      "example": "static/third_party/VERSIONS.md",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "templates/core",
+      "files": 24,
+      "example": "templates/core/export_log_row.html",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "apps/accounts",
+      "files": 22,
+      "example": "apps/accounts/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "templates/assets",
+      "files": 18,
+      "example": "templates/assets/create.html",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "apps/meters",
+      "files": 16,
+      "example": "apps/meters/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "apps/repair_requests",
+      "files": 16,
+      "example": "apps/repair_requests/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "static/css",
+      "files": 16,
+      "example": "static/css/app.css",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "apps/operations",
+      "files": 14,
+      "example": "apps/operations/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "apps/reports",
+      "files": 12,
+      "example": "apps/reports/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "static/js",
+      "files": 12,
+      "example": "static/js/app.js",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "apps/catalogs",
       "files": 10,
-      "example": "plans/261223-0939-workflow-init/brainstorm/brainstorm-v01.md",
+      "example": "apps/catalogs/__init__.py",
+      "role_guess": "frontend-or-client-surface",
+      "confidence": 0.74
+    },
+    {
+      "path": "docker/backup",
+      "files": 10,
+      "example": "docker/backup/backup.sh",
+      "role_guess": "deployment-or-infrastructure",
+      "confidence": 0.74
+    },
+    {
+      "path": "plans/reports",
+      "files": 9,
+      "example": "plans/reports/branches/feat__phase-03-list-framework/commit-latest.md",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "docker/nginx",
+      "files": 7,
+      "example": "docker/nginx/app.conf",
+      "role_guess": "deployment-or-infrastructure",
+      "confidence": 0.74
+    },
+    {
+      "path": "templates/meters",
+      "files": 7,
+      "example": "templates/meters/asset_block.html",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "templates/partials",
+      "files": 6,
+      "example": "templates/partials/back_link.html",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "config/settings",
+      "files": 5,
+      "example": "config/settings/__init__.py",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "templates/accounts",
+      "files": 4,
+      "example": "templates/accounts/login.html",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "static/img",
+      "files": 3,
+      "example": "static/img/favicon.svg",
+      "role_guess": "unknown",
+      "confidence": 0.55
+    },
+    {
+      "path": "scripts/__pycache__",
+      "files": 2,
+      "example": "scripts/__pycache__/load_test.cpython-313.pyc",
       "role_guess": "unknown",
       "confidence": 0.55
     },
@@ -58,85 +244,55 @@
       "confidence": 0.55
     },
     {
-      "path": "docs/project-context.md",
+      "path": "Dockerfile",
       "files": 1,
-      "example": "docs/project-context.md",
+      "example": "Dockerfile",
+      "role_guess": "deployment-or-infrastructure",
+      "confidence": 0.74
+    },
+    {
+      "path": "README.md",
+      "files": 1,
+      "example": "README.md",
       "role_guess": "unknown",
       "confidence": 0.55
     },
     {
-      "path": "docs/sharded",
+      "path": "compose.override.yaml",
       "files": 1,
-      "example": "docs/sharded/index.md",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/project-scan-report.json",
-      "files": 1,
-      "example": "plans/project-scan-report.json",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/project-scan-report.yaml",
-      "files": 1,
-      "example": "plans/project-scan-report.yaml",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/work-items.yaml",
-      "files": 1,
-      "example": "plans/work-items.yaml",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/workflow-init-report.json",
-      "files": 1,
-      "example": "plans/workflow-init-report.json",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/workflow-init-report.yaml",
-      "files": 1,
-      "example": "plans/workflow-init-report.yaml",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/workflow-status.yaml",
-      "files": 1,
-      "example": "plans/workflow-status.yaml",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/project-analysis-input.json",
-      "files": 1,
-      "example": "plans/project-analysis-input.json",
-      "role_guess": "unknown",
-      "confidence": 0.55
-    },
-    {
-      "path": "plans/project-analysis-input.yaml",
-      "files": 1,
-      "example": "plans/project-analysis-input.yaml",
+      "example": "compose.override.yaml",
       "role_guess": "unknown",
       "confidence": 0.55
     }
   ],
-  "startup_hints": [],
+  "startup_hints": [
+    {
+      "scenario": "django:dev-server",
+      "command": "python3 manage.py runserver",
+      "source": "manage.py",
+      "confidence": 0.86
+    }
+  ],
   "key_file_snippets": [
     {
+      "path": "README.md",
+      "snippet": "# WinMain CMMS\n\nWeb qu\u1ea3n l\u00fd b\u1ea3o tr\u00ec: t\u00e0i s\u1ea3n, y\u00eau c\u1ea7u s\u1eeda ch\u1eefa, phi\u1ebfu c\u00f4ng vi\u1ec7c, k\u1ebf ho\u1ea1ch b\u1ea3o tr\u00ec, th\u00f4ng s\u1ed1 v\u1eadn h\u00e0nh, b\u00e1o c\u00e1o. Vi\u1ebft b\u1eb1ng Django 5.2, HTMX v\u00e0 PostgreSQL 18, ch\u1ea1y b\u1eb1ng Docker Compose.\n\n| B\u1ea1n mu\u1ed1n | \u0110\u1ecdc |\n|---|---|\n| C\u00e0i l\u00ean m\u00e1y ch\u1ee7, c\u1eadp nh\u1eadt, sao l\u01b0u, ph\u1ee5c h\u1ed3i | [docs/deployment-guide.md](docs/deployment-guide.md) |\n| D\u00f9ng ph\u1ea7n m\u1ec1m, theo t\u1eebng vai tr\u00f2 | [docs/user-guide.md](docs/user-guide.md) |\n| Hi\u1ec3u m\u00e3 ngu\u1ed3n tr\u01b0\u1edbc khi s\u1eeda | [docs/project-architecture.md](docs/project-architecture.md) |\n| Bi\u1ebft ph\u1ea7n m\u1ec1m ph\u1ea3i l\u00e0m g\u00ec | [docs/project-spec.md](docs/project-spec.md) |\n\n## Ch\u1ea1y tr\u00ean m\u00e1y ph\u00e1t tri\u1ec3n\n\nC\u1ea7n Docker Desktop v\u00e0 Git. Tr\u00ean Windows, g\u00f5 c\u00e1c l\u1ec7nh trong Git Bash.\n\n```bash\ncp .env.example .env      # \u0111i\u1ec1n DJANGO_SECRET_KEY, POSTGRES_PASSWORD, APP_DB_PASSWORD\ndocker compose up -d      # m\u1edf http://localhost:8000\ndocker compose exec web python manage.py createsuperuser\ndocker compose exec web python manage.py seed_demo    # d\u1eef li\u1ec7u m\u1eabu, kh\u00f4ng b\u1eaft bu\u1ed9c\n```\n\nL\u1ec7nh tr\u00ean b\u1eadt ch\u1ebf \u0111\u1ed9 ph\u00e1t tri\u1ec3n. M\u00e1y ch\u1ee7 th\u1eadt c\u00e0i theo c\u00e1ch kh\u00e1c: xem t\u00e0i li\u1ec7u tri\u1ec3n khai.\n\n## Ki\u1ec3m tra tr\u01b0\u1edbc khi commit\n\n```bash\nbash scripts/check.sh                                      # lint, ki\u1ec3u, b\u1ea3o m\u1eadt, test\ndocker compose --profile e2e run --rm e2e pytest -m e2e    # tr\u00ecnh duy\u1ec7t th\u1eadt\n```"
+    },
+    {
       "path": "CLAUDE.md",
-      "snippet": "# CLAUDE.md\n\n## Project Workflow Context\n\n- Generated at: `2026-12-23T02:41:58+00:00`\n- Workflow project type: `new-project`\n- Workflow track: `lite`\n\n## Project Context\n\n- Full context: `docs/project-context.md`\n- Architecture: `docs/project-architecture.md`\n- Spec & acceptance criteria: `docs/project-spec.md`\n\n## Working Agreements\n\n1. Run `/workflow-status --sync` before major work.\n2. Run major steps in fresh sessions: `/plan`, `/cook`, `/fix`, `/debug`, `/test`, `/code-review`, `/git`.\n3. For brownfield discovery, run `/document-project` before planning.\n4. For medium/large/hotfix work, run `/check-readiness` before `/cook`.\n\n## Non-Negotiable Engineering Guardrails\n\n<!-- WORKFLOW-GUARDRAILS-START -->\n1. No hard-coded secrets/config:\n- Never hard-code API keys, tokens, passwords, DSN, or env-specific endpoints.\n- Use environment variables or secure config providers.\n2. Lint and conventions are mandatory:\n- Do not mark work done unless lint/style/convention checks pass.\n3. Typecheck and build are mandatory when applicable:\n- Changes that affect typed/buildable code must pass typecheck and build.\n4. Tests are mandatory when applicable:\n- New code and changed behavior require passing tests for impacted scope.\n5. Security baseline is mandatory:\n- Run secret scan and dependency audit before release/review sign-off.\n6. Evidence before completion claim:\n- Never claim \\\"done\\\" without command outputs showing pass status.\n<!-- WORKFLOW-GUARDRAILS-END -->\n\n## Notes\n\n- Keep this file concise and project-specific.\n- Add architecture and build/test conventions below this section.\n\n<!-- WORKFLOW-INJECT-START -->\n## Workflow Inject (Auto)\n- Updated at: `2026-12-23T02:41:58+00:00`\n- Project type: `new-project`\n- Track: `lite`\n- Session guidance: start a fresh session for major workflow steps.\n<!-- WORKFLOW-INJECT-END -->"
+      "snippet": "# CLAUDE.md\n\n## Project Workflow Context\n\n- Generated at: `2026-12-23T02:41:58+00:00`\n- Workflow project type: `new-project`\n- Workflow track: `lite`\n\n## Project Context\n\n- Full context: `docs/project-context.md`\n- Architecture: `docs/project-architecture.md`\n- Spec & acceptance criteria: `docs/project-spec.md`\n\n## Working Agreements\n\n1. Run `/workflow-status --sync` before major work.\n2. Run major steps in fresh sessions: `/plan`, `/cook`, `/fix`, `/debug`, `/test`, `/code-review`, `/git`.\n3. For brownfield discovery, run `/document-project` before planning.\n4. For medium/large/hotfix work, run `/check-readiness` before `/cook`.\n\n## Non-Negotiable Engineering Guardrails\n<!-- WORKFLOW-GUARDRAILS-START -->\n1. No hard-coded secrets/config:\n- Never hard-code API keys, tokens, passwords, DSN, or env-specific endpoints.\n- Use environment variables or secure config providers.\n2. Lint and conventions are mandatory:\n- Do not mark work done unless lint/style/convention checks pass.\n3. Typecheck and build are mandatory when applicable:\n- Changes that affect typed/buildable code must pass typecheck and build.\n4. Tests are mandatory when applicable:\n- New code and changed behavior require passing tests for impacted scope.\n5. Security baseline is mandatory:\n- Run secret scan and dependency audit before release/review sign-off.\n6. Evidence before completion claim:\n- Never claim \"done\" without command outputs showing pass status.\n<!-- WORKFLOW-GUARDRAILS-END -->\n## Notes\n\n- Keep this file concise and project-specific.\n- Add architecture and build/test conventions below this section.\n<!-- WORKFLOW-INJECT-START -->\n## Workflow Inject (Auto)\n- Updated at: `2026-12-25T01:33:51+00:00`\n- Project type: `new-project`\n- Track: `lite`\n- Session guidance: start a fresh session for major workflow steps.\n<!-- WORKFLOW-INJECT-END -->"
     },
     {
       "path": "AGENTS.md",
-      "snippet": "# AGENTS.md\n\n## Project Workflow Context\n\n- Workflow project type: `new-project`\n- Workflow track: `lite`\n- Primary flow: `/workflow-status --sync` \u2192 follow single next action.\n- Major steps in fresh sessions: `/plan`, `/cook`, `/fix`, `/test`, `/code-review`.\n\n## Project Context\n\n- Full context: `docs/project-context.md`\n- Architecture: `docs/project-architecture.md`\n- Spec & acceptance criteria: `docs/project-spec.md`\n\n## Non-Negotiable Engineering Guardrails\n\n<!-- WORKFLOW-GUARDRAILS-START -->\n1. No hard-coded secrets/config:\n- Never hard-code API keys, tokens, passwords, DSN, or env-specific endpoints.\n- Use environment variables or secure config providers.\n2. Lint and conventions are mandatory:\n- Do not mark work done unless lint/style/convention checks pass.\n3. Typecheck and build are mandatory when applicable:\n- Changes that affect typed/buildable code must pass typecheck and build.\n4. Tests are mandatory when applicable:\n- New code and changed behavior require passing tests for impacted scope.\n5. Security baseline is mandatory:\n- Run secret scan and dependency audit before release/review sign-off.\n6. Evidence before completion claim:\n- Never claim \"done\" without command outputs showing pass status.\n<!-- WORKFLOW-GUARDRAILS-END -->\n\n<!-- WORKFLOW-INJECT-START -->\n## Workflow Inject (Auto)\n- Updated at: `2026-12-23T02:41:58+00:00`\n- Project type: `new-project`\n- Track: `lite`\n- Session guidance: start a fresh session for major workflow steps.\n<!-- WORKFLOW-INJECT-END -->"
+      "snippet": "# AGENTS.md\n\n## Project Workflow Context\n\n- Workflow project type: `new-project`\n- Workflow track: `lite`\n- Primary flow: `/workflow-status --sync` \u2192 follow single next action.\n- Major steps in fresh sessions: `/plan`, `/cook`, `/fix`, `/test`, `/code-review`.\n\n## Project Context\n\n- Full context: `docs/project-context.md`\n- Architecture: `docs/project-architecture.md`\n- Spec & acceptance criteria: `docs/project-spec.md`\n\n## Non-Negotiable Engineering Guardrails\n\n<!-- WORKFLOW-GUARDRAILS-START -->\n1. No hard-coded secrets/config:\n- Never hard-code API keys, tokens, passwords, DSN, or env-specific endpoints.\n- Use environment variables or secure config providers.\n2. Lint and conventions are mandatory:\n- Do not mark work done unless lint/style/convention checks pass.\n3. Typecheck and build are mandatory when applicable:\n- Changes that affect typed/buildable code must pass typecheck and build.\n4. Tests are mandatory when applicable:\n- New code and changed behavior require passing tests for impacted scope.\n5. Security baseline is mandatory:\n- Run secret scan and dependency audit before release/review sign-off.\n6. Evidence before completion claim:\n- Never claim \"done\" without command outputs showing pass status.\n<!-- WORKFLOW-GUARDRAILS-END -->\n<!-- WORKFLOW-INJECT-START -->\n## Workflow Inject (Auto)\n- Updated at: `2026-12-25T01:33:51+00:00`\n- Project type: `new-project`\n- Track: `lite`\n- Session guidance: start a fresh session for major workflow steps.\n<!-- WORKFLOW-INJECT-END -->"
+    },
+    {
+      "path": "pyproject.toml",
+      "snippet": "[project]\nname = \"winmain-cmms\"\nversion = \"0.1.0\"\ndescription = \"Web CMMS qu\u1ea3n l\u00fd b\u1ea3o tr\u00ec\"\nrequires-python = \"==3.13.*\"\ndependencies = [\n    \"django==5.2.20\",\n    \"django-csp==4.0\",\n    \"django-environ==0.14.0\",\n    \"django-filter==26.2\",\n    \"django-htmx==1.29.0\",\n    \"django-treebeard==7.0.3\",\n    \"gunicorn==27.0.1\",\n    \"pillow==13.0.0\",\n    \"psycopg[binary]==3.3.10\",\n    \"weasyprint==70.0\",\n    \"whitenoise==6.12.0\",\n    \"xlsxwriter==3.3.7\",\n]\n\n[dependency-groups]\ndev = [\n    \"django-stubs[compatible-mypy]==6.1.3\",\n    \"factory-boy==3.3.3\",\n    \"mypy\",\n    \"openpyxl==3.1.5\",\n    \"pip-audit==2.10.1\",\n    \"playwright==1.66.1\",\n    \"pypdf==7.4.2\",\n    \"pytest==9.2.0\",\n    \"pytest-cov==7.1.0\",\n    \"pytest-django==4.14.0\",\n    \"pytest-xdist==3.9.0\",\n    \"ruff==0.17.8\",\n    \"types-openpyxl==3.1.5.20261223\",\n]\n\n[tool.uv]\npackage = false\n\n[tool.ruff]\ntarget-version = \"py313\"\nline-length = 100\nextend-exclude = [\"plans\", \"docs\", \".claude\"]\n\n[tool.ruff.lint]\nselect = [\"E\", \"F\", \"I\", \"UP\", \"B\", \"S\", \"DJ\", \"SIM\", \"RUF\"]\n# RUF001-003: ch\u1eef ti\u1ebfng Vi\u1ec7t b\u1ecb nh\u1eadn nh\u1ea7m l\u00e0 k\u00fd t\u1ef1 d\u1ec5 l\u1eabn.\nignore = [\"RUF001\", \"RUF002\", \"RUF003\", \"RUF012\"]\n\n[tool.ruff.lint.per-file-ignores]\n\"tests/**\" = [\"S101\", \"S105\", \"S106\"]\n\"**/migrations/*.py\" = [\"E501\"]\n\"config/settings/*.py\" = [\"F403\", \"F405\"]\n\n[tool.mypy]\npython_version = \"3.13\"\nplugins = [\"mypy_django_plugin.main\"]\nstrict = true\nfiles = [\"apps\", \"config\", \"tests\", \"scripts\"]\nexclude = [\"/migrations/\"]\n\n[tool.django-stubs]\ndjango_settings_module = \"config.settings.test\"\n\n[[tool.mypy.overrides]]\nmodule = [\"factory.*\", \"environ.*\", \"treebeard.*\", \"django_filters.*\", \"xlsxwriter.*\", \"weasyprint.*\"]\nignore_missing_imports = true\n\n[[tool.mypy.overrides]]\n# treebeard kh\u00f4ng c\u00f3 ki\u1ec3u.\nmodule = [\"apps.assets.models\"]\ndisallow_subclassing_any = false\ndisable_error_code = [\"django-manager-missing\"]\n\n[[tool.mypy.overrides]]\n# django-filter kh\u00f4ng c\u00f3 ki\u1ec3u.\nmodule = [\"apps.core.lists.filters\"]\ndisallow_subclassing_any = false\n\n[[tool.mypy.overrides]]\n# WeasyPrint kh\u00f4ng c\u00f3 ki\u1ec3u.\nmodule = [\"apps.reports.pdf\"]\ndisallow_subclassing_any = false\n\n[[tool.mypy.overrides]]\nmodule = [\"tests.*\"]\ndisallow_untyped_calls = false\n\n[tool.pytest.ini_options]\nDJANGO_SETTINGS_MODULE = \"config.settings.test\"\ntestpaths = [\"tests\"]\naddopts = \"--strict-markers -ra\"\nmarkers = [\n    \"e2e: ch\u1ea1y tr\u00ean tr\u00ecnh duy\u1ec7t th\u1eadt, c\u1ea7n service e2e\",\n    \"fr(code): m\u00e3 y\u00eau c\u1ea7u ch\u1ee9c n\u0103ng m\u00e0 test n\u00e0y ki\u1ec3m\",\n]\n\n[tool.coverage.run]\nsource = [\"apps\", \"config\"]\nomit = [\"*/migrations/*\"]"
+    },
+    {
+      "path": "Dockerfile",
+      "snippet": "FROM python:3.13-slim AS base\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/opt/venv/bin:$PATH\n# Th\u01b0 vi\u1ec7n c\u1ee7a WeasyPrint (in PDF).\nRUN apt-get update \\\n    && apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 \\\n    && rm -rf /var/lib/apt/lists/* \\\n    && useradd --uid 1000 --create-home app \\\n    && install -d -o app -g app /data/media\nWORKDIR /app\n\nFROM base AS builder\nENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1\nCOPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /usr/local/bin/uv\nCOPY pyproject.toml uv.lock ./\nRUN uv sync --frozen --no-dev\n\nFROM builder AS dev\nRUN uv sync --frozen\nCOPY . .\nUSER app\n\nFROM dev AS e2e\nUSER root\nENV PLAYWRIGHT_BROWSERS_PATH=/opt/browsers\nRUN playwright install --with-deps --only-shell chromium && rm -rf /var/lib/apt/lists/*\nUSER app\n\nFROM base AS runtime\nCOPY --from=builder /opt/venv /opt/venv\nCOPY . .\n# Gi\u00e1 tr\u1ecb gi\u1ea3, ch\u1ec9 \u0111\u1ec3 n\u1ea1p \u0111\u01b0\u1ee3c settings l\u00fac gom file t\u0129nh; kh\u00f4ng n\u1eb1m l\u1ea1i trong image.\nRUN DJANGO_SETTINGS_MODULE=config.settings.production DJANGO_SECRET_KEY=build-only \\\n    DJANGO_ALLOWED_HOSTS=localhost APP_DB_NAME=x APP_DB_USER=x APP_DB_PASSWORD=x \\\n    python manage.py collectstatic --noinput\n# \u0110\u1eb7t cu\u1ed1i \u0111\u1ec3 \u0111\u1ed5i phi\u00ean b\u1ea3n kh\u00f4ng ph\u1ea3i d\u1ef1ng l\u1ea1i c\u00e1c l\u1edbp tr\u00ean.\nARG APP_VERSION=\nENV APP_VERSION=$APP_VERSION\nUSER app\nEXPOSE 8000\n# B\u00e1o c\u00e1o l\u1edbn v\u00e0 in PDF c\u00f3 th\u1ec3 m\u1ea5t h\u01a1n 30 gi\u00e2y m\u1eb7c \u0111\u1ecbnh c\u1ee7a gunicorn.\nCMD [\"gunicorn\", \"config.wsgi\", \"--bind\", \"0.0.0.0:8000\", \"--workers\", \"2\", \"--threads\", \"4\", \"--timeout\", \"120\", \"--worker-tmp-dir\", \"/dev/shm\"]"
     }
   ]
 }

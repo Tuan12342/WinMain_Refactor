@@ -22,38 +22,38 @@ kpi_baseline:
 signals:
   current_session_id: 61d6280f-ddd8-4b8b-820b-c66ffbb43886
   gate_policy: guided
-  scan_completed: true
-  scan_meaningful: true
+  scan_completed: false
+  scan_meaningful: false
   planning_ready: true
   readiness_passed: true
-  quality_gate_passed: false
+  quality_gate_passed: true
   lint_passed: true
   typecheck_passed: true
   build_passed: true
   tests_passed: true
   ui_smoke_passed: true
-  security_passed: false
-  last_reported_commit: da918e2934022d7c0c0221e9f6c89db66c2403e3
-  last_reported_branch: feat/phase-09-reports-print-dashboard
-  last_reported_commit_at: '2026-12-24T13:08:35+00:00'
-  commit_report_path: plans\reports\branches\feat__phase-09-reports-print-dashboard\commit-latest.md
+  security_passed: true
+  last_reported_commit: b5f2a30b709f2b2b1e6e6740f95ac7bc8fd20452
+  last_reported_branch: feat/phase-10-deployment-and-operations
+  last_reported_commit_at: '2026-12-25T01:15:55+00:00'
+  commit_report_path: plans\reports\branches\feat__phase-10-deployment-and-operations\commit-latest.md
   commit_report_source: auto-sync
   bootstrap_completed_at: ''
   bootstrap_session_id: ''
   bootstrap_status: ''
   bootstrap_actions_run: []
   bootstrap_report: ''
-  updated_at: '2026-12-24T15:22:29+00:00'
+  updated_at: '2026-12-25T01:35:04+00:00'
   scan_mode: deep
   scan_report: plans\project-scan-report.json
-  last_heartbeat_at: '2026-12-24T15:22:29+00:00'
-  last_major_command: /test
-  last_major_command_at: '2026-12-24T14:28:38+00:00'
+  last_heartbeat_at: '2026-12-25T01:35:04+00:00'
+  last_major_command: /document-project
+  last_major_command_at: '2026-12-25T01:35:04+00:00'
   readiness_report: plans\261223-0939-workflow-init\reports\readiness-report.json
   planning_report: plans\261223-0939-workflow-init\reports\readiness-report.json
   readiness_scope: medium
   quality_gate_report: plans\261223-0939-workflow-init\reports\quality-gate-report.json
-updated_at: '2026-12-24T15:22:29+00:00'
+updated_at: '2026-12-25T01:35:04+00:00'
 created_at: '2026-12-23T02:41:58+00:00'
 derived_evidence:
 - current_step=ready-to-test -> phase=implementation (lifecycle-managed)

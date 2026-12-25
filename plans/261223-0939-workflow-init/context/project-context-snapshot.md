@@ -1,7 +1,7 @@
 # Project Context Snapshot
 
-- Generated: `2026-12-24T15:22:29+00:00`
-- Source: `session-init`
+- Generated: `2026-12-25T01:35:04+00:00`
+- Source: `workflow-status-sync:/document-project`
 - Work item: `261223-0939-workflow-init`
 
 # Project Context
@@ -51,103 +51,25 @@
 <!-- AUTO-BRAINSTORM-START -->
 ## Brainstorming Questions (Answer Before /plan)
 
-- 1. What is the single most important business outcome this repository must deliver in this sprint?
-- 2. Who is the primary user persona, and what pain point must be solved first?
-- 3. Which user journey is highest priority for this sprint (from entry to successful outcome)?
-- 4. What is the confirmed local startup path (dependencies, env setup, run command) that we should standardize?
-- 5. Which modules own business-critical logic among: plans/261223-0939-workflow-init, AGENTS.md, CLAUDE.md?
-- 6. Can you clarify: Location of the source code to be refactored, and whether it will be copied here or rewritten from scratch?
-- 7. Can you clarify: What 'WinMain' refers to: a Win32 entry point, a main form or window class, or a product name?
-- 8. Can you clarify: Language, framework, compiler or IDE version, and target Windows versions?
+- 1. Who is the primary user persona, and what pain point must be solved first?
+- 2. Which user journey is highest priority for this sprint (from entry to successful outcome)?
+- 3. Which command should become the official local startup command for contributors, and what prerequisites are mandatory?
+- 4. Which modules own business-critical logic among: plans/261223-0939-workflow-init, apps/core, apps/planning?
+- 5. Can you clarify: Production server, operating system, domain name and certificate approach have not been chosen.?
+- 6. Can you clarify: When the legacy site will be accessible for export, and which sites and records its admin account cannot see.?
+- 7. Can you clarify: Measurable business success metrics; project-context.md still says TBD, as it does for personas and the key user journey.?
+- 8. How should we mitigate this first critical risk: Legacy data migration and P1 acceptance have not been done, so the system cannot yet replace the old site with its hi... -> Get the legacy session early, run the planned 50-record trial per type plus all meter rules, then review import issue...?
 <!-- AUTO-BRAINSTORM-END -->
-
-## Checklist Before /cook
-- [ ] Discovery decisions are explicit and conflict-free
-- [ ] Scope and non-goals are agreed
-- [ ] Acceptance criteria are testable
-- [ ] Critical risks have owners
-
-<!-- AUTO-DISCOVERY-START -->
-## Auto Discovery Snapshot
-
-- Generated: `2026-12-23T02:42:43+00:00`
-- Source: `document-project deep`
-- Root: `D:\projects\WinMain_Refactor`
-- Purpose guess (0.45): Purpose is unclear from static signals. Run deeper discovery and inspect business modules.
-- Architecture guess: Architecture appears mixed or monolithic; deeper scan may be required for precise boundaries.
-
-### Top-level Structure
-
-- `docs`
-- `plans`
-
-### Detected Stacks
-
-- Unknown
-
-### Dominant Languages
-
-- Unknown
-
-### Serious Findings
-
-- [high] Missing README. Onboarding and architecture comprehension will be slow.
-- [medium] No obvious automated test footprint found.
-- [low] No CI workflow directory detected (.github/workflows).
-
-### Next Actions
-
-- Update docs/project-context.md using this scan output before /plan
-- Run /check-readiness and resolve high-risk findings before /cook
-- Create a targeted plan with /plan referencing this scan
-
-### Startup Hints
-
-- No startup hints detected
-
-### Repository Index
-
-- `plans/261223-0939-workflow-init`: unknown (files: 10)
-- `AGENTS.md`: unknown (files: 1)
-- `CLAUDE.md`: unknown (files: 1)
-- `docs/project-context.md`: unknown (files: 1)
-- `docs/sharded`: unknown (files: 1)
-- `plans/project-scan-report.json`: unknown (files: 1)
-- `plans/project-scan-report.yaml`: unknown (files: 1)
-- `plans/work-items.yaml`: unknown (files: 1)
-- `plans/workflow-init-report.json`: unknown (files: 1)
-- `plans/workflow-init-report.yaml`: unknown (files: 1)
-- `plans/workflow-status.yaml`: unknown (files: 1)
-- `plans/project-analysis-input.json`: unknown (files: 1)
-
-### AI Synthesis
-
-- overall_confidence: 0.35 (gate_pass=False)
-- purpose: Purpose cannot be established: the repository contains no source code, only workflow scaffolding generated on 2026-12-23. The folder name 'WinMain_Refactor' suggests a planned refactor of a Windows desktop application (WinMain is the Win32 GUI entry point, or possibly the name of a main form). That is inference from the name alone. docs/project-context.md leaves the problem statement, personas, success metrics and scope blank, so no business problem is documented.
-- architecture: There is no application architecture to describe. No source files, build manifests, runtime surfaces, data stores or external integrations were found. The scanner's guess of 'mixed or monolithic' has no code behind it and should be disregarded. What exists is a documentation and planning scaffold in three parts: (1) agent instructions in CLAUDE.md and AGENTS.md; (2) docs/, holding a mostly blank project-context.md and an empty shard index; (3) plans/, holding workflow state, scan reports and one work item in 'discovery' with a 'draft' handoff. The directory is not a git repository. The .claude directory exists but its contents were not inspected.
-
-### Brainstorm Questions
-
-- 1. What is the single most important business outcome this repository must deliver in this sprint?
-- 2. Who is the primary user persona, and what pain point must be solved first?
-- 3. Which user journey is highest priority for this sprint (from entry to successful outcome)?
-- 4. What is the confirmed local startup path (dependencies, env setup, run command) that we should standardize?
-- 5. Which modules own business-critical logic among: plans/261223-0939-workflow-init, AGENTS.md, CLAUDE.md?
-- 6. Can you clarify: Location of the source code to be refactored, and whether it will be copied here or rewritten from scratch?
-- 7. Can you clarify: What 'WinMain' refers to: a Win32 entry point, a main form or window class, or a product name?
-- 8. Can you clarify: Language, framework, compiler or IDE version, and target Windows versions?
-
-<!-- AUTO-DISCOVERY-END -->
 
 ## Operational Runtime Snapshot
 
-- work_item_state: `validation`
+- work_item_state: `discovery`
 - handoff_status: `ready_for_plan`
-- lifecycle_stage: `validation`
-- lifecycle_status: `blocked`
+- lifecycle_stage: `planning`
+- lifecycle_status: `ready_for_review`
 - active_command: ``
-- last_heartbeat_at: `2026-12-24T14:28:41+00:00`
-- recovery_command: `/quality --strict`
+- last_heartbeat_at: `2026-12-24T16:14:32+00:00`
+- recovery_command: `/code-review`
 
 ## Plan Progress Snapshot
 

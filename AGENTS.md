@@ -30,10 +30,9 @@
 6. Evidence before completion claim:
 - Never claim "done" without command outputs showing pass status.
 <!-- WORKFLOW-GUARDRAILS-END -->
-
 <!-- WORKFLOW-INJECT-START -->
 ## Workflow Inject (Auto)
-- Updated at: `2026-12-23T02:41:58+00:00`
+- Updated at: `2026-12-25T01:33:51+00:00`
 - Project type: `new-project`
 - Track: `lite`
 - Session guidance: start a fresh session for major workflow steps.

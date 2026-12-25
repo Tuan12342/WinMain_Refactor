@@ -1,35 +1,169 @@
-generated_at: '2026-12-23T02:41:58+00:00'
+generated_at: '2026-12-25T01:33:52+00:00'
 root_path: D:\projects\WinMain_Refactor
 scan_mode: deep
 heuristic_summary:
-  project_purpose_guess: Purpose is unclear from static signals. Run deeper discovery
-    and inspect business modules.
-  purpose_confidence: 0.45
-  architecture_guess: Architecture appears mixed or monolithic; deeper scan may be
-    required for precise boundaries.
-  detected_stacks: []
-  dominant_languages: []
+  project_purpose_guess: 'Web quản lý bảo trì: tài sản, yêu cầu sửa chữa, phiếu công
+    việc, kế hoạch bảo trì, thông số vận hành, báo cáo. Viết bằng Django 5.2, HTMX
+    và PostgreSQL 18, chạy bằng Docker Compose.'
+  purpose_confidence: 0.88
+  architecture_guess: API-centric server architecture with Python backend components.
+  detected_stacks:
+  - Python
+  - Django
+  - Containerized
+  dominant_languages:
+  - language: Python
+    files: 290
+  - language: JavaScript
+    files: 42
   serious_findings:
-  - severity: high
-    message: Missing README. Onboarding and architecture comprehension will be slow.
-    path: null
-  - severity: medium
-    message: No obvious automated test footprint found.
-    path: null
   - severity: low
     message: No CI workflow directory detected (.github/workflows).
     path: .github/workflows
+  - severity: medium
+    message: Scan incomplete in deep mode. Continue with --resume for fuller context.
+    path: null
 scan_stats:
-  files_scanned: 22
-  new_files_scanned: 12
-  directories_scanned: 8
+  files_scanned: 720
+  new_files_scanned: 600
+  directories_scanned: 100
   top_level_dirs:
+  - C
+  - apps
+  - certs
+  - config
+  - docker
   - docs
   - plans
+  - scripts
+  - static
+  - templates
+  - test-results
+  - tests
 repository_index:
 - path: plans/261223-0939-workflow-init
+  files: 221
+  example: plans/261223-0939-workflow-init/data-model.md
+  role_guess: unknown
+  confidence: 0.55
+- path: apps/core
+  files: 73
+  example: apps/core/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: apps/planning
+  files: 44
+  example: apps/planning/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: apps/workorders
+  files: 44
+  example: apps/workorders/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: apps/assets
+  files: 38
+  example: apps/assets/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: static/third_party
+  files: 33
+  example: static/third_party/VERSIONS.md
+  role_guess: unknown
+  confidence: 0.55
+- path: templates/core
+  files: 24
+  example: templates/core/export_log_row.html
+  role_guess: unknown
+  confidence: 0.55
+- path: apps/accounts
+  files: 22
+  example: apps/accounts/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: templates/assets
+  files: 18
+  example: templates/assets/create.html
+  role_guess: unknown
+  confidence: 0.55
+- path: apps/meters
+  files: 16
+  example: apps/meters/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: apps/repair_requests
+  files: 16
+  example: apps/repair_requests/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: static/css
+  files: 16
+  example: static/css/app.css
+  role_guess: unknown
+  confidence: 0.55
+- path: apps/operations
+  files: 14
+  example: apps/operations/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: apps/reports
+  files: 12
+  example: apps/reports/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: static/js
+  files: 12
+  example: static/js/app.js
+  role_guess: unknown
+  confidence: 0.55
+- path: apps/catalogs
   files: 10
-  example: plans/261223-0939-workflow-init/brainstorm/brainstorm-v01.md
+  example: apps/catalogs/__init__.py
+  role_guess: frontend-or-client-surface
+  confidence: 0.74
+- path: docker/backup
+  files: 10
+  example: docker/backup/backup.sh
+  role_guess: deployment-or-infrastructure
+  confidence: 0.74
+- path: plans/reports
+  files: 9
+  example: plans/reports/branches/feat__phase-03-list-framework/commit-latest.md
+  role_guess: unknown
+  confidence: 0.55
+- path: docker/nginx
+  files: 7
+  example: docker/nginx/app.conf
+  role_guess: deployment-or-infrastructure
+  confidence: 0.74
+- path: templates/meters
+  files: 7
+  example: templates/meters/asset_block.html
+  role_guess: unknown
+  confidence: 0.55
+- path: templates/partials
+  files: 6
+  example: templates/partials/back_link.html
+  role_guess: unknown
+  confidence: 0.55
+- path: config/settings
+  files: 5
+  example: config/settings/__init__.py
+  role_guess: unknown
+  confidence: 0.55
+- path: templates/accounts
+  files: 4
+  example: templates/accounts/login.html
+  role_guess: unknown
+  confidence: 0.55
+- path: static/img
+  files: 3
+  example: static/img/favicon.svg
+  role_guess: unknown
+  confidence: 0.55
+- path: scripts/__pycache__
+  files: 2
+  example: scripts/__pycache__/load_test.cpython-313.pyc
   role_guess: unknown
   confidence: 0.55
 - path: AGENTS.md
@@ -42,58 +176,87 @@ repository_index:
   example: CLAUDE.md
   role_guess: unknown
   confidence: 0.55
-- path: docs/project-context.md
+- path: Dockerfile
   files: 1
-  example: docs/project-context.md
+  example: Dockerfile
+  role_guess: deployment-or-infrastructure
+  confidence: 0.74
+- path: README.md
+  files: 1
+  example: README.md
   role_guess: unknown
   confidence: 0.55
-- path: docs/sharded
+- path: compose.override.yaml
   files: 1
-  example: docs/sharded/index.md
+  example: compose.override.yaml
   role_guess: unknown
   confidence: 0.55
-- path: plans/project-scan-report.json
-  files: 1
-  example: plans/project-scan-report.json
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/project-scan-report.yaml
-  files: 1
-  example: plans/project-scan-report.yaml
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/work-items.yaml
-  files: 1
-  example: plans/work-items.yaml
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/workflow-init-report.json
-  files: 1
-  example: plans/workflow-init-report.json
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/workflow-init-report.yaml
-  files: 1
-  example: plans/workflow-init-report.yaml
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/workflow-status.yaml
-  files: 1
-  example: plans/workflow-status.yaml
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/project-analysis-input.json
-  files: 1
-  example: plans/project-analysis-input.json
-  role_guess: unknown
-  confidence: 0.55
-- path: plans/project-analysis-input.yaml
-  files: 1
-  example: plans/project-analysis-input.yaml
-  role_guess: unknown
-  confidence: 0.55
-startup_hints: []
+startup_hints:
+- scenario: django:dev-server
+  command: python3 manage.py runserver
+  source: manage.py
+  confidence: 0.86
 key_file_snippets:
+- path: README.md
+  snippet: '# WinMain CMMS
+
+
+    Web quản lý bảo trì: tài sản, yêu cầu sửa chữa, phiếu công việc, kế hoạch bảo
+    trì, thông số vận hành, báo cáo. Viết bằng Django 5.2, HTMX và PostgreSQL 18,
+    chạy bằng Docker Compose.
+
+
+    | Bạn muốn | Đọc |
+
+    |---|---|
+
+    | Cài lên máy chủ, cập nhật, sao lưu, phục hồi | [docs/deployment-guide.md](docs/deployment-guide.md)
+    |
+
+    | Dùng phần mềm, theo từng vai trò | [docs/user-guide.md](docs/user-guide.md)
+    |
+
+    | Hiểu mã nguồn trước khi sửa | [docs/project-architecture.md](docs/project-architecture.md)
+    |
+
+    | Biết phần mềm phải làm gì | [docs/project-spec.md](docs/project-spec.md) |
+
+
+    ## Chạy trên máy phát triển
+
+
+    Cần Docker Desktop và Git. Trên Windows, gõ các lệnh trong Git Bash.
+
+
+    ```bash
+
+    cp .env.example .env      # điền DJANGO_SECRET_KEY, POSTGRES_PASSWORD, APP_DB_PASSWORD
+
+    docker compose up -d      # mở http://localhost:8000
+
+    docker compose exec web python manage.py createsuperuser
+
+    docker compose exec web python manage.py seed_demo    # dữ liệu mẫu, không bắt
+    buộc
+
+    ```
+
+
+    Lệnh trên bật chế độ phát triển. Máy chủ thật cài theo cách khác: xem tài liệu
+    triển khai.
+
+
+    ## Kiểm tra trước khi commit
+
+
+    ```bash
+
+    bash scripts/check.sh                                      # lint, kiểu, bảo mật,
+    test
+
+    docker compose --profile e2e run --rm e2e pytest -m e2e    # trình duyệt thật
+
+    ```'
 - path: CLAUDE.md
   snippet: '# CLAUDE.md
 
@@ -133,7 +296,6 @@ key_file_snippets:
 
     ## Non-Negotiable Engineering Guardrails
 
-
     <!-- WORKFLOW-GUARDRAILS-START -->
 
     1. No hard-coded secrets/config:
@@ -160,10 +322,9 @@ key_file_snippets:
 
     6. Evidence before completion claim:
 
-    - Never claim \"done\" without command outputs showing pass status.
+    - Never claim "done" without command outputs showing pass status.
 
     <!-- WORKFLOW-GUARDRAILS-END -->
-
 
     ## Notes
 
@@ -172,12 +333,11 @@ key_file_snippets:
 
     - Add architecture and build/test conventions below this section.
 
-
     <!-- WORKFLOW-INJECT-START -->
 
     ## Workflow Inject (Auto)
 
-    - Updated at: `2026-12-23T02:41:58+00:00`
+    - Updated at: `2026-12-25T01:33:51+00:00`
 
     - Project type: `new-project`
 
@@ -245,12 +405,11 @@ key_file_snippets:
 
     <!-- WORKFLOW-GUARDRAILS-END -->
 
-
     <!-- WORKFLOW-INJECT-START -->
 
     ## Workflow Inject (Auto)
 
-    - Updated at: `2026-12-23T02:41:58+00:00`
+    - Updated at: `2026-12-25T01:33:51+00:00`
 
     - Project type: `new-project`
 
@@ -259,3 +418,61 @@ key_file_snippets:
     - Session guidance: start a fresh session for major workflow steps.
 
     <!-- WORKFLOW-INJECT-END -->'
+- path: pyproject.toml
+  snippet: "[project]\nname = \"winmain-cmms\"\nversion = \"0.1.0\"\ndescription =\
+    \ \"Web CMMS quản lý bảo trì\"\nrequires-python = \"==3.13.*\"\ndependencies =\
+    \ [\n    \"django==5.2.20\",\n    \"django-csp==4.0\",\n    \"django-environ==0.14.0\"\
+    ,\n    \"django-filter==26.2\",\n    \"django-htmx==1.29.0\",\n    \"django-treebeard==7.0.3\"\
+    ,\n    \"gunicorn==27.0.1\",\n    \"pillow==13.0.0\",\n    \"psycopg[binary]==3.3.10\"\
+    ,\n    \"weasyprint==70.0\",\n    \"whitenoise==6.12.0\",\n    \"xlsxwriter==3.3.7\"\
+    ,\n]\n\n[dependency-groups]\ndev = [\n    \"django-stubs[compatible-mypy]==6.1.3\"\
+    ,\n    \"factory-boy==3.3.3\",\n    \"mypy\",\n    \"openpyxl==3.1.5\",\n    \"\
+    pip-audit==2.10.1\",\n    \"playwright==1.66.1\",\n    \"pypdf==7.4.2\",\n   \
+    \ \"pytest==9.2.0\",\n    \"pytest-cov==7.1.0\",\n    \"pytest-django==4.14.0\"\
+    ,\n    \"pytest-xdist==3.9.0\",\n    \"ruff==0.17.8\",\n    \"types-openpyxl==3.1.5.20261223\"\
+    ,\n]\n\n[tool.uv]\npackage = false\n\n[tool.ruff]\ntarget-version = \"py313\"\n\
+    line-length = 100\nextend-exclude = [\"plans\", \"docs\", \".claude\"]\n\n[tool.ruff.lint]\n\
+    select = [\"E\", \"F\", \"I\", \"UP\", \"B\", \"S\", \"DJ\", \"SIM\", \"RUF\"\
+    ]\n# RUF001-003: chữ tiếng Việt bị nhận nhầm là ký tự dễ lẫn.\nignore = [\"RUF001\"\
+    , \"RUF002\", \"RUF003\", \"RUF012\"]\n\n[tool.ruff.lint.per-file-ignores]\n\"\
+    tests/**\" = [\"S101\", \"S105\", \"S106\"]\n\"**/migrations/*.py\" = [\"E501\"\
+    ]\n\"config/settings/*.py\" = [\"F403\", \"F405\"]\n\n[tool.mypy]\npython_version\
+    \ = \"3.13\"\nplugins = [\"mypy_django_plugin.main\"]\nstrict = true\nfiles =\
+    \ [\"apps\", \"config\", \"tests\", \"scripts\"]\nexclude = [\"/migrations/\"\
+    ]\n\n[tool.django-stubs]\ndjango_settings_module = \"config.settings.test\"\n\n\
+    [[tool.mypy.overrides]]\nmodule = [\"factory.*\", \"environ.*\", \"treebeard.*\"\
+    , \"django_filters.*\", \"xlsxwriter.*\", \"weasyprint.*\"]\nignore_missing_imports\
+    \ = true\n\n[[tool.mypy.overrides]]\n# treebeard không có kiểu.\nmodule = [\"\
+    apps.assets.models\"]\ndisallow_subclassing_any = false\ndisable_error_code =\
+    \ [\"django-manager-missing\"]\n\n[[tool.mypy.overrides]]\n# django-filter không\
+    \ có kiểu.\nmodule = [\"apps.core.lists.filters\"]\ndisallow_subclassing_any =\
+    \ false\n\n[[tool.mypy.overrides]]\n# WeasyPrint không có kiểu.\nmodule = [\"\
+    apps.reports.pdf\"]\ndisallow_subclassing_any = false\n\n[[tool.mypy.overrides]]\n\
+    module = [\"tests.*\"]\ndisallow_untyped_calls = false\n\n[tool.pytest.ini_options]\n\
+    DJANGO_SETTINGS_MODULE = \"config.settings.test\"\ntestpaths = [\"tests\"]\naddopts\
+    \ = \"--strict-markers -ra\"\nmarkers = [\n    \"e2e: chạy trên trình duyệt thật,\
+    \ cần service e2e\",\n    \"fr(code): mã yêu cầu chức năng mà test này kiểm\"\
+    ,\n]\n\n[tool.coverage.run]\nsource = [\"apps\", \"config\"]\nomit = [\"*/migrations/*\"\
+    ]"
+- path: Dockerfile
+  snippet: "FROM python:3.13-slim AS base\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\
+    \ PATH=/opt/venv/bin:$PATH\n# Thư viện của WeasyPrint (in PDF).\nRUN apt-get update\
+    \ \\\n    && apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0\
+    \ libharfbuzz-subset0 \\\n    && rm -rf /var/lib/apt/lists/* \\\n    && useradd\
+    \ --uid 1000 --create-home app \\\n    && install -d -o app -g app /data/media\n\
+    WORKDIR /app\n\nFROM base AS builder\nENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_LINK_MODE=copy\
+    \ UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1\nCOPY --from=ghcr.io/astral-sh/uv:0.13.12\
+    \ /uv /usr/local/bin/uv\nCOPY pyproject.toml uv.lock ./\nRUN uv sync --frozen\
+    \ --no-dev\n\nFROM builder AS dev\nRUN uv sync --frozen\nCOPY . .\nUSER app\n\n\
+    FROM dev AS e2e\nUSER root\nENV PLAYWRIGHT_BROWSERS_PATH=/opt/browsers\nRUN playwright\
+    \ install --with-deps --only-shell chromium && rm -rf /var/lib/apt/lists/*\nUSER\
+    \ app\n\nFROM base AS runtime\nCOPY --from=builder /opt/venv /opt/venv\nCOPY .\
+    \ .\n# Giá trị giả, chỉ để nạp được settings lúc gom file tĩnh; không nằm lại\
+    \ trong image.\nRUN DJANGO_SETTINGS_MODULE=config.settings.production DJANGO_SECRET_KEY=build-only\
+    \ \\\n    DJANGO_ALLOWED_HOSTS=localhost APP_DB_NAME=x APP_DB_USER=x APP_DB_PASSWORD=x\
+    \ \\\n    python manage.py collectstatic --noinput\n# Đặt cuối để đổi phiên bản\
+    \ không phải dựng lại các lớp trên.\nARG APP_VERSION=\nENV APP_VERSION=$APP_VERSION\n\
+    USER app\nEXPOSE 8000\n# Báo cáo lớn và in PDF có thể mất hơn 30 giây mặc định\
+    \ của gunicorn.\nCMD [\"gunicorn\", \"config.wsgi\", \"--bind\", \"0.0.0.0:8000\"\
+    , \"--workers\", \"2\", \"--threads\", \"4\", \"--timeout\", \"120\", \"--worker-tmp-dir\"\
+    , \"/dev/shm\"]"

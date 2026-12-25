@@ -2,57 +2,922 @@ version: '1.0'
 mode: deep
 status: completed
 root_path: D:\projects\WinMain_Refactor
-started_at: '2026-12-23T02:41:58+00:00'
-updated_at: '2026-12-23T02:42:43+00:00'
+started_at: '2026-12-25T01:33:52+00:00'
+updated_at: '2026-12-25T01:35:03+00:00'
 visited_paths:
 - AGENTS.md
 - CLAUDE.md
+- Dockerfile
+- README.md
+- compose.override.yaml
+- compose.prod.yaml
+- compose.yaml
+- manage.py
+- pyproject.toml
+- uv.lock
+- apps/__init__.py
+- apps/accounts/__init__.py
+- apps/accounts/apps.py
+- apps/accounts/backends.py
+- apps/accounts/catalog_definitions.py
+- apps/accounts/forms.py
+- apps/accounts/list_definitions.py
+- apps/accounts/lockout.py
+- apps/accounts/middleware.py
+- apps/accounts/models.py
+- apps/accounts/people_forms.py
+- apps/accounts/roles.py
+- apps/accounts/urls.py
+- apps/accounts/user_forms.py
+- apps/accounts/user_views.py
+- apps/accounts/views.py
+- apps/assets/__init__.py
+- apps/assets/action_forms.py
+- apps/assets/apps.py
+- apps/assets/asset_forms.py
+- apps/assets/asset_lists.py
+- apps/assets/asset_views.py
+- apps/assets/boms.py
+- apps/assets/catalog_definitions.py
+- apps/assets/costs.py
+- apps/assets/demo.py
+- apps/assets/detail_context.py
+- apps/assets/durations.py
+- apps/assets/fields.py
+- apps/assets/filters.py
+- apps/assets/forms.py
+- apps/assets/history.py
+- apps/assets/images.py
+- apps/assets/line_forms.py
+- apps/assets/lines.py
+- apps/assets/list_definitions.py
+- apps/assets/mixins.py
+- apps/assets/models.py
+- apps/assets/record_models.py
+- apps/assets/relocation.py
+- apps/assets/scoping.py
+- apps/assets/services.py
+- apps/assets/tab_views.py
+- apps/assets/tree_views.py
+- apps/assets/urls.py
+- apps/assets/views.py
+- apps/catalogs/__init__.py
+- apps/catalogs/apps.py
+- apps/catalogs/catalog_definitions.py
+- apps/catalogs/line_forms.py
+- apps/catalogs/list_definitions.py
+- apps/catalogs/models.py
+- apps/core/__init__.py
+- apps/core/apps.py
+- apps/core/dashboard.py
+- apps/core/export_log.py
+- apps/core/files.py
+- apps/core/formats.py
+- apps/core/forms.py
+- apps/core/list_definitions.py
+- apps/core/locks.py
+- apps/core/model_fields.py
+- apps/core/models.py
+- apps/core/navigation.py
+- apps/core/numbering.py
+- apps/core/scope.py
+- apps/core/setting_views.py
+- apps/core/stale.py
+- apps/core/urls.py
+- apps/core/views.py
+- apps/meters/__init__.py
+- apps/meters/apps.py
+- apps/meters/base_views.py
+- apps/meters/demo.py
+- apps/meters/filters.py
+- apps/meters/forms.py
+- apps/meters/labels.py
+- apps/meters/list_definitions.py
+- apps/meters/models.py
+- apps/meters/panels.py
+- apps/meters/reading_views.py
+- apps/meters/services.py
+- apps/meters/urls.py
+- apps/meters/views.py
+- apps/operations/__init__.py
+- apps/operations/apps.py
+- apps/operations/backups.py
+- apps/operations/logs.py
+- apps/operations/middleware.py
+- apps/operations/urls.py
+- apps/operations/views.py
+- apps/planning/__init__.py
+- apps/planning/approval.py
+- apps/planning/approve_view.py
+- apps/planning/apps.py
+- apps/planning/base_views.py
+- apps/planning/builder.py
+- apps/planning/demo.py
+- apps/planning/detail_context.py
+- apps/planning/edits.py
+- apps/planning/filters.py
+- apps/planning/follow_ups.py
+- apps/planning/form_base.py
+- apps/planning/forms.py
+- apps/planning/generation.py
+- apps/planning/journal.py
+- apps/planning/limits.py
+- apps/planning/line_views.py
+- apps/planning/lines.py
+- apps/planning/list_definitions.py
+- apps/accounts/management/__init__.py
+- apps/accounts/management/commands/__init__.py
+- apps/accounts/management/commands/sync_roles.py
+- apps/accounts/migrations/0001_initial.py
+- apps/accounts/migrations/0002_employee_department_job_and_permissions.py
+- apps/accounts/migrations/0003_user_offered_tiles.py
+- apps/accounts/migrations/__init__.py
+- apps/assets/__pycache__/tab_views.cpython-313.pyc
+- apps/assets/migrations/0001_initial.py
+- apps/assets/migrations/0002_fixed_catalogs.py
+- apps/assets/migrations/0003_asset_partner.py
+- apps/assets/migrations/0004_drop_unused_trigram_indexes.py
+- apps/assets/migrations/0005_asset_records.py
+- apps/assets/migrations/0006_assetstatus_blocks_generation.py
+- apps/assets/migrations/__init__.py
+- apps/catalogs/migrations/0001_initial.py
+- apps/catalogs/migrations/0002_fixed_catalogs.py
+- apps/catalogs/migrations/0003_bom.py
+- apps/catalogs/migrations/__init__.py
+- apps/core/__pycache__/files.cpython-313.pyc
+- apps/core/chatter/__init__.py
+- apps/core/chatter/files.py
+- apps/core/chatter/panel.py
+- apps/core/chatter/registry.py
+- apps/core/chatter/scoping.py
+- apps/core/chatter/services.py
+- apps/core/chatter/views.py
+- apps/core/chatter/__pycache__/views.cpython-313.pyc
+- apps/core/crud/__init__.py
+- apps/core/crud/definition.py
+- apps/core/crud/deletion.py
+- apps/core/crud/line_views.py
+- apps/core/crud/listing.py
+- apps/core/crud/views.py
+- apps/core/imports/__init__.py
+- apps/core/imports/parsing.py
+- apps/core/imports/receipts.py
+- apps/core/imports/spec.py
+- apps/core/imports/views.py
+- apps/core/lines/__init__.py
+- apps/core/lines/editing.py
+- apps/core/lines/section.py
+- apps/core/lines/views.py
+- apps/core/lists/__init__.py
+- apps/core/lists/bars.py
+- apps/core/lists/base_view.py
+- apps/core/lists/chips.py
+- apps/core/lists/data_views.py
+- apps/core/lists/dates.py
+- apps/core/lists/definition.py
+- apps/core/lists/export.py
+- apps/core/lists/filters.py
+- apps/core/lists/group_views.py
+- apps/core/lists/grouping.py
+- apps/core/lists/lookups.py
+- apps/core/lists/paths.py
+- apps/core/lists/saved_views.py
+- apps/core/lists/state.py
+- apps/core/lists/timeline.py
+- apps/core/lists/views.py
+- apps/core/management/__init__.py
+- apps/core/management/commands/__init__.py
+- apps/core/migrations/0001_extensions.py
+- apps/core/migrations/0002_lists_and_chatter.py
+- apps/core/migrations/0003_used_import.py
+- apps/core/migrations/0004_generalsetting.py
+- apps/core/migrations/0005_generalsetting_generation_enabled.py
+- apps/core/migrations/0006_savedfilter_is_pinned_savedfilter_pin_display_and_more.py
+- apps/core/migrations/__init__.py
+- apps/core/templatetags/__init__.py
+- apps/core/templatetags/chatter.py
+- apps/core/templatetags/icons.py
+- apps/core/templatetags/lists.py
+- apps/core/templatetags/records.py
+- apps/meters/migrations/0001_initial.py
+- apps/meters/migrations/__init__.py
+- apps/operations/__pycache__/__init__.cpython-313.pyc
+- apps/operations/__pycache__/apps.cpython-313.pyc
+- apps/operations/__pycache__/backups.cpython-313.pyc
+- apps/operations/__pycache__/logs.cpython-313.pyc
+- apps/operations/__pycache__/middleware.cpython-313.pyc
+- apps/operations/__pycache__/urls.cpython-313.pyc
+- apps/operations/__pycache__/views.cpython-313.pyc
+- apps/planning/log_models.py
+- apps/planning/log_views.py
+- apps/planning/milestones.py
+- apps/planning/models.py
+- apps/planning/notices.py
+- apps/planning/relocation.py
+- apps/planning/rule_forms.py
+- apps/planning/rule_models.py
+- apps/planning/rule_views.py
+- apps/planning/schedule.py
+- apps/planning/scheduler.py
+- apps/planning/services.py
+- apps/planning/triggers.py
+- apps/planning/urls.py
+- apps/planning/views.py
+- apps/planning/__pycache__/schedule.cpython-313.pyc
+- apps/planning/management/__init__.py
+- apps/planning/management/commands/__init__.py
+- apps/planning/management/commands/run_scheduler.py
+- apps/planning/migrations/0001_initial.py
+- apps/planning/migrations/0002_rule_progress.py
+- apps/planning/migrations/0003_generationlog_counted_before.py
+- apps/planning/migrations/__init__.py
+- apps/planning/templatetags/__init__.py
+- apps/planning/templatetags/planning.py
+- apps/repair_requests/__init__.py
+- apps/repair_requests/actions.py
+- apps/repair_requests/apps.py
+- apps/repair_requests/detail_context.py
+- apps/repair_requests/filters.py
+- apps/repair_requests/forms.py
+- apps/repair_requests/lines.py
+- apps/repair_requests/list_definitions.py
+- apps/repair_requests/models.py
+- apps/repair_requests/notifications.py
+- apps/repair_requests/services.py
+- apps/repair_requests/states.py
+- apps/repair_requests/urls.py
+- apps/repair_requests/views.py
+- apps/repair_requests/migrations/0001_initial.py
+- apps/repair_requests/migrations/__init__.py
+- apps/reports/__init__.py
+- apps/reports/apps.py
+- apps/reports/definitions.py
+- apps/reports/forms.py
+- apps/reports/order_views.py
+- apps/reports/pdf.py
+- apps/reports/periodic.py
+- apps/reports/rows.py
+- apps/reports/table_export.py
+- apps/reports/urls.py
+- apps/reports/views.py
+- apps/reports/workbook.py
+- apps/workorders/__init__.py
+- apps/workorders/apps.py
+- apps/workorders/board.py
+- apps/workorders/changes.py
+- apps/workorders/demo.py
+- apps/workorders/detail_context.py
+- apps/workorders/downtime.py
+- apps/workorders/durations.py
+- apps/workorders/field_locks.py
+- apps/workorders/filters.py
+- apps/workorders/form_base.py
+- apps/workorders/forms.py
+- apps/workorders/line_forms.py
+- apps/workorders/line_views.py
+- apps/workorders/lines.py
+- apps/workorders/list_definitions.py
+- apps/workorders/models.py
+- apps/workorders/notifications.py
+- apps/workorders/printing.py
+- apps/workorders/redaction.py
+- apps/workorders/removal.py
+- apps/workorders/removal_view.py
+- apps/workorders/services.py
+- apps/workorders/side_filters.py
+- apps/workorders/side_lists.py
+- apps/workorders/statuses.py
+- apps/workorders/task_groups.py
+- apps/workorders/transition_table.py
+- apps/workorders/transitions.py
+- apps/workorders/urls.py
+- apps/workorders/views.py
+- apps/workorders/__pycache__/views.cpython-313.pyc
+- apps/workorders/management/__init__.py
+- apps/workorders/management/commands/__init__.py
+- apps/workorders/management/commands/seed_demo.py
+- apps/workorders/migrations/0001_initial.py
+- apps/workorders/migrations/0002_workorder_image.py
+- apps/workorders/migrations/0003_workorder_repair_request.py
+- apps/workorders/migrations/0004_workorder_source_reading.py
+- apps/workorders/migrations/0005_workorder_event_rule_workorder_meter_rule_and_more.py
+- apps/workorders/migrations/0006_workorder_source_meter.py
+- apps/workorders/migrations/__init__.py
+- apps/workorders/templatetags/__init__.py
+- apps/workorders/templatetags/order_form.py
+- config/__init__.py
+- config/urls.py
+- config/wsgi.py
+- config/settings/__init__.py
+- config/settings/base.py
+- config/settings/development.py
+- config/settings/production.py
+- config/settings/test.py
+- docker/backup/backup.sh
+- docker/backup/choose-set.sh
+- docker/backup/copy.sh
+- docker/backup/loop.sh
+- docker/backup/prune.sh
+- docker/backup/referenced-files.sql
+- docker/backup/restore-test.sh
+- docker/backup/restore.sh
+- docker/backup/row-counts.sql
+- docker/backup/snapshot.sql
+- docker/db/10-create-app-role.sh
+- docker/nginx/app.conf
+- docker/nginx/common.conf
+- docker/nginx/http.conf
+- docker/nginx/https.conf.template
+- docker/nginx/maintenance.html
+- docker/nginx/start.sh
+- docker/nginx/too-large.html
+- docs/deployment-guide.md
+- docs/design-guidelines.md
+- docs/project-architecture.md
 - docs/project-context.md
+- docs/project-spec.md
+- docs/project-structure-map.md
+- docs/repo-map.md
+- docs/tai-lieu-du-an-winmain-cmms.docx
+- docs/user-guide.md
 - docs/sharded/index.md
+- plans/project-analysis-input.json
+- plans/project-analysis-input.yaml
+- plans/project-analysis-output.json
+- plans/project-analysis-output.yaml
 - plans/project-scan-report.json
 - plans/project-scan-report.yaml
 - plans/work-items.yaml
 - plans/workflow-init-report.json
 - plans/workflow-init-report.yaml
 - plans/workflow-status.yaml
-- plans/project-analysis-input.json
-- plans/project-analysis-input.yaml
+- plans/261223-0939-workflow-init/data-model.md
+- plans/261223-0939-workflow-init/phase-01-foundation-and-login.md
+- plans/261223-0939-workflow-init/phase-02-organization-permissions-asset-tree.md
+- plans/261223-0939-workflow-init/phase-03-shared-list-framework-and-chatter.md
+- plans/261223-0939-workflow-init/phase-04-work-orders.md
+- plans/261223-0939-workflow-init/phase-05-asset-screens.md
+- plans/261223-0939-workflow-init/phase-06-repair-requests.md
+- plans/261223-0939-workflow-init/phase-07-meters.md
+- plans/261223-0939-workflow-init/phase-08-maintenance-plans-and-generation.md
+- plans/261223-0939-workflow-init/phase-09-reports-print-dashboard.md
+- plans/261223-0939-workflow-init/phase-10-deployment-and-operations.md
+- plans/261223-0939-workflow-init/phase-11-legacy-data-migration.md
+- plans/261223-0939-workflow-init/plan-status.yaml
+- plans/261223-0939-workflow-init/plan.md
+- plans/261223-0939-workflow-init/reference-rules.md
+- plans/261223-0939-workflow-init/test-strategy.md
 - plans/261223-0939-workflow-init/brainstorm/brainstorm-v01.md
+- plans/261223-0939-workflow-init/brainstorm/brainstorm-v02.md
 - plans/261223-0939-workflow-init/brainstorm/decision-handoff.json
 - plans/261223-0939-workflow-init/brainstorm/latest.json
 - plans/261223-0939-workflow-init/context/project-context-snapshot.md
+- plans/261223-0939-workflow-init/design/design-system/261223-0939-workflow-init/MASTER.md
+- plans/261223-0939-workflow-init/design/design-system/261223-0939-workflow-init/PLAN-READY-UI.md
+- plans/261223-0939-workflow-init/design/design-system/261223-0939-workflow-init/design-system.json
 - plans/261223-0939-workflow-init/discovery/project-analysis-input.json
 - plans/261223-0939-workflow-init/discovery/project-analysis-input.yaml
+- plans/261223-0939-workflow-init/discovery/project-analysis-output.json
+- plans/261223-0939-workflow-init/discovery/project-analysis-output.yaml
 - plans/261223-0939-workflow-init/discovery/project-scan-report.json
 - plans/261223-0939-workflow-init/discovery/project-scan-report.yaml
+- plans/261223-0939-workflow-init/discovery/site/field-dictionary.csv
+- plans/261223-0939-workflow-init/discovery/site/screen-catalog.md
+- plans/261223-0939-workflow-init/discovery/site/raw/access-groups-from-log.txt
+- plans/261223-0939-workflow-init/discovery/site/raw/ev-asset.json
+- plans/261223-0939-workflow-init/discovery/site/raw/ev-last.json
+- plans/261223-0939-workflow-init/discovery/site/raw/ev-loc.json
+- plans/261223-0939-workflow-init/discovery/site/raw/ev-print.json
+- plans/261223-0939-workflow-init/discovery/site/raw/ev-sched.json
+- plans/261223-0939-workflow-init/discovery/site/raw/ev-wo.json
+- plans/261223-0939-workflow-init/discovery/site/raw/fields.json
+- plans/261223-0939-workflow-init/discovery/site/raw/lab1.json
+- plans/261223-0939-workflow-init/discovery/site/raw/lab2.json
+- plans/261223-0939-workflow-init/discovery/site/raw/lab3.json
+- plans/261223-0939-workflow-init/discovery/site/raw/lab4.json
+- plans/261223-0939-workflow-init/discovery/site/raw/metadata.json
+- plans/261223-0939-workflow-init/discovery/site/raw/screens.json
+- plans/261223-0939-workflow-init/discovery/site/raw/usage.json
+- plans/261223-0939-workflow-init/discovery/site/raw/views.json
+- plans/261223-0939-workflow-init/discovery/site/raw/webclient.js
+- plans/261223-0939-workflow-init/discovery/site/report-samples/open_all.xls
+- plans/261223-0939-workflow-init/discovery/site/report-samples/wo.pdf
+- plans/261223-0939-workflow-init/discovery/site/report-templates/equipment_time_duration.ods
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_balance_parts_list_by_date.odt
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_document_handover.odt
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_unusual_breakdown.odt
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_unusual_breakdown_on_wo.odt
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_used_parts_list_by_date.odt
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_wizard_merge_work_orders.ods
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_work_order.odt
+- plans/261223-0939-workflow-init/discovery/site/report-templates/report_work_order_periodic.ods
+- plans/261223-0939-workflow-init/discovery/site/report-templates/work_orders_by_date.ods
+- plans/261223-0939-workflow-init/discovery/site/report-templates/work_orders_by_date_all.ods
+- plans/261223-0939-workflow-init/discovery/site/report-templates/work_orders_by_date_inc.ods
+- plans/261223-0939-workflow-init/discovery/site/tools/check-live.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-asset.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-last.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-loc.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-print.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-reports.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-sched.js
+- plans/261223-0939-workflow-init/discovery/site/tools/ev-wo.js
+- plans/261223-0939-workflow-init/discovery/site/tools/evidence.js
+- plans/261223-0939-workflow-init/discovery/site/tools/extract-fields.js
+- plans/261223-0939-workflow-init/discovery/site/tools/extract-metadata.js
+- plans/261223-0939-workflow-init/discovery/site/tools/extract-usage.js
+- plans/261223-0939-workflow-init/discovery/site/tools/extract-views.js
+- plans/261223-0939-workflow-init/discovery/site/tools/lab-lib.js
+- plans/261223-0939-workflow-init/discovery/site/tools/lab1.js
+- plans/261223-0939-workflow-init/discovery/site/tools/lab2.js
+- plans/261223-0939-workflow-init/discovery/site/tools/lab3.js
+- plans/261223-0939-workflow-init/discovery/site/tools/lab4.js
+- plans/261223-0939-workflow-init/discovery/site/tools/outline.py
+- plans/261223-0939-workflow-init/discovery/site/tools/rpc-lib.js
+- plans/261223-0939-workflow-init/discovery/site/tools/run-bg.sh
+- plans/261223-0939-workflow-init/discovery/site/tools/run-lab.sh
+- plans/261223-0939-workflow-init/discovery/site/tools/run.sh
+- plans/261223-0939-workflow-init/discovery/site/tools/screens-start.js
+- plans/261223-0939-workflow-init/discovery/site/tools/usage-start.js
+- plans/261223-0939-workflow-init/reports/adr-001-checkpoint.md
+- plans/261223-0939-workflow-init/reports/bootstrap-report.json
+- plans/261223-0939-workflow-init/reports/brainstorm-261223-0945-legacy-site-analysis.md
+- plans/261223-0939-workflow-init/reports/code-review-evidence.json
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-0824-GH-03-phase-04.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-0918-GH-04-phase-05.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-1059-GH-05-phase-06.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-1442-GH-07-phase-08.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-1500-GH-07-phase-07.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-1630-GH-08-phase-09.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261224-2040-GH-10-phase-10.md
+- plans/261223-0939-workflow-init/reports/quality-gate-report.json
+- plans/261223-0939-workflow-init/reports/quality-gate-report.yaml
+- plans/261223-0939-workflow-init/reports/readiness-report.json
+- plans/261223-0939-workflow-init/reports/readiness-report.md
+- plans/261223-0939-workflow-init/reports/report-field-checklist.md
+- plans/261223-0939-workflow-init/reports/researcher-261223-1101-htmx-ui-and-tree.md
+- plans/261223-0939-workflow-init/reports/researcher-261223-1101-jobs-export-legacy-extract.md
+- plans/261223-0939-workflow-init/reports/tester-261224-0824-GH-03-phase-04.md
+- plans/261223-0939-workflow-init/reports/tester-261224-0918-GH-04-phase-05.md
+- plans/261223-0939-workflow-init/reports/tester-261224-1059-GH-05-phase-06-repair-requests.md
+- plans/261223-0939-workflow-init/reports/tester-261224-1400-GH-07-phase-07-meters.md
+- plans/261223-0939-workflow-init/reports/tester-261224-1442-GH-07-phase-08.md
+- plans/261223-0939-workflow-init/reports/tester-261224-1630-GH-08-phase-09.md
+- plans/261223-0939-workflow-init/reports/tester-261224-2040-GH-10-phase-10.md
+- plans/261223-0939-workflow-init/reports/screens/00-home.png
+- plans/261223-0939-workflow-init/reports/screens/10-wo-kanban.png
+- plans/261223-0939-workflow-init/reports/screens/11-wo-form.png
+- plans/261223-0939-workflow-init/reports/screens/12-wor-form.png
+- plans/261223-0939-workflow-init/reports/screens/13-asset-tree.png
+- plans/261223-0939-workflow-init/reports/screens/14-equipment-form.png
+- plans/261223-0939-workflow-init/reports/screens/15-plan-form.png
+- plans/261223-0939-workflow-init/reports/screens/16-meter-form.png
+- plans/261223-0939-workflow-init/reports/screens/17-meter-chart.png
+- plans/261223-0939-workflow-init/reports/screens/18-product-list.png
+- plans/261223-0939-workflow-init/reports/screens/19-report-history.png
+- plans/261223-0939-workflow-init/reports/screens/21-general.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-create-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-create-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-detail-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-detail-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-errors-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-errors-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-history-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-history-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-parts-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-parts-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-relocate-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-relocate-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-relocate-errors-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-relocate-errors-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-tree-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-tree-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-tree-empty-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-tree-empty-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-tree-found-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/asset-tree-found-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/board-menu-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/board-refused-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/downtime-chart-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/downtime-chart-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/general-settings-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/general-settings-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/home-default-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/home-default-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/home-scheduler-silent-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/home-scheduler-silent-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/home-tiles-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/home-tiles-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/list-asset-moves-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/list-asset-moves-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/list-asset-parts-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/list-asset-parts-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/list-assets-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/list-assets-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/log-detail-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/log-detail-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/log-list-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/log-list-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/meter-limit-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/meter-limit-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-closed-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-closed-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-confirm-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-confirm-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-create-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-create-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-draft-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-draft-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-field-errors-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-field-errors-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-from-plan-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-from-plan-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-line-form-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-line-form-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-lines-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-lines-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-m2-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-m2-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-tasks-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/order-tasks-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-approve-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-approve-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-create-error-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-create-error-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-delete-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-delete-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-detail-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-detail-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-history-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-history-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-list-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-list-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-no-rules-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-no-rules-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-parts-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-parts-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-rules-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/plan-rules-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/report-preview-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/report-preview-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/rule-meter-edit-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/rule-meter-edit-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/rule-meter-error-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/rule-meter-error-375.png
+- plans/261223-0939-workflow-init/reports/ui-verify/rule-time-1366.png
+- plans/261223-0939-workflow-init/reports/ui-verify/rule-time-375.png
+- plans/261223-0939-workflow-init/stack/ADR-001-django-web-app.md
+- plans/261223-0939-workflow-init/stack/stack-decision.json
+- plans/261223-0939-workflow-init/status/auto-quality.log
 - plans/261223-0939-workflow-init/status/events.ndjson
 - plans/261223-0939-workflow-init/status/item-status.json
+- plans/261223-0939-workflow-init/status/phase-registry.json
+- plans/handoffs/reflexion-log.md
+- plans/reports/branches/feat__phase-03-list-framework/commit-latest.md
+- plans/reports/branches/feat__phase-04-work-orders/commit-latest.md
+- plans/reports/branches/feat__phase-05-asset-screens/commit-latest.md
+- plans/reports/branches/feat__phase-06-repair-requests/commit-latest.md
+- plans/reports/branches/feat__phase-07-meters/commit-latest.md
+- plans/reports/branches/feat__phase-08-maintenance-plans/commit-latest.md
+- plans/reports/branches/feat__phase-09-reports-print-dashboard/commit-latest.md
+- plans/reports/branches/feat__phase-10-deployment-and-operations/commit-latest.md
+- plans/reports/branches/main/commit-latest.md
+- scripts/check.sh
+- scripts/deploy.sh
+- scripts/load_test.py
+- scripts/make-internal-cert.sh
+- scripts/production.sh
+- scripts/restore-test.sh
+- scripts/restore.sh
+- scripts/rollback.sh
+- scripts/update_third_party.py
+- scripts/__pycache__/load_test.cpython-313.pyc
+- scripts/__pycache__/update_third_party.cpython-313.pyc
+- static/css/app.css
+- static/css/assets.css
+- static/css/calendar.css
+- static/css/components.css
+- static/css/dashboard.css
+- static/css/data-lists.css
+- static/css/fonts.css
+- static/css/list-toolbar.css
+- static/css/lists.css
+- static/css/maintenance-sheet.css
+- static/css/meters.css
+- static/css/order-form.css
+- static/css/planning.css
+- static/css/records.css
+- static/css/reports.css
+- static/css/selects.css
+- static/img/favicon.svg
+- static/img/icons.svg
+- static/img/report-logo.png
+- static/js/app.js
+- static/js/asset.js
+- static/js/calendar.js
+- static/js/chart.js
+- static/js/confirm.js
+- static/js/kanban.js
+- static/js/line-focus.js
+- static/js/readings.js
+- static/js/rule-form.js
+- static/js/selects.js
+- static/js/tabbed-form.js
+- static/js/timeline.js
+- static/third_party/VERSIONS.md
+- static/third_party/echarts/LICENSE
+- static/third_party/echarts/NOTICE
+- static/third_party/echarts/echarts.min.js
+- static/third_party/fullcalendar/LICENSE
+- static/third_party/fullcalendar/fullcalendar.js
+- static/third_party/fullcalendar/locale-vi.js
+- static/third_party/fullcalendar/palette-classic.css
+- static/third_party/fullcalendar/skeleton.css
+- static/third_party/fullcalendar/theme-classic.css
+- static/third_party/fullcalendar/theme-classic.js
+- static/third_party/htmx/LICENSE
+- static/third_party/htmx/htmx.min.js
+- static/third_party/ibm-plex-sans/LICENSE
+- static/third_party/ibm-plex-sans/complete-400.woff2
+- static/third_party/ibm-plex-sans/complete-600.woff2
+- static/third_party/ibm-plex-sans/latin-400.woff2
+- static/third_party/ibm-plex-sans/latin-500.woff2
+- static/third_party/ibm-plex-sans/latin-600.woff2
+- static/third_party/ibm-plex-sans/latin-ext-400.woff2
+- static/third_party/ibm-plex-sans/latin-ext-500.woff2
+- static/third_party/ibm-plex-sans/latin-ext-600.woff2
+- static/third_party/ibm-plex-sans/vietnamese-400.woff2
+- static/third_party/ibm-plex-sans/vietnamese-500.woff2
+- static/third_party/ibm-plex-sans/vietnamese-600.woff2
+- static/third_party/sortablejs/LICENSE
+- static/third_party/sortablejs/sortable.min.js
+- static/third_party/tabler/LICENSE
+- static/third_party/tabler/tabler.min.css
+- static/third_party/tabler/tabler.min.js
+- static/third_party/tom-select/LICENSE
+- static/third_party/tom-select/tom-select.min.css
+- static/third_party/tom-select/tom-select.min.js
+- templates/400.html
+- templates/403.html
+- templates/403_csrf.html
+- templates/404.html
+- templates/500.html
+- templates/base.html
+- templates/centered.html
+- templates/skeleton.html
+- templates/accounts/login.html
+- templates/accounts/password_change.html
+- templates/accounts/user_form.html
+- templates/accounts/user_password.html
+- templates/assets/create.html
+- templates/assets/detail.html
+- templates/assets/gallery.html
+- templates/assets/history_orders.html
+- templates/assets/history_parts.html
+- templates/assets/history_requests.html
+- templates/assets/move_row.html
+- templates/assets/part_row.html
+- templates/assets/parts.html
+- templates/assets/relocate.html
+- templates/assets/row.html
+- templates/assets/site_form.html
+- templates/assets/tab_documents.html
+- templates/assets/tab_employees.html
+- templates/assets/tab_events.html
+- templates/assets/tab_history.html
+- templates/assets/tree.html
+- templates/assets/tree_nodes.html
+- templates/core/export_log_row.html
+- templates/core/general_settings.html
+- templates/core/home.html
+- templates/core/tile.html
+- templates/core/chatter/panel.html
+- templates/core/crud/cell.html
+- templates/core/crud/delete.html
+- templates/core/crud/form.html
+- templates/core/crud/index.html
+- templates/core/crud/list.html
+- templates/core/imports/import.html
+- templates/core/lines/form.html
+- templates/core/lines/table.html
+- templates/core/lists/calendar.html
+- templates/core/lists/cards.html
+- templates/core/lists/chart.html
+- templates/core/lists/groups.html
+- templates/core/lists/kanban.html
+- templates/core/lists/page.html
+- templates/core/lists/row.html
+- templates/core/lists/table.html
+- templates/core/lists/timeline.html
+- templates/core/lists/timeline_chart.html
+- templates/core/lists/toolbar.html
+- templates/meters/asset_block.html
+- templates/meters/detail.html
+- templates/meters/early_hint.html
+- templates/meters/entry.html
+- templates/meters/form.html
+- templates/meters/reading_row.html
+- templates/meters/row.html
+- templates/operations/status.html
+- templates/partials/back_link.html
+- templates/partials/confirm_dialog.html
+- templates/partials/form_errors.html
+- templates/partials/form_field.html
+- templates/partials/form_field_notes.html
+- templates/partials/locked_field.html
 summary:
-  files_scanned: 22
-  directories_scanned: 8
+  files_scanned: 720
+  directories_scanned: 100
   extensions:
-    .md: 6
-    .json: 8
-    .yaml: 7
+    .md: 65
+    <no-ext>: 9
+    .yaml: 14
+    .py: 290
+    .toml: 1
+    .lock: 1
+    .pyc: 14
+    .sh: 19
+    .sql: 3
+    .conf: 3
+    .template: 1
+    .html: 70
+    .docx: 1
+    .json: 32
+    .csv: 1
+    .txt: 1
+    .js: 42
+    .xls: 1
+    .pdf: 1
+    .ods: 6
+    .odt: 6
+    .png: 103
+    .log: 1
     .ndjson: 1
+    .css: 21
+    .svg: 2
+    .woff2: 11
   key_files:
   - AGENTS.md
   - CLAUDE.md
-  dominant_languages: []
-  detected_stacks: []
+  - Dockerfile
+  - README.md
+  - pyproject.toml
+  dominant_languages:
+  - language: Python
+    files: 290
+  - language: JavaScript
+    files: 42
+  detected_stacks:
+  - Python
+  - Django
+  - Containerized
   top_level_dirs:
+  - C
+  - apps
+  - certs
+  - config
+  - docker
   - docs
   - plans
-  project_purpose_guess: Purpose is unclear from static signals. Run deeper discovery
-    and inspect business modules.
-  purpose_confidence: 0.45
-  architecture_guess: Architecture appears mixed or monolithic; deeper scan may be
-    required for precise boundaries.
-  startup_hints: []
+  - scripts
+  - static
+  - templates
+  - test-results
+  - tests
+  project_purpose_guess: 'Web quản lý bảo trì: tài sản, yêu cầu sửa chữa, phiếu công
+    việc, kế hoạch bảo trì, thông số vận hành, báo cáo. Viết bằng Django 5.2, HTMX
+    và PostgreSQL 18, chạy bằng Docker Compose.'
+  purpose_confidence: 0.88
+  architecture_guess: API-centric server architecture with Python backend components.
+  startup_hints:
+  - scenario: django:dev-server
+    command: python3 manage.py runserver
+    source: manage.py
+    confidence: 0.86
   repository_index:
   - path: plans/261223-0939-workflow-init
+    files: 221
+    example: plans/261223-0939-workflow-init/data-model.md
+    role_guess: unknown
+    confidence: 0.55
+  - path: apps/core
+    files: 73
+    example: apps/core/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: apps/planning
+    files: 44
+    example: apps/planning/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: apps/workorders
+    files: 44
+    example: apps/workorders/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: apps/assets
+    files: 38
+    example: apps/assets/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: static/third_party
+    files: 33
+    example: static/third_party/VERSIONS.md
+    role_guess: unknown
+    confidence: 0.55
+  - path: templates/core
+    files: 24
+    example: templates/core/export_log_row.html
+    role_guess: unknown
+    confidence: 0.55
+  - path: apps/accounts
+    files: 22
+    example: apps/accounts/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: templates/assets
+    files: 18
+    example: templates/assets/create.html
+    role_guess: unknown
+    confidence: 0.55
+  - path: apps/meters
+    files: 16
+    example: apps/meters/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: apps/repair_requests
+    files: 16
+    example: apps/repair_requests/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: static/css
+    files: 16
+    example: static/css/app.css
+    role_guess: unknown
+    confidence: 0.55
+  - path: apps/operations
+    files: 14
+    example: apps/operations/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: apps/reports
+    files: 12
+    example: apps/reports/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: static/js
+    files: 12
+    example: static/js/app.js
+    role_guess: unknown
+    confidence: 0.55
+  - path: apps/catalogs
     files: 10
-    example: plans/261223-0939-workflow-init/brainstorm/brainstorm-v01.md
+    example: apps/catalogs/__init__.py
+    role_guess: frontend-or-client-surface
+    confidence: 0.74
+  - path: docker/backup
+    files: 10
+    example: docker/backup/backup.sh
+    role_guess: deployment-or-infrastructure
+    confidence: 0.74
+  - path: plans/reports
+    files: 9
+    example: plans/reports/branches/feat__phase-03-list-framework/commit-latest.md
+    role_guess: unknown
+    confidence: 0.55
+  - path: docker/nginx
+    files: 7
+    example: docker/nginx/app.conf
+    role_guess: deployment-or-infrastructure
+    confidence: 0.74
+  - path: templates/meters
+    files: 7
+    example: templates/meters/asset_block.html
+    role_guess: unknown
+    confidence: 0.55
+  - path: templates/partials
+    files: 6
+    example: templates/partials/back_link.html
+    role_guess: unknown
+    confidence: 0.55
+  - path: config/settings
+    files: 5
+    example: config/settings/__init__.py
+    role_guess: unknown
+    confidence: 0.55
+  - path: templates/accounts
+    files: 4
+    example: templates/accounts/login.html
+    role_guess: unknown
+    confidence: 0.55
+  - path: static/img
+    files: 3
+    example: static/img/favicon.svg
+    role_guess: unknown
+    confidence: 0.55
+  - path: scripts/__pycache__
+    files: 2
+    example: scripts/__pycache__/load_test.cpython-313.pyc
     role_guess: unknown
     confidence: 0.55
   - path: AGENTS.md
@@ -65,285 +930,444 @@ summary:
     example: CLAUDE.md
     role_guess: unknown
     confidence: 0.55
-  - path: docs/project-context.md
+  - path: Dockerfile
     files: 1
-    example: docs/project-context.md
+    example: Dockerfile
+    role_guess: deployment-or-infrastructure
+    confidence: 0.74
+  - path: README.md
+    files: 1
+    example: README.md
     role_guess: unknown
     confidence: 0.55
-  - path: docs/sharded
+  - path: compose.override.yaml
     files: 1
-    example: docs/sharded/index.md
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/project-scan-report.json
-    files: 1
-    example: plans/project-scan-report.json
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/project-scan-report.yaml
-    files: 1
-    example: plans/project-scan-report.yaml
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/work-items.yaml
-    files: 1
-    example: plans/work-items.yaml
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/workflow-init-report.json
-    files: 1
-    example: plans/workflow-init-report.json
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/workflow-init-report.yaml
-    files: 1
-    example: plans/workflow-init-report.yaml
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/workflow-status.yaml
-    files: 1
-    example: plans/workflow-status.yaml
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/project-analysis-input.json
-    files: 1
-    example: plans/project-analysis-input.json
-    role_guess: unknown
-    confidence: 0.55
-  - path: plans/project-analysis-input.yaml
-    files: 1
-    example: plans/project-analysis-input.yaml
+    example: compose.override.yaml
     role_guess: unknown
     confidence: 0.55
   notes:
   - 'Scan mode: deep'
   - 'Applied depth limit: 7'
   - 'Applied file limit per run: 600'
-  - 'New files scanned this run: 12'
+  - 'New files scanned this run: 600'
 resume_cursor:
-  last_path: plans/261223-0939-workflow-init/status/item-status.json
-  completed: true
+  last_path: templates/partials/locked_field.html
+  completed: false
 issues:
-- severity: high
-  message: Missing README. Onboarding and architecture comprehension will be slow.
-  path: null
-- severity: medium
-  message: No obvious automated test footprint found.
-  path: null
 - severity: low
   message: No CI workflow directory detected (.github/workflows).
   path: .github/workflows
+- severity: medium
+  message: Scan incomplete in deep mode. Continue with --resume for fuller context.
+  path: null
 recommended_next_actions:
 - Update docs/project-context.md using this scan output before /plan
-- Run /check-readiness and resolve high-risk findings before /cook
+- Rerun /document-project deep --resume until completed=true
 - Create a targeted plan with /plan referencing this scan
 brainstorm_questions:
-- What is the single most important business outcome this repository must deliver
-  in this sprint?
 - Who is the primary user persona, and what pain point must be solved first?
 - Which user journey is highest priority for this sprint (from entry to successful
   outcome)?
-- What is the confirmed local startup path (dependencies, env setup, run command)
-  that we should standardize?
+- Which command should become the official local startup command for contributors,
+  and what prerequisites are mandatory?
 - 'Which modules own business-critical logic among: plans/261223-0939-workflow-init,
-  AGENTS.md, CLAUDE.md?'
-- 'Can you clarify: Location of the source code to be refactored, and whether it will
-  be copied here or rewritten from scratch?'
-- 'Can you clarify: What ''WinMain'' refers to: a Win32 entry point, a main form or
-  window class, or a product name?'
-- 'Can you clarify: Language, framework, compiler or IDE version, and target Windows
-  versions?'
+  apps/core, apps/planning?'
+- 'Can you clarify: Production server, operating system, domain name and certificate
+  approach have not been chosen.?'
+- 'Can you clarify: When the legacy site will be accessible for export, and which
+  sites and records its admin account cannot see.?'
+- 'Can you clarify: Measurable business success metrics; project-context.md still
+  says TBD, as it does for personas and the key user journey.?'
+- 'How should we mitigate this first critical risk: Legacy data migration and P1 acceptance
+  have not been done, so the system cannot yet replace the old site with its hi...
+  -> Get the legacy session early, run the planned 50-record trial per type plus all
+  meter rules, then review import issue...?'
 brainstorm_recommendation:
-  recommended_depth: deep
-  recommended_session_pattern: multi-loop (>=3 options + tradeoffs + risk convergence)
-  score: 8
-  confidence: 0.9
+  recommended_depth: basic
+  recommended_session_pattern: single-loop (problem/scope/constraints + acceptance
+    criteria)
+  score: 4
+  confidence: 0.78
   factors:
-  - '[+3] purpose_confidence=0.15 (low)'
-  - '[+1] one high/critical finding detected'
-  - '[+2] missing_information=11'
-  - '[+1] repository_index_entries=13'
-  - '[+1] architecture boundaries are still mixed/uncertain'
+  - '[+2] missing_information=10'
+  - '[+1] files_scanned=720'
+  - '[+1] repository_index_entries=30'
   required_clarifications:
-  - Confirm one explicit problem statement and target business outcome.
-  - Validate mitigation owner and rollback path for the top risk.
-  - 'Clarify unknown: Location of the source code to be refactored, and whether it
-    will be copied here or rewritten from scratch'
-  - 'Clarify unknown: What ''WinMain'' refers to: a Win32 entry point, a main form
-    or window class, or a product name'
-  - 'Clarify unknown: Language, framework, compiler or IDE version, and target Windows
-    versions'
-  - Confirm module boundaries and ownership map for the first delivery slice.
-  - Confirm canonical local startup command with prerequisites.
+  - 'Clarify unknown: Production server, operating system, domain name and certificate
+    approach have not been chosen.'
+  - 'Clarify unknown: When the legacy site will be accessible for export, and which
+    sites and records its admin account cannot see.'
+  - 'Clarify unknown: Measurable business success metrics; project-context.md still
+    says TBD, as it does for personas and the key user journey.'
   requires_user_confirmation: true
   decision_status: pending_user_confirmation
   policy: advisory-only
-  generated_at: '2026-12-23T02:42:43+00:00'
+  generated_at: '2026-12-25T01:35:03+00:00'
 analysis_mode: hybrid
 execution_profile: custom
 analysis_input_json: plans\project-analysis-input.json
 work_item:
   id: 261223-0939-workflow-init
   path: plans/261223-0939-workflow-init
-  handoff_status: draft
+  handoff_status: ready_for_plan
 analysis:
   provider: claude
-  run_id: ae3b99cd-55e8-4fb6-a2dd-6b86145a19fa
-  purpose_summary: 'Purpose cannot be established: the repository contains no source
-    code, only workflow scaffolding generated on 2026-12-23. The folder name ''WinMain_Refactor''
-    suggests a planned refactor of a Windows desktop application (WinMain is the Win32
-    GUI entry point, or possibly the name of a main form). That is inference from
-    the name alone. docs/project-context.md leaves the problem statement, personas,
-    success metrics and scope blank, so no business problem is documented.'
-  purpose_confidence: 0.15
-  architecture_overview: 'There is no application architecture to describe. No source
-    files, build manifests, runtime surfaces, data stores or external integrations
-    were found. The scanner''s guess of ''mixed or monolithic'' has no code behind
-    it and should be disregarded. What exists is a documentation and planning scaffold
-    in three parts: (1) agent instructions in CLAUDE.md and AGENTS.md; (2) docs/,
-    holding a mostly blank project-context.md and an empty shard index; (3) plans/,
-    holding workflow state, scan reports and one work item in ''discovery'' with a
-    ''draft'' handoff. The directory is not a git repository. The .claude directory
-    exists but its contents were not inspected.'
+  run_id: 598fdb31-9427-4f4a-8249-c4246b803dbb
+  purpose_summary: WinMain CMMS is a Vietnamese-language web maintenance management
+    system. It is a from-scratch rebuild of a legacy OpenERP 7 based CMMS used at
+    ViCem BĂºt SÆ¡n, whose source code and database are not available. It manages
+    a site-scoped asset tree, repair requests, work orders with a controlled status
+    workflow, preventive maintenance plans that generate work orders (by time, meter
+    or event), meter readings, and Excel/PDF reports. The intent is to preserve the
+    old site's behaviour except for documented deliberate differences. P1 is built
+    through phase 10 of 11. Legacy data migration and acceptance (phase 11) and installation
+    on a real server are still outstanding.
+  purpose_confidence: 0.96
+  architecture_overview: 'Server-rendered Django 5.2 modular monolith (Python 3.13)
+    using HTMX and Tabler, with vendored static assets, no Node build, and PostgreSQL
+    18. It is not API-centric, contrary to the scan heuristic, and apps/* are backend
+    domain apps, not a frontend surface.
+
+
+    Runtime surfaces: (1) `web`, gunicorn in production and runserver in development;
+    (2) `scheduler`, the same image running `manage.py run_scheduler` every 10 minutes
+    to generate work orders; (3) `db`, PostgreSQL 18, accessed by the app through
+    a non-superuser role; (4) production only: `nginx`, which handles TLS, the maintenance
+    page and X-Accel-Redirect for protected media, and `backup`, a daily dump plus
+    attachments; (5) on-demand `restore` and `restore-test` tools. compose.yaml is
+    the base, compose.override.yaml is auto-loaded for development, and compose.prod.yaml
+    is layered on for production.
+
+
+    Boundaries: apps/core provides shared frameworks (lists, catalog CRUD, line editing,
+    chatter, CSV import, numbering, dashboard). Domain apps are assets, catalogs,
+    workorders, repair_requests, meters and planning; supporting apps are accounts,
+    reports and operations. Authorization has two layers: Django permissions for actions
+    and `visible_to(user)` for site-scoped data. Writes go through service modules
+    with a documented lock order, and work order status changes go through one transition
+    table.
+
+
+    Integrations: optional SMTP email, CSV import, and Excel (xlsxwriter) and PDF
+    (WeasyPrint) output. The legacy OpenERP site is a planned one-time, read-only
+    migration source, not a live integration.'
   repository_index:
-  - path: CLAUDE.md
-    role: 'Claude agent instructions: workflow agreements and engineering guardrails;
-      no project-specific build or architecture content'
-    confidence: 0.97
-  - path: AGENTS.md
-    role: Equivalent, shorter instructions for other coding agents
-    confidence: 0.97
-  - path: docs/project-context.md
-    role: Project context template; the human-authored fields are blank and only the
-      auto-discovery section is filled. First file to complete
-    confidence: 0.97
-  - path: docs/sharded
-    role: Placeholder index for splitting large documents; no shards yet
-    confidence: 0.97
-  - path: plans/workflow-status.yaml
-    role: Current workflow state, gate signals and next action (/check-readiness --scope
-      planning)
-    confidence: 0.96
-  - path: plans/work-items.yaml
-    role: Work item registry; one active item in discovery state
-    confidence: 0.96
-  - path: plans/261223-0939-workflow-init
-    role: Active work item folder with brainstorm, context, discovery, reports and
-      status subfolders; the brainstorm lists six discovery questions with no answers
-    confidence: 0.92
-  - path: plans/project-scan-report.json
-    role: Generated static scan output (YAML twin alongside); contents not opened
-      directly
-    confidence: 0.85
-  - path: plans/project-analysis-input.json
-    role: Generated input for this analysis (YAML twin alongside); contents not opened
-      directly
-    confidence: 0.8
-  - path: plans/workflow-init-report.json
-    role: Generated workflow initialization report (YAML twin alongside); contents
-      not opened directly
-    confidence: 0.8
-  - path: .claude
-    role: Local Claude configuration directory; contents not inspected
-    confidence: 0.6
-  key_modules: []
-  startup_instructions:
-  - scenario: Run, build or test the application
-    command: Not available
-    notes: No source code, build manifest or run script exists, so any command given
-      here would be invented.
+  - path: apps/core
+    role: 'Shared frameworks: layout and navigation, lists, catalog CRUD, line editing,
+      chatter and attachments, CSV import, numbering, dashboard, healthz'
     confidence: 0.95
-  - scenario: Check workflow state
-    command: /workflow-status --sync
-    notes: Claude Code skill command, not a shell command. CLAUDE.md asks for it before
-      major work.
-    confidence: 0.85
-  - scenario: Resolve discovery before planning
-    command: /brainstorm
-    notes: Answer the six open questions and fill docs/project-context.md. 'Brainstorm
-      confirmed' is currently 'no'.
-    confidence: 0.8
-  - scenario: Re-scan after the legacy source is added
-    command: /document-project
-    notes: Only useful once the code to be refactored is in this folder or the scan
-      is pointed at its real location.
-    confidence: 0.8
-  - scenario: Pass the planning gate
-    command: /check-readiness --scope planning
-    notes: The next_action recorded in workflow-status.yaml. Likely to stay blocked
-      or be of little value until the context is filled in.
-    confidence: 0.8
-  critical_risks:
-  - severity: critical
-    issue: The code to be refactored is absent, so planning or estimating would rest
-      on guesses.
-    evidence: The top level holds only .claude, docs, plans, .gitignore, AGENTS.md
-      and CLAUDE.md; the scan reports empty detected_stacks and dominant_languages.
-    recommendation: Copy or clone the legacy source into this folder, or record its
-      actual path, then re-run /document-project before /plan.
-    confidence: 0.93
-  - severity: high
-    issue: Business goal, scope and acceptance criteria are undefined.
-    evidence: In docs/project-context.md the problem statement, personas, scope, architecture
-      and risk fields are blank, and 'Brainstorm confirmed' is 'no'.
-    recommendation: Fill in the problem statement, target outcome, non-goals and testable
-      acceptance criteria before planning.
-    confidence: 0.96
-  - severity: high
-    issue: 'The project may be misclassified: the name implies refactoring existing
-      code, but the workflow treats it as new.'
-    evidence: Folder is named WinMain_Refactor while CLAUDE.md, work-items.yaml and
-      workflow-status.yaml all say 'new-project'.
-    recommendation: Confirm whether this is brownfield work. If so, re-initialize
-      the workflow type so that discovery of existing behavior is required.
-    confidence: 0.7
-  - severity: high
-    issue: There is no version control in this directory, so refactoring changes would
-      have no history or rollback here.
-    evidence: 'The session environment reports ''Is a git repository: false'', and
-      the root listing shows no .git directory.'
-    recommendation: Initialize git, or work in a clone of the original repository,
-      and commit an untouched baseline before any change.
-    confidence: 0.93
-  - severity: medium
-    issue: Workflow signals overstate readiness and could lead automation to proceed
-      without evidence.
-    evidence: 'workflow-status.yaml has scan_meaningful: true and current_step: planning-ready,
-      while planning_ready is false and the scan found no stack or language.'
-    recommendation: Treat the scan as not meaningful and keep the project in discovery
-      until source code has been scanned.
+  - path: apps/accounts
+    role: Custom user, login, lockout, forced password change, roles and permission
+      sync
+    confidence: 0.95
+  - path: apps/assets
+    role: Asset tree, sites, projects, site scoping, relocation, images
+    confidence: 0.95
+  - path: apps/workorders
+    role: 'Work orders: status transitions, field locks, services, analysis lists'
+    confidence: 0.95
+  - path: apps/repair_requests
+    role: Repair request states and actions, linked to work orders
+    confidence: 0.95
+  - path: apps/planning
+    role: Maintenance plans, rules, approval, work order generation and scheduler
+    confidence: 0.95
+  - path: apps/meters
+    role: Operating meters and readings, which feed meter-based rules
+    confidence: 0.94
+  - path: apps/reports
+    role: Report definitions, Excel workbooks and WeasyPrint PDFs
+    confidence: 0.94
+  - path: apps/operations
+    role: 'Production concerns: real client IP, request IDs, safe logging, status
+      page, backup status'
+    confidence: 0.94
+  - path: apps/catalogs
+    role: Reference (catalog) tables
+    confidence: 0.92
+  - path: config
+    role: Root URLs, WSGI, and base/development/test/production settings
+    confidence: 0.97
+  - path: templates
+    role: Server-rendered Django templates and HTMX partials
     confidence: 0.88
+  - path: static
+    role: Project CSS/JS plus vendored third-party assets (HTMX, Tabler, fonts) in
+      static/third_party
+    confidence: 0.92
+  - path: docker
+    role: nginx config, backup and restore scripts, database role initialisation
+    confidence: 0.96
+  - path: scripts
+    role: Quality check, deploy, rollback, restore, internal certificate, load test,
+      vendored asset updater
+    confidence: 0.95
+  - path: tests
+    role: pytest suites by app plus Playwright e2e; 673 `def test_` matches in 86
+      files
+    confidence: 0.95
+  - path: compose.yaml
+    role: 'Base service definitions: db, web, scheduler'
+    confidence: 0.98
+  - path: compose.override.yaml
+    role: Development overlay loaded automatically by plain `docker compose up`; also
+      defines e2e
+    confidence: 0.98
+  - path: compose.prod.yaml
+    role: 'Production overlay: nginx, backup, restore tools, no published web port'
+    confidence: 0.98
+  - path: Dockerfile
+    role: 'Multi-stage image: base, builder, dev, e2e, runtime'
+    confidence: 0.97
+  - path: docs
+    role: Spec, architecture, deployment guide, user guide, design guidelines
+    confidence: 0.95
+  - path: plans/261223-0939-workflow-init
+    role: P1 plan, phase files, data model, reference rules, test strategy, ADR and
+      reports
+    confidence: 0.95
+  - path: certs
+    role: TLS certificate location for nginx; certs/ca holds the internal CA when
+      generated
+    confidence: 0.88
+  key_modules:
+  - name: Work order workflow
+    path: apps/workorders/transitions.py
+    responsibility: With transition_table.py, the single path for all work order status
+      changes; field_locks.py defines which fields lock in each state
+    confidence: 0.93
+  - name: Work order generation
+    path: apps/planning/generation.py
+    responsibility: Generates time-based work orders; triggers.py handles meter and
+      event rules, builder.py constructs orders, journal.py records results
+    confidence: 0.93
+  - name: Scheduler
+    path: apps/planning/scheduler.py
+    responsibility: One pass of the background scheduler container, and how the web
+      app detects that it is still alive
+    confidence: 0.93
+  - name: Schedule calculation
+    path: apps/planning/schedule.py
+    responsibility: Computes periods for time rules without touching the database
+    confidence: 0.92
+  - name: Site scoping
+    path: apps/assets/scoping.py
+    responsibility: Filters data by site, the data half of two-layer authorization
+    confidence: 0.92
+  - name: Asset tree services
+    path: apps/assets/services.py
+    responsibility: Locked writes to the treebeard asset tree; relocation.py moves
+      branches and records location history
+    confidence: 0.92
+  - name: Meter services
+    path: apps/meters/services.py
+    responsibility: record_reading is the entry point for new readings and evaluates
+      meter rules at the end
+    confidence: 0.92
+  - name: Repair request services
+    path: apps/repair_requests/services.py
+    responsibility: Creates work orders from requests and synchronises request state
+      with the linked order
+    confidence: 0.91
+  - name: List framework
+    path: apps/core/lists
+    responsibility: Declarative lists with search, filters, grouping, multiple views,
+      saved filters and Excel export
+    confidence: 0.92
+  - name: Catalog CRUD framework
+    path: apps/core/crud
+    responsibility: Catalog screens declared through CatalogDefinition
+    confidence: 0.91
+  - name: Chatter
+    path: apps/core/chatter
+    responsibility: Comments, followers, change log and attachments for registered
+      objects
+    confidence: 0.91
+  - name: Roles and permissions
+    path: apps/accounts/roles.py
+    responsibility: Role and permission table written to the database by sync_roles
+      after each migrate
+    confidence: 0.92
+  - name: Reports
+    path: apps/reports
+    responsibility: Column and filter definitions, row retrieval, Excel output and
+      PDF printing
+    confidence: 0.92
+  - name: Operations
+    path: apps/operations
+    responsibility: Proxy IP handling, request IDs, log sanitising, system status
+      page
+    confidence: 0.92
+  - name: Backup and restore
+    path: docker/backup
+    responsibility: Scheduled database and media backup, pruning, second copy, restore
+      and restore test
+    confidence: 0.92
+  - name: Deployment scripts
+    path: scripts/deploy.sh
+    responsibility: Build, maintenance mode, backup, database update and restart;
+      paired with rollback.sh and restore.sh
+    confidence: 0.9
+  startup_instructions:
+  - scenario: 'Development: first run'
+    command: cp .env.example .env && docker compose up -d
+    notes: Fill in DJANGO_SECRET_KEY, POSTGRES_PASSWORD and APP_DB_PASSWORD in .env
+      before running `docker compose up -d`. Needs Docker Desktop; use Git Bash on
+      Windows. The override file runs migrate and sync_roles, then serves http://localhost:8000.
+    confidence: 0.95
+  - scenario: 'Development: create an administrator'
+    command: docker compose exec web python manage.py createsuperuser
+    notes: Run after the web service is up.
+    confidence: 0.95
+  - scenario: 'Development: load demo data'
+    command: docker compose exec web python manage.py seed_demo
+    notes: Optional. Documented as creating 3,600 assets and 5,000 work orders, and
+      printing passwords to the screen.
+    confidence: 0.93
+  - scenario: Pre-commit checks
+    command: bash scripts/check.sh
+    notes: Runs ruff, mypy, migration check, lockfile check, Django deploy check,
+      pip-audit, gitleaks and non-e2e pytest. Requires Docker. Not executed during
+      this analysis.
+    confidence: 0.96
+  - scenario: Browser tests
+    command: docker compose --profile e2e run --rm e2e pytest -m e2e
+    notes: Playwright with Chromium; not included in check.sh.
+    confidence: 0.95
+  - scenario: 'Production: install or update'
+    command: bash scripts/deploy.sh
+    notes: First configure .env, including uncommenting COMPOSE_FILE and COMPOSE_PATH_SEPARATOR,
+      and set up HTTPS certificates if enabled. On first install, then run createsuperuser.
+      Follow docs/deployment-guide.md.
+    confidence: 0.94
+  - scenario: 'Production: internal HTTPS certificate'
+    command: bash scripts/make-internal-cert.sh <hostname> <ip>
+    notes: Set DJANGO_HTTPS=True, install certs/ca/ca.crt on client machines and keep
+      ca.key private.
+    confidence: 0.93
+  - scenario: 'Production: roll back the application'
+    command: bash scripts/rollback.sh
+    notes: Goes back one application image only; keeps the database.
+    confidence: 0.94
+  - scenario: 'Production: verify a backup'
+    command: bash scripts/restore-test.sh
+    notes: Restores the latest backup into a temporary database; recommended monthly.
+    confidence: 0.94
+  - scenario: 'Production: restore data'
+    command: bash scripts/restore.sh <backup-name> && bash scripts/deploy.sh
+    notes: Data entered after the chosen backup is lost from the live system; the
+      previous database is kept under a cmms_before_ name.
+    confidence: 0.93
+  - scenario: Direct manage.py runserver (scan hint)
+    command: python manage.py runserver
+    notes: Not the documented path. Needs Python 3.13, dependencies, environment variables
+      and a reachable PostgreSQL. Prefer Docker Compose.
+    confidence: 0.6
+  critical_risks:
+  - severity: high
+    issue: Legacy data migration and P1 acceptance have not been done, so the system
+      cannot yet replace the old site with its historical data.
+    evidence: phase-11-legacy-data-migration.md has status pending and all success
+      criteria unchecked. It is blocked on the user logging in to the legacy site.
+      Survey figures include 3,573 assets, 2,999 work orders and 26,354 materials.
+    recommendation: Get the legacy session early, run the planned 50-record trial
+      per type plus all meter rules, then review import issues before a full export.
+    confidence: 0.96
+  - severity: high
+    issue: Migrated data will be incomplete for sites the legacy admin account cannot
+      see, and dirty records or ambiguous meter rules need manual decisions.
+    evidence: project-context.md records missing sites as a high risk accepted by
+      the user on 2026-12-23. Phase 11 lists duplicate codes, invalid dates, unreadable
+      parents and ambiguous rules; 730 meter rules are in scope.
+    recommendation: Report unreadable references explicitly, have the user approve
+      the disabled-rule list, and keep generation_enabled off until the dry-run is
+      approved.
+    confidence: 0.92
   - severity: medium
-    issue: The agent instructions link to documents that do not exist.
-    evidence: CLAUDE.md and AGENTS.md reference docs/project-architecture.md and docs/project-spec.md;
-      the docs folder contains only project-context.md and sharded/.
-    recommendation: Create both documents once discovery is done, or remove the links
-      until then.
+    issue: Production deployment is unproven on the real target server.
+    evidence: plan.md marks phase 10 as completed but not yet on a real server; the
+      phase file says step 9 is not done because no server has been chosen.
+    recommendation: Choose the host, confirm Docker is allowed, and rehearse install,
+      update, rollback and restore there before cutover.
     confidence: 0.96
   - severity: medium
-    issue: No tests or CI are present to protect behavior during a refactor.
-    evidence: The scan found no test footprint and no .github/workflows, and the folder
-      listing shows neither. The legacy source may have its own tests elsewhere.
-    recommendation: After importing the source, check for existing tests and add characterization
-      tests around critical behavior before refactoring.
-    confidence: 0.8
+    issue: Plain `docker compose up` on a server starts development mode unless COMPOSE_FILE
+      is configured.
+    evidence: compose.override.yaml is auto-loaded and selects development settings
+      with runserver; the deployment guide marks the COMPOSE_FILE setting as mandatory,
+      and phase 10 notes that DEBUG would be enabled.
+    recommendation: Use the deployment scripts only and verify the effective configuration
+      with `docker compose config` during installation.
+    confidence: 0.94
+  - severity: medium
+    issue: HTTPS is optional and off by default, so credentials can travel unencrypted.
+    evidence: compose.yaml defaults DJANGO_HTTPS to False; production.py ties secure
+      cookies, redirect and HSTS to it; the deployment guide warns about plaintext
+      passwords.
+    recommendation: Require HTTPS for the live server using an internal or public
+      certificate.
+    confidence: 0.95
+  - severity: medium
+    issue: Backups are unencrypted, and an off-host copy exists only if the operator
+      configures it.
+    evidence: The deployment guide states backups contain all data and are not encrypted;
+      compose.prod.yaml falls back to an unused empty volume when BACKUP_COPY_DIR
+      is unset.
+    recommendation: Make BACKUP_COPY_DIR part of the go-live checklist, restrict access
+      or encrypt the destination, store .env separately, and run monthly restore tests.
+    confidence: 0.94
+  - severity: medium
+    issue: No CI enforcement was found; quality gates depend on someone running local
+      scripts.
+    evidence: A search for .github files returned nothing, and the scan reports no
+      workflow directory. scripts/check.sh is manual and omits e2e tests. Other CI
+      systems were not exhaustively checked.
+    recommendation: Run check.sh and the e2e suite automatically on each merge if
+      a hosted repository is available.
+    confidence: 0.85
+  - severity: medium
+    issue: The whole project depends on one person, with substantial scope remaining.
+    evidence: project-context.md says one person does everything and lists this as
+      high risk; P2 to P4, including purchasing, inventory and accounting, are still
+      to come.
+    recommendation: Keep the P1 to P4 order, and arrange a backup maintainer or handover
+      for operations.
+    confidence: 0.92
+  - severity: low
+    issue: A known Pillow vulnerability is explicitly ignored in the dependency audit.
+    evidence: scripts/check.sh ignores CVE-2026-137940, stating that the app does
+      not use ImageMath, no patch was available, and the user accepted this on 2026-12-24.
+    recommendation: Recheck for a patched Pillow release regularly and remove the
+      exception when upgrading.
+    confidence: 0.95
+  - severity: low
+    issue: On Windows with Docker Desktop, client IPs are hidden, so one user can
+      trigger a login lockout for another.
+    evidence: The deployment guide says all users share one address there and five
+      failed attempts on someone's username lock that person out for 15 minutes.
+    recommendation: Use a Linux host, as the guide recommends, and check the client
+      IP on the system status page.
+    confidence: 0.93
   missing_information:
-  - Location of the source code to be refactored, and whether it will be copied here
-    or rewritten from scratch
-  - 'What ''WinMain'' refers to: a Win32 entry point, a main form or window class,
-    or a product name'
-  - Language, framework, compiler or IDE version, and target Windows versions
-  - What the application does, who uses it, and which workflows are business-critical
-  - 'Reason for the refactor and its goal: maintainability, performance, platform
-    migration, bug reduction or other'
-  - Scope, non-goals, deadline and testable acceptance criteria
-  - Behavior and interfaces that must stay unchanged (files, databases, registry,
-    devices, network protocols)
-  - Build, run, packaging and deployment steps for the existing application
-  - Existing tests, sample data or a reference build for comparing behavior
-  - Whether version control history exists elsewhere
-  - Contents of the .claude directory, which were not inspected
-  overall_confidence: 0.35
-  quality_gate_pass: false
-  generated_at: '2026-12-23T02:42:43+00:00'
+  - Production server, operating system, domain name and certificate approach have
+    not been chosen.
+  - When the legacy site will be accessible for export, and which sites and records
+    its admin account cannot see.
+  - Measurable business success metrics; project-context.md still says TBD, as it
+    does for personas and the key user journey.
+  - Planned cutover date and who signs off P1 acceptance.
+  - 'Current test, lint and coverage results: no checks were run in this analysis,
+    and phase 10 evidence is only referenced from its report files, which were not
+    opened.'
+  - 'Real-data performance: phase 11 still has to re-measure p95 with legacy data.'
+  - Whether SMTP email will be used in production.
+  - Whether a hosted Git remote or non-GitHub CI exists; git commands were not permitted
+    during this analysis.
+  - Purpose of the odd top-level directory with a 'C' plus private-use character in
+    its name; it may be an accidental path-conversion artefact.
+  - Module responsibilities come mainly from docs/project-architecture.md; application
+    source under apps/ was not read line by line, and the supplied scan was incomplete.
+  overall_confidence: 0.9
+  quality_gate_pass: true
+  generated_at: '2026-12-25T01:35:03+00:00'
 analysis_output_json: plans\project-analysis-output.json
