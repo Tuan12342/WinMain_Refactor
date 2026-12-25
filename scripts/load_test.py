@@ -1,6 +1,7 @@
 """Đo tải: nhiều người cùng mở danh sách, form, cây. Chỉ đọc, không ghi dữ liệu.
 
-LOAD_PASSWORD=... python scripts/load_test.py http://localhost:8080 --users a,b --seconds 60
+LOAD_PASSWORD=... python scripts/load_test.py http://127.0.0.1:8080 --users a,b --seconds 60
+Trên Windows đừng dùng `localhost`: mỗi lượt mất thêm 2 giây thử IPv6.
 """
 
 from __future__ import annotations

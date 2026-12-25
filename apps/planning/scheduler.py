@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from django.utils import timezone
 
 from .approval import Forecast, forecast
-from .generation import RunResult, generation_enabled, run_time_rules
+from .generation import RunResult, run_time_rules
 from .models import SchedulerHeartbeat, TimeRule
 from .triggers import retry_failed
 
@@ -29,9 +29,10 @@ def run_all(
 
 
 def pending(now: datetime) -> list[Forecast]:
-    """Các phiếu mà lượt chạy lúc `now` sẽ sinh. Không ghi gì."""
-    if not generation_enabled():
-        return []
+    """Các phiếu mà lượt chạy lúc `now` sẽ sinh nếu tự sinh phiếu đang bật. Không ghi gì.
+
+    Không xét công tắc: người dùng cần xem danh sách này trước khi bật nó.
+    """
     rules = TimeRule.objects.generating().with_target().order_by("pk")
     found = [forecast(rule, now) for rule in rules]
     return [item for item in found if item.due is not None]

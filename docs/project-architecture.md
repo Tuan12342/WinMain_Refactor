@@ -35,6 +35,8 @@
 | `apps/core/dashboard.py` | Bảng làm việc: ô là `SavedFilter` được ghim. App khác thêm ô mặc định bằng `register_default_tile` |
 | `apps/core/export_log.py` | `log_export`: mọi đường xuất file phải gọi trước khi gửi file |
 | `apps/operations/` | Phần chỉ có ý nghĩa khi chạy thật: IP người dùng sau nginx, mã yêu cầu trong log, trang trạng thái, đọc kết quả sao lưu |
+| `scripts/legacy_export/` | Đọc site cũ qua trình duyệt đã đăng nhập, ghi ra `export/`. Mọi lệnh đi qua danh sách chỉ đọc ở `rpc.py` |
+| `apps/legacy/` | Nạp file xuất (`import_legacy`) và đối chiếu (`reconcile_legacy`). `tables_*.py` khai cột nào thành cột nào, `*_rules.py` tính cột không chép thẳng được. Xoá được sau khi chuyển hẳn |
 | `docker/nginx/`, `docker/backup/` | Cấu hình nginx, trang bảo trì; script sao lưu, dọn bản cũ, phục hồi |
 | `scripts/deploy.sh`, `rollback.sh`, `restore.sh`, `restore-test.sh` | Chạy trên máy chủ; phần chung ở `production.sh` |
 | `apps/assets/` | `Asset`, `AssetCategory`, `Site`, `Project`; `scoping.py` lọc theo Site; `services.py` ghi cây |

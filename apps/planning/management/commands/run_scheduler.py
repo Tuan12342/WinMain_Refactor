@@ -13,7 +13,8 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import close_old_connections
 from django.utils import timezone
 
-from apps.planning.generation import shown
+from apps.planning.generation import generation_enabled, shown
+from apps.planning.models import MeterRule
 from apps.planning.scheduler import pending, run_all
 
 logger = logging.getLogger(__name__)
@@ -79,4 +80,11 @@ class Command(BaseCommand):
         for item in found:
             assert item.due is not None  # noqa: S101 (`pending` đã lọc)
             self.stdout.write(f"{shown(item.due)}  {item.rule.plan} / {item.rule.name}")
-        self.stdout.write(f"{len(found)} phiếu sắp sinh. Chưa ghi gì.")
+        meter_rules = MeterRule.objects.generating().select_related("plan", "meter").order_by("pk")
+        for rule in meter_rules:
+            self.stdout.write(f"Luật thông số đang bật: {rule.plan} / {rule.name} ({rule.meter})")
+        self.stdout.write(
+            f"{len(found)} phiếu sắp sinh, {len(meter_rules)} luật thông số đang bật. Chưa ghi gì."
+        )
+        if not generation_enabled():
+            self.stdout.write("Tự sinh phiếu đang TẮT: bật lên thì các phiếu trên mới được sinh.")

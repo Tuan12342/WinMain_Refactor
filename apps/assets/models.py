@@ -19,7 +19,7 @@ from .record_models import (
     AssetPartner,
     LocationHistory,
 )
-from .scoping import SiteScopedQuerySet, sees_all_sites
+from .scoping import SiteScopedQuerySet, sees_all_sites, site_root_paths
 
 __all__ = [
     "Asset",
@@ -289,6 +289,13 @@ class Site(AuditedModel):
 class ProjectQuerySet(SiteScopedQuerySet["Project"]):
     asset_path = "site__root"
 
+    def visible_to(self, user: Any) -> Any:
+        """Thêm các dự án dùng chung, cho người được gán ít nhất một Site có tài sản."""
+        visible = super().visible_to(user)
+        if sees_all_sites(user) or not site_root_paths(user):
+            return visible
+        return visible | self.filter(site__is_system=True)
+
 
 class Project(AuditedModel):
     name = models.CharField("tên", max_length=255)
@@ -303,6 +310,11 @@ class Project(AuditedModel):
         verbose_name = "dự án"
         verbose_name_plural = "dự án"
         ordering = ["name", "pk"]
+
+    @property
+    def is_shared(self) -> bool:
+        """Thuộc Site hệ thống: loại công việc chung của cả nhà máy (người dùng chốt 2026-12-25)."""
+        return self.site.is_system
 
     def __str__(self) -> str:
         return self.name

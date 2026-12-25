@@ -3,7 +3,7 @@ useDefault = true
 
 [[allowlists]]
 description = "Nằm trong .gitignore, không bao giờ được commit"
-paths = ['''(^|/)\.env$''', '''(^|/)\.claude/settings\.local\.json$''', '''(^|/)\.claude/agent-memory/''', '''(^|/)staticfiles/''', '''(^|/)certs/''', '''(^|/)backups/''']
+paths = ['''(^|/)\.env$''', '''(^|/)\.claude/settings\.local\.json$''', '''(^|/)\.claude/agent-memory/''', '''(^|/)staticfiles/''', '''(^|/)certs/''', '''(^|/)backups/''', '''^(/repo/)?export/''']
 
 [[allowlists]]
 description = "JavaScript công khai của site cũ; báo nhầm tên biến keys_last"

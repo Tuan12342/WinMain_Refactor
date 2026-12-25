@@ -43,6 +43,8 @@ Trung tâm của hệ thống. Phần danh sách đã chốt ở phase 3; cuối
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -53,6 +55,8 @@ Trung tâm của hệ thống. Phần danh sách đã chốt ở phase 3; cuối
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -118,6 +122,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -126,6 +132,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -188,6 +196,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 ## Implementation Steps
 1. Bảng chuyển trạng thái, bảng khoá trường, dịch vụ `apply`. Viết test theo bảng trước.
 2. `create_work_order` và cấp số.
@@ -223,6 +233,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-START -->
 ### UI Validation Checklist
 
@@ -233,6 +245,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - [ ] Verify domain outcome: Audit state survives queue transitions.
 - [ ] Verify domain outcome: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-END -->
+
+
 
 
 
@@ -304,6 +318,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 
 
 
+
+
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
 
@@ -314,6 +330,8 @@ def update_tasks_from_groups(wo: WorkOrder, *, by: User) -> int
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

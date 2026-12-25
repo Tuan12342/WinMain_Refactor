@@ -89,13 +89,13 @@ Danh sách ngoại lệ của SC-001. Thêm khác biệt mới thì thêm dòng 
 |---|---|---|---|
 | KB-01 | Cho ngày kết thúc trước ngày bắt đầu, giờ công âm | Chặn ở form và DB | Bạn chốt 23/12/2026 |
 | KB-02 | Mở lại phiếu, dòng dừng máy vẫn còn | Vô hiệu; đóng lại thì cập nhật và dùng lại dòng cũ | Bạn chốt 23/12/2026 |
-| KB-03 | Admin chỉ thấy Site được gán | Quản trị thấy mọi Site để quản lý được | Đề xuất |
-| KB-04 | Luật thông số chỉ ghi tài sản + ĐVT | Chỉ rõ thông số | Đề xuất |
-| KB-05 | −1 nghĩa là dùng của kế hoạch | Để trống | Đề xuất |
+| KB-03 | Admin chỉ thấy Site được gán | Quản trị thấy mọi Site để quản lý được | Bạn chốt 25/12/2026 |
+| KB-04 | Luật thông số chỉ ghi tài sản + ĐVT | Chỉ rõ thông số | Bạn chốt 25/12/2026 |
+| KB-05 | −1 nghĩa là dùng của kế hoạch | Để trống | Bạn chốt 25/12/2026 |
 | KB-06 | Mật khẩu cũ | Đặt lại ở lần đăng nhập đầu | Không chuyển được mật khẩu |
 | KB-07 | Phiếu đã huỷ có tiến độ dưới 100% nằm mãi trong Chưa hoàn thành, Quá hạn | Bỏ phiếu 7, 8 khỏi hai danh sách này | Bạn chốt 23/12/2026 |
 | KB-08 | Chưa rõ có buộc duyệt lại không | Sửa lịch, ngưỡng hoặc thêm luật thì kế hoạch về "chưa duyệt" | Bạn chốt 23/12/2026 |
-| KB-09 | Biểu đồ nhiều thông số vẽ chung một trục đứng, chỉ vẽ chênh lệch | Mỗi đơn vị một khung, chung trục thời gian; chọn xem giá trị hoặc chênh lệch | Đề xuất |
+| KB-09 | Biểu đồ nhiều thông số vẽ chung một trục đứng, chỉ vẽ chênh lệch | Mỗi đơn vị một khung, chung trục thời gian; chọn xem giá trị hoặc chênh lệch | Bạn chốt 25/12/2026 |
 | KB-10 | M5: ô "Ngày Tới Hạn" lại in ngày bắt đầu dự kiến | In ngày kết thúc dự kiến, đúng tên cột và giống M3 | Bạn chốt 24/12/2026 |
 | KB-11 | Báo cáo tuổi thọ in logo của một đơn vị khác và lỗi 500 khi tài sản thiếu ngày | In logo VICEM Bút Sơn như các mẫu khác; thiếu ngày thì để trống ô | Bạn chốt 24/12/2026 |
 
@@ -130,7 +130,7 @@ Bạn chốt 23/12/2026:
 20. Ngày đọc sớm hơn lần trước thì nhắc nhưng vẫn lưu; ngày trong tương lai không chặn, như site cũ.
 21. Nhập CSV lần đọc: mỗi thông số chỉ xét luật với giá trị cuối cùng trong file, không sinh phiếu cho các dòng trước (bạn chốt 24/12/2026).
 22. Phiếu đã hoàn thành (7) không xoá được vì là lịch sử bảo trì. Phiếu trạng thái khác thì Quản lý bảo trì xoá được; yêu cầu gốc trở về Mới.
-23. Dự án của kế hoạch không bắt buộc. Dự án không khớp Site của tài sản thì phiếu sinh ra không có dự án, lý do ghi trong nhật ký.
+23. Dự án của kế hoạch không bắt buộc. Dự án không khớp Site của tài sản thì phiếu sinh ra không có dự án, lý do ghi trong nhật ký. Dự án thuộc Site hệ thống là dự án dùng chung: gắn được vào mọi tài sản, ai được gán Site đều thấy (bạn chốt 25/12/2026).
 24. Kế hoạch đã sinh phiếu thì không xoá được, chỉ huỷ duyệt.
 25. Đổi tài sản của kế hoạch, hoặc bật lại một luật đang tắt, cũng phải duyệt lại (mở rộng KB-08). Tắt luật thì không.
 26. Không duyệt được kế hoạch không có luật nào đang bật.

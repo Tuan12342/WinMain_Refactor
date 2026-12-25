@@ -1,9 +1,9 @@
 {
   "type": "code-review",
-  "phase_file": "D:\\projects\\WinMain_Refactor\\plans\\261223-0939-workflow-init\\phase-10-deployment-and-operations.md",
-  "score": 7.9,
+  "phase_file": "D:\\projects\\WinMain_Refactor\\plans\\261223-0939-workflow-init\\phase-11-legacy-data-migration.md",
+  "score": 8.3,
   "critical_issues": 0,
   "reviewer": "code-reviewer",
-  "timestamp": "2026-12-24T14:28:25.170Z",
+  "timestamp": "2026-12-25T07:11:30.238Z",
   "generated_by": "mark-evidence.cjs"
 }

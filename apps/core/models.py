@@ -14,12 +14,17 @@ from django.utils import timezone
 from .chatter.scoping import ChatterQuerySet, ExportLogQuerySet, SavedFilterQuerySet
 
 
+def legacy_key(**options: Any) -> Any:
+    """Id của bản ghi ở site cũ; nhờ nó mà nạp lại dữ liệu cũ thì cập nhật chứ không nhân đôi."""
+    return models.PositiveBigIntegerField(
+        "id ở site cũ", null=True, blank=True, editable=False, **options
+    )
+
+
 class AuditedModel(models.Model):
     """Phần chung của mọi bảng nghiệp vụ: mã ở site cũ, ai tạo, ai sửa."""
 
-    legacy_id = models.PositiveBigIntegerField(
-        "id ở site cũ", unique=True, null=True, blank=True, editable=False
-    )
+    legacy_id = legacy_key(unique=True)
     created_at = models.DateTimeField("ngày tạo", auto_now_add=True)
     updated_at = models.DateTimeField("ngày sửa", auto_now=True)
     created_by = models.ForeignKey(
@@ -154,6 +159,7 @@ class ChatterRecord(models.Model):
 
 
 class Comment(ChatterRecord):
+    legacy_id = legacy_key(unique=True)
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, models.PROTECT, related_name="+", verbose_name="người viết"
     )
@@ -190,6 +196,7 @@ class Follower(ChatterRecord):
 class ChangeLog(ChatterRecord):
     """Một trường đổi giá trị. Các dòng của cùng một lần lưu có chung `changed_at`."""
 
+    legacy_id = legacy_key()
     field = models.CharField("trường", max_length=64)
     label = models.CharField("tên trường", max_length=128)
     old_value = models.TextField("giá trị cũ", blank=True)
@@ -208,6 +215,10 @@ class ChangeLog(ChatterRecord):
         verbose_name = "thay đổi"
         verbose_name_plural = "thay đổi"
         indexes = [models.Index(fields=["content_type", "object_id"], name="changelog_target")]
+        constraints = [
+            # Một tin nhắn của site cũ có thể ghi nhiều trường đổi.
+            models.UniqueConstraint(fields=["legacy_id", "label"], name="changelog_legacy_unique")
+        ]
 
     def __str__(self) -> str:
         return f"{self.label}: {self.old_value} → {self.new_value}"
@@ -219,6 +230,7 @@ def attachment_path(attachment: Any, filename: str) -> str:
 
 
 class Attachment(ChatterRecord):
+    legacy_id = legacy_key()
     file = models.FileField("file", upload_to=attachment_path)
     name = models.CharField("tên file", max_length=255)
     size = models.PositiveIntegerField("dung lượng")
@@ -231,6 +243,12 @@ class Attachment(ChatterRecord):
         verbose_name = "file đính kèm"
         verbose_name_plural = "file đính kèm"
         indexes = [models.Index(fields=["content_type", "object_id"], name="attachment_target")]
+        constraints = [
+            # Một tài liệu của site cũ có thể gắn vào nhiều tài sản, phiếu.
+            models.UniqueConstraint(
+                fields=["legacy_id", "content_type", "object_id"], name="attachment_legacy_unique"
+            )
+        ]
 
     def __str__(self) -> str:
         return self.name

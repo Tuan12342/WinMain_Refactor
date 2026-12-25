@@ -7,7 +7,7 @@ from django.contrib.auth.models import UserManager as DjangoUserManager
 from django.db import models
 from django.db.models import F, Q
 
-from apps.core.models import AuditedModel
+from apps.core.models import AuditedModel, legacy_key
 
 from .roles import EXTRA_PERMISSIONS
 
@@ -26,6 +26,7 @@ class UserManager(DjangoUserManager["User"]):
 
 
 class User(AbstractUser):
+    legacy_id = legacy_key(unique=True)
     must_change_password = models.BooleanField(
         "phải đổi mật khẩu",
         default=True,

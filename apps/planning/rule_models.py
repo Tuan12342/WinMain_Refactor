@@ -223,7 +223,9 @@ class MeterRule(Rule):
         verbose_name_plural = "luật thông số"
         constraints = [
             models.CheckConstraint(
-                condition=Q(mode="when", threshold__isnull=False, compare__in=["gt", "lt"])
+                # Site cũ có luật tần số 0; giữ lại ở trạng thái tắt, bật lên thì phải đủ điều kiện.
+                condition=Q(active=False)
+                | Q(mode="when", threshold__isnull=False, compare__in=["gt", "lt"])
                 | Q(
                     mode="every",
                     frequency__gt=0,

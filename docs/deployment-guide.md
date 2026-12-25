@@ -148,3 +148,37 @@ docker compose restart scheduler
 Log không chứa mật khẩu, nội dung form hay từ khoá tìm kiếm. Mỗi dịch vụ giữ tối đa 50 MB log.
 
 **Không chạy** `docker compose down -v` hoặc `docker volume rm`: hai lệnh này xoá dữ liệu.
+
+## 8. Chuyển dữ liệu từ site cũ
+
+Làm một lần, vào DB **trống**, ngay sau Bước 4 của mục 2: chưa tạo Site hay người dùng nào ngoài tài khoản quản trị. Tên tài khoản quản trị phải khác mọi tên đăng nhập ở site cũ. Lệnh nạp từ chối chạy khi đã có tài sản, phiếu, yêu cầu do người dùng tự nhập, hoặc khi họ đã thao tác trên dữ liệu nạp vào. Thư mục `export/` chứa thông tin cá nhân, không đưa lên git hay gửi qua email.
+
+**Bước 1. Xuất**, trên máy có mã nguồn, trong mạng công ty hoặc qua VPN, ngoài giờ làm việc. Người dùng đã ngừng nhập ở site cũ. Cửa sổ trình duyệt mở ra thì tự đăng nhập, chương trình không hỏi mật khẩu.
+
+```bash
+agent-browser --session winmain --headed open <địa chỉ site cũ>
+python -m scripts.legacy_export
+```
+
+Lệnh chỉ đọc. Đứt giữa chừng thì chạy lại, nó đi tiếp. Dòng cuối phải báo số lượng trên site cũ "không đổi". Muốn xuất lần nữa thì thêm `--name <tên thư mục mới>`.
+
+**Bước 2. Nạp**, trên máy chủ, sau khi chép `export/full` sang. Container chạy bằng người dùng số 1000 và ghi hai báo cáo vào chính thư mục này.
+
+```bash
+sudo chown -R 1000 export                     # chỉ cần trên Linux
+nap="docker compose run --rm -v $PWD/export:/export web python manage.py"
+$nap import_legacy /export/full --dry-run     # nạp thử rồi huỷ
+$nap import_legacy /export/full
+$nap reconcile_legacy /export/full
+```
+
+Chỉ nạp một lần, vào DB trống; nạp lần nữa thì lệnh từ chối. Muốn làm lại với lượt xuất mới thì tạo DB trống khác.
+
+Trên Git Bash, đặt `export MSYS_NO_PATHCONV=1` trước. Lỗi giữa chừng thì không có gì được ghi. `import-issues.csv` liệt kê chỗ phải sửa khi nạp; `reconcile-report.md` phải không có mục LỆCH nào. Đọc thêm hai bảng cuối: liên kết bị bỏ và cột không nạp. Lệnh đối chiếu dùng chung bảng ánh xạ với lệnh nạp nên không thấy được cột bị ghép nhầm: mở khoảng 20 bản ghi ở cả hai site để so bằng mắt, có cả luật thời gian và luật thông số. Chỉ đối chiếu trước khi mở cho người dùng: họ bắt đầu nhập thì khác nhau là đúng.
+
+**Bước 3. Mở cho người dùng.**
+
+1. Cấp mật khẩu tạm từng người ở **Quản trị → Người dùng**. Mật khẩu cũ không chuyển sang được.
+2. Xem phiếu sắp sinh và luật thông số đang bật: `docker compose exec web python manage.py run_scheduler --once --dry-run` (lệnh này không ghi gì, kể cả khi tự sinh phiếu đang tắt), và soát các dòng "Luật thông số phải tắt" trong `import-issues.csv`.
+3. Đồng ý thì bật tự sinh phiếu trong **Cấu hình chung**. Lệnh nạp luôn để nó tắt.
+4. Nghiệm thu xong thì xoá `export/` ở cả hai máy.

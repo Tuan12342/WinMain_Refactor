@@ -1,38 +1,38 @@
 {
   "version": "1.0",
   "work_item_id": "261223-0939-workflow-init",
-  "state": "discovery",
+  "state": "validation",
   "handoff_status": "ready_for_plan",
-  "last_command": "/document-project",
-  "last_event_at": "2026-12-25T01:35:04+00:00",
-  "events_count": 464,
+  "last_command": "/code-review",
+  "last_event_at": "2026-12-25T07:11:31+00:00",
+  "events_count": 505,
   "lifecycle": {
-    "stage": "planning",
-    "status": "ready_for_review",
+    "stage": "validation",
+    "status": "ready_for_test",
     "active_command": "",
     "active_session_id": "",
-    "started_at": "2026-12-24T14:28:39+00:00",
-    "last_heartbeat_at": "2026-12-24T16:14:32+00:00",
-    "completed_at": "2026-12-24T16:14:32+00:00",
+    "started_at": "2026-12-25T01:39:39+00:00",
+    "last_heartbeat_at": "2026-12-25T07:11:30+00:00",
+    "completed_at": "2026-12-25T07:11:30+00:00",
     "ttl_sec": 1800,
     "stale": false,
-    "recovery_command": "/code-review"
+    "recovery_command": "/quality --strict"
   },
   "verification": {
-    "auto_quality_status": "passed",
-    "report_json": "plans\\261223-0939-workflow-init\\reports\\quality-gate-report.json",
-    "report_yaml": "plans\\261223-0939-workflow-init\\reports\\quality-gate-report.yaml",
-    "exit_code": 0,
-    "review_status": "pending",
-    "review_completed_at": "2026-12-24T14:28:25+00:00",
+    "auto_quality_status": "queued",
+    "report_json": "",
+    "report_yaml": "",
+    "exit_code": null,
+    "review_status": "passed",
+    "review_completed_at": "2026-12-25T07:11:30+00:00",
     "git_status": "pending",
     "git_completed_at": ""
   },
   "gates": {
-    "code_review_allowed": true,
+    "code_review_allowed": false,
     "git_allowed": false,
-    "reason": "code review has not completed"
+    "reason": "quality gate has not passed"
   },
-  "updated_at": "2026-12-25T01:35:04+00:00",
+  "updated_at": "2026-12-25T07:11:31+00:00",
   "created_at": "2026-12-23T02:41:58+00:00"
 }

@@ -32,9 +32,9 @@ def check_project(project: Project | None, asset: Asset) -> None:
     """Dự án của Site khác sẽ lộ tên cho người chỉ thấy tài sản này.
 
     Dự án của Site cha thì được: phiếu của Site con gắn được dự án đó và người ở Site con thấy tên
-    dự án (người dùng chốt 2026-12-24).
+    dự án (người dùng chốt 2026-12-24). Dự án dùng chung thì gắn được vào mọi tài sản.
     """
-    if project is None:
+    if project is None or project.is_shared:
         return
     root = project.site.root
     if root is None or not asset.path.startswith(root.path):
@@ -43,6 +43,8 @@ def check_project(project: Project | None, asset: Asset) -> None:
 
 def keeps_project(project: Project, branch: Asset, destination: Asset) -> bool:
     """Dự án còn hợp lệ với tài sản trong `branch` sau khi nhánh được chuyển vào `destination`."""
+    if project.is_shared:
+        return True
     root = project.site.root
     return root is not None and (
         destination.path.startswith(root.path) or root.path.startswith(branch.path)
