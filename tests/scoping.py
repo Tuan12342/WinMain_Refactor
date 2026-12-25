@@ -216,7 +216,7 @@ ISOLATED_MODELS: dict[type[Model], Callable[[Site], Model]] = {
 
 
 # Dữ liệu chung, ai có quyền cũng thấy. Bảng mới phải nằm ở một trong ba chỗ này.
-GLOBAL_APPS = {"accounts", "catalogs"}
+GLOBAL_APPS = {"accounts", "catalogs", "inventory"}
 GLOBAL_MODELS: set[type[Model]] = {
     AssetCategory,
     AssetStatus,

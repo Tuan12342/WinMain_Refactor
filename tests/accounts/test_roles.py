@@ -53,6 +53,8 @@ MATRIX = {
     "assets.assetevent": (EVERYONE, STAFF | ASSET_STAFF, STAFF | ASSET_STAFF, MANAGER),
     "core.generalsetting": (MAINTENANCE, NOBODY, MANAGER, NOBODY),
     "core.exportlog": (ADMIN, NOBODY, NOBODY, NOBODY),
+    "inventory.stockitem": (EVERYONE, NOBODY, NOBODY, NOBODY),
+    "inventory.stockreport": (ADMIN, ADMIN, NOBODY, NOBODY),
     "assets.site": (ASSET | ADMIN, ADMIN, ADMIN, NOBODY),
     "accounts.user": (ADMIN, ADMIN, ADMIN, NOBODY),
     "assets.project": (MAINTENANCE, LEADER, LEADER, MANAGER),

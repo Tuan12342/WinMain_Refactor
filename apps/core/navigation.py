@@ -124,6 +124,13 @@ NAV_SECTIONS = (
         ),
     ),
     NavSection(
+        "Kho",
+        (
+            NavItem("Tồn kho", "core:list", "package", "inventory.view_stockitem", ("stock",)),
+            NavItem("Nạp tồn kho", "inventory:import", "download", "inventory.add_stockreport"),
+        ),
+    ),
+    NavSection(
         "Báo cáo",
         tuple(
             NavItem(label, "reports:report", icon, "workorders.view_workorder", (key,))

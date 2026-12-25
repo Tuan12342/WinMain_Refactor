@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load icons lists %}
+{% block title %}Nạp tồn kho · WinMain CMMS{% endblock %}
+{% block heading %}Nạp tồn kho từ ERP{% endblock %}
+{% block content %}
+{% if problem %}<div class="alert alert-danger list-warning" role="alert">{% icon "alert-circle" %}<p>{{ problem }}</p></div>{% endif %}
+{% if plan %}
+<form method="post" enctype="multipart/form-data" class="import-confirm" data-submit-once>
+  {% csrf_token %}
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="content" value="{{ content }}">
+  <p>Báo cáo kho {{ plan.report.organization }} lúc {{ plan.report.reported_at|date:"H:i d-m-Y" }}, chưa ghi vào hệ thống.</p>
+  <button class="btn btn-primary" type="submit">Nạp {{ plan.report.lines|length }} dòng tồn</button>
+  <a class="btn" href="{% url 'inventory:import' %}">Huỷ</a>
+</form>
+<section class="panel panel-form">
+  <h2>Khi nạp sẽ có</h2>
+  <ul>
+    <li>{{ plan.matched_count }} mã ERP khớp với vật tư đã có trên web.</li>
+    <li>{{ plan.new_part_count }} vật tư chưa có, được thêm vào danh mục{% if plan.new_parts %} (danh sách ở dưới){% endif %}.</li>
+    {% if plan.new_uoms %}<li>Đơn vị tính chưa có, được thêm: {{ plan.new_uoms|join:", " }}.</li>{% endif %}
+    <li>{{ plan.emptied|length }} dòng đang còn tồn trên web nhưng không có trong báo cáo, chuyển về 0.</li>
+  </ul>
+</section>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Các kho trong báo cáo">
+  <table class="table data-table">
+    <thead><tr><th scope="col">Mã kho</th><th scope="col">Tên kho</th><th scope="col">Số vật tư</th></tr></thead>
+    <tbody>{% for code, name, count in plan.warehouses %}<tr><td>{{ code }}</td><td>{{ name }}</td><td>{{ count }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% if plan.new_parts %}
+<section class="panel">
+  <h2>Vật tư sẽ thêm</h2>
+  <p>Nếu một vật tư đã có trên web dưới mã khác, sửa mã trên web cho khớp rồi mới nạp.</p>
+  <div class="table-scroll import-table" tabindex="0" role="region" aria-label="Vật tư sẽ thêm">
+    <table class="table data-table">
+      <thead><tr><th scope="col">Mã vật tư</th><th scope="col">Tên</th><th scope="col">ĐVT</th><th scope="col">Mã ERP</th></tr></thead>
+      <tbody>{% for code, lines in plan.new_parts.items %}{% with first=lines.0 %}<tr><td>{{ code }}</td><td>{{ first.name }}</td><td>{{ first.uom }}</td><td>{% for line in lines %}{{ line.erp_code }}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>{% endwith %}{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% else %}
+<form method="post" enctype="multipart/form-data" class="panel panel-form import-upload" novalidate>
+  {% csrf_token %}
+  {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+  <button class="btn btn-primary" type="submit">Xem trước</button>
+</form>
+<section class="panel panel-form">
+  <h2>Cách chuẩn bị file</h2>
+  <ul>
+    <li>Trong Oracle ERP, chạy báo cáo “Subinventory Quantity Report” cho cả đơn vị kho và lưu dạng chữ (.txt, UTF-8), tối đa {{ max_mb }} MB.</li>
+    <li>Số trên web được thay bằng số trong báo cáo. Vật tư không có trong báo cáo thì tồn về 0.</li>
+    <li>Web chỉ để xem tồn. Nhập, xuất kho vẫn làm trên ERP.</li>
+  </ul>
+</section>
+{% if history %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Các lần nạp gần đây">
+  <table class="table data-table">
+    <thead><tr><th scope="col">Lúc nạp</th><th scope="col">Người nạp</th><th scope="col">Kho</th><th scope="col">Tính đến</th><th scope="col">Số dòng tồn</th><th scope="col">Vật tư mới</th><th scope="col">Hết tồn</th></tr></thead>
+    <tbody>{% for item in history %}<tr><td>{{ item.imported_at|date:"d-m-Y H:i" }}</td><td>{{ item.imported_by|default:"" }}</td><td>{{ item.organization }}</td><td>{{ item.reported_at|date:"d-m-Y H:i" }}</td><td>{{ item.item_count }}</td><td>{{ item.new_part_count }}</td><td>{{ item.emptied_count }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

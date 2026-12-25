@@ -91,6 +91,12 @@ Có nhiều số liệu thì dùng **Nhập CSV** trong danh sách: tải file m
 - **Chuyển chỗ:** bấm **Đổi vị trí**. Tài sản con đi theo, lịch sử được giữ.
 - **Ngừng dùng:** đổi trạng thái sang Ngừng sử dụng. Kế hoạch sẽ không sinh phiếu cho tài sản đó nữa.
 
+## Kho
+
+- **Xem tồn:** mở **Kho → Tồn kho**, tìm theo tên, mã vật tư hoặc mã ERP; nhóm theo kho; xuất Excel. Cột "Tính đến" cho biết số liệu của lúc nào.
+- **Cập nhật tồn (Quản trị hệ thống):** xuất báo cáo "Subinventory Quantity Report" từ Oracle ERP, mở **Kho → Nạp tồn kho**, xem trước rồi xác nhận. Vật tư không có trong báo cáo thì tồn về 0; vật tư mới được thêm vào danh mục.
+- Web chỉ để xem. Nhập, xuất kho vẫn làm trên ERP, và dùng vật tư trên phiếu không trừ tồn.
+
 ## Báo cáo và in
 
 Mục **Báo cáo** có: Việc chưa hoàn thành, Danh sách công việc, Việc đã hoàn thành, Tuổi thọ thiết bị. Chọn điều kiện, bấm **Xem trước**, rồi **Xuất Excel**. Phiếu thiếu ngày không nằm trong báo cáo; trang xem trước ghi rõ số phiếu bị bỏ.

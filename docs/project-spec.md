@@ -112,7 +112,7 @@ Mã: 1 Mở · 2 Yêu cầu đột xuất, chờ kiểm tra · 3 Tạm dừng ·
 Mới khảo sát ở mức menu, workflow, phân quyền và cấu trúc view; **chưa chạy thử**. Phải đặc tả chi tiết từng nhóm trước khi làm.
 - **FR-080** Mua hàng: yêu cầu mua, hỏi giá, đơn mua, duyệt hai cấp (ngưỡng 5.000 trong workflow), nhà cung cấp, bảng giá. **[M]**
 - **FR-081** Kho: nhập, xuất, chuyển nội bộ, kiểm kho, tồn tối thiểu, phân tích xuất/nhập/tồn. **[M]**
-- **FR-082** Nhập tồn kho từ file SAP và theo dõi quá trình nhập. **[M]**
+- **FR-082** Nhập tồn kho từ file SAP và theo dõi quá trình nhập. **[M]** Đã có phần chỉ xem: nạp báo cáo "Subinventory Quantity Report" của Oracle ERP (`apps/inventory`).
 - **FR-083** Bán hàng và CRM: đầu mối, cơ hội, báo giá (có bước duyệt), đơn hàng, cuộc gọi, khiếu nại. **[M]**
 - **FR-084** Kế toán: hệ thống tài khoản Việt Nam, hóa đơn, thanh toán, bút toán, đối soát, kỳ/năm tài chính, thuế, tài sản khấu hao, báo cáo. **[M]**
 - **FR-085** Bảo hiểm và tai nạn: hợp đồng, vụ việc (`draft → processing → done/cancel`), bồi thường, biên bản bàn giao hồ sơ. Admin không có quyền đọc phần lớn dữ liệu nhóm này. **[M]**

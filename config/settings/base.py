@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.planning",
     "apps.reports",
     "apps.operations",
+    "apps.inventory",
     "apps.legacy",
 ]
 

@@ -93,6 +93,9 @@ ACCESS = (
     ),
     Access(("core.generalsetting",), MAINTENANCE, change=("maintenance_manager",)),
     Access(("core.exportlog",), ADMIN),
+    Access(("inventory.stockitem",), EVERYONE),
+    # Nạp báo cáo thì thêm cả vật tư, nên cùng người với danh mục vật tư.
+    Access(("inventory.stockreport",), ADMIN, ADMIN),
     Access(("assets.site",), ("asset_guest", "admin"), ADMIN, ADMIN),
     Access(("accounts.user",), ADMIN, ADMIN, ADMIN),
     Access(
