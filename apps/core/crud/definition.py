@@ -13,6 +13,9 @@ from django.urls import reverse
 from apps.core.forms import AuditedModelForm
 from apps.core.lines.section import LineSection
 
+CATALOG_ADMIN = "accounts.change_user"
+"""Quản trị hệ thống: mở được trang Danh mục và cả danh mục không ai sửa được."""
+
 
 def delete_object(item: Any) -> None:
     item.delete()
@@ -53,6 +56,13 @@ class CatalogDefinition:
         if action != "view" and not self.fields:
             return False
         return bool(user.has_perm(self.permission(action)))
+
+    def opens_for(self, user: Any) -> bool:
+        """Mở được màn hình danh mục. Chỉ có quyền xem thì chưa đủ: quyền đó dành cho ô chọn."""
+        # Quyền lẻ như `task_create` cho thêm, sửa mà không kèm quyền xem.
+        if self.allows(user, "add") or self.allows(user, "change"):
+            return True
+        return self.allows(user, "view") and bool(user.has_perm(CATALOG_ADMIN))
 
     def queryset(self) -> QuerySet[Any]:
         items = self.model._default_manager.all()

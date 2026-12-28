@@ -46,6 +46,7 @@
 
 - Mọi trang mặc định cần đăng nhập; trang công khai phải ghi `@login_not_required`.
 - Quyền có hai lớp, view phải qua cả hai: Django permission cho hành động, `visible_to(user)` cho dữ liệu. Không viết lọc Site riêng.
+- Quyền xem danh mục cấp cho mọi vai trò để ô chọn chạy được. Màn hình danh mục hỏi `CatalogDefinition.opens_for`: có quyền thêm, sửa, hoặc là quản trị.
 - Ô chọn bản ghi có phạm vi dùng `ScopedModelChoiceField`; trang chi tiết dùng `ScopedDetailMixin`.
 - Ghi cây tài sản chỉ qua `services.py`: khoá cây → đọc lại nút → kiểm tra → ghi. Đổi tài sản cha chỉ qua `relocate`.
 - Tên lưu sẵn (nhật ký, lịch sử vị trí) có thể thuộc Site khác sau khi tài sản đổi Site. Hiện ra phải che: `LocationHistory.visible_to`, `redact_log` của `WorkOrder`, `RepairRequest`, `Meter`.

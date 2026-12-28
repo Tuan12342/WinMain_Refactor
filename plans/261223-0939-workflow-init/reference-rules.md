@@ -25,6 +25,8 @@ Tài sản: Quản lý ⊃ Nhân viên ⊃ Khách.
 
 "Quản trị" không gồm vai trò bảo trì hay tài sản; cần xem phiếu thì gán thêm vai trò. ⚠️ Dòng "Danh mục còn lại": chưa đọc được quyền ở site cũ nên chọn mức hẹp nhất; đổi ở `apps/accounts/roles.py`.
 
+**Mở màn hình danh mục, nhân viên, Site** (bạn chốt 28/12/2026): quyền "Xem" ở bảng trên chỉ để ô chọn trong form và bộ lọc dùng được. Mở được màn hình thì phải có quyền thêm hoặc sửa danh mục đó, hoặc là Quản trị. Mục Cấu hình vì vậy chỉ hiện với Quản trị; Quản lý bảo trì chỉ thấy Cấu hình chung. Hướng dẫn, nhóm công việc có lối vào ở menu Bảo trì, danh mục tài sản ở menu Tài sản.
+
 17 quyền lẻ (số trong ngoặc là id nhóm ở site cũ, dùng khi chuyển dữ liệu):
 `wo_to_draft`(132) `wo_open`(133) `wo_start`(134) `wo_request_close`(137) `wo_close`(138) `wo_bypass`(139) `wo_back_to_progress`(140) `wo_reopen`(141) `task_create`(144) `plan_create`(145) `meter_entry`(146) `wo_check_before_open`(148) `wo_check_before_close`(149) `wo_reassign_request`(150) `wo_reassign_approve`(151) `wor_enter_parts`(152) `plan_approve`(153).
 

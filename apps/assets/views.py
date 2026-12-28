@@ -19,7 +19,8 @@ from .models import Site
 
 
 class SiteListView(PermissionRequiredMixin, ListView):  # type: ignore[type-arg]
-    permission_required = "assets.view_site"
+    # Vai trò tài sản có quyền xem Site, nhưng màn hình này thuộc Cấu hình, chỉ dành cho quản trị.
+    permission_required = "assets.change_site"
     scope = Scope.SITE
     template_name = "core/crud/list.html"
     paginate_by = PAGE_SIZE
@@ -37,11 +38,10 @@ class SiteListView(PermissionRequiredMixin, ListView):  # type: ignore[type-arg]
             headers=["Tên Site", "Tài sản gốc", "Số người dùng"],
             **kwargs,
         )
-        can_change = self.request.user.has_perm("assets.change_site")
         context["rows"] = [
             Row(
                 [Cell(site.name), Cell(site.root), Cell(site.user_count, "number")],
-                reverse("assets:site_update", args=[site.pk]) if can_change else None,
+                reverse("assets:site_update", args=[site.pk]),
             )
             for site in context["page_obj"]
         ]

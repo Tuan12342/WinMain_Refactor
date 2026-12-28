@@ -77,6 +77,8 @@ Trong lúc làm, ghi công việc, vật tư và chi phí ở các tab tương �
    - *Sự kiện*: khi ghi nhận một sự kiện trên tài sản.
 3. Người có quyền phê duyệt xem trước các phiếu sắp sinh rồi duyệt.
 
+**Soạn hướng dẫn:** ai có quyền tạo hướng dẫn bảo trì thì vào **Bảo trì → Hướng dẫn công việc** hoặc **Nhóm công việc**.
+
 **Kế hoạch chưa duyệt thì không sinh phiếu.** Sửa lịch hoặc ngưỡng cũng phải duyệt lại. Không thấy phiếu được sinh thì xem lý do ở **Bảo trì → Nhật ký sinh phiếu**.
 
 ## Nhập thông số vận hành
@@ -90,6 +92,7 @@ Có nhiều số liệu thì dùng **Nhập CSV** trong danh sách: tải file m
 - **Thêm:** mở tài sản cha, bấm **Thêm tài sản con**.
 - **Chuyển chỗ:** bấm **Đổi vị trí**. Tài sản con đi theo, lịch sử được giữ.
 - **Ngừng dùng:** đổi trạng thái sang Ngừng sử dụng. Kế hoạch sẽ không sinh phiếu cho tài sản đó nữa.
+- **Danh mục tài sản:** Quản lý bảo trì, Nhân viên và Quản lý tài sản sửa ở **Tài sản → Danh mục tài sản**.
 
 ## Kho
 
@@ -104,6 +107,8 @@ Mục **Báo cáo** có: Việc chưa hoàn thành, Danh sách công việc, Vi�
 Trong trang phiếu, mở **In phiếu** để lấy Phiếu thực hiện bảo trì (PDF) hoặc Phiếu bảo dưỡng định kỳ (Excel).
 
 ## Quản trị hệ thống
+
+Mục **Cấu hình** chỉ hiện với Quản trị hệ thống. Quản lý bảo trì chỉ thấy **Cấu hình chung** trong mục này.
 
 **Cài lần đầu,** đăng nhập bằng tài khoản tạo lúc cài máy chủ rồi làm theo thứ tự:
 

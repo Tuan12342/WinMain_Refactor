@@ -86,20 +86,17 @@ def test_unknown_catalog_or_item_is_404(client: Client, admin: User) -> None:
 
 
 @pytest.mark.usefixtures("roles")
-def test_viewer_sees_no_edit_controls(client: Client) -> None:
+def test_viewer_cannot_open_catalog(client: Client) -> None:
     job = Job.objects.create(name="Thợ hàn")
     client.force_login(grant_role(UserFactory.create(), "guest"))
-    page = client.get("/catalogs/jobs/").content.decode()
-    assert "Thợ hàn" in page
-    assert "Thêm chức vụ" not in page
-    assert f"/catalogs/jobs/{job.pk}/" not in page
+    assert client.get("/catalogs/jobs/").status_code == 403
     for path in ("new/", f"{job.pk}/", f"{job.pk}/delete/"):
         assert client.post(f"/catalogs/jobs/{path}", {"name": "x"}).status_code == 403
 
 
 def test_index_and_menu_follow_permissions(client: Client, user: User, admin: User) -> None:
     client.force_login(user)
-    assert "Loại bảo trì" not in client.get("/catalogs/").content.decode()
+    assert client.get("/catalogs/").status_code == 403
     assert "Cấu hình" not in client.get("/").content.decode()
 
     client.force_login(admin)
@@ -113,10 +110,18 @@ def test_index_and_menu_follow_permissions(client: Client, user: User, admin: Us
 def test_task_create_permission_opens_task_screens(client: Client, user: User) -> None:
     user.user_permissions.add(Permission.objects.get(codename="task_create"))
     client.force_login(user)
-    client.post("/catalogs/tasks/new/", {"name": "Bơm mỡ", "estimate_hours": "1.5"})
+    data = {"name": "Bơm mỡ", "estimate_hours": "1.5"}
+    # Lưu xong về danh sách: người này phải mở được.
+    assert client.post("/catalogs/tasks/new/", data, follow=True).status_code == 200
     task = Task.objects.get()
+    client.post(f"/catalogs/tasks/{task.pk}/", data | {"name": "Bơm mỡ ổ trục"})
+    task.refresh_from_db()
+    assert task.name == "Bơm mỡ ổ trục"
     client.post("/catalogs/task-groups/new/", {"name": "Tuần", "tasks": [task.pk]})
-    assert list(TaskGroup.objects.get().tasks.all()) == [task]
+    group = TaskGroup.objects.get()
+    assert list(group.tasks.all()) == [task]
+    assert client.post(f"/catalogs/task-groups/{group.pk}/delete/", follow=True).status_code == 200
+    assert not TaskGroup.objects.exists()
 
 
 def test_negative_price_is_rejected(client: Client, admin: User) -> None:

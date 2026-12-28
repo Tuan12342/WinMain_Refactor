@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.contrib import messages
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import ProtectedError
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase
@@ -12,18 +13,19 @@ from django.views.generic import CreateView, DeleteView, ListView, TemplateView,
 
 from apps.core.scope import Scope
 
-from .definition import CatalogDefinition, all_definitions, find
+from .definition import CATALOG_ADMIN, CatalogDefinition, all_definitions, find
 from .line_views import catalog_panel
 from .listing import PAGE_SIZE, Row, column_label, make_cell, query_text, search
 
 
-class CatalogIndexView(TemplateView):
+class CatalogIndexView(PermissionRequiredMixin, TemplateView):
+    permission_required = CATALOG_ADMIN
     template_name = "core/crud/index.html"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         groups: dict[str, list[CatalogDefinition]] = {}
         for definition in all_definitions():
-            if definition.allows(self.request.user, "view"):
+            if definition.opens_for(self.request.user):
                 groups.setdefault(definition.group, []).append(definition)
         return super().get_context_data(groups=groups, **kwargs)
 
@@ -42,11 +44,14 @@ class CatalogMixin:
         definition = find(kwargs["slug"])
         if definition is None:
             raise Http404
-        if not definition.allows(request.user, self.action):
+        if not self.is_allowed(definition):
             raise PermissionDenied
         self.definition = definition
         response: HttpResponseBase = super().dispatch(request, *args, **kwargs)  # type: ignore[misc]
         return response
+
+    def is_allowed(self, definition: CatalogDefinition) -> bool:
+        return definition.allows(self.request.user, self.action)
 
     def get_queryset(self) -> Any:
         return self.definition.queryset()
@@ -65,15 +70,19 @@ class CatalogMixin:
 
 
 class CatalogListView(CatalogMixin, ListView):  # type: ignore[type-arg]
-    action = "view"
     template_name = "core/crud/list.html"
     paginate_by = PAGE_SIZE
+
+    def is_allowed(self, definition: CatalogDefinition) -> bool:
+        return definition.opens_for(self.request.user)
 
     def get_queryset(self) -> Any:
         return search(super().get_queryset(), self.definition.search, query_text(self.request))
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         definition = self.definition
+        # Ai không vào được trang Danh mục thì không có nút quay lại trang đó.
+        is_admin = self.request.user.has_perm(CATALOG_ADMIN)
         context = super().get_context_data(
             title=definition.title,
             noun=definition.noun,
@@ -81,7 +90,7 @@ class CatalogListView(CatalogMixin, ListView):  # type: ignore[type-arg]
             headers=[column_label(definition.model, name) for name in definition.columns],
             # Mã có thể trống, nên liên kết đặt ở cột tên.
             link_column=1 if definition.columns[0] == "code" else 0,
-            back_url=reverse("core:catalog_index"),
+            back_url=reverse("core:catalog_index") if is_admin else None,
             **kwargs,
         )
         can_change = definition.allows(self.request.user, "change")

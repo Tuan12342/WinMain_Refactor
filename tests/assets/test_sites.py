@@ -16,6 +16,13 @@ pytestmark = [pytest.mark.django_db, pytest.mark.fr("FR-002")]
 SITES = "/assets/sites/"
 
 
+def make_scoped_editor() -> User:
+    """Sửa được Site nhưng không có quyền thấy mọi Site."""
+    editor = UserFactory.create()
+    editor.user_permissions.add(Permission.objects.get(codename="change_site"))
+    return grant_role(editor, "asset_guest")
+
+
 @pytest.fixture
 def no_site(db: None) -> Site:
     return Site.objects.get(is_system=True)
@@ -81,17 +88,24 @@ def test_duplicate_site_name_is_rejected(client: Client, admin: User) -> None:
 
 
 @pytest.mark.usefixtures("roles")
-def test_asset_role_sees_only_assigned_sites_and_cannot_edit(client: Client) -> None:
-    viewer = grant_role(UserFactory.create(), "asset_guest")
+def test_asset_role_cannot_open_site_screens(client: Client) -> None:
+    viewer = grant_role(UserFactory.create(), "asset_manager")
     own = make_site("Site A", make_asset("Xưởng A"), viewer)
-    make_site("Site B", make_asset("Xưởng B"))
     client.force_login(viewer)
+    for path in ("", f"{own.pk}/", "new/"):
+        assert client.get(f"{SITES}{path}").status_code == 403
+
+
+@pytest.mark.usefixtures("roles")
+def test_scoped_editor_sees_only_assigned_sites(client: Client) -> None:
+    editor = make_scoped_editor()
+    make_site("Site A", make_asset("Xưởng A"), editor)
+    make_site("Site B", make_asset("Xưởng B"))
+    client.force_login(editor)
     page = client.get(SITES).content.decode()
     assert "Xưởng A" in page
     assert "Site B" not in page
     assert "Xưởng B" not in page
-    assert client.get(f"{SITES}{own.pk}/").status_code == 403
-    assert client.get(f"{SITES}new/").status_code == 403
 
 
 @pytest.mark.fr("FR-001")
@@ -107,9 +121,9 @@ def test_scoped_editor_cannot_reach_foreign_site(client: Client) -> None:
 
 
 @pytest.mark.usefixtures("roles")
-def test_user_count_counts_every_member_for_scoped_viewer(client: Client) -> None:
-    viewer = grant_role(UserFactory.create(), "asset_guest")
-    make_site("Site A", make_asset("Xưởng A"), viewer, UserFactory.create(), UserFactory.create())
-    client.force_login(viewer)
+def test_user_count_counts_every_member_for_scoped_editor(client: Client) -> None:
+    editor = make_scoped_editor()
+    make_site("Site A", make_asset("Xưởng A"), editor, UserFactory.create(), UserFactory.create())
+    client.force_login(editor)
     cells = client.get(SITES).context["rows"][0].cells
     assert cells[-1].value == 3

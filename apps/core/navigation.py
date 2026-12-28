@@ -8,6 +8,8 @@ from typing import Any
 from django.http import HttpRequest
 from django.urls import reverse
 
+from apps.core.crud.definition import CATALOG_ADMIN
+
 
 @dataclass(frozen=True)
 class NavItem:
@@ -94,20 +96,37 @@ NAV_SECTIONS = (
                     ("Lịch sử dừng máy", "alert-circle", "downtime"),
                 )
             ),
+            # Người soạn hướng dẫn không vào được Cấu hình nên có lối vào ở đây.
+            *(
+                NavItem(label, "core:catalog_list", icon, permission, (key,))
+                for label, icon, permission, key in (
+                    ("Hướng dẫn công việc", "list-details", "catalogs.change_task", "tasks"),
+                    ("Nhóm công việc", "components", "catalogs.change_taskgroup", "task-groups"),
+                )
+            ),
         ),
     ),
     NavSection(
         "Tài sản",
-        tuple(
-            NavItem(label, "core:list", icon, "assets.view_asset", (key,))
-            for label, icon, key in (
-                ("Tất cả tài sản", "list", "assets"),
-                ("Cơ sở vật chất/Vị trí", "map-pin", "asset-locations"),
-                ("Thiết bị", "engine", "asset-equipment"),
-                ("Công cụ dụng cụ", "tools", "asset-tools"),
-                ("Phụ tùng trên thiết bị", "components", "asset-parts"),
-                ("Lịch sử thay đổi vị trí", "arrows-move", "asset-moves"),
-            )
+        (
+            *(
+                NavItem(label, "core:list", icon, "assets.view_asset", (key,))
+                for label, icon, key in (
+                    ("Tất cả tài sản", "list", "assets"),
+                    ("Cơ sở vật chất/Vị trí", "map-pin", "asset-locations"),
+                    ("Thiết bị", "engine", "asset-equipment"),
+                    ("Công cụ dụng cụ", "tools", "asset-tools"),
+                    ("Phụ tùng trên thiết bị", "components", "asset-parts"),
+                    ("Lịch sử thay đổi vị trí", "arrows-move", "asset-moves"),
+                )
+            ),
+            NavItem(
+                "Danh mục tài sản",
+                "core:catalog_list",
+                "sitemap",
+                "assets.change_assetcategory",
+                ("asset-categories",),
+            ),
         ),
     ),
     NavSection(
@@ -142,6 +161,7 @@ NAV_SECTIONS = (
             )
         ),
     ),
+    # Ai cũng có quyền xem danh mục để ô chọn trong form chạy được, nên ở đây hỏi quyền sửa.
     NavSection(
         "Cấu hình",
         (
@@ -150,14 +170,11 @@ NAV_SECTIONS = (
                 "Nhân viên",
                 "core:catalog_list",
                 "id-badge-2",
-                "accounts.view_employee",
+                "accounts.change_employee",
                 ("employees",),
             ),
-            NavItem("Site", "assets:site_list", "sitemap", "assets.view_site"),
-            # Ai xem được danh mục nào thì cũng xem được danh mục trạng thái phiếu.
-            NavItem(
-                "Danh mục", "core:catalog_index", "list-details", "catalogs.view_workorderstatus"
-            ),
+            NavItem("Site", "assets:site_list", "sitemap", "assets.change_site"),
+            NavItem("Danh mục", "core:catalog_index", "list-details", CATALOG_ADMIN),
             NavItem(
                 "Cấu hình chung", "core:general_settings", "settings", "core.change_generalsetting"
             ),
