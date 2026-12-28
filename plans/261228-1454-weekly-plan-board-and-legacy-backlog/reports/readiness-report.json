@@ -1,0 +1,176 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-28T08:03:06+00:00",
+  "status": "PASSED",
+  "passed": true,
+  "scope_requested": "medium",
+  "scope_effective": "medium",
+  "owner": "quangtv",
+  "report": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\reports\\readiness-report.json",
+  "report_markdown": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\reports\\readiness-report.md",
+  "issues": [],
+  "warnings": [
+    "UI decision gates still open in loaded payload: Confirm the primary user and the riskiest task path. | Confirm navigation depth before detailing visuals. | Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk. | Lock button, modal, and notification behavior before visual polish. | SC-UI-1 | SC-UI-2 | SC-UI-3 | SC-UI-4 | SC-UI-5 | SC-UI-6. Verify /ui-ux-pro-max output is up-to-date."
+  ],
+  "checks": [
+    "workflow-status present",
+    "owner set (quangtv)",
+    "active work item resolved (261228-1454-weekly-plan-board-and-legacy-backlog)",
+    "plan file found (plans\\261228-0851-ui-redesign-vicem-brand\\plan.md)",
+    "plan item resolved from path (261228-0851-ui-redesign-vicem-brand)",
+    "UI domain hydrated (Operations)",
+    "UI concept locked (H\u01b0\u1edbng B, nh\u1eadn di\u1ec7n ViCem)",
+    "phase UI contract synced (plans\\261228-0851-ui-redesign-vicem-brand\\phase-01-tokens-shell-login.md, plans\\261228-0851-ui-redesign-vicem-brand\\phase-02-list-frame-and-work-order-list.md, plans\\261228-0851-ui-redesign-vicem-brand\\phase-03-work-order-detail.md, plans\\261228-0851-ui-redesign-vicem-brand\\phase-04-home-sweep-docs.md)",
+    "plan-status synced (plans\\261228-0851-ui-redesign-vicem-brand\\plan-status.yaml)",
+    "plan-status phases tracked (4)",
+    "plan-status checklist tracked (12 items)",
+    "plan.md has mandatory sections",
+    "phase files found (4)",
+    "phase template sections present",
+    "test strategy evidence present"
+  ],
+  "active_work_item_id": "261228-1454-weekly-plan-board-and-legacy-backlog",
+  "active_work_item_path": "plans/261228-1454-weekly-plan-board-and-legacy-backlog",
+  "work_item_resolution_reason": "",
+  "legacy_migration": {
+    "migrated": 0,
+    "active_item_id": "261228-1454-weekly-plan-board-and-legacy-backlog",
+    "items": 3
+  },
+  "spec_lint": {
+    "warnings": [],
+    "warning_count": 0
+  },
+  "ui_readiness": {},
+  "plan_ui_backfill": {
+    "status": "skipped",
+    "action": "skipped",
+    "changed": false,
+    "item_id": "261228-0851-ui-redesign-vicem-brand",
+    "plan_path": "D:\\projects\\WinMain_Refactor\\plans\\261228-0851-ui-redesign-vicem-brand\\plan.md",
+    "ui_readiness": {
+      "scope_detected": true,
+      "level": "strong",
+      "enforcement_mode": "warning-only",
+      "required_fields": [
+        "information_architecture",
+        "sitemap",
+        "screen_inventory",
+        "primary_user_flows",
+        "interaction_contract",
+        "concept_options"
+      ],
+      "ready_fields": [
+        "information_architecture",
+        "sitemap",
+        "screen_inventory",
+        "primary_user_flows",
+        "interaction_contract",
+        "concept_options"
+      ],
+      "missing_fields": [],
+      "warnings": [],
+      "warning_count": 0
+    },
+    "ui_summary": {
+      "domain_pack": "operations",
+      "domain_label": "Operations",
+      "selected_concept": "H\u01b0\u1edbng B, nh\u1eadn di\u1ec7n ViCem",
+      "concept_rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-28.",
+      "rejected_concepts": [
+        "A, tinh ch\u1ec9nh b\u1ea3n hi\u1ec7n t\u1ea1i",
+        "C, menu ngang"
+      ],
+      "trust_signals": [
+        "Queue state, selected record state, and audit state must stay in sync.",
+        "Bulk and risky actions need clear confirmation and recovery.",
+        "Degraded system state should use durable messaging, not transient toasts."
+      ],
+      "decision_checkpoints": [
+        "Confirm the primary user and the riskiest task path.",
+        "Confirm navigation depth before detailing visuals.",
+        "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+        "Lock button, modal, and notification behavior before visual polish.",
+        "SC-UI-1",
+        "SC-UI-2",
+        "SC-UI-3",
+        "SC-UI-4",
+        "SC-UI-5",
+        "SC-UI-6"
+      ],
+      "phase_hydration_hints": {
+        "requirements": [
+          "High-frequency work should minimize context switching while preserving auditability.",
+          "Queue-wide issues must remain visible after record-level actions."
+        ],
+        "architecture": [
+          "Keep filters, queue, detail, and audit layers connected.",
+          "Model saved views and queue transitions before visual polish."
+        ],
+        "implementation": [
+          "Update queue and summary state immediately after record actions.",
+          "Preserve rollback or escalation paths after risky changes."
+        ],
+        "success_checks": [
+          "Users can triage without losing context.",
+          "Audit state survives queue transitions.",
+          "Risky actions remain recoverable after confirmation."
+        ]
+      }
+    },
+    "plan_ready_artifact": {
+      "status": "cached",
+      "artifact_path": "plans\\261228-0851-ui-redesign-vicem-brand\\design\\design-system\\261228-0851-ui-redesign-vicem-brand\\PLAN-READY-UI.md",
+      "json_path": "plans\\261228-0851-ui-redesign-vicem-brand\\design\\design-system\\261228-0851-ui-redesign-vicem-brand\\design-system.json"
+    },
+    "phase_ui_sync": {
+      "status": "updated",
+      "reason": "heuristic-match",
+      "action": "updated",
+      "phase_paths": [
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-01-tokens-shell-login.md",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-02-list-frame-and-work-order-list.md",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-03-work-order-detail.md",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-04-home-sweep-docs.md"
+      ],
+      "phase_focuses": {
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-01-tokens-shell-login.md": "implementation",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-02-list-frame-and-work-order-list.md": "implementation",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-03-work-order-detail.md": "implementation",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-04-home-sweep-docs.md": "implementation"
+      },
+      "phase_section_actions": {
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-01-tokens-shell-login.md": {
+          "Requirements": "updated",
+          "Architecture": "updated",
+          "Success Criteria": "updated",
+          "Implementation Steps": "updated"
+        },
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-02-list-frame-and-work-order-list.md": {
+          "Requirements": "updated",
+          "Architecture": "updated",
+          "Success Criteria": "updated",
+          "Implementation Steps": "updated"
+        },
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-03-work-order-detail.md": {
+          "Requirements": "updated",
+          "Architecture": "updated",
+          "Success Criteria": "updated",
+          "Implementation Steps": "updated"
+        },
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-04-home-sweep-docs.md": {
+          "Requirements": "updated",
+          "Architecture": "updated",
+          "Success Criteria": "updated",
+          "Implementation Steps": "updated"
+        }
+      },
+      "changed_paths": [
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-01-tokens-shell-login.md",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-02-list-frame-and-work-order-list.md",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-03-work-order-detail.md",
+        "plans\\261228-0851-ui-redesign-vicem-brand\\phase-04-home-sweep-docs.md"
+      ]
+    }
+  }
+}

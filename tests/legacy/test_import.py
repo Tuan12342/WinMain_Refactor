@@ -77,6 +77,15 @@ def test_import_keeps_status_nine(folder: Path) -> None:
     assert WorkOrder.objects.get(legacy_id=200).status.legacy_id == 9
 
 
+def test_import_marks_open_orders_as_backlog(folder: Path) -> None:
+    load(folder)
+    # Phiếu 200 chờ đóng, phiếu 201 đã hoàn thành.
+    assert dict(WorkOrder.objects.values_list("legacy_id", "is_backlog")) == {200: True, 201: False}
+    load(folder)
+    reconcile(folder)
+    assert WorkOrder.objects.filter(is_backlog=True).count() == 1
+
+
 @pytest.mark.parametrize("last", ["WO2605151", "WO2607000"])
 def test_next_code_is_above_every_old_code(tmp_path: Path, last: str) -> None:
     rows = exports.basic()

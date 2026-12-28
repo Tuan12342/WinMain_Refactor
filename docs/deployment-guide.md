@@ -81,6 +81,16 @@ Nếu lỗi, script nêu bước lỗi và lệnh cần chạy. Sửa xong thì 
 
 `rollback.sh` chỉ lùi được một phiên bản, và chỉ lùi ứng dụng. Cấu hình nginx, script sao lưu vẫn theo mã nguồn trong thư mục; muốn lùi cả chúng thì `git checkout <phiên bản cũ>` rồi chạy `deploy.sh`.
 
+**Lùi về bản trước khi có tab "Tồn từ web cũ", rồi cập nhật lại.** Bản cũ không biết dấu tồn, nên phiếu cũ đã được xử lý trong lúc lùi vẫn bị coi là tồn. Cập nhật lại xong thì chạy một lần:
+
+```bash
+docker compose exec -T web python manage.py shell -c "
+from apps.core.models import ChangeLog
+from apps.workorders.models import WorkOrder
+moved = ChangeLog.objects.filter(content_type__app_label='workorders', content_type__model='workorder', field='status', legacy_id=None)
+print(WorkOrder.objects.filter(is_backlog=True, pk__in=moved.values('object_id')).update(is_backlog=False))"
+```
+
 ## 4. Sao lưu
 
 Container `backup` sao lưu lúc 02:00 mỗi ngày (đổi bằng `BACKUP_AT`). Máy tắt vào giờ đó thì sao lưu ngay khi bật lại. Mỗi bản là một thư mục trong `backups/`, gồm cơ sở dữ liệu và toàn bộ file đính kèm.

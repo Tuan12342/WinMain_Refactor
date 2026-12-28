@@ -112,6 +112,7 @@ WORK = [
             "scheduled_for",
             "source_meter",
             "source_event",
+            "is_backlog",
         ),
     ),
     Table(

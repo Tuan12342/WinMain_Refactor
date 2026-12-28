@@ -44,5 +44,15 @@ def unfinished() -> Q:
     return ~finished()
 
 
+def backlog() -> Q:
+    """Phiếu tồn từ web cũ, có danh sách riêng (KB-12)."""
+    return Q(is_backlog=True) & unfinished()
+
+
+def current() -> Q:
+    """Phiếu của các danh sách việc thường ngày. Báo cáo và sinh phiếu không dùng điều kiện này."""
+    return Q(is_backlog=False)
+
+
 def overdue() -> Q:
-    return unfinished() & Q(planned_end__lte=start_of_today())
+    return unfinished() & current() & Q(planned_end__lte=start_of_today())

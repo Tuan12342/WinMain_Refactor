@@ -5,6 +5,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from apps.workorders.statuses import FINISHED
+
 from .context import UNREADABLE, Context
 from .plan_rules import match_rules
 from .rule_base import Rules, once, text
@@ -35,6 +37,7 @@ class OrderRules(Rules):
         values["progress"] = round(min(max(raw, Decimal(0)), Decimal(100)), 2)
         if not 0 <= raw <= 100:
             self.issue("Tiến độ ngoài 0–100", row, "progress_rate", "Đưa về giới hạn")
+        values["is_backlog"] = link_id(row["work_order_status"]) not in FINISHED
         values["repair_request_id"] = self.request(row)
         values["actual_end"] = self.end_after(
             row, "date_start", "date_completed", "Ngày kết thúc thực tế"

@@ -19,7 +19,9 @@ Tìm vai trò của bạn ở bảng dưới, đọc phần "Dùng chung" rồi 
 
 **Danh sách.** Gõ vào ô **Tìm**, hoặc mở **Bộ lọc và nhóm** để lọc kỹ hơn. Bấm **Xuất Excel** để lấy đúng những dòng đang lọc; danh sách nào bạn nhập được dữ liệu thì nút này nằm trong **Xuất, nhập**. Mỗi lần xuất đều được ghi lại.
 
-**Danh sách phiếu** có các tab **Tất cả**, **Của tôi**, **Chưa hoàn thành**, **Đã hoàn thành**, **Quá hạn**, **Theo ngày**; người duyệt có thêm **Chờ tôi duyệt**. Số trên tab là số phiếu khớp bộ lọc đang dùng. Khoảng ngày nằm trong **Bộ lọc và nhóm**.
+**Danh sách phiếu** có các tab **Tất cả**, **Của tôi**, **Chưa hoàn thành**, **Đã hoàn thành**, **Quá hạn**, **Theo ngày**, **Tồn từ web cũ**; người duyệt có thêm **Chờ tôi duyệt**. Số trên tab là số phiếu khớp bộ lọc đang dùng. Khoảng ngày nằm trong **Bộ lọc và nhóm**.
+
+**Phiếu tồn từ web cũ** là phiếu chưa đóng ở web cũ và chưa ai chuyển trạng thái ở web này. Chúng nằm riêng ở tab **Tồn từ web cũ**, không nằm trong Của tôi, Chưa hoàn thành, Quá hạn, Chờ tôi duyệt và các ô tương ứng ở Bảng làm việc. Phiếu không mất: vẫn có trong **Tất cả**, tìm kiếm và báo cáo. Bấm bất kỳ nút chuyển trạng thái nào thì phiếu trở lại các danh sách thường.
 
 **Trao đổi.** Bên phải trang phiếu (trên điện thoại là cuối trang) và cuối trang yêu cầu, tài sản có chỗ bình luận, theo dõi, xem ai đã sửa gì và đính kèm file (tối đa 20 MB một file).
 
@@ -61,7 +63,9 @@ Trong lúc làm, ghi công việc, vật tư và chi phí ở các tab tương �
 
 ## Duyệt phiếu
 
-Ô **Chờ tôi duyệt** ở Bảng làm việc có các phiếu đang đợi bạn. Các nút trong menu **Khác**:
+Ô **Chờ tôi duyệt** ở Bảng làm việc có các phiếu ghi bạn là người nghiệm thu, và phiếu chưa ghi ai. Muốn duyệt thay người khác, mở tab **Chờ tôi duyệt** rồi bấm **Xem tất cả phiếu tôi được duyệt**.
+
+Các nút trong menu **Khác**:
 
 | Nút | Dùng khi |
 |---|---|

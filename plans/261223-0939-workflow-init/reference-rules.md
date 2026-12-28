@@ -81,6 +81,7 @@ In M1, M2 ẩn ở 2, 3, 4, 7, 8, 15.
 - Chưa hoàn thành: trạng thái không phải 7, 8 (KB-07). Đã hoàn thành: 7, 8.
 - Quá hạn: kết thúc dự kiến ≤ 00:00 hôm nay **và** thuộc nhóm chưa hoàn thành.
 - Của tôi: người giải quyết là nhân viên gắn với tài khoản đang đăng nhập.
+- Phiếu tồn từ web cũ là ngoại lệ của ba bộ lọc trên và của màu dòng, xem KB-12.
 - Màu dòng, xét theo thứ tự: xanh dương = trạng thái 2; xanh lá = trạng thái 1, `generated_open`, còn hạn; đỏ = quá hạn, không `generated_open`; tím = quá hạn, có `generated_open`. Đỏ và tím bỏ qua 2, 7, 8. Luôn kèm chữ ("Quá hạn").
 
 ## 5. Khác biệt có chủ ý
@@ -100,6 +101,7 @@ Danh sách ngoại lệ của SC-001. Thêm khác biệt mới thì thêm dòng 
 | KB-09 | Biểu đồ nhiều thông số vẽ chung một trục đứng, chỉ vẽ chênh lệch | Mỗi đơn vị một khung, chung trục thời gian; chọn xem giá trị hoặc chênh lệch | Bạn chốt 25/12/2026 |
 | KB-10 | M5: ô "Ngày Tới Hạn" lại in ngày bắt đầu dự kiến | In ngày kết thúc dự kiến, đúng tên cột và giống M3 | Bạn chốt 24/12/2026 |
 | KB-11 | Báo cáo tuổi thọ in logo của một đơn vị khác và lỗi 500 khi tài sản thiếu ngày | In logo VICEM Bút Sơn như các mẫu khác; thiếu ngày thì để trống ô | Bạn chốt 24/12/2026 |
+| KB-12 | Phiếu cũ chưa đóng lẫn với việc đang làm; Chờ duyệt hiện phiếu của mọi người | Phiếu tồn có tab riêng, không tô màu, rời Của tôi, Chưa hoàn thành, Quá hạn, Chờ tôi duyệt cho tới lần chuyển trạng thái đầu tiên; vẫn có trong Tất cả và báo cáo. Chờ tôi duyệt chỉ gồm phiếu ghi tên người xem hoặc chưa ghi ai | Bạn chốt 28/12/2026 |
 
 ## 6. Quy tắc đã chốt và phần còn là giả định
 

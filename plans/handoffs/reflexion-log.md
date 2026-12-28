@@ -63,3 +63,9 @@
 **Tốt:** ghép ảnh trước/sau thành tờ nên soát được mọi màn hình. Mỗi lượt test có DB riêng và một Postgres tạm, chạy song song không đụng nhau. Test "chuyển phiếu cuối cùng" lộ ra lỗi số đếm mà đọc mã không thấy.
 **Chưa tốt:** thêm `aria-current` vào đường dẫn mà không chạy lại test danh mục, phải chạy `check.sh` hai lần. Dùng `scrollIntoView` cho hàng tab làm cuộn cả trang. Bốn phần e2e cùng lúc chỉ còn 226 MB RAM.
 **Lần sau:** sửa `base.html` thì chạy cả bộ unit; tối đa ba phần test một lúc; cuộn hàng tab bằng `scrollLeft`.
+
+## Cook Reflexion: tách phiếu tồn (2026-12-28)
+
+**Tốt:** test đặt "chỉ sửa ưu tiên" cạnh "đã đổi trạng thái" nên điều kiện của migration được kiểm thật. Hai nửa e2e dùng `APP_DB_NAME` riêng, chạy song song không đụng nhau.
+**Chưa tốt:** đọc nhầm mã thoát của `tail` thành của `check.sh`, báo đạt khi mypy đang lỗi. Test đo tốc độ M4 hỏng vì chạy cùng lúc với e2e.
+**Lần sau:** ghi mã thoát của từng lệnh ra file riêng; test đo thời gian thì chạy lại một mình trước khi kết luận.

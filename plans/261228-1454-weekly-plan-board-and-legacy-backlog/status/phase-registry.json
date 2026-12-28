@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "phases": {
+    "phase-01-legacy-backlog-and-awaiting-me": {
+      "spec_id": "phase-01-legacy-backlog-and-awaiting-me",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\phase-01-legacy-backlog-and-awaiting-me.md"
+    },
+    "phase-02-week-data-and-workshops": {
+      "spec_id": "phase-02-week-data-and-workshops",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\phase-02-week-data-and-workshops.md"
+    },
+    "phase-03-week-drafting-board": {
+      "spec_id": "phase-03-week-drafting-board",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\phase-03-week-drafting-board.md"
+    },
+    "phase-04-submit-and-approve": {
+      "spec_id": "phase-04-submit-and-approve",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\phase-04-submit-and-approve.md"
+    },
+    "phase-05-complete-close-print": {
+      "spec_id": "phase-05-complete-close-print",
+      "status": "pending",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\phase-05-complete-close-print.md"
+    }
+  },
+  "ready": [
+    "phase-02-week-data-and-workshops",
+    "phase-03-week-drafting-board",
+    "phase-04-submit-and-approve",
+    "phase-05-complete-close-print"
+  ],
+  "in_progress": [],
+  "blocked": [],
+  "completed": [
+    "phase-01-legacy-backlog-and-awaiting-me"
+  ],
+  "generated_at": "2026-12-28T08:42:03+00:00"
+}

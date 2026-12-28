@@ -20,8 +20,9 @@ def list_row(context: Any, definition: ListDefinition, item: Any) -> SafeString:
     columns = definition.table_columns_for(context["request"].user)
     cells = [(c, c.value(item), c.second(item) if c.second else None) for c in columns]
     tone = definition.tone(item)
-    # Ô khác đã ghi chữ quá hạn thì badge cạnh trạng thái chỉ lặp lại.
-    is_said = any(note and note.is_late for _, _, note in cells)
+    # Ô khác đã ghi chữ quá hạn, hoặc đúng chữ của badge, thì badge cạnh trạng thái chỉ lặp lại.
+    said = [note for _, _, note in cells if note]
+    is_said = any(note.is_late or (tone and note.text == tone.label) for note in said)
     return render_to_string(
         "core/lists/row.html",
         {

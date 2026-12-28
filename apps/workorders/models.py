@@ -187,6 +187,10 @@ class WorkOrder(AuditedModel):
         "luật sinh phiếu với trạng thái mở", default=False, editable=False
     )
     scheduled_for = models.DateTimeField("kỳ của luật", null=True, blank=True, editable=False)
+    # Chưa đóng ở web cũ và chưa ai chuyển trạng thái ở web này; chuyển một lần là hết tồn (KB-12).
+    is_backlog = models.BooleanField(
+        "tồn từ web cũ", default=False, db_default=False, editable=False
+    )
 
     objects = WorkOrderQuerySet.as_manager()
 

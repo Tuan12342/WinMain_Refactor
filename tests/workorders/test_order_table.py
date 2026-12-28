@@ -114,6 +114,7 @@ def test_saved_filter_with_two_tab_presets_still_narrows(plant: Plant) -> None:
     [
         {"table_columns": (Column("khong_co", "Lạ", "khong_co"),)},
         {"quick_tabs": {"khong_co": QuickTab("Lạ")}},
+        {"quick_tabs": {"mine": QuickTab("Của tôi", wider="khong_co")}},
         {"inline_filters": ("khong_co",)},
     ],
 )

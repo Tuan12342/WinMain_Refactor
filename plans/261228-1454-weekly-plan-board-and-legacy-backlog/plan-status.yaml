@@ -1,0 +1,34 @@
+version: '1.0'
+plan_id: 261228-1454-weekly-plan-board-and-legacy-backlog
+plan_file: plans\261228-1454-weekly-plan-board-and-legacy-backlog\plan.md
+status: in-progress
+summary:
+  total_phases: 5
+  completed: 1
+  in_progress: 0
+  pending: 4
+active_phase:
+  phase_id: '02'
+  phase_label: Week Data And Workshops
+  file: plans\261228-1454-weekly-plan-board-and-legacy-backlog\phase-02-week-data-and-workshops.md
+  status: not-started
+  checklist_open: 4
+phases:
+- id: '01'
+  label: Legacy Backlog And Awaiting Me
+  status: completed
+- id: '02'
+  label: Week Data And Workshops
+  status: not-started
+- id: '03'
+  label: Week Drafting Board
+  status: not-started
+- id: '04'
+  label: Submit And Approve
+  status: not-started
+- id: '05'
+  label: Complete Close Print
+  status: not-started
+progress_pct: 20.83
+updated_at: '2026-12-28T08:42:03+00:00'
+created_at: '2026-12-28T08:01:27+00:00'

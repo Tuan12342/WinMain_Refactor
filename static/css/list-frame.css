@@ -56,6 +56,17 @@
   color: var(--app-danger);
 }
 
+.list-wider {
+  margin: 0;
+  padding: 0.5rem 0.75rem 0;
+}
+
+.list-wider a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
 /* Hàng tìm và lọc */
 .list-bar {
   display: flex;

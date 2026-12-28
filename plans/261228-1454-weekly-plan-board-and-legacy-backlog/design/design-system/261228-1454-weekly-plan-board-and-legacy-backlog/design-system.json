@@ -1,0 +1,349 @@
+{
+  "project_name": "261228-1454-weekly-plan-board-and-legacy-backlog",
+  "category": "NFT/Web3 Platform",
+  "system": {
+    "mode": "enterprise-workbench",
+    "platform": "cross-platform",
+    "density": "dense",
+    "motion": "low",
+    "tone": "authoritative and calm",
+    "principles": [
+      "Optimize for scanability, hierarchy, and operator confidence.",
+      "Use dense layouts only when every control earns its place.",
+      "Favor stable patterns over novelty in high-frequency workflows."
+    ],
+    "component_focus": [
+      "filters",
+      "data tables",
+      "side panels",
+      "status chips"
+    ]
+  },
+  "pattern": {
+    "name": "Operational Workbench",
+    "sections": "Global filters > KPI strip > primary table or board > inspector pane > audit activity",
+    "cta_placement": "Toolbar actions and contextual row actions",
+    "color_strategy": "Neutral canvases with blue signal color and semantic status accents",
+    "conversion": "Optimize for task throughput, confidence, and error prevention."
+  },
+  "style": {
+    "name": "Operational Clarity",
+    "type": "Family",
+    "effects": "Table sort, sticky headers, filter chips, progressive disclosure",
+    "keywords": "dense but stable grids, disciplined spacing, clear grouping, restrained emphasis, status-forward UI",
+    "best_for": "B2B workbenches, admin products, operational dashboards, analyst surfaces, workflow-heavy products",
+    "performance": "Excellent",
+    "accessibility": "WCAG AA or better with explicit status semantics"
+  },
+  "colors": {
+    "primary": "#0F62FE",
+    "secondary": "#525252",
+    "cta": "#0F62FE",
+    "background": "#F4F4F4",
+    "text": "#161616",
+    "notes": "Neutral productivity surfaces, restrained accent usage, status colors reserved for real system state."
+  },
+  "typography": {
+    "heading": "IBM Plex Sans",
+    "body": "IBM Plex Sans",
+    "mood": "precise, operational, high-trust, enterprise",
+    "best_for": "B2B dashboards, admin panels, operations consoles, data-heavy workflows",
+    "google_fonts_url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "css_import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');"
+  },
+  "key_effects": "Table sort, sticky headers, filter chips, progressive disclosure",
+  "anti_patterns": "Light mode default + No transaction status",
+  "decision_rules": {
+    "must_have": "gas-fees-display"
+  },
+  "severity": "HIGH",
+  "domain_pack": "operations",
+  "domain_pack_warnings": [],
+  "product_frame": {
+    "domain": "operations",
+    "summary": "\u0110\u01a1n v\u1ecb l\u00e0m vi\u1ec7c th\u1eadt l\u00e0 danh s\u00e1ch vi\u1ec7c trong tu\u1ea7n c\u1ee7a m\u1ed9t x\u01b0\u1edfng, nh\u01b0ng web b\u1eaft l\u00e0m t\u1eebng phi\u1ebfu; 929 phi\u1ebfu c\u0169 qu\u00e1 h\u1ea1n l\u00e0m danh s\u00e1ch m\u1ea5t ngh\u0129a.",
+    "primary_users": [
+      "operators managing queues",
+      "managers reviewing performance"
+    ],
+    "primary_jobs": [
+      "T\u00e1ch phi\u1ebfu t\u1ed3n t\u1eeb web c\u0169",
+      "L\u1eadp, duy\u1ec7t, l\u00e0m, \u0111\u00f3ng vi\u1ec7c c\u1ee7a c\u1ea3 tu\u1ea7n tr\u00ean m\u1ed9t m\u00e0n h\u00ecnh"
+    ],
+    "constraints": [
+      "Tabler + HTMX, kh\u00f4ng build Node (ADR-001)",
+      "CSP c\u1ea5m n\u1ed9i tuy\u1ebfn",
+      "B\u1ea3n th\u1eadt \u0111ang ch\u1ea1y t\u1eeb 2026-12-25"
+    ]
+  },
+  "information_architecture": {
+    "navigation_model": "global nav plus dense content canvas with inspector support",
+    "entry_points": [
+      "overview dashboard",
+      "deep link into queue or record",
+      "saved view"
+    ],
+    "primary_zones": [
+      {
+        "name": "filter rail",
+        "purpose": "narrows the working set fast"
+      },
+      {
+        "name": "primary canvas",
+        "purpose": "shows the highest-value table, board, or timeline"
+      },
+      {
+        "name": "inspector",
+        "purpose": "keeps details and actions near the current record"
+      }
+    ],
+    "notes": [
+      "B\u1ea3o tr\u00ec \u203a K\u1ebf ho\u1ea1ch tu\u1ea7n",
+      "C\u1ea5u h\u00ecnh \u203a X\u01b0\u1edfng l\u1eadp k\u1ebf ho\u1ea1ch tu\u1ea7n"
+    ]
+  },
+  "sitemap": [
+    {
+      "name": "/weekly/",
+      "purpose": "tu\u1ea7n n\u00e0y c\u1ee7a x\u01b0\u1edfng",
+      "contains": []
+    },
+    {
+      "name": "/weekly/<x\u01b0\u1edfng>/<tu\u1ea7n>/",
+      "purpose": "b\u1ea3ng tu\u1ea7n",
+      "contains": []
+    },
+    {
+      "name": "/weekly/workshops/",
+      "purpose": "khai x\u01b0\u1edfng",
+      "contains": []
+    }
+  ],
+  "screen_inventory": [
+    {
+      "name": "B\u1ea3ng tu\u1ea7n",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "D\u00e1n nhi\u1ec1u d\u00f2ng",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Danh s\u00e1ch v\u00e0 form x\u01b0\u1edfng",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "B\u1ea3n in A4",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    }
+  ],
+  "primary_user_flows": [
+    {
+      "name": "Nh\u1eadp d\u00f2ng \u2192 g\u1eedi \u2192 duy\u1ec7t \u2192 t\u00edch xong \u2192 \u0111\u00f3ng",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Tr\u1ea3 l\u1ea1i, r\u00fat l\u1ea1i, t\u1eeb ch\u1ed1i \u0111\u00f3ng",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    }
+  ],
+  "interaction_contract": {
+    "buttons": [
+      "Primary buttons advance the main task and stay closest to the active object.",
+      "Queue and approval actions should keep the selected record visible after success.",
+      "Secondary buttons preserve context and avoid competing with the main action.",
+      "Destructive buttons require high-contrast labeling and consequence text."
+    ],
+    "modals": [
+      "Use modals for destructive confirmation, approval confirmation, or short exception workflows.",
+      "Use drawers or inspector panes for supplemental detail that should not wipe queue context."
+    ],
+    "notifications": [
+      "Inline validation appears before toasts for form or input problems.",
+      "Success toasts confirm completion and never carry the only next step.",
+      "Persistent banners are reserved for degraded system state, compliance, or queue-wide risk."
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "Enter th\u00eam d\u00f2ng, kh\u00f4ng t\u1ea3i l\u1ea1i trang",
+      "M\u1ea5t m\u1ea1ng gi\u1eef nguy\u00ean ch\u1eef \u0111ang g\u00f5",
+      "Thao t\u00e1c nhi\u1ec1u d\u00f2ng b\u00e1o l\u00fd do t\u1eebng d\u00f2ng"
+    ]
+  },
+  "concept_options": [
+    {
+      "name": "B\u1ea3ng k\u1ebf ho\u1ea1ch tu\u1ea7n",
+      "description": "Brainstorm-approved design direction.",
+      "best_when": "This direction was recorded in brainstorm handoff.",
+      "watchouts": "Backfill explicit trade-offs if not already documented."
+    },
+    {
+      "name": "Ch\u1ec9 thao t\u00e1c h\u00e0ng lo\u1ea1t",
+      "description": "Brainstorm-approved design direction.",
+      "best_when": "This direction was recorded in brainstorm handoff.",
+      "watchouts": "Backfill explicit trade-offs if not already documented."
+    },
+    {
+      "name": "Ch\u1ec9 \u0111\u1ed5i giao di\u1ec7n",
+      "description": "Brainstorm-approved design direction.",
+      "best_when": "This direction was recorded in brainstorm handoff.",
+      "watchouts": "Backfill explicit trade-offs if not already documented."
+    }
+  ],
+  "selected_concept": {
+    "name": "B\u1ea3ng k\u1ebf ho\u1ea1ch tu\u1ea7n",
+    "description": "M\u1ed9t m\u00e0n h\u00ecnh cho m\u1ed9t x\u01b0\u1edfng v\u00e0 m\u1ed9t tu\u1ea7n.",
+    "rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ed1t 2026-12-28."
+  },
+  "rejected_concepts": [
+    {
+      "name": "Ch\u1ec9 thao t\u00e1c h\u00e0ng lo\u1ea1t",
+      "reason": "Nh\u1eadp v\u1eabn ch\u1eadm"
+    },
+    {
+      "name": "Ch\u1ec9 \u0111\u1ed5i giao di\u1ec7n",
+      "reason": "Kh\u00f4ng \u0111\u1ed5i s\u1ed1 thao t\u00e1c"
+    }
+  ],
+  "concept_rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ed1t 2026-12-28.",
+  "trust_signals": [
+    "Queue state, selected record state, and audit state must stay in sync.",
+    "Bulk and risky actions need clear confirmation and recovery.",
+    "Degraded system state should use durable messaging, not transient toasts."
+  ],
+  "decision_checkpoints": [
+    "Confirm the primary user and the riskiest task path.",
+    "Confirm navigation depth before detailing visuals.",
+    "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+    "Lock button, modal, and notification behavior before visual polish.",
+    "SC-OLD-1",
+    "SC-WK-1",
+    "SC-WK-2",
+    "SC-WK-3",
+    "SC-WK-4",
+    "SC-USE-1"
+  ],
+  "phase_hydration_hints": {
+    "requirements": [
+      "High-frequency work should minimize context switching while preserving auditability.",
+      "Queue-wide issues must remain visible after record-level actions."
+    ],
+    "architecture": [
+      "Keep filters, queue, detail, and audit layers connected.",
+      "Model saved views and queue transitions before visual polish."
+    ],
+    "implementation": [
+      "Update queue and summary state immediately after record actions.",
+      "Preserve rollback or escalation paths after risky changes."
+    ],
+    "success_checks": [
+      "Users can triage without losing context.",
+      "Audit state survives queue transitions.",
+      "Risky actions remain recoverable after confirmation."
+    ]
+  },
+  "final_ui_contract": {
+    "recommended_direction": "B\u1ea3ng k\u1ebf ho\u1ea1ch tu\u1ea7n",
+    "content_hierarchy": [
+      "Global filters",
+      "KPI strip",
+      "primary table or board",
+      "inspector pane",
+      "audit activity"
+    ],
+    "block_interactions": [
+      "Keep queue, record detail, and audit trail adjacent for fast triage.",
+      "Record actions should update queue and KPI state immediately.",
+      "Escalation and rollback paths must stay available after risky changes."
+    ],
+    "button_behaviors": [
+      "Primary buttons advance the main task and stay closest to the active object.",
+      "Queue and approval actions should keep the selected record visible after success.",
+      "Secondary buttons preserve context and avoid competing with the main action.",
+      "Destructive buttons require high-contrast labeling and consequence text."
+    ],
+    "modal_behaviors": [
+      "Use modals for destructive confirmation, approval confirmation, or short exception workflows.",
+      "Use drawers or inspector panes for supplemental detail that should not wipe queue context."
+    ],
+    "notification_behaviors": [
+      "Inline validation appears before toasts for form or input problems.",
+      "Success toasts confirm completion and never carry the only next step.",
+      "Persistent banners are reserved for degraded system state, compliance, or queue-wide risk."
+    ],
+    "responsive_strategy": [
+      "T\u1eeb 768px l\u00e0 b\u1ea3ng; d\u01b0\u1edbi 768px m\u1ed7i vi\u1ec7c m\u1ed9t kh\u1ed1i"
+    ],
+    "motion_guidelines": [
+      "Use low motion and reserve transitions for table state, drawers, and confirmations."
+    ],
+    "trust_signals": [
+      "Queue state, selected record state, and audit state must stay in sync.",
+      "Bulk and risky actions need clear confirmation and recovery.",
+      "Degraded system state should use durable messaging, not transient toasts."
+    ],
+    "ui_decisions": [
+      "M\u1ed9t n\u00fat ch\u00ednh theo t\u00ecnh hu\u1ed1ng",
+      "D\u00f2ng nh\u1eadp lu\u00f4n m\u1edf \u1edf cu\u1ed1i b\u1ea3ng"
+    ],
+    "accessibility_constraints": [
+      "D\u00f9ng h\u1ebft b\u1eb1ng b\u00e0n ph\u00edm",
+      "axe kh\u00f4ng c\u00f3 serious/critical",
+      "V\u00f9ng b\u1ea5m 44px tr\u00ean \u0111i\u1ec7n tho\u1ea1i"
+    ],
+    "state_matrix": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ]
+  },
+  "handoff_source": "D:\\projects\\WinMain_Refactor\\plans\\261228-1454-weekly-plan-board-and-legacy-backlog\\brainstorm\\decision-handoff.json",
+  "handoff_status": "ready_for_plan",
+  "product_domain": "operations",
+  "primary_jobs": [
+    "T\u00e1ch phi\u1ebfu t\u1ed3n t\u1eeb web c\u0169",
+    "L\u1eadp, duy\u1ec7t, l\u00e0m, \u0111\u00f3ng vi\u1ec7c c\u1ee7a c\u1ea3 tu\u1ea7n tr\u00ean m\u1ed9t m\u00e0n h\u00ecnh"
+  ],
+  "information_architecture_details": {
+    "navigation_model": "",
+    "entry_points": [],
+    "primary_zones": [],
+    "notes": [
+      "B\u1ea3o tr\u00ec \u203a K\u1ebf ho\u1ea1ch tu\u1ea7n",
+      "C\u1ea5u h\u00ecnh \u203a X\u01b0\u1edfng l\u1eadp k\u1ebf ho\u1ea1ch tu\u1ea7n"
+    ]
+  },
+  "interaction_contract_details": {
+    "buttons": [],
+    "modals": [],
+    "notifications": [],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "Enter th\u00eam d\u00f2ng, kh\u00f4ng t\u1ea3i l\u1ea1i trang",
+      "M\u1ea5t m\u1ea1ng gi\u1eef nguy\u00ean ch\u1eef \u0111ang g\u00f5",
+      "Thao t\u00e1c nhi\u1ec1u d\u00f2ng b\u00e1o l\u00fd do t\u1eebng d\u00f2ng"
+    ]
+  }
+}

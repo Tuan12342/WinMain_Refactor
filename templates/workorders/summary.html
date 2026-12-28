@@ -2,7 +2,7 @@
 <section class="panel order-summary" aria-labelledby="summary-title">
   <h2 id="summary-title">Tóm tắt</h2>
   <dl>
-    <div><dt>Hạn</dt><dd>{{ order.planned_end|date:"d-m-Y H:i"|default:"–" }}{% if due_note %}<span class="due-late">{{ due_note.text }}</span>{% endif %}</dd></div>
+    <div><dt>Hạn</dt><dd>{{ order.planned_end|date:"d-m-Y H:i"|default:"–" }}{% if due_note %}<span class="{% if due_note.is_late %}due-late{% else %}cell-note{% endif %}">{{ due_note.text }}</span>{% endif %}</dd></div>
     <div><dt>Tiến độ</dt><dd>{{ order.progress|money }}%</dd></div>
     <div><dt>Mức quan trọng</dt><dd>{{ order.asset.importance|default:"–" }}</dd></div>
     <div><dt>Mã tài sản</dt><dd>{{ order.asset.code|default:"–" }}</dd></div>

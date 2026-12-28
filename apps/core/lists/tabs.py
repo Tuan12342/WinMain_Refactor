@@ -22,15 +22,36 @@ class TabLink:
     is_alert: bool
 
 
+@dataclass(frozen=True)
+class WiderLink:
+    label: str
+    url: str
+
+
 def offered_tabs(state: ListState) -> dict[str, QuickTab]:
     tabs = state.definition.quick_tabs
     return {key: tab for key, tab in tabs.items() if tab.offered(state.user)}
 
 
+def wider_keys(tabs: dict[str, QuickTab]) -> set[str]:
+    return {tab.wider for tab in tabs.values() if tab.wider}
+
+
+def kept_presets(state: ListState) -> list[str]:
+    """Bộ lọc sẵn còn giữ khi đổi tab. Bộ lọc rộng hơn thuộc về tab của nó nên cũng bị thay."""
+    offered = offered_tabs(state)
+    replaced = offered.keys() | wider_keys(offered)
+    return [key for key in state.presets if key not in replaced]
+
+
 def current_tab(state: ListState) -> str | None:
-    """Khoá của tab đang chọn; rỗng là Tất cả, None khi đang lọc theo nhiều tab cùng lúc."""
-    chosen = [key for key in state.presets if key in offered_tabs(state)]
-    if len(chosen) > 1:
+    """Khoá của tab đang chọn; rỗng là Tất cả.
+
+    None khi đang lọc theo nhiều tab cùng lúc, hoặc theo bộ lọc rộng hơn của một tab.
+    """
+    offered = offered_tabs(state)
+    chosen = [key for key in state.presets if key in offered]
+    if len(chosen) > 1 or (not chosen and wider_keys(offered) & set(state.presets)):
         return None
     return chosen[0] if chosen else ""
 
@@ -40,7 +61,7 @@ def tabs_of(state: ListState) -> list[TabLink]:
     offered = offered_tabs(state)
     if not offered:
         return []
-    others = [key for key in state.presets if key not in offered]
+    others = kept_presets(state)
     presets = state.definition.presets
     counts = state.queryset(presets=others).aggregate(
         tab_=Count("pk"),
@@ -58,3 +79,13 @@ def tabs_of(state: ListState) -> list[TabLink]:
         )
         for key, tab in every.items()
     ]
+
+
+def wider_link(state: ListState) -> WiderLink | None:
+    """Liên kết mở bộ lọc rộng hơn của tab đang chọn; giữ các điều kiện khác như khi đổi tab."""
+    offered = offered_tabs(state)
+    tab = offered.get(current_tab(state) or "")
+    if tab is None or not tab.wider:
+        return None
+    others = kept_presets(state)
+    return WiderLink(tab.wider_label, state.url(preset=[*others, tab.wider]))

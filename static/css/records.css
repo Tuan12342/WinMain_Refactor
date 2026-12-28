@@ -82,6 +82,11 @@
   background: #f6f2ff;
 }
 
+.tone-backlog-badge {
+  background: var(--app-chip);
+  color: var(--tblr-body-color);
+}
+
 .tone-generated-badge {
   background: #0e6027;
   color: #fff;

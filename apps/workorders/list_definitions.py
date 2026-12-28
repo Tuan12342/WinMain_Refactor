@@ -1,23 +1,18 @@
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import Any
 
-from django.db.models import Q
 from django.db.models.functions import Length, Substr
 
 from apps.assets.models import Asset
 from apps.core.chatter.registry import register_chatter
 from apps.core.dashboard import DefaultTile, register_default_tile
 from apps.core.imports.spec import ImportSpec, register_import
-from apps.core.lists.dates import current_period, day_start
 from apps.core.lists.definition import (
     CalendarSource,
     Column,
     GroupBy,
-    GroupKind,
     ListDefinition,
-    Preset,
     register_list,
 )
 from apps.core.lists.lookups import Lookup, register_lookup
@@ -28,53 +23,8 @@ from .board import card_extra, reachable_columns
 from .filters import WorkOrderFilterSet, people_on_orders
 from .forms import WorkOrderDraftForm
 from .models import WorkOrder
-from .statuses import Status, finished, overdue, start_of_today, unfinished
+from .presets import PRESETS, approves
 from .tones import due_note, tone
-
-
-def planned_in(kind: GroupKind) -> Q:
-    start, end = current_period(kind)
-    return Q(planned_start__gte=start, planned_start__lt=end)
-
-
-def planned_today() -> Q:
-    today = start_of_today()
-    return Q(planned_start__gte=today, planned_start__lt=day_start((today + timedelta(1)).date()))
-
-
-# Trạng thái chờ duyệt → quyền của người duyệt.
-APPROVALS = {Status.CHECKED: "accounts.wo_open", Status.WAITING_CLOSE: "accounts.wo_close"}
-
-
-def approves(user: Any) -> list[int]:
-    return [status for status, permission in APPROVALS.items() if user.has_perm(permission)]
-
-
-def awaiting(user: Any) -> Q:
-    return Q(status__code__in=approves(user))
-
-
-PRESETS = {
-    "mine": Preset("Của tôi", lambda user: Q(assignee__user=user.pk)),
-    "unfinished": Preset("Chưa hoàn thành", lambda user: unfinished()),
-    "finished": Preset("Đã hoàn thành", lambda user: finished()),
-    "overdue": Preset("Quá hạn", lambda user: overdue()),
-    "awaiting_me": Preset("Chờ tôi duyệt", lambda user: awaiting(user)),
-    # Bảy bộ lọc của site cũ: bốn theo ngày bắt đầu dự kiến, ba theo loại luật đã sinh ra phiếu.
-    "today": Preset("Công việc hàng ngày", lambda user: planned_today()),
-    "week": Preset("Công việc trong tuần", lambda user: planned_in("week")),
-    "month": Preset("Công việc trong tháng", lambda user: planned_in("month"), "start_month"),
-    "year": Preset("Công việc trong năm", lambda user: planned_in("year"), "start_month"),
-    "by_time": Preset(
-        "Sinh theo luật thời gian", lambda user: Q(time_rule__isnull=False), "time_rule"
-    ),
-    "by_meter": Preset(
-        "Sinh theo luật thông số", lambda user: Q(meter_rule__isnull=False), "meter_rule"
-    ),
-    "by_event": Preset(
-        "Sinh theo luật sự kiện", lambda user: Q(event_rule__isnull=False), "event_rule"
-    ),
-}
 
 
 def parent_labels(paths: list[Any]) -> dict[Any, str]:
@@ -155,8 +105,14 @@ register_list(
             "unfinished": QuickTab("Chưa hoàn thành"),
             "finished": QuickTab("Đã hoàn thành"),
             "overdue": QuickTab("Quá hạn", is_alert=True),
-            "awaiting_me": QuickTab("Chờ tôi duyệt", offered=lambda user: bool(approves(user))),
+            "awaiting_me": QuickTab(
+                "Chờ tôi duyệt",
+                offered=lambda user: bool(approves(user)),
+                wider="awaiting_all",
+                wider_label="Xem tất cả phiếu tôi được duyệt",
+            ),
             "today": QuickTab("Theo ngày"),
+            "backlog": QuickTab("Tồn từ web cũ"),
         },
         inline_filters=("status", "assignee"),
         filterset=WorkOrderFilterSet,

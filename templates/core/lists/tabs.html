@@ -3,3 +3,4 @@
   <a href="{{ tab.url }}"{% if tab.is_current %} aria-current="true"{% endif %}>{{ tab.label }} <span class="tab-count{% if tab.is_alert %} is-alert{% endif %}">{{ tab.count }}</span></a>
   {% endfor %}
 </nav>
+{% if wider %}<p class="list-wider"><a href="{{ wider.url }}">{{ wider.label }}</a></p>{% endif %}

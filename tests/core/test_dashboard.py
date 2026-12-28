@@ -6,6 +6,7 @@ from django.test import Client
 from apps.accounts.models import User
 from apps.core.dashboard import MAX_TILES
 from apps.core.models import SavedFilter
+from apps.workorders.models import WorkOrder
 from apps.workorders.statuses import Status
 from tests.factories import UserFactory, grant_role, grant_workflow, make_work_order
 from tests.workorders.conftest import Plant, plant
@@ -37,6 +38,19 @@ def test_default_tiles(client: Client, plant: Plant) -> None:
     assert tile_named(client, "Việc của tôi")["total"] == 1
     assert tile_named(client, "Quá hạn")["total"] == 1
     assert tile_named(client, "Chờ tôi duyệt")["total"] == 2
+
+
+def test_tiles_leave_out_the_legacy_backlog(client: Client, plant: Plant) -> None:
+    late = plant.orders[0]
+    make_work_order(plant.machine, "Chờ đóng", Status.WAITING_CLOSE)
+    WorkOrder.objects.filter(status__code__in=[Status.OPEN, Status.WAITING_CLOSE]).update(
+        is_backlog=True
+    )
+    client.force_login(plant.manager)
+    for name in ("Việc của tôi", "Quá hạn", "Chờ tôi duyệt"):
+        assert tile_named(client, name)["total"] == 0, name
+    WorkOrder.objects.filter(pk=late.pk).update(is_backlog=False)
+    assert tile_named(client, "Quá hạn")["total"] == 1
 
 
 def test_approval_tile_follows_permissions(client: Client, plant: Plant) -> None:

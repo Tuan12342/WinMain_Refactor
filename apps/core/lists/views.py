@@ -17,7 +17,7 @@ from .chips import chips_of
 from .definition import Column
 from .grouping import groups_of, narrow, with_empty_groups
 from .state import ListState
-from .tabs import current_tab, offered_tabs, tabs_of
+from .tabs import current_tab, offered_tabs, tabs_of, wider_link
 from .timeline import MAX_SERIES, series_keys
 
 
@@ -46,6 +46,7 @@ class ListPageView(ListView):
             ]
             + [(label, reverse(name), False) for label, name in definition.other_views.items()],
             "quick_tabs": tabs_of(state),
+            "wider": wider_link(state),
             "tab_label": definition.quick_tabs[tab].label if tab else "",
             "chips": chips_of(state, without_preset=tab),
             "clear_url": f"{definition.url}?view={state.view}{f'&preset={tab}' if tab else ''}",

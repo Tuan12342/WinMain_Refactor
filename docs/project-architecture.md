@@ -59,6 +59,7 @@
 - Luật thông số hoặc sự kiện bị lỗi không làm mất lần đọc: ghi `GenerationLog` là `failed`, scheduler thử lại tối đa 5 lần rồi hiện cảnh báo ở trang chủ.
 - Trang chủ báo "Bộ định thời đã ngừng" khi quá 25 phút không có lượt nào xong. `/healthz` không kiểm việc này.
 - Phiếu vào 7, 8 hoặc bị xoá thì gọi `follow_ups.order_finished` để luật động tính kỳ kế tiếp. Xoá phiếu chỉ qua `workorders/removal.py`.
+- `WorkOrder.is_backlog` đánh dấu phiếu tồn từ web cũ (KB-12): lệnh nạp và migration 0008 đặt, `transitions.apply` xoá. Chỉ bộ lọc sẵn ở `workorders/presets.py` và màu dòng đọc cột này; `unfinished()`, báo cáo và sinh phiếu thì không.
 - Trường bị khoá thì bị bỏ khỏi form ở máy chủ, nên giá trị gửi lên cho nó không được đọc.
 - Lưu form và chuyển trạng thái nằm trong một transaction, trên bản phiếu đang giữ khoá. Form mang `updated_at` để phát hiện người khác vừa sửa.
 - Email của phiếu gửi sau khi commit; gửi lỗi chỉ ghi log. Cần `EMAIL_HOST` và bật trong Cấu hình chung.

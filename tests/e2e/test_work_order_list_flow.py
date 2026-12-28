@@ -10,14 +10,16 @@ from django.db.models.functions import Length
 from django.utils import timezone
 from playwright.sync_api import Page, Route, expect
 
-from apps.accounts.models import Employee
+from apps.accounts.models import Employee, User
 from apps.assets.models import Asset
 from apps.catalogs.models import WorkOrderStatus
+from apps.workorders.models import WorkOrder
 from apps.workorders.statuses import Status
 from tests.factories import (
     PASSWORD,
     UserFactory,
     grant_role,
+    grant_workflow,
     make_asset,
     make_site,
     make_work_order,
@@ -103,8 +105,8 @@ def test_tabs_open_their_rows(signed_in: Page) -> None:
     page.goto(f"{LIST_URL}?view=list&q=e")
     tabs = page.get_by_label("Nhóm phiếu").get_by_role("link")
     # Người này không có quyền duyệt nên không có tab "Chờ tôi duyệt".
-    expect(tabs).to_have_count(6)
-    for number in range(6):
+    expect(tabs).to_have_count(7)
+    for number in range(7):
         tab = tabs.nth(number)
         _, count = tab.inner_text().rsplit(maxsplit=1)
         tab.click()
@@ -116,6 +118,33 @@ def test_tabs_open_their_rows(signed_in: Page) -> None:
         else:
             expect(page.locator(".list-footer")).to_contain_text(f"trong {count}")
         assert_page_ok(page, f"orders-tab-{number}")
+
+
+def test_backlog_and_wider_approvals(signed_in: Page) -> None:
+    page = signed_in
+    manager = grant_workflow(User.objects.get(username="quanly"))
+    order = WorkOrder.objects.get(name="Thay dầu hộp số")
+    WorkOrder.objects.filter(pk=order.pk).update(is_backlog=True)
+    other = UserFactory.create()
+    make_work_order(order.asset, "Chờ tôi mở", Status.CHECKED, approver=manager)
+    make_work_order(order.asset, "Chờ người khác mở", Status.CHECKED, approver=other)
+
+    page.goto(f"{LIST_URL}?view=list")
+    page.get_by_label("Nhóm phiếu").get_by_role("link", name="Tồn từ web cũ").click()
+    visible_link(page, "Thay dầu hộp số")
+    assert_page_ok(page, "orders-backlog")
+    page.goto(f"/work-orders/{order.pk}/")
+    expect(page.locator(".tone-backlog-badge")).to_have_text("Tồn từ web cũ")
+    assert_page_ok(page, "order-backlog-detail")
+
+    page.goto(f"{LIST_URL}?view=list")
+    page.get_by_label("Nhóm phiếu").get_by_role("link", name="Chờ tôi duyệt").click()
+    visible_link(page, "Chờ tôi mở")
+    expect(page.get_by_text("Chờ người khác mở")).to_have_count(0)
+    assert_page_ok(page, "orders-awaiting-me")
+    page.get_by_role("link", name="Xem tất cả phiếu tôi được duyệt").click()
+    visible_link(page, "Chờ người khác mở")
+    assert_page_ok(page, "orders-awaiting-all")
 
 
 @pytest.mark.parametrize("page", ["desktop"], indirect=True)

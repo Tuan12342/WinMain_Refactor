@@ -77,8 +77,9 @@ def apply(wo: WorkOrder, key: str, *, by: User) -> WorkOrder:
         current.progress = Decimal("100.00")
     elif leaves_closed or transition.resets_progress:
         current.progress = Decimal("0.00")
+    current.is_backlog = False
     current.updated_by = by
-    current.save(update_fields=["status", "progress", "updated_by", "updated_at"])
+    current.save(update_fields=["status", "progress", "is_backlog", "updated_by", "updated_at"])
     if transition.target in FINISHED:
         on_closed(current, by=by)
     elif leaves_closed:

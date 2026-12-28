@@ -1,0 +1,269 @@
+{
+  "version": "1.0",
+  "work_item_id": "261228-1454-weekly-plan-board-and-legacy-backlog",
+  "status": "ready_for_plan",
+  "handoff_status": "ready_for_plan",
+  "problem_statement": "Đơn vị làm việc thật là danh sách việc trong tuần của một xưởng, nhưng web bắt làm từng phiếu; 929 phiếu cũ quá hạn làm danh sách mất nghĩa.",
+  "goals": [
+    "Tách phiếu tồn từ web cũ",
+    "Lập, duyệt, làm, đóng việc của cả tuần trên một màn hình"
+  ],
+  "scope_in": [
+    "FR-OLD-1..2",
+    "FR-EZ-1",
+    "FR-WK-1..10"
+  ],
+  "scope_out": [
+    "FR-EZ-2..4",
+    "Tự đoán thiết bị, Zalo, kéo thả, Gantt",
+    "Triển khai"
+  ],
+  "constraints": [
+    "Tabler + HTMX, không build Node (ADR-001)",
+    "CSP cấm nội tuyến",
+    "Bản thật đang chạy từ 2026-12-25"
+  ],
+  "chosen_direction": "Bảng kế hoạch tuần, giao diện Hướng B đã khoá",
+  "architecture_decisions": [
+    "App apps/weekly với Workshop, WeekPlan, WeekItem",
+    "Trạng thái nằm ở từng dòng việc",
+    "Xưởng là nút đánh dấu trên cây tài sản",
+    "Bỏ hai bước kiểm tra giữa",
+    "Dùng quyền phiếu đang có"
+  ],
+  "ui_decisions": [
+    "Một nút chính theo tình huống",
+    "Dòng nhập luôn mở ở cuối bảng"
+  ],
+  "information_architecture": {
+    "navigation_model": "global nav plus dense content canvas with inspector support",
+    "entry_points": [
+      "overview dashboard",
+      "deep link into queue or record",
+      "saved view"
+    ],
+    "primary_zones": [
+      {
+        "name": "filter rail",
+        "purpose": "narrows the working set fast"
+      },
+      {
+        "name": "primary canvas",
+        "purpose": "shows the highest-value table, board, or timeline"
+      },
+      {
+        "name": "inspector",
+        "purpose": "keeps details and actions near the current record"
+      }
+    ],
+    "notes": [
+      "Bảo trì › Kế hoạch tuần",
+      "Cấu hình › Xưởng lập kế hoạch tuần"
+    ]
+  },
+  "sitemap": [
+    {
+      "name": "/weekly/",
+      "purpose": "tuần này của xưởng",
+      "contains": []
+    },
+    {
+      "name": "/weekly/<xưởng>/<tuần>/",
+      "purpose": "bảng tuần",
+      "contains": []
+    },
+    {
+      "name": "/weekly/workshops/",
+      "purpose": "khai xưởng",
+      "contains": []
+    }
+  ],
+  "screen_inventory": [
+    {
+      "name": "Bảng tuần",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Dán nhiều dòng",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Danh sách và form xưởng",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Bản in A4",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    }
+  ],
+  "primary_user_flows": [
+    {
+      "name": "Nhập dòng → gửi → duyệt → tích xong → đóng",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Trả lại, rút lại, từ chối đóng",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    }
+  ],
+  "interaction_contract": {
+    "buttons": [
+      "Primary buttons advance the main task and stay closest to the active object.",
+      "Queue and approval actions should keep the selected record visible after success.",
+      "Secondary buttons preserve context and avoid competing with the main action.",
+      "Destructive buttons require high-contrast labeling and consequence text."
+    ],
+    "modals": [
+      "Use modals for destructive confirmation, approval confirmation, or short exception workflows.",
+      "Use drawers or inspector panes for supplemental detail that should not wipe queue context."
+    ],
+    "notifications": [
+      "Inline validation appears before toasts for form or input problems.",
+      "Success toasts confirm completion and never carry the only next step.",
+      "Persistent banners are reserved for degraded system state, compliance, or queue-wide risk."
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "Enter thêm dòng, không tải lại trang",
+      "Mất mạng giữ nguyên chữ đang gõ",
+      "Thao tác nhiều dòng báo lý do từng dòng"
+    ]
+  },
+  "concept_options": [
+    "Bảng kế hoạch tuần",
+    "Chỉ thao tác hàng loạt",
+    "Chỉ đổi giao diện"
+  ],
+  "decision_checkpoints": [
+    "Confirm the primary user and the riskiest task path.",
+    "Confirm navigation depth before detailing visuals.",
+    "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+    "Lock button, modal, and notification behavior before visual polish.",
+    "SC-OLD-1",
+    "SC-WK-1",
+    "SC-WK-2",
+    "SC-WK-3",
+    "SC-WK-4",
+    "SC-USE-1"
+  ],
+  "design_system": "",
+  "responsive_strategy": "Từ 768px là bảng; dưới 768px mỗi việc một khối",
+  "accessibility_constraints": [
+    "Dùng hết bằng bàn phím",
+    "axe không có serious/critical",
+    "Vùng bấm 44px trên điện thoại"
+  ],
+  "state_matrix": [
+    "empty",
+    "loading",
+    "error",
+    "success",
+    "disabled"
+  ],
+  "product_domain": "operations",
+  "primary_user_archetypes": [],
+  "primary_jobs": [
+    "Tách phiếu tồn từ web cũ",
+    "Lập, duyệt, làm, đóng việc của cả tuần trên một màn hình"
+  ],
+  "information_architecture_details": {
+    "navigation_model": "",
+    "entry_points": [],
+    "primary_zones": [],
+    "notes": [
+      "Bảo trì › Kế hoạch tuần",
+      "Cấu hình › Xưởng lập kế hoạch tuần"
+    ]
+  },
+  "interaction_contract_details": {
+    "buttons": [],
+    "modals": [],
+    "notifications": [],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "Enter thêm dòng, không tải lại trang",
+      "Mất mạng giữ nguyên chữ đang gõ",
+      "Thao tác nhiều dòng báo lý do từng dòng"
+    ]
+  },
+  "selected_concept": {
+    "name": "Bảng kế hoạch tuần",
+    "description": "Một màn hình cho một xưởng và một tuần.",
+    "rationale": "Người dùng chốt 2026-12-28."
+  },
+  "rejected_concepts": [
+    {
+      "name": "Chỉ thao tác hàng loạt",
+      "reason": "Nhập vẫn chậm"
+    },
+    {
+      "name": "Chỉ đổi giao diện",
+      "reason": "Không đổi số thao tác"
+    }
+  ],
+  "concept_rationale": "Người dùng chốt 2026-12-28.",
+  "ui_readiness": {
+    "scope_detected": true,
+    "level": "strong",
+    "enforcement_mode": "warning-only",
+    "required_fields": [
+      "information_architecture",
+      "sitemap",
+      "screen_inventory",
+      "primary_user_flows",
+      "interaction_contract",
+      "concept_options"
+    ],
+    "ready_fields": [
+      "information_architecture",
+      "sitemap",
+      "screen_inventory",
+      "primary_user_flows",
+      "interaction_contract",
+      "concept_options"
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "warning_count": 0
+  },
+  "ui_readiness_warnings": [],
+  "dependencies": [],
+  "test_strategy": "",
+  "tradeoffs": [],
+  "acceptance_criteria": [
+    "SC-OLD-1",
+    "SC-WK-1",
+    "SC-WK-2",
+    "SC-WK-3",
+    "SC-WK-4",
+    "SC-USE-1"
+  ],
+  "risks": [],
+  "open_questions": [],
+  "sources": [],
+  "approved_by": "",
+  "approved_at": "",
+  "updated_at": "2026-12-28T08:01:26+00:00",
+  "created_at": "2026-12-28T08:01:26+00:00",
+  "stack_choice": "Django + HTMX + Tabler"
+}

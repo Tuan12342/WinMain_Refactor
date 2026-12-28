@@ -10,9 +10,18 @@ from apps.core.lists.table import CellNote
 from .models import WorkOrder
 from .statuses import FINISHED, Status, start_of_today
 
+BACKLOG = "Tồn từ web cũ"
+
+
+def in_backlog(work_order: WorkOrder) -> bool:
+    """Phiếu tồn từ web cũ còn mở; khớp với `statuses.backlog`."""
+    return work_order.is_backlog and work_order.status.code not in FINISHED
+
 
 def tone(work_order: WorkOrder) -> Tone | None:
     code = work_order.status.code
+    if in_backlog(work_order):
+        return Tone("tone-backlog", BACKLOG)
     if code == Status.REQUESTED:
         return Tone("tone-requested")
     due = work_order.planned_end
@@ -27,7 +36,9 @@ def tone(work_order: WorkOrder) -> Tone | None:
 
 
 def due_note(work_order: WorkOrder) -> CellNote | None:
-    """Có với đúng những phiếu nằm trong tab Quá hạn (`statuses.overdue`), kể cả trạng thái 2."""
+    """`is_late` đúng với những phiếu trong tab Quá hạn (`statuses.overdue`), kể cả trạng thái 2."""
+    if in_backlog(work_order):
+        return CellNote(BACKLOG)
     due = work_order.planned_end
     if due is None or due > start_of_today() or work_order.status.code in FINISHED:
         return None

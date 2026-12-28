@@ -6,7 +6,7 @@ from django.test import Client
 from django.utils import timezone
 
 from apps.workorders.filters import WorkOrderFilterSet
-from apps.workorders.list_definitions import PRESETS
+from apps.workorders.presets import PRESETS
 from apps.workorders.statuses import FINISHED, Status, start_of_today
 from apps.workorders.tones import tone
 from tests.factories import UserFactory, grant_role, make_work_order
@@ -193,6 +193,8 @@ def test_period_presets_contain_today(plant: Plant) -> None:
         "by_meter",
         "by_event",
         "awaiting_me",
+        "awaiting_all",
+        "backlog",
     }
 
 

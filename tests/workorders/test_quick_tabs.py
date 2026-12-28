@@ -48,6 +48,7 @@ def test_tab_counts_match_rows(client: Client, plant: Plant, extra: str) -> None
         "Quá hạn",
         "Chờ tôi duyệt",
         "Theo ngày",
+        "Tồn từ web cũ",
     ]
     for link in links:
         page = client.get(link.url)
@@ -116,7 +117,7 @@ def test_counts_use_one_query(
     shown = state(plant.manager, "preset=mine")
     str(shown.queryset().query)  # phạm vi Site đọc trước, trang danh sách luôn đọc nó
     with django_assert_num_queries(1):
-        assert len(tabs_of(shown)) == 7
+        assert len(tabs_of(shown)) == 8
 
 
 def test_export_log_keeps_tab_condition(client: Client, plant: Plant) -> None:

@@ -51,13 +51,13 @@ FINISH: soát bằng `/web-design-guidelines` trước khi xong mỗi phase có 
 | Đang thực hiện (chỉ dữ liệu cũ) | xanh dương đậm |
 | Đã hoàn thành / Đã huỷ | xám đậm / xám viền |
 
-Quá hạn là badge riêng có chữ "Quá hạn", màu đỏ hoặc tím theo `reference-rules.md` mục 4 của kế hoạch P1.
+Quá hạn là badge riêng có chữ "Quá hạn", màu đỏ hoặc tím theo `reference-rules.md` mục 4 của kế hoạch P1. Phiếu tồn từ web cũ (KB-12) dùng badge xám "Tồn từ web cũ", không tô màu dòng.
 
 ## Layer 3: Mẫu màn hình
 - **Khung**: menu trái tối màu, mỗi nhóm là một `<details>` gập được, nhóm của trang đang mở thì mở sẵn; chỉ nhóm có biểu tượng. Mục không có quyền thì ẩn; dưới 992px thu thành menu trượt. Thanh trên có đường dẫn (nhóm › mục › bản ghi); tiêu đề `h1` và nút của trang nằm chung một hàng ở đầu nội dung.
 - **Bảng làm việc**: từ 992px xếp cụm ba ô, ô đầu ở cột rộng và cao bằng hai ô bên phải. Thứ tự đọc là thứ tự người dùng xếp.
 - **Danh sách**: một khung gồm tab, hàng lọc, bảng, phân trang. Cách xem, nút thêm và menu "Xuất, nhập" ở đầu trang. Tiêu đề bảng dính. Trạng thái lọc nằm trong URL.
-- **Tab của danh sách** (`quick_tabs`): là các preset hay dùng, kèm số dòng theo đúng bộ lọc và phạm vi Site đang xem. Bấm tab chỉ thay tab, giữ các điều kiện khác. Danh sách không khai thì không có tab.
+- **Tab của danh sách** (`quick_tabs`): là các preset hay dùng, kèm số dòng theo đúng bộ lọc và phạm vi Site đang xem. Bấm tab chỉ thay tab, giữ các điều kiện khác. Danh sách không khai thì không có tab. Tab khai `wider` thì dưới hàng tab có liên kết mở bộ lọc sẵn rộng hơn.
 - **Bảng phiếu** (`table_columns`): 6 cột, tên phiếu và tài sản chung một ô hai dòng, vừa khung ở 1366px. File Excel vẫn đủ cột (`columns`).
 - **Ô lọc hiện sẵn** (`inline_filters`): Trạng thái và Người giải quyết; khi đó khoảng ngày nằm trong khối gập.
 - **Bộ lọc nâng cao và Nhóm theo**: nằm trong khối gập, không tự mở khi đang lọc vì chip đã nêu điều kiện.
