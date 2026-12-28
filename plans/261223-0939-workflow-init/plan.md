@@ -1,7 +1,7 @@
 ---
 title: "P1 Web CMMS"
 description: "Web CMMS mới bằng Django + HTMX: Site và phân quyền, tài sản, yêu cầu sửa chữa, phiếu công việc, kế hoạch, thông số, báo cáo."
-status: in-progress
+status: completed
 priority: P1
 effort: "11 phase: 2 lớn, 7 vừa, 2 nhỏ"
 branch: "main"
@@ -33,8 +33,8 @@ Công nghệ theo ADR-001: Python 3.13, Django 5.2 LTS, HTMX 2, PostgreSQL 18, D
 | 7 | [Thông số vận hành](phase-07-meters.md) | 050, 051 | Nhỏ | 4 | Completed |
 | 8 | [Kế hoạch và sinh phiếu](phase-08-maintenance-plans-and-generation.md) | 040–046 | Vừa | 5, 7 | Completed |
 | 9 | [Báo cáo, in, bảng làm việc](phase-09-reports-print-dashboard.md) | 060–062, 073 | Vừa | 4, 5 | Completed |
-| 10 | [Triển khai và vận hành](phase-10-deployment-and-operations.md) | – | Vừa | 6, 8, 9 | Completed (chưa lên máy chủ thật) |
-| 11 | [Chuyển dữ liệu cũ](phase-11-legacy-data-migration.md) | SC-002 | Vừa | 10 + bạn đăng nhập site cũ | Pending |
+| 10 | [Triển khai và vận hành](phase-10-deployment-and-operations.md) | – | Vừa | 6, 8, 9 | Completed |
+| 11 | [Chuyển dữ liệu cũ](phase-11-legacy-data-migration.md) | SC-002 | Vừa | 10 + bạn đăng nhập site cũ | Completed |
 
 Phase 5, 6, 7 không phụ thuộc nhau. Một người làm thì theo thứ tự số.
 

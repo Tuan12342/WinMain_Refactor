@@ -3,9 +3,9 @@
   "work_item_id": "261223-0939-workflow-init",
   "state": "validation",
   "handoff_status": "ready_for_plan",
-  "last_command": "/code-review",
-  "last_event_at": "2026-12-25T07:11:31+00:00",
-  "events_count": 505,
+  "last_command": "/workflow-status",
+  "last_event_at": "2026-12-28T00:47:09+00:00",
+  "events_count": 507,
   "lifecycle": {
     "stage": "validation",
     "status": "ready_for_test",
@@ -33,6 +33,6 @@
     "git_allowed": false,
     "reason": "quality gate has not passed"
   },
-  "updated_at": "2026-12-25T07:11:31+00:00",
+  "updated_at": "2026-12-28T00:47:09+00:00",
   "created_at": "2026-12-23T02:41:58+00:00"
 }

@@ -33,27 +33,27 @@ signals:
   tests_passed: true
   ui_smoke_passed: true
   security_passed: true
-  last_reported_commit: 9686e9ed92947df769da3a607fa0221165652513
-  last_reported_branch: feat/phase-11-legacy-data-migration
-  last_reported_commit_at: '2026-12-25T01:37:22+00:00'
-  commit_report_path: plans\reports\branches\feat__phase-11-legacy-data-migration\commit-latest.md
+  last_reported_commit: ea2adab50acd0fec9f7d8d8314cc0e894b512fcc
+  last_reported_branch: feat/inventory-stock-from-erp
+  last_reported_commit_at: '2026-12-28T00:47:09+00:00'
+  commit_report_path: plans\reports\branches\feat__inventory-stock-from-erp\commit-latest.md
   commit_report_source: status-sync
   bootstrap_completed_at: ''
   bootstrap_session_id: ''
   bootstrap_status: ''
   bootstrap_actions_run: []
   bootstrap_report: ''
-  updated_at: '2026-12-25T07:11:31+00:00'
+  updated_at: '2026-12-28T00:47:09+00:00'
   scan_mode: deep
   scan_report: plans\project-scan-report.json
-  last_heartbeat_at: '2026-12-25T07:11:31+00:00'
+  last_heartbeat_at: '2026-12-28T00:47:08+00:00'
   last_major_command: /code-review
   last_major_command_at: '2026-12-25T07:11:31+00:00'
   readiness_report: plans\261223-0939-workflow-init\reports\readiness-report.json
   planning_report: plans\261223-0939-workflow-init\reports\readiness-report.json
   readiness_scope: medium
   quality_gate_report: plans\261223-0939-workflow-init\reports\quality-gate-report.json
-updated_at: '2026-12-25T07:11:31+00:00'
+updated_at: '2026-12-28T00:47:09+00:00'
 created_at: '2026-12-23T02:41:58+00:00'
 derived_evidence:
 - current_step=cooking -> phase=implementation (lifecycle-managed)
