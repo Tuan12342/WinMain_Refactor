@@ -1,0 +1,18 @@
+{% load icons %}
+{% if tabs|length > 1 %}
+<nav class="view-tabs" aria-label="Cách xem">
+  {% for label, url, current in tabs %}
+  <a href="{{ url }}"{% if current %} aria-current="true"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% if create_url %}<a class="btn btn-primary" href="{{ create_url }}">{% icon "plus" %}Thêm {{ definition.noun }}</a>{% endif %}
+{% if import_url %}
+<div class="dropdown">
+  <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">Xuất, nhập{% icon "chevron-down" %}</button>
+  <div class="dropdown-menu dropdown-menu-end">
+    <a class="dropdown-item" href="{{ export_url }}">{% icon "download" %}Xuất Excel</a>
+    <a class="dropdown-item" href="{{ import_url }}">{% icon "upload" %}Nhập CSV</a>
+  </div>
+</div>
+{% else %}<a class="btn" href="{{ export_url }}">{% icon "download" %}Xuất Excel</a>{% endif %}

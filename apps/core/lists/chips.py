@@ -16,12 +16,17 @@ class Chip:
     remove_url: str
 
 
-def chips_of(state: ListState) -> list[Chip]:
-    """Mỗi điều kiện đang áp dụng, kèm link bỏ riêng điều kiện đó."""
+def chips_of(state: ListState, without_preset: str = "") -> list[Chip]:
+    """Mỗi điều kiện đang áp dụng, kèm link bỏ riêng điều kiện đó.
+
+    `without_preset` là bộ lọc sẵn đã hiện thành tab nên không cần chip.
+    """
     chips = []
     if state.query:
         chips.append(Chip(f"Tìm “{state.query}”", state.url(q="")))
     for key in state.presets:
+        if key == without_preset:
+            continue
         rest = [other for other in state.presets if other != key]
         chips.append(Chip(state.definition.presets[key].label, state.url(preset=rest)))
     form = state.filterset.form
@@ -31,7 +36,7 @@ def chips_of(state: ListState) -> list[Chip]:
         if isinstance(field, ChoiceField) and not isinstance(field, ModelChoiceField):
             choices: Any = field.choices
             value = str(dict(choices).get(value, value))
-        chips.append(Chip(f"{form.fields[name].label}: {value}", state.url(**{name: ""})))
+        chips.append(Chip(f"{field.label}: {value}", state.url(**{name: ""})))
     if state.date_from or state.date_to:
         days = [
             f"{word} {day:%d-%m-%Y}"

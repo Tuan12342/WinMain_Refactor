@@ -1,31 +1,21 @@
+@import url("tokens.css");
 @import url("fonts.css");
+@import url("sidebar.css");
 @import url("components.css");
 @import url("lists.css");
+@import url("list-frame.css");
 @import url("list-toolbar.css");
 @import url("data-lists.css");
 @import url("records.css");
 @import url("order-form.css");
+@import url("order-layout.css");
+@import url("line-tables.css");
+@import url("kanban.css");
 @import url("assets.css");
 @import url("meters.css");
 @import url("planning.css");
 @import url("dashboard.css");
 @import url("reports.css");
-
-/* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
-:root,
-[data-bs-theme="light"] {
-  --tblr-font-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
-  --tblr-primary: #0f62fe;
-  --tblr-primary-rgb: 15, 98, 254;
-  --tblr-body-bg: #f4f4f4;
-  --tblr-body-color: #161616;
-  --tblr-body-color-rgb: 22, 22, 22;
-  --tblr-secondary-color: #525252;
-  --app-line: #d1d1d1;
-  --app-surface: #fff;
-  --app-danger: #a2191f;
-  --app-sidebar-width: 15rem;
-}
 
 body {
   accent-color: var(--tblr-primary);
@@ -33,7 +23,7 @@ body {
 }
 
 ::selection {
-  background: #d0e2ff;
+  background: color-mix(in srgb, var(--tblr-primary) 25%, white);
 }
 
 :focus-visible {
@@ -48,6 +38,15 @@ body {
 
 p:last-child {
   margin-bottom: 0;
+}
+
+/* Màu liên kết gần màu chữ, nên liên kết nằm giữa câu phải gạch chân mới nhận ra. */
+.app-main p a:not(.btn),
+.app-main dd a,
+.app-main .panel-form li a,
+.centered p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .icon {
@@ -96,38 +95,80 @@ p:last-child {
   min-width: 0;
 }
 
-.app-sidebar {
-  --tblr-offcanvas-width: var(--app-sidebar-width);
-  overflow-y: auto; /* màn hình thấp không đủ chỗ cho hết menu */
-  background: var(--app-surface);
-}
-
-.app-sidebar-head,
 .app-topbar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 3.25rem;
+  min-height: 3.5rem;
   padding: 0 1rem;
-}
-
-.app-sidebar-head {
-  justify-content: space-between;
-}
-
-.app-topbar {
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-line);
 }
 
-.app-title {
+.crumb {
   flex: 1;
+  min-width: 0;
+}
+
+.crumb ol {
+  display: flex;
+  align-items: center;
   margin: 0;
+  padding: 0;
+  color: var(--tblr-secondary-color);
+  list-style: none;
+}
+
+.crumb li {
+  flex: none;
+}
+
+.crumb a {
+  display: inline-block;
+  line-height: 1.5rem;
+}
+
+.crumb li:last-child {
+  flex: 0 1 auto;
   overflow: hidden;
-  font-size: 1.25rem;
-  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Trang phiếu: mã phải thấy trọn, mục cha nhường chỗ. */
+.crumb li.crumb-parent {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumb li.crumb-code {
+  flex: none;
+}
+
+.crumb li + li::before {
+  content: "›";
+  content: "›" / "";
+  margin: 0 0.5rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .app-user {
@@ -150,58 +191,24 @@ p:last-child {
   outline: none;
 }
 
-.app-nav {
-  margin: 0;
-  padding: 0.5rem;
-  list-style: none;
-}
-
-.app-nav-label {
-  margin: 0.5rem 0 0;
-  padding: 0 1.125rem;
-  color: var(--tblr-secondary-color);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.app-nav a {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 2.25rem;
-  padding: 0 0.625rem;
-  border-radius: 4px;
-  color: var(--tblr-body-color);
-  text-decoration: none;
-}
-
-.app-nav a:hover {
-  background: #f0f0f0;
-}
-
-.app-nav a[aria-current="page"] {
-  background: #edf5ff;
-  color: #0043ce;
-  font-weight: 600;
-}
-
 @media (min-width: 992px) {
-  .app-sidebar {
-    width: var(--app-sidebar-width);
-    flex: none;
-    border-right: 1px solid var(--app-line);
-    /* Tabler đặt nền trong suốt bằng !important cho offcanvas-lg ở bề ngang này. */
-    background: var(--app-surface) !important;
+  .app-main {
+    padding: 1.25rem 1.5rem 2rem;
   }
 }
 
-/* Màn hình hẹp nhường chỗ cho tiêu đề trang; trình đọc màn hình vẫn đọc tên. */
+/* Màn hình hẹp nhường chỗ cho tên mục; trình đọc màn hình vẫn đọc tên người dùng và nhóm. */
 @media (max-width: 575.98px) {
-  .app-user-name {
+  .app-user-name,
+  .crumb-group {
     position: absolute;
     width: 1px;
     height: 1px;
     clip-path: inset(50%);
+  }
+
+  .crumb .crumb-group + li::before {
+    content: none;
   }
 }
 
@@ -210,12 +217,15 @@ p:last-child {
   .btn,
   .form-control,
   .form-select,
-  .dropdown-item,
-  .app-nav a {
+  .dropdown-item {
     min-height: 2.75rem;
   }
 
   .btn-icon {
     min-width: 2.75rem;
+  }
+
+  .crumb a {
+    line-height: 2.75rem;
   }
 }

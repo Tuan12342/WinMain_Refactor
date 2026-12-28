@@ -13,19 +13,22 @@
 
   <div class="app-sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu">
     <div class="app-sidebar-head">
-      <a class="app-brand" href="{% url 'core:home' %}">WinMain CMMS</a>
+      <a class="app-logo" href="{% url 'core:home' %}"><img src="{% static 'img/report-logo.png' %}" alt="ViCem Bút Sơn" width="177" height="36"></a>
       <button class="btn btn-icon btn-ghost-secondary d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng menu">{% icon "x" %}</button>
     </div>
-    <nav aria-label="Menu chính">
+    <nav class="app-nav" aria-label="Menu chính">
       {% for section in nav_sections %}
-      {% if section.label %}<h2 class="app-nav-label" id="nav-{{ forloop.counter }}">{{ section.label }}</h2>{% endif %}
-      <ul class="app-nav"{% if section.label %} aria-labelledby="nav-{{ forloop.counter }}"{% endif %}>
-        {% for item in section.items %}
-        <li>
-          <a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{% icon item.icon %}<span>{{ item.label }}</span></a>
-        </li>
-        {% endfor %}
-      </ul>
+      {% if section.label %}
+      <details class="nav-group"{% if section.is_open %} open{% endif %}>
+        <summary>{% icon section.icon %}<span>{{ section.label }}</span>{% icon "chevron-right" %}</summary>
+        <ul>
+          {% for item in section.items %}<li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% else %}
+      {% for item in section.items %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{% icon section.icon %}<span>{{ item.label }}</span></a>{% endfor %}
+      {% endif %}
       {% endfor %}
     </nav>
   </div>
@@ -33,7 +36,14 @@
   <div class="app-body">
     <header class="app-topbar">
       <button class="btn btn-icon btn-ghost-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Mở menu">{% icon "menu-2" %}</button>
-      <h1 class="app-title">{% block heading %}{% endblock %}</h1>
+      <nav class="crumb" aria-label="Đường dẫn">
+        <ol>
+          {% block crumb %}{% if nav_current %}
+          {% if nav_current.section %}<li class="crumb-group">{{ nav_current.section }}</li>{% endif %}
+          <li{% if nav_current.is_here %} aria-current="page"{% endif %}>{% if nav_current.is_here %}{{ nav_current.label }}{% else %}<a href="{{ nav_current.url }}">{{ nav_current.label }}</a>{% endif %}</li>
+          {% endif %}{% endblock %}
+        </ol>
+      </nav>
       <div class="dropdown">
         <button class="btn btn-ghost-secondary app-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
           {% icon "user" %}<span class="app-user-name">{{ user.get_full_name|default:user.get_username }}</span>{% icon "chevron-down" %}
@@ -50,6 +60,7 @@
     </header>
 
     <main class="app-main" id="main" tabindex="-1">
+      {% block page_head %}<div class="page-head"><h1>{% block heading %}{% endblock %}</h1>{% block page_actions %}{% endblock %}</div>{% endblock %}
       {% block content %}{% endblock %}
     </main>
   </div>

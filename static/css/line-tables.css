@@ -1,0 +1,113 @@
+/* Dòng con */
+.group-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.group-picker .form-field {
+  flex: 1 1 18rem;
+  max-width: 32rem;
+  margin: 0;
+}
+
+.line-table .line-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.line-table .is-editing > td {
+  padding: 1rem;
+  background: var(--tblr-body-bg);
+}
+
+/* Chữ ẩn cho trình đọc màn hình đặt absolute; không có mốc này thì nó kéo rộng cả trang. */
+.lines .table-scroll {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.lines-total {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cột trái của phiếu hẹp nên cột co theo nội dung. Vẫn không đủ chỗ thì bảng cuộn ngang,
+   còn cột nút sửa và xoá đứng yên. */
+@media (min-width: 768px) {
+  .order-layout .line-table thead th {
+    vertical-align: bottom;
+    white-space: normal;
+  }
+
+  .order-layout .line-table th,
+  .order-layout .line-table td:not([colspan]) {
+    min-width: 0;
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .order-layout .line-table td:first-child:not([colspan]) {
+    min-width: 7rem;
+  }
+
+  .order-layout .line-table td.number {
+    white-space: nowrap;
+  }
+
+  .order-layout .line-table thead th:last-child,
+  .order-layout .line-table td.line-actions {
+    position: sticky;
+    right: 0;
+    background: var(--app-surface);
+  }
+
+  .order-layout .line-table thead th:last-child,
+  .order-layout .line-table tr:hover td.line-actions {
+    background: var(--app-hover);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Mỗi dòng con thành một khối; ô trống không hiện. */
+  .line-table thead,
+  .line-table .is-empty {
+    display: none;
+  }
+
+  .line-table tr,
+  .line-table td {
+    display: block;
+  }
+
+  .line-table tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--app-line);
+  }
+
+  .line-table td {
+    border: 0;
+    padding: 0.25rem 0.5rem;
+    max-width: none;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .data-table.line-table .number {
+    text-align: left;
+  }
+
+  .line-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label) ": ";
+    color: var(--tblr-secondary-color);
+  }
+
+  .line-table td:first-child {
+    font-weight: 600;
+  }
+
+  .line-table .is-editing > td {
+    font-weight: 400;
+  }
+}

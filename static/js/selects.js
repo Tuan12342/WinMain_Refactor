@@ -28,6 +28,9 @@ function enhance(select) {
       not_loading: () => null,
     },
   };
+  // Ô lọc hiện sẵn không có nhãn nhìn thấy được, nên tên ô nằm trong chữ gợi ý.
+  const hint = select.closest("[data-placeholder]")?.dataset.placeholder;
+  if (hint) Object.assign(options, { placeholder: hint, hidePlaceholder: true });
   if (lookup) {
     Object.assign(options, {
       valueField: "value",

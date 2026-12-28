@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 from django.db.models import QuerySet
-from django.urls import reverse
 
 from apps.core.lists.definition import find_list
 from apps.core.models import GeneralSetting
@@ -18,15 +17,24 @@ from .lines import make_panel
 from .models import WorkOrder
 from .notifications import mail_problem
 from .printing import may_print
+from .progress import steps_of
 from .removal import may_delete
 from .task_groups import TaskGroupForm
+from .tones import due_note
 from .transitions import available
 
-# Tên tab trên URL → nhãn và các ô nhập nằm trong tab. Ô không kể ở đây nằm ở phần đầu phiếu.
+# Tên tab trên URL → nhãn và các ô nhập nằm trong tab. Ô nào có trên form cũng phải kể ở đây,
+# nếu không ô sai nằm trong tab ẩn mà trang không tự mở tab đó.
 TABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "general": (
         "Tổng quát",
         (
+            "name",
+            "asset",
+            "related_assets",
+            "progress",
+            "image",
+            "clear_image",
             "assignee",
             "approver",
             "supplier",
@@ -126,8 +134,9 @@ def detail_context(
         "shown": ",".join(form.fields) if form is not None else "",
         "tabs": tabs,
         "active_tab": tab if tab in TABS else "general",
-        "back_url": reverse("core:list", args=["work-orders"]),
         "tone": definition.tone(order),
+        "steps": steps_of(order.status.code),
+        "due_note": due_note(order),
         "actions": {
             place: [item for item in actions if item.placement == place]
             for place in ("main", "side", "more")

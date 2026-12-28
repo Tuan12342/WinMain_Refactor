@@ -10,6 +10,20 @@
   width: min(100%, 24rem);
 }
 
+.centered-logo {
+  display: block;
+  box-sizing: content-box;
+  width: calc(100% - 2.5rem - 2px);
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--app-surface); /* nền của file logo là trắng */
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+  object-fit: contain;
+  object-position: left;
+}
+
 .centered-main .app-brand {
   margin-bottom: 1.5rem;
 }
@@ -37,6 +51,19 @@
   max-width: 28rem;
 }
 
+/* Nút phẳng: Tabler đặt dải màu và bóng trên từng loại nút nên phải ghi đè ở đây. */
+.app .btn,
+.centered .btn {
+  background-image: none;
+  box-shadow: none;
+}
+
+.btn:not([class*="btn-primary"], [class*="btn-danger"], [class*="btn-ghost"], [class*="btn-outline"]) {
+  --tblr-btn-border-color: var(--app-border);
+  --tblr-btn-hover-border-color: var(--app-border);
+  --tblr-btn-hover-bg: var(--app-hover);
+}
+
 /* Form */
 .form-field {
   margin-bottom: 1rem;
@@ -45,7 +72,7 @@
 .form-field .form-control,
 .form-field .form-select,
 .form-field .form-check-input {
-  border-color: #8d8d8d;
+  border-color: var(--app-border);
 }
 
 .form-field.has-error .form-control,

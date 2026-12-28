@@ -1,0 +1,375 @@
+{
+  "project_name": "261228-0851-ui-redesign-vicem-brand",
+  "category": "Restaurant/Food Service",
+  "system": {
+    "mode": "enterprise-workbench",
+    "platform": "cross-platform",
+    "density": "dense",
+    "motion": "low",
+    "tone": "authoritative and calm",
+    "principles": [
+      "Optimize for scanability, hierarchy, and operator confidence.",
+      "Use dense layouts only when every control earns its place.",
+      "Favor stable patterns over novelty in high-frequency workflows."
+    ],
+    "component_focus": [
+      "filters",
+      "data tables",
+      "side panels",
+      "status chips"
+    ]
+  },
+  "pattern": {
+    "name": "Operational Workbench",
+    "sections": "Global filters > KPI strip > primary table or board > inspector pane > audit activity",
+    "cta_placement": "Toolbar actions and contextual row actions",
+    "color_strategy": "Neutral canvases with blue signal color and semantic status accents",
+    "conversion": "Optimize for task throughput, confidence, and error prevention."
+  },
+  "style": {
+    "name": "Operational Clarity",
+    "type": "Family",
+    "effects": "Table sort, sticky headers, filter chips, progressive disclosure",
+    "keywords": "dense but stable grids, disciplined spacing, clear grouping, restrained emphasis, status-forward UI",
+    "best_for": "B2B workbenches, admin products, operational dashboards, analyst surfaces, workflow-heavy products",
+    "performance": "Excellent",
+    "accessibility": "WCAG AA or better with explicit status semantics"
+  },
+  "colors": {
+    "primary": "#0F62FE",
+    "secondary": "#525252",
+    "cta": "#0F62FE",
+    "background": "#F4F4F4",
+    "text": "#161616",
+    "notes": "Neutral productivity surfaces, restrained accent usage, status colors reserved for real system state."
+  },
+  "typography": {
+    "heading": "IBM Plex Sans",
+    "body": "IBM Plex Sans",
+    "mood": "precise, operational, high-trust, enterprise",
+    "best_for": "B2B dashboards, admin panels, operations consoles, data-heavy workflows",
+    "google_fonts_url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "css_import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');"
+  },
+  "key_effects": "Table sort, sticky headers, filter chips, progressive disclosure",
+  "anti_patterns": "Low-quality imagery + Outdated hours",
+  "decision_rules": {
+    "must_have": "high_quality_images",
+    "if_delivery": "emphasize-speed"
+  },
+  "severity": "HIGH",
+  "domain_pack": "operations",
+  "domain_pack_warnings": [],
+  "product_frame": {
+    "domain": "operations",
+    "summary": "Giao di\u1ec7n web CMMS kh\u00f3 d\u00f9ng: menu h\u01a1n 30 m\u1ee5c m\u1edf h\u1ebft, b\u1ea3ng phi\u1ebfu 15 c\u1ed9t tr\u00e0n ngang, Trao \u0111\u1ed5i n\u1eb1m cu\u1ed1i trang d\u00e0i, kh\u00f4ng c\u00f3 nh\u1eadn di\u1ec7n ViCem.",
+    "primary_users": [
+      "operators managing queues",
+      "managers reviewing performance"
+    ],
+    "primary_jobs": [
+      "Giao di\u1ec7n theo nh\u1eadn di\u1ec7n ViCem B\u00fat S\u01a1n",
+      "Danh s\u00e1ch v\u00e0 chi ti\u1ebft phi\u1ebfu d\u00f9ng nhanh h\u01a1n"
+    ],
+    "constraints": [
+      "Tabler + HTMX, kh\u00f4ng build Node (ADR-001)",
+      "CSP c\u1ea5m style n\u1ed9i tuy\u1ebfn",
+      "B\u1ea3n th\u1eadt \u0111ang ch\u1ea1y t\u1eeb 2026-12-25"
+    ]
+  },
+  "information_architecture": {
+    "navigation_model": "global nav plus dense content canvas with inspector support",
+    "entry_points": [
+      "overview dashboard",
+      "deep link into queue or record",
+      "saved view"
+    ],
+    "primary_zones": [
+      {
+        "name": "filter rail",
+        "purpose": "narrows the working set fast"
+      },
+      {
+        "name": "primary canvas",
+        "purpose": "shows the highest-value table, board, or timeline"
+      },
+      {
+        "name": "inspector",
+        "purpose": "keeps details and actions near the current record"
+      }
+    ],
+    "notes": [
+      "Menu tr\u00e1i 8 nh\u00f3m; danh s\u00e1ch \u2192 chi ti\u1ebft; \u0111\u01b0\u1eddng d\u1eabn tr\u00ean thanh \u0111\u1ea7u"
+    ]
+  },
+  "sitemap": [
+    {
+      "name": "B\u1ea3ng l\u00e0m vi\u1ec7c",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Y\u00eau c\u1ea7u s\u1eeda ch\u1eefa",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "B\u1ea3o tr\u00ec",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "T\u00e0i s\u1ea3n",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Qu\u1ea3n l\u00fd s\u1eed d\u1ee5ng",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "Kho",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "B\u00e1o c\u00e1o",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    },
+    {
+      "name": "C\u1ea5u h\u00ecnh",
+      "purpose": "Brainstorm-approved navigation surface.",
+      "contains": []
+    }
+  ],
+  "screen_inventory": [
+    {
+      "name": "\u0110\u0103ng nh\u1eadp",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "B\u1ea3ng l\u00e0m vi\u1ec7c",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Danh s\u00e1ch (khung chung)",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    },
+    {
+      "name": "Chi ti\u1ebft phi\u1ebfu",
+      "goal": "Brainstorm-approved screen or overlay.",
+      "blocks": []
+    }
+  ],
+  "primary_user_flows": [
+    {
+      "name": "B\u1ea3ng l\u00e0m vi\u1ec7c \u2192 Vi\u1ec7c c\u1ee7a t\u00f4i \u2192 phi\u1ebfu",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    },
+    {
+      "name": "Menu \u2192 Phi\u1ebfu c\u00f4ng vi\u1ec7c \u2192 tab \u2192 phi\u1ebfu \u2192 n\u00fat chuy\u1ec3n tr\u1ea1ng th\u00e1i",
+      "steps": [],
+      "system_feedback": "Use brainstorm handoff as the preferred behavior reference.",
+      "failure_recovery": "Backfill recovery details before implementation if the handoff stays high level."
+    }
+  ],
+  "interaction_contract": {
+    "buttons": [
+      "Primary buttons advance the main task and stay closest to the active object.",
+      "Queue and approval actions should keep the selected record visible after success.",
+      "Secondary buttons preserve context and avoid competing with the main action.",
+      "Destructive buttons require high-contrast labeling and consequence text."
+    ],
+    "modals": [
+      "Use modals for destructive confirmation, approval confirmation, or short exception workflows.",
+      "Use drawers or inspector panes for supplemental detail that should not wipe queue context."
+    ],
+    "notifications": [
+      "Inline validation appears before toasts for form or input problems.",
+      "Success toasts confirm completion and never carry the only next step.",
+      "Persistent banners are reserved for degraded system state, compliance, or queue-wide risk."
+    ],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "M\u1ed9t n\u00fat ch\u00ednh m\u1ed7i m\u00e0n h\u00ecnh, \u0111\u1ee9ng tr\u01b0\u1edbc",
+      "Tab thay preset, gi\u1eef b\u1ed9 l\u1ecdc kh\u00e1c",
+      "Thanh ti\u1ebfn tr\u00ecnh ch\u1ec9 \u0111\u1ec3 xem"
+    ]
+  },
+  "concept_options": [
+    {
+      "name": "A, tinh ch\u1ec9nh b\u1ea3n hi\u1ec7n t\u1ea1i",
+      "description": "Brainstorm-approved design direction.",
+      "best_when": "This direction was recorded in brainstorm handoff.",
+      "watchouts": "Backfill explicit trade-offs if not already documented."
+    },
+    {
+      "name": "B, nh\u1eadn di\u1ec7n ViCem",
+      "description": "Brainstorm-approved design direction.",
+      "best_when": "This direction was recorded in brainstorm handoff.",
+      "watchouts": "Backfill explicit trade-offs if not already documented."
+    },
+    {
+      "name": "C, menu ngang",
+      "description": "Brainstorm-approved design direction.",
+      "best_when": "This direction was recorded in brainstorm handoff.",
+      "watchouts": "Backfill explicit trade-offs if not already documented."
+    }
+  ],
+  "selected_concept": {
+    "name": "H\u01b0\u1edbng B, nh\u1eadn di\u1ec7n ViCem",
+    "description": "Menu tr\u00e1i n\u1ec1n t\u1ed1i, logo v\u00e0ng, n\u00fat xanh c\u1ed5 v\u1ecbt.",
+    "rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-28."
+  },
+  "rejected_concepts": [
+    {
+      "name": "A, tinh ch\u1ec9nh b\u1ea3n hi\u1ec7n t\u1ea1i",
+      "reason": "\u00cdt thay \u0111\u1ed5i nh\u1ea5t"
+    },
+    {
+      "name": "C, menu ngang",
+      "reason": "8 nh\u00f3m kh\u00f3 x\u1ebfp \u1edf m\u00e0n h\u00ecnh h\u1eb9p, ph\u1ea3i l\u00e0m quen l\u1ea1i"
+    }
+  ],
+  "concept_rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-28.",
+  "trust_signals": [
+    "Queue state, selected record state, and audit state must stay in sync.",
+    "Bulk and risky actions need clear confirmation and recovery.",
+    "Degraded system state should use durable messaging, not transient toasts."
+  ],
+  "decision_checkpoints": [
+    "Confirm the primary user and the riskiest task path.",
+    "Confirm navigation depth before detailing visuals.",
+    "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+    "Lock button, modal, and notification behavior before visual polish.",
+    "SC-UI-1",
+    "SC-UI-2",
+    "SC-UI-3",
+    "SC-UI-4",
+    "SC-UI-5",
+    "SC-UI-6"
+  ],
+  "phase_hydration_hints": {
+    "requirements": [
+      "High-frequency work should minimize context switching while preserving auditability.",
+      "Queue-wide issues must remain visible after record-level actions."
+    ],
+    "architecture": [
+      "Keep filters, queue, detail, and audit layers connected.",
+      "Model saved views and queue transitions before visual polish."
+    ],
+    "implementation": [
+      "Update queue and summary state immediately after record actions.",
+      "Preserve rollback or escalation paths after risky changes."
+    ],
+    "success_checks": [
+      "Users can triage without losing context.",
+      "Audit state survives queue transitions.",
+      "Risky actions remain recoverable after confirmation."
+    ]
+  },
+  "final_ui_contract": {
+    "recommended_direction": "H\u01b0\u1edbng B, nh\u1eadn di\u1ec7n ViCem",
+    "content_hierarchy": [
+      "Global filters",
+      "KPI strip",
+      "primary table or board",
+      "inspector pane",
+      "audit activity"
+    ],
+    "block_interactions": [
+      "Keep queue, record detail, and audit trail adjacent for fast triage.",
+      "Record actions should update queue and KPI state immediately.",
+      "Escalation and rollback paths must stay available after risky changes."
+    ],
+    "button_behaviors": [
+      "Primary buttons advance the main task and stay closest to the active object.",
+      "Queue and approval actions should keep the selected record visible after success.",
+      "Secondary buttons preserve context and avoid competing with the main action.",
+      "Destructive buttons require high-contrast labeling and consequence text."
+    ],
+    "modal_behaviors": [
+      "Use modals for destructive confirmation, approval confirmation, or short exception workflows.",
+      "Use drawers or inspector panes for supplemental detail that should not wipe queue context."
+    ],
+    "notification_behaviors": [
+      "Inline validation appears before toasts for form or input problems.",
+      "Success toasts confirm completion and never carry the only next step.",
+      "Persistent banners are reserved for degraded system state, compliance, or queue-wide risk."
+    ],
+    "responsive_strategy": [
+      "T\u1eeb 992px menu c\u1ed1 \u0111\u1ecbnh v\u00e0 hai c\u1ed9t; d\u01b0\u1edbi 992px m\u1ed9t c\u1ed9t; d\u01b0\u1edbi 768px danh s\u00e1ch th\u00e0nh kh\u1ed1i"
+    ],
+    "motion_guidelines": [
+      "Use low motion and reserve transitions for table state, drawers, and confirmations."
+    ],
+    "trust_signals": [
+      "Queue state, selected record state, and audit state must stay in sync.",
+      "Bulk and risky actions need clear confirmation and recovery.",
+      "Degraded system state should use durable messaging, not transient toasts."
+    ],
+    "ui_decisions": [
+      "Menu g\u1eadp theo nh\u00f3m",
+      "B\u1ea3ng phi\u1ebfu h\u00e0ng hai d\u00f2ng",
+      "7 tab phi\u1ebfu, Ch\u1edd t\u00f4i duy\u1ec7t ch\u1ec9 hi\u1ec7n v\u1edbi ng\u01b0\u1eddi c\u00f3 quy\u1ec1n duy\u1ec7t",
+      "H\u00e0ng l\u1ecdc phi\u1ebfu hi\u1ec7n s\u1eb5n Tr\u1ea1ng th\u00e1i v\u00e0 Ng\u01b0\u1eddi gi\u1ea3i quy\u1ebft"
+    ],
+    "accessibility_constraints": [
+      "T\u01b0\u01a1ng ph\u1ea3n ch\u1eef 4.5:1",
+      "Focus trong menu t\u1ed1i d\u00f9ng #F0D99A",
+      "axe kh\u00f4ng c\u00f3 serious/critical"
+    ],
+    "state_matrix": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ]
+  },
+  "handoff_source": "D:\\projects\\WinMain_Refactor\\plans\\261228-0851-ui-redesign-vicem-brand\\brainstorm\\decision-handoff.json",
+  "handoff_status": "ready_for_plan",
+  "product_domain": "operations",
+  "primary_jobs": [
+    "Giao di\u1ec7n theo nh\u1eadn di\u1ec7n ViCem B\u00fat S\u01a1n",
+    "Danh s\u00e1ch v\u00e0 chi ti\u1ebft phi\u1ebfu d\u00f9ng nhanh h\u01a1n"
+  ],
+  "information_architecture_details": {
+    "navigation_model": "",
+    "entry_points": [],
+    "primary_zones": [],
+    "notes": [
+      "Menu tr\u00e1i 8 nh\u00f3m; danh s\u00e1ch \u2192 chi ti\u1ebft; \u0111\u01b0\u1eddng d\u1eabn tr\u00ean thanh \u0111\u1ea7u"
+    ]
+  },
+  "interaction_contract_details": {
+    "buttons": [],
+    "modals": [],
+    "notifications": [],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "M\u1ed9t n\u00fat ch\u00ednh m\u1ed7i m\u00e0n h\u00ecnh, \u0111\u1ee9ng tr\u01b0\u1edbc",
+      "Tab thay preset, gi\u1eef b\u1ed9 l\u1ecdc kh\u00e1c",
+      "Thanh ti\u1ebfn tr\u00ecnh ch\u1ec9 \u0111\u1ec3 xem"
+    ]
+  }
+}

@@ -2,6 +2,13 @@
 {% load icons planning static %}
 {% block title %}Bảng làm việc · WinMain CMMS{% endblock %}
 {% block heading %}Bảng làm việc{% endblock %}
+{% block page_actions %}
+{% if is_editing %}<a class="btn btn-primary" href="{% url 'core:home' %}">Xong</a>
+{% else %}
+{% if perms.repair_requests.add_repairrequest %}<a class="btn btn-primary" href="{% url 'repair_requests:create' %}">{% icon "plus" %}Gửi yêu cầu</a>{% endif %}
+{% if tiles %}<a class="btn" href="{% url 'core:home' %}?edit=1">{% icon "settings" %}Sắp xếp ô</a>{% endif %}
+{% endif %}
+{% endblock %}
 {% block scripts %}{% if has_charts %}
 <script src="{% static 'third_party/echarts/echarts.min.js' %}" defer></script>
 <script src="{% static 'js/chart.js' %}" defer></script>
@@ -9,10 +16,7 @@
 {% block content %}
 {% planning_alerts user %}
 {% if tiles %}
-<p class="tile-tools">
-  {% if is_editing %}<a class="btn btn-primary" href="{% url 'core:home' %}">Xong</a><span>Thay đổi được lưu ngay. Muốn thêm ô, mở một danh sách rồi bấm “Bộ lọc đã lưu”.</span>
-  {% else %}<a class="btn" href="{% url 'core:home' %}?edit=1">{% icon "settings" %}Sắp xếp ô</a>{% endif %}
-</p>
+{% if is_editing %}<p class="tile-tools">Thay đổi được lưu ngay. Muốn thêm ô, mở một danh sách rồi bấm “Bộ lọc đã lưu”.</p>{% endif %}
 <div class="tiles">
   {% for tile in tiles %}{% include "core/tile.html" with is_first=forloop.first is_last=forloop.last %}{% endfor %}
 </div>

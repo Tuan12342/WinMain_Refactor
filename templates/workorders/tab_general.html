@@ -1,4 +1,16 @@
 {% load order_form %}
+<h3>Thông tin chung</h3>
+<div class="field-grid">
+  <div class="is-wide">{% order_field "name" %}</div>
+  <div>{% order_field "asset" %}</div>
+  <div>{% order_field "related_assets" %}</div>
+  <div>{% order_field "progress" %}</div>
+  <div>
+    {% if order.image %}<img class="order-image" src="{% url 'workorders:image' order.pk %}" alt="Hình ảnh của phiếu {{ order.code }}">{% endif %}
+    {% if form.image %}{% order_field "image" %}{% if form.clear_image %}{% order_field "clear_image" %}{% endif %}
+    {% elif not order.image %}<div class="form-field is-locked"><span class="form-label">Hình ảnh</span><p>–</p></div>{% endif %}
+  </div>
+</div>
 <h3>Phân công</h3>
 <div class="field-grid">
   <div>{% order_field "assignee" %}</div>

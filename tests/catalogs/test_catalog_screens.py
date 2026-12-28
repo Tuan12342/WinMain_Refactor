@@ -102,7 +102,8 @@ def test_index_and_menu_follow_permissions(client: Client, user: User, admin: Us
     client.force_login(admin)
     page = client.get("/catalogs/employees/").content.decode()
     assert "Cấu hình" in page
-    assert page.count('aria-current="page"') == 1
+    menu = page.partition('aria-label="Menu chính"')[2].partition("</nav>")[0]
+    assert menu.count('aria-current="page"') == 1
     # Quản trị không có vai trò bảo trì nên không xem được hướng dẫn công việc.
     assert "/catalogs/tasks/" not in client.get("/catalogs/").content.decode()
 

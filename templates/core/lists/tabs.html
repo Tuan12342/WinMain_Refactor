@@ -1,0 +1,5 @@
+<nav class="quick-tabs" aria-label="Nhóm {{ definition.noun }}">
+  {% for tab in quick_tabs %}
+  <a href="{{ tab.url }}"{% if tab.is_current %} aria-current="true"{% endif %}>{{ tab.label }} <span class="tab-count{% if tab.is_alert %} is-alert{% endif %}">{{ tab.count }}</span></a>
+  {% endfor %}
+</nav>

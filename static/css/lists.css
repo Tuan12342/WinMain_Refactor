@@ -19,7 +19,7 @@
   max-height: 20rem;
   padding: 0.5rem 0.75rem;
   overflow-y: auto;
-  border: 1px solid #8d8d8d;
+  border: 1px solid var(--app-border);
   border-radius: 4px;
 }
 
@@ -74,7 +74,7 @@
 }
 
 .data-table tbody tr:hover {
-  background: #f0f0f0;
+  background: var(--app-hover);
 }
 
 .data-table .number {

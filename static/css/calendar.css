@@ -1,9 +1,9 @@
 :root {
-  --fc-classic-button: #393939;
-  --fc-classic-button-border: #393939;
-  --fc-classic-button-strong: #161616;
-  --fc-classic-button-strong-border: #161616;
-  --fc-classic-primary: #0f62fe;
+  --fc-classic-button: var(--tblr-primary);
+  --fc-classic-button-border: var(--tblr-primary);
+  --fc-classic-button-strong: var(--tblr-primary-darken);
+  --fc-classic-button-strong-border: var(--tblr-primary-darken);
+  --fc-classic-primary: var(--tblr-primary);
   --fc-classic-faint-foreground: #525252;
   --fc-classic-muted-foreground: #525252;
   --fc-classic-foreground: var(--tblr-body-color);

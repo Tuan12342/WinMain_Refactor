@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% load chatter icons lists order_form static %}
 {% block title %}{{ order.code }} · WinMain CMMS{% endblock %}
-{% block heading %}{{ order.code }}{% endblock %}
+{% block crumb %}
+<li class="crumb-group">Bảo trì</li>
+<li class="crumb-parent"><a href="{% url 'core:list' 'work-orders' %}">Phiếu công việc</a></li>
+<li class="crumb-code" aria-current="page">{{ order.code }}</li>
+{% endblock %}
 {% block scripts %}
 {% include "partials/select_assets.html" %}
 <script src="{% static 'js/confirm.js' %}" defer></script>
 <script src="{% static 'js/line-focus.js' %}" defer></script>
 <script src="{% static 'js/tabbed-form.js' %}" defer></script>
 {% endblock %}
-{% block content %}
-{% include "partials/back_link.html" %}
+{% block page_head %}
 <form class="order-head" id="order-form" method="post" enctype="multipart/form-data" novalidate data-tabbed>
   {% csrf_token %}
   <input type="hidden" name="version" value="{{ version }}">
@@ -19,40 +22,23 @@
   {# Bấm Enter trong một ô thì trình duyệt dùng nút gửi đầu tiên; nút đó phải là Lưu. #}
   {% if form %}<button type="submit" name="action" value="save" hidden></button>{% endif %}
   <div class="order-title">
-    <h2 class="record-name">{{ order.name }}</h2>
+    <h1>{{ order.name }}</h1>
     <p><span class="badge status-{{ order.status.code }}">{{ order.status }}</span>{% if tone.label %} <span class="badge {{ tone.css }}-badge">{{ tone.label }}</span>{% endif %}</p>
   </div>
   {% include "workorders/action_bar.html" %}
 </form>
+{% endblock %}
+{% block content %}
 {% if problems %}
 <div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<div>{% for problem in problems %}<p>{{ problem }}</p>{% endfor %}</div></div>
 {% elif form.errors %}
 <div class="alert alert-danger order-problems" role="alert">{% icon "alert-circle" %}<p>Chưa lưu phiếu. Sửa các ô được đánh dấu rồi lưu lại:{% for field in form %}{% if field.errors %} <a href="#{{ field.id_for_label }}">{{ field.label }}</a>{% endif %}{% endfor %}.</p></div>
 {% endif %}
-<section class="panel order-panel" aria-label="Thông tin chung">
-  <div class="field-grid">
-    <div class="is-wide">{% order_field "name" %}</div>
-    <div>{% order_field "asset" %}</div>
-    <div>{% order_field "related_assets" %}</div>
-    <div>{% order_field "progress" %}</div>
-    <div>
-      {% if order.image %}<img class="order-image" src="{% url 'workorders:image' order.pk %}" alt="Hình ảnh của phiếu {{ order.code }}">{% endif %}
-      {% if form.image %}{% order_field "image" %}{% if form.clear_image %}{% order_field "clear_image" %}{% endif %}
-      {% elif not order.image %}<div class="form-field is-locked"><span class="form-label">Hình ảnh</span><p>–</p></div>{% endif %}
-    </div>
-  </div>
-  <dl class="record-fields">
-    <div><dt>Mã tài sản</dt><dd>{{ order.asset.code|default:"–" }}</dd></div>
-    <div><dt>Mức quan trọng</dt><dd>{{ order.asset.importance|default:"–" }}</dd></div>
-    <div><dt>Mã vị trí</dt><dd>{{ order.asset.location_code|default:"–" }}</dd></div>
-    <div><dt>Bộ phận quản lý/sử dụng</dt><dd>{{ order.asset.managing_department|default:"–" }}</dd></div>
-    {% if source_request %}<div><dt>Tham chiếu yêu cầu</dt><dd><a href="{% url 'repair_requests:detail' source_request.pk %}">{{ source_request }}</a></dd></div>{% endif %}
-    {% if source_plan %}<div><dt>Kế hoạch</dt><dd><a href="{% url 'planning:detail' source_plan.pk %}">{{ source_plan }}</a>{% if source_rule %}, luật {{ source_rule }}{% endif %}</dd></div>{% endif %}
-    <div><dt>Người tạo</dt><dd>{{ order.created_by|default:"Hệ thống" }}</dd></div>
-  </dl>
-  {% include "workorders/costs.html" %}
-</section>
-<section class="panel order-panel" aria-label="Chi tiết phiếu">
+{% if steps %}{% include "workorders/progress.html" %}{% endif %}
+<div class="order-layout">
+<div>
+<section class="panel order-panel" aria-labelledby="detail-title">
+  <h2 class="visually-hidden" id="detail-title">Chi tiết phiếu</h2>
   <div class="order-tabs" role="tablist" aria-label="Các phần của phiếu">
     {% for tab in tabs %}
     <button type="button" role="tab" id="tab-{{ tab.key }}" data-tab="{{ tab.key }}" data-bs-toggle="tab" data-bs-target="#pane-{{ tab.key }}" aria-controls="pane-{{ tab.key }}" aria-selected="{% if tab.key == active_tab %}true{% else %}false{% endif %}"{% if tab.key != active_tab %} tabindex="-1"{% endif %} class="{% if tab.key == active_tab %}active{% endif %}">{{ tab.label }}{% if tab.has_error %} <span class="tab-error">(có lỗi)</span>{% endif %}</button>
@@ -88,7 +74,12 @@
     </div>
   </div>
 </section>
-{% chatter object %}
 {% if can_delete %}<p><a class="btn btn-outline-danger" href="{% url 'workorders:delete' order.pk %}">{% icon "trash" %}Xoá phiếu…</a></p>{% endif %}
+</div>
+<div>
+{% include "workorders/summary.html" %}
+{% chatter object %}
+</div>
+</div>
 {% include "partials/confirm_dialog.html" %}
 {% endblock %}

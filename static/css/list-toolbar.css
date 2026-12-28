@@ -1,24 +1,17 @@
-/* Khung danh sách: thanh công cụ, bộ lọc, chip điều kiện */
-.list-head,
+/* Khung danh sách: cách xem, bộ lọc, chip điều kiện */
 .filter-row,
 .preset-row,
-.group-row,
-.list-actions {
+.group-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
 
-.list-head {
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-}
-
 .view-tabs {
   display: flex;
   background: var(--app-surface);
-  border: 1px solid #8d8d8d;
+  border: 1px solid var(--app-border);
   border-radius: 4px;
 }
 
@@ -32,11 +25,11 @@
 }
 
 .view-tabs a:hover {
-  background: #f0f0f0;
+  background: var(--app-hover);
 }
 
 .view-tabs a[aria-current] {
-  background: #393939;
+  background: var(--tblr-primary);
   color: #fff;
 }
 
@@ -65,13 +58,9 @@
   border-top: 1px solid var(--app-line);
 }
 
-.list-filter {
-  margin-bottom: 0.75rem;
-}
-
 .list-filter .form-control,
 .list-filter .form-select {
-  border-color: #8d8d8d;
+  border-color: var(--app-border);
 }
 
 .filter-search {
@@ -92,10 +81,6 @@
   width: auto;
 }
 
-.filter-more {
-  margin-top: 0.5rem;
-}
-
 .filter-more summary,
 .group summary {
   display: flex;
@@ -107,8 +92,8 @@
 
 .filter-more summary {
   width: fit-content;
-  min-height: 2rem;
-  color: #0043ce;
+  min-height: 2.25rem;
+  color: var(--tblr-link-color);
 }
 
 .filter-more summary::-webkit-details-marker,
@@ -116,15 +101,13 @@
   display: none;
 }
 
-details[open] > summary > .icon:first-child {
+details[open]:not(.nav-group) > summary > .icon:first-child {
   transform: rotate(90deg);
 }
 
+/* Mở ra thì chiếm trọn hàng dưới ô tìm. */
 .filter-more[open] {
-  padding: 0.75rem;
-  background: var(--app-surface);
-  border: 1px solid var(--app-line);
-  border-radius: 4px;
+  flex-basis: 100%;
 }
 
 .preset-row,
@@ -156,7 +139,7 @@ details[open] > summary > .icon:first-child {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.75rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -166,7 +149,7 @@ details[open] > summary > .icon:first-child {
   align-items: center;
   max-width: 100%;
   padding-left: 0.625rem;
-  background: #e0e0e0;
+  background: var(--app-chip);
   border-radius: 4px;
 }
 
@@ -205,15 +188,6 @@ details[open] > summary > .icon:first-child {
 @media (max-width: 767.98px) {
   .chip a {
     justify-content: center;
-  }
-
-  .list-actions .btn {
-    padding-inline: 0.625rem;
-  }
-
-  .list-actions > .btn .icon,
-  .list-actions > .dropdown > .btn .icon {
-    display: none;
   }
 
   .view-tabs a,

@@ -52,7 +52,7 @@ class ReportView(View):
         shown = [
             {
                 "url": reverse(report.detail_url, args=[item.pk]),
-                "cells": [(column, column.value(item)) for column in report.columns],
+                "cells": [(column, column.value(item), None) for column in report.columns],
             }
             for item in items[:PREVIEW_ROWS]
         ]

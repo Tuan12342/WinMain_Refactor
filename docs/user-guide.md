@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng
 
-Tìm vai trò của bạn ở bảng dưới, đọc phần "Dùng chung" rồi tới phần của mình. Menu chỉ hiện những mục bạn có quyền dùng.
+Tìm vai trò của bạn ở bảng dưới, đọc phần "Dùng chung" rồi tới phần của mình. Menu chia thành nhóm; bấm tên nhóm để mở. Menu chỉ hiện những mục bạn có quyền dùng.
 
 | Vai trò | Đọc phần |
 |---|---|
@@ -17,15 +17,17 @@ Tìm vai trò của bạn ở bảng dưới, đọc phần "Dùng chung" rồi 
 
 **Bảng làm việc** là trang đầu tiên, gồm các ô bạn tự ghim. Muốn thêm ô: mở một danh sách, lọc theo ý mình, bấm **Bộ lọc đã lưu**, lưu lại và chọn cách ghim. Bấm **Sắp xếp ô** để đổi thứ tự hoặc bỏ ghim.
 
-**Danh sách.** Gõ vào ô **Tìm**, hoặc mở **Bộ lọc và nhóm** để lọc kỹ hơn. **Xuất Excel** lấy đúng những dòng đang lọc. Mỗi lần xuất đều được ghi lại.
+**Danh sách.** Gõ vào ô **Tìm**, hoặc mở **Bộ lọc và nhóm** để lọc kỹ hơn. Bấm **Xuất Excel** để lấy đúng những dòng đang lọc; danh sách nào bạn nhập được dữ liệu thì nút này nằm trong **Xuất, nhập**. Mỗi lần xuất đều được ghi lại.
 
-**Trao đổi.** Cuối trang phiếu, yêu cầu và tài sản có chỗ bình luận, theo dõi, xem ai đã sửa gì và đính kèm file (tối đa 20 MB một file).
+**Danh sách phiếu** có các tab **Tất cả**, **Của tôi**, **Chưa hoàn thành**, **Đã hoàn thành**, **Quá hạn**, **Theo ngày**; người duyệt có thêm **Chờ tôi duyệt**. Số trên tab là số phiếu khớp bộ lọc đang dùng. Khoảng ngày nằm trong **Bộ lọc và nhóm**.
+
+**Trao đổi.** Bên phải trang phiếu (trên điện thoại là cuối trang) và cuối trang yêu cầu, tài sản có chỗ bình luận, theo dõi, xem ai đã sửa gì và đính kèm file (tối đa 20 MB một file).
 
 **Không thấy tài sản hay phiếu cần tìm?** Bạn chỉ thấy dữ liệu của các Site được gán. Nhờ quản trị thêm Site.
 
 ## Gửi yêu cầu sửa chữa
 
-1. Vào **Yêu cầu sửa chữa → Gửi yêu cầu**. Trang này dùng được trên điện thoại.
+1. Bấm **Gửi yêu cầu** ở Bảng làm việc, hoặc vào **Yêu cầu sửa chữa → Gửi yêu cầu**. Trang này dùng được trên điện thoại.
 2. Chọn tài sản, nhập ngày phát sinh, người phát hiện, loại lỗi và điều bất thường.
 3. Bấm **Gửi yêu cầu**. Bấm **Lưu nháp** nếu chưa muốn gửi.
 
@@ -41,7 +43,7 @@ Không làm thì chọn **Khác → Huỷ yêu cầu**. Yêu cầu đã huỷ kh
 
 ## Thực hiện phiếu công việc
 
-Phiếu giao cho bạn nằm ở **Bảo trì → Của tôi**. Một phiếu thường đi qua các bước sau; nút nào hiện là tuỳ trạng thái và quyền của bạn:
+Phiếu giao cho bạn nằm ở ô **Việc của tôi** trên Bảng làm việc, hoặc ở **Bảo trì → Phiếu công việc**, tab **Của tôi**. Thanh ở đầu phiếu cho biết phiếu đang ở bước nào. Một phiếu thường đi qua các bước sau; nút nào hiện là tuỳ trạng thái và quyền của bạn:
 
 | Bước | Nút |
 |---|---|
@@ -85,7 +87,7 @@ Trong lúc làm, ghi công việc, vật tư và chi phí ở các tab tương �
 
 Vào **Quản lý sử dụng → Thông số**, mở thông số, nhập ở phần **Cập nhật nhanh**. Muốn nhập hết các thông số của một máy trong một lần, bấm **Nhập mọi thông số của tài sản**. Giá trị vượt ngưỡng của kế hoạch đã duyệt thì hệ thống tự tạo phiếu.
 
-Có nhiều số liệu thì dùng **Nhập CSV** trong danh sách: tải file mẫu, điền, xem trước, rồi nhập. Có dòng lỗi thì không dòng nào được ghi.
+Có nhiều số liệu thì mở **Xuất, nhập** trong danh sách, chọn **Nhập CSV**: tải file mẫu, điền, xem trước, rồi nhập. Có dòng lỗi thì không dòng nào được ghi.
 
 ## Tài sản
 

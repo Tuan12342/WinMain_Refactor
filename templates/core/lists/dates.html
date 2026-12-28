@@ -1,0 +1,9 @@
+<fieldset class="filter-dates">
+  <legend class="visually-hidden">Khoảng ngày</legend>
+  <select class="form-select" name="date_field" aria-label="Loại ngày">
+    {% for key, label in definition.date_fields.items %}<option value="{{ key }}"{% if key == state.date_field %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <input class="form-control" type="date" name="date_from" value="{{ state.date_from|date:'Y-m-d' }}" aria-label="Từ ngày">
+  <span aria-hidden="true">–</span>
+  <input class="form-control" type="date" name="date_to" value="{{ state.date_to|date:'Y-m-d' }}" aria-label="Đến ngày">
+</fieldset>

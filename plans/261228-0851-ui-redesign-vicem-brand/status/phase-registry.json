@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "phases": {
+    "phase-01-tokens-shell-login": {
+      "spec_id": "phase-01-tokens-shell-login",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-0851-ui-redesign-vicem-brand\\phase-01-tokens-shell-login.md"
+    },
+    "phase-02-list-frame-and-work-order-list": {
+      "spec_id": "phase-02-list-frame-and-work-order-list",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-0851-ui-redesign-vicem-brand\\phase-02-list-frame-and-work-order-list.md"
+    },
+    "phase-03-work-order-detail": {
+      "spec_id": "phase-03-work-order-detail",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-0851-ui-redesign-vicem-brand\\phase-03-work-order-detail.md"
+    },
+    "phase-04-home-sweep-docs": {
+      "spec_id": "phase-04-home-sweep-docs",
+      "status": "completed",
+      "blockedBy": [],
+      "assignee": "",
+      "claimed_at": "",
+      "file": "plans\\261228-0851-ui-redesign-vicem-brand\\phase-04-home-sweep-docs.md"
+    }
+  },
+  "ready": [],
+  "in_progress": [],
+  "blocked": [],
+  "completed": [
+    "phase-01-tokens-shell-login",
+    "phase-02-list-frame-and-work-order-list",
+    "phase-03-work-order-detail",
+    "phase-04-home-sweep-docs"
+  ],
+  "generated_at": "2026-12-28T07:58:48+00:00"
+}

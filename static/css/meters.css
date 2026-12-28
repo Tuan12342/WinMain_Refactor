@@ -15,7 +15,7 @@
 }
 
 .timeline-measures [aria-pressed="true"] {
-  background: #393939;
+  background: var(--tblr-primary);
   color: #fff;
 }
 
@@ -30,7 +30,7 @@
 }
 
 [id^="reading-"]:target > td {
-  background: #edf5ff;
+  background: var(--app-tint);
 }
 
 .meter-links {

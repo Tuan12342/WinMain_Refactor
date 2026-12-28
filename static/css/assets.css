@@ -41,7 +41,7 @@
 
 .tree-node summary:hover,
 .tree-node:has(> .tree-label:hover) > .tree-label {
-  background: #f0f0f0;
+  background: var(--app-hover);
 }
 
 .tree-label {
@@ -95,7 +95,7 @@
   display: grid;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #f4f4f4;
+  background: var(--tblr-body-bg);
   border: 1px solid var(--app-line);
   border-radius: 4px;
   color: var(--tblr-secondary-color);

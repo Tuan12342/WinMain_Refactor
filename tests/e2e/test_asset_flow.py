@@ -97,6 +97,8 @@ def test_asset_lists(page: Page, machine: Asset) -> None:
 
 def test_edit_tabs_images_and_parts(page: Page, machine: Asset) -> None:
     page.goto(f"/assets/{machine.pk}/")
+    # Hàng tab nằm dưới màn hình đầu; đưa tab vào chỗ nhìn thấy không được cuộn cả trang.
+    assert page.evaluate("scrollY") == 0
     assert_page_ok(page, "asset-detail")
 
     with page.expect_response(lambda reply: "/images/1/" in reply.url):

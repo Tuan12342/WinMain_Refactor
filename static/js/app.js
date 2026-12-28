@@ -29,6 +29,14 @@ window.addEventListener("load", () => {
   });
 });
 
+// Màn hình hẹp: hàng tab cuộn ngang, đưa tab đang chọn vào chỗ nhìn thấy.
+// Chỉ cuộn hàng tab; scrollIntoView cuộn luôn cả trang khi tab nằm dưới màn hình đầu.
+document.querySelectorAll(".quick-tabs [aria-current], .order-tabs .active").forEach((tab) => {
+  const strip = tab.closest(".quick-tabs, .order-tabs");
+  const offset = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+  strip.scrollLeft += offset - (strip.clientWidth - tab.offsetWidth) / 2;
+});
+
 // Bấm hai lần không gửi hai lần. Quay lại trang bằng nút Back thì nút dùng lại được.
 document.querySelectorAll("form[data-submit-once]").forEach((form) => {
   const buttons = form.querySelectorAll("[type=submit]");

@@ -28,6 +28,7 @@ htmlcov/
 # Sinh ra khi dựng, test
 /staticfiles/
 /test-results/
+/test-results-before/
 
 # Dữ liệu khảo sát phần mềm cũ: chỉ giữ trên máy, không đưa lên kho công khai
 /plans/261223-0939-workflow-init/discovery/

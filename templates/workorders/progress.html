@@ -1,0 +1,12 @@
+{% load icons %}
+<ol class="order-steps" aria-label="Tiến trình của phiếu">
+  {% for step in steps %}
+  {% if step.state == "done" or forloop.last and step.state == "current" %}
+  <li class="is-done{% if step.state == "current" %} is-here{% endif %}"{% if step.state == "current" %} aria-current="step"{% endif %}><span class="step-mark">{% icon "check" %}</span><span class="step-label">{{ step.label }}</span><span class="visually-hidden"> (đã xong)</span></li>
+  {% elif step.state == "current" %}
+  <li class="is-current is-here" aria-current="step"><span class="step-mark"></span><span class="step-label">{{ step.label }}</span><span class="visually-hidden"> (đang ở bước này)</span></li>
+  {% else %}
+  <li class="is-todo"><span class="step-mark"></span><span class="step-label">{{ step.label }}</span><span class="visually-hidden"> (chưa tới)</span></li>
+  {% endif %}
+  {% endfor %}
+</ol>

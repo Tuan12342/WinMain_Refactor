@@ -1,0 +1,190 @@
+{
+  "version": "1.0",
+  "work_item_id": "261228-0851-ui-redesign-vicem-brand",
+  "status": "ready_for_plan",
+  "handoff_status": "ready_for_plan",
+  "problem_statement": "Giao di\u1ec7n web CMMS kh\u00f3 d\u00f9ng: menu h\u01a1n 30 m\u1ee5c m\u1edf h\u1ebft, b\u1ea3ng phi\u1ebfu 15 c\u1ed9t tr\u00e0n ngang, Trao \u0111\u1ed5i n\u1eb1m cu\u1ed1i trang d\u00e0i, kh\u00f4ng c\u00f3 nh\u1eadn di\u1ec7n ViCem.",
+  "goals": [
+    "Giao di\u1ec7n theo nh\u1eadn di\u1ec7n ViCem B\u00fat S\u01a1n",
+    "Danh s\u00e1ch v\u00e0 chi ti\u1ebft phi\u1ebfu d\u00f9ng nhanh h\u01a1n"
+  ],
+  "scope_in": [
+    "V\u1ecf cho to\u00e0n app",
+    "B\u1ed1 c\u1ee5c trang ch\u1ee7, khung danh s\u00e1ch, chi ti\u1ebft phi\u1ebfu, \u0111\u0103ng nh\u1eadp"
+  ],
+  "scope_out": [
+    "Quy t\u1eafc nghi\u1ec7p v\u1ee5, quy\u1ec1n, d\u1eef li\u1ec7u, URL, nh\u00e3n tr\u1ea1ng th\u00e1i",
+    "Ch\u1ebf \u0111\u1ed9 t\u1ed1i, \u00f4 t\u00ecm ki\u1ebfm chung, tu\u1ef3 ch\u1ecdn c\u1ed9t",
+    "Tri\u1ec3n khai l\u00ean m\u00e1y ch\u1ee7"
+  ],
+  "constraints": [
+    "Tabler + HTMX, kh\u00f4ng build Node (ADR-001)",
+    "CSP c\u1ea5m style n\u1ed9i tuy\u1ebfn",
+    "B\u1ea3n th\u1eadt \u0111ang ch\u1ea1y t\u1eeb 2026-12-25"
+  ],
+  "chosen_direction": "H\u01b0\u1edbng B: menu tr\u00e1i n\u1ec1n t\u1ed1i, logo v\u00e0ng, n\u00fat xanh c\u1ed5 v\u1ecbt",
+  "architecture_decisions": [],
+  "ui_decisions": [
+    "Menu g\u1eadp theo nh\u00f3m",
+    "B\u1ea3ng phi\u1ebfu h\u00e0ng hai d\u00f2ng",
+    "7 tab phi\u1ebfu, Ch\u1edd t\u00f4i duy\u1ec7t ch\u1ec9 hi\u1ec7n v\u1edbi ng\u01b0\u1eddi c\u00f3 quy\u1ec1n duy\u1ec7t",
+    "H\u00e0ng l\u1ecdc phi\u1ebfu hi\u1ec7n s\u1eb5n Tr\u1ea1ng th\u00e1i v\u00e0 Ng\u01b0\u1eddi gi\u1ea3i quy\u1ebft"
+  ],
+  "information_architecture": [
+    "Menu tr\u00e1i 8 nh\u00f3m; danh s\u00e1ch \u2192 chi ti\u1ebft; \u0111\u01b0\u1eddng d\u1eabn tr\u00ean thanh \u0111\u1ea7u"
+  ],
+  "sitemap": [
+    "B\u1ea3ng l\u00e0m vi\u1ec7c: Brainstorm-approved navigation surface.",
+    "Y\u00eau c\u1ea7u s\u1eeda ch\u1eefa: Brainstorm-approved navigation surface.",
+    "B\u1ea3o tr\u00ec: Brainstorm-approved navigation surface.",
+    "T\u00e0i s\u1ea3n: Brainstorm-approved navigation surface.",
+    "Qu\u1ea3n l\u00fd s\u1eed d\u1ee5ng: Brainstorm-approved navigation surface.",
+    "Kho: Brainstorm-approved navigation surface.",
+    "B\u00e1o c\u00e1o: Brainstorm-approved navigation surface.",
+    "C\u1ea5u h\u00ecnh: Brainstorm-approved navigation surface."
+  ],
+  "screen_inventory": [
+    "\u0110\u0103ng nh\u1eadp: Brainstorm-approved screen or overlay.",
+    "B\u1ea3ng l\u00e0m vi\u1ec7c: Brainstorm-approved screen or overlay.",
+    "Danh s\u00e1ch (khung chung): Brainstorm-approved screen or overlay.",
+    "Chi ti\u1ebft phi\u1ebfu: Brainstorm-approved screen or overlay."
+  ],
+  "primary_user_flows": [
+    "B\u1ea3ng l\u00e0m vi\u1ec7c \u2192 Vi\u1ec7c c\u1ee7a t\u00f4i \u2192 phi\u1ebfu",
+    "Menu \u2192 Phi\u1ebfu c\u00f4ng vi\u1ec7c \u2192 tab \u2192 phi\u1ebfu \u2192 n\u00fat chuy\u1ec3n tr\u1ea1ng th\u00e1i"
+  ],
+  "interaction_contract": [
+    "State model: empty, loading, error, success, disabled",
+    "M\u1ed9t n\u00fat ch\u00ednh m\u1ed7i m\u00e0n h\u00ecnh, \u0111\u1ee9ng tr\u01b0\u1edbc",
+    "Tab thay preset, gi\u1eef b\u1ed9 l\u1ecdc kh\u00e1c",
+    "Thanh ti\u1ebfn tr\u00ecnh ch\u1ec9 \u0111\u1ec3 xem"
+  ],
+  "concept_options": [
+    "A, tinh ch\u1ec9nh b\u1ea3n hi\u1ec7n t\u1ea1i",
+    "B, nh\u1eadn di\u1ec7n ViCem",
+    "C, menu ngang"
+  ],
+  "decision_checkpoints": [
+    "Confirm the primary user and the riskiest task path.",
+    "Confirm navigation depth before detailing visuals.",
+    "Choose one concept direction to carry into final UI spec: Command Center, Calm Analyst, Decision Desk.",
+    "Lock button, modal, and notification behavior before visual polish.",
+    "SC-UI-1",
+    "SC-UI-2",
+    "SC-UI-3",
+    "SC-UI-4",
+    "SC-UI-5",
+    "SC-UI-6"
+  ],
+  "design_system": "",
+  "responsive_strategy": "T\u1eeb 992px menu c\u1ed1 \u0111\u1ecbnh v\u00e0 hai c\u1ed9t; d\u01b0\u1edbi 992px m\u1ed9t c\u1ed9t; d\u01b0\u1edbi 768px danh s\u00e1ch th\u00e0nh kh\u1ed1i",
+  "accessibility_constraints": [
+    "T\u01b0\u01a1ng ph\u1ea3n ch\u1eef 4.5:1",
+    "Focus trong menu t\u1ed1i d\u00f9ng #F0D99A",
+    "axe kh\u00f4ng c\u00f3 serious/critical"
+  ],
+  "state_matrix": [
+    "empty",
+    "loading",
+    "error",
+    "success",
+    "disabled"
+  ],
+  "product_domain": "operations",
+  "primary_user_archetypes": [],
+  "primary_jobs": [
+    "Giao di\u1ec7n theo nh\u1eadn di\u1ec7n ViCem B\u00fat S\u01a1n",
+    "Danh s\u00e1ch v\u00e0 chi ti\u1ebft phi\u1ebfu d\u00f9ng nhanh h\u01a1n"
+  ],
+  "information_architecture_details": {
+    "navigation_model": "",
+    "entry_points": [],
+    "primary_zones": [],
+    "notes": [
+      "Menu tr\u00e1i 8 nh\u00f3m; danh s\u00e1ch \u2192 chi ti\u1ebft; \u0111\u01b0\u1eddng d\u1eabn tr\u00ean thanh \u0111\u1ea7u"
+    ]
+  },
+  "interaction_contract_details": {
+    "buttons": [],
+    "modals": [],
+    "notifications": [],
+    "state_model": [
+      "empty",
+      "loading",
+      "error",
+      "success",
+      "disabled"
+    ],
+    "contract_notes": [
+      "M\u1ed9t n\u00fat ch\u00ednh m\u1ed7i m\u00e0n h\u00ecnh, \u0111\u1ee9ng tr\u01b0\u1edbc",
+      "Tab thay preset, gi\u1eef b\u1ed9 l\u1ecdc kh\u00e1c",
+      "Thanh ti\u1ebfn tr\u00ecnh ch\u1ec9 \u0111\u1ec3 xem"
+    ]
+  },
+  "selected_concept": {
+    "name": "H\u01b0\u1edbng B, nh\u1eadn di\u1ec7n ViCem",
+    "description": "Menu tr\u00e1i n\u1ec1n t\u1ed1i, logo v\u00e0ng, n\u00fat xanh c\u1ed5 v\u1ecbt.",
+    "rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-28."
+  },
+  "rejected_concepts": [
+    {
+      "name": "A, tinh ch\u1ec9nh b\u1ea3n hi\u1ec7n t\u1ea1i",
+      "reason": "\u00cdt thay \u0111\u1ed5i nh\u1ea5t"
+    },
+    {
+      "name": "C, menu ngang",
+      "reason": "8 nh\u00f3m kh\u00f3 x\u1ebfp \u1edf m\u00e0n h\u00ecnh h\u1eb9p, ph\u1ea3i l\u00e0m quen l\u1ea1i"
+    }
+  ],
+  "concept_rationale": "Ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn ng\u00e0y 2026-12-28.",
+  "ui_readiness": {
+    "scope_detected": true,
+    "level": "strong",
+    "enforcement_mode": "warning-only",
+    "required_fields": [
+      "information_architecture",
+      "sitemap",
+      "screen_inventory",
+      "primary_user_flows",
+      "interaction_contract",
+      "concept_options"
+    ],
+    "ready_fields": [
+      "information_architecture",
+      "sitemap",
+      "screen_inventory",
+      "primary_user_flows",
+      "interaction_contract",
+      "concept_options"
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "warning_count": 0
+  },
+  "ui_readiness_warnings": [],
+  "dependencies": [],
+  "test_strategy": "",
+  "tradeoffs": [],
+  "acceptance_criteria": [
+    "SC-UI-1",
+    "SC-UI-2",
+    "SC-UI-3",
+    "SC-UI-4",
+    "SC-UI-5",
+    "SC-UI-6"
+  ],
+  "risks": [],
+  "open_questions": [
+    "\u00d4 ng\u00e0y hi\u1ec7n mm/dd/yyyy trong \u1ea3nh e2e: xem tr\u00ean m\u00e1y ng\u01b0\u1eddi d\u00f9ng",
+    "Logo n\u1ec1n trong su\u1ed1t ho\u1eb7c SVG t\u1eeb ViCem"
+  ],
+  "sources": [
+    "plans/261223-0939-workflow-init/reports/brainstorm-261228-0845-ui-redesign-vicem-brand.md"
+  ],
+  "approved_by": "",
+  "approved_at": "",
+  "updated_at": "2026-12-28T07:54:56+00:00",
+  "created_at": "2026-12-28T01:51:50+00:00",
+  "stack_choice": "Tabler (Bootstrap 5) + HTMX, kh\u00f4ng build Node",
+  "ba_extracted": false
+}

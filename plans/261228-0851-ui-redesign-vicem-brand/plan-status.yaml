@@ -1,0 +1,26 @@
+version: '1.0'
+plan_id: 261228-0851-ui-redesign-vicem-brand
+plan_file: plans\261228-0851-ui-redesign-vicem-brand\plan.md
+status: completed
+summary:
+  total_phases: 4
+  completed: 4
+  in_progress: 0
+  pending: 0
+active_phase: {}
+phases:
+- id: '01'
+  label: Tokens Shell Login
+  status: completed
+- id: '02'
+  label: List Frame And Work Order List
+  status: completed
+- id: '03'
+  label: Work Order Detail
+  status: completed
+- id: '04'
+  label: Home Sweep Docs
+  status: completed
+progress_pct: 100.0
+updated_at: '2026-12-28T07:58:48+00:00'
+created_at: '2026-12-28T04:04:20+00:00'

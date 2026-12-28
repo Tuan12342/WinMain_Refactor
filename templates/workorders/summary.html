@@ -1,0 +1,16 @@
+{% load lists %}
+<section class="panel order-summary" aria-labelledby="summary-title">
+  <h2 id="summary-title">Tóm tắt</h2>
+  <dl>
+    <div><dt>Hạn</dt><dd>{{ order.planned_end|date:"d-m-Y H:i"|default:"–" }}{% if due_note %}<span class="due-late">{{ due_note.text }}</span>{% endif %}</dd></div>
+    <div><dt>Tiến độ</dt><dd>{{ order.progress|money }}%</dd></div>
+    <div><dt>Mức quan trọng</dt><dd>{{ order.asset.importance|default:"–" }}</dd></div>
+    <div><dt>Mã tài sản</dt><dd>{{ order.asset.code|default:"–" }}</dd></div>
+    <div><dt>Mã vị trí</dt><dd>{{ order.asset.location_code|default:"–" }}</dd></div>
+    <div><dt>Bộ phận quản lý/sử dụng</dt><dd>{{ order.asset.managing_department|default:"–" }}</dd></div>
+    {% if source_request %}<div><dt>Tham chiếu yêu cầu</dt><dd><a href="{% url 'repair_requests:detail' source_request.pk %}">{{ source_request }}</a></dd></div>{% endif %}
+    {% if source_plan %}<div><dt>Kế hoạch</dt><dd><a href="{% url 'planning:detail' source_plan.pk %}">{{ source_plan }}</a>{% if source_rule %}, luật {{ source_rule }}{% endif %}</dd></div>{% endif %}
+    <div><dt>Người tạo</dt><dd>{{ order.created_by|default:"Hệ thống" }}</dd></div>
+  </dl>
+  {% include "workorders/costs.html" %}
+</section>

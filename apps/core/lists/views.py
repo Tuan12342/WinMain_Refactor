@@ -13,9 +13,11 @@ from apps.core.models import SavedFilter
 
 from .bars import bars_of
 from .base_view import GroupNode, Header, ListView
+from .chips import chips_of
 from .definition import Column
 from .grouping import groups_of, narrow, with_empty_groups
 from .state import ListState
+from .tabs import current_tab, offered_tabs, tabs_of
 from .timeline import MAX_SERIES, series_keys
 
 
@@ -30,6 +32,9 @@ class ListPageView(ListView):
 
         items = state.queryset()
         saved_filters = SavedFilter.objects.visible_to(request.user)
+        tab = current_tab(state) or ""
+        form = state.filterset.form
+        inline = definition.inline_filters
         context: dict[str, Any] = {
             "definition": definition,
             "state": state,
@@ -40,10 +45,16 @@ class ListPageView(ListView):
                 for key, label in definition.views.items()
             ]
             + [(label, reverse(name), False) for label, name in definition.other_views.items()],
+            "quick_tabs": tabs_of(state),
+            "tab_label": definition.quick_tabs[tab].label if tab else "",
+            "chips": chips_of(state, without_preset=tab),
+            "clear_url": f"{definition.url}?view={state.view}{f'&preset={tab}' if tab else ''}",
+            "inline_fields": [form[name] for name in inline],
+            "other_fields": [field for field in form if field.name not in inline],
             "presets": [
                 (preset.label, state.url(preset=[*state.presets, key], group=self.group_for(key)))
                 for key, preset in definition.presets.items()
-                if key not in state.presets
+                if key not in state.presets and key not in offered_tabs(state)
             ],
             "group_levels": list(self.group_levels()),
             "saved_filters": saved_filters.filter(list_key=definition.key),
@@ -84,7 +95,7 @@ class ListPageView(ListView):
         return reverse(name) if name and self.definition.allows(self.request.user, "add") else ""
 
     def headers(self) -> Iterator[Header]:
-        for column in self.definition.columns_for(self.request.user):
+        for column in self.definition.table_columns_for(self.request.user):
             yield self.header(column)
 
     def header(self, column: Column) -> Header:

@@ -42,7 +42,25 @@ async function move(card, fields) {
   }
   place(card, reply);
   showToast(reply.message);
+  refreshCounts();
   return true;
+}
+
+// Chuyển trạng thái làm đổi số trên tab và tổng số. Không lấy được thì giữ số cũ, tải lại trang là đúng.
+let latestRefresh = 0;
+async function refreshCounts() {
+  const turn = ++latestRefresh;
+  try {
+    const page = await (await fetch(location.href)).text();
+    if (turn !== latestRefresh) return; // Đã có lần chuyển mới hơn, số này cũ rồi.
+    const fresh = new DOMParser().parseFromString(page, "text/html");
+    const counts = fresh.querySelectorAll(".tab-count");
+    const shown = document.querySelectorAll(".tab-count");
+    if (counts.length === shown.length) shown.forEach((count, index) => count.replaceWith(counts[index]));
+    // Hết phiếu thì trang mới là trang trống, không có dòng tổng.
+    const total = document.querySelector(".list-count");
+    total.textContent = fresh.querySelector(".list-count")?.textContent ?? total.textContent.replace(/^\d+/, "0");
+  } catch { /* mất mạng */ }
 }
 
 function place(card, reply) {

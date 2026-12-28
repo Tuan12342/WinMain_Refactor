@@ -115,11 +115,14 @@ class ListState:
 
     # Dữ liệu
 
-    def queryset(self) -> QuerySet[Any]:
-        """Đúng những dòng người xem đang thấy, chưa sắp xếp, chưa có cột tính thêm."""
+    def queryset(self, presets: list[str] | None = None) -> QuerySet[Any]:
+        """Đúng những dòng người xem đang thấy, chưa sắp xếp, chưa có cột tính thêm.
+
+        `presets` thay cho các bộ lọc sẵn trên URL, để đếm số dòng của từng tab.
+        """
         definition = self.definition
         items: QuerySet[Any] = search(self.filterset.qs, definition.search, self.query)
-        for key in self.presets:
+        for key in self.presets if presets is None else presets:
             items = items.filter(definition.presets[key].condition(self.user))
         if self.date_from:
             start = day_bound(definition.model, self.date_field, self.date_from)
@@ -178,10 +181,6 @@ class ListState:
 
     def url(self, **changes: str | list[str]) -> str:
         return f"{self.definition.url}?{self.query_string(**changes)}"
-
-    @property
-    def is_filtered(self) -> bool:
-        return bool(self.query or self.presets or self.filters or self.date_from or self.date_to)
 
     def chips(self) -> list[Chip]:
         return chips_of(self)

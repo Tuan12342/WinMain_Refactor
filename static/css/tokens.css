@@ -1,0 +1,29 @@
+/* Token: ghi đè biến của Tabler, không sửa file của Tabler. */
+:root,
+[data-bs-theme="light"] {
+  --tblr-font-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
+  --tblr-primary: #12606e;
+  --tblr-primary-rgb: 18, 96, 110;
+  --tblr-primary-darken: #0c4a56;
+  --tblr-link-color: #0a6b80;
+  --tblr-link-color-rgb: 10, 107, 128;
+  --tblr-link-hover-color: #0c4a56;
+  --tblr-link-hover-color-rgb: 12, 74, 86;
+  --tblr-body-bg: #f3f5f5;
+  --tblr-body-color: #161616;
+  --tblr-body-color-rgb: 22, 22, 22;
+  --tblr-secondary-color: #525252;
+  --app-line: #dde3e4;
+  --app-border: #8b939e; /* viền ô nhập và nút thường */
+  --app-hover: #f1f3f5;
+  --app-tint: #e8f2f3; /* nền của mục đang chọn */
+  --app-chip: #e3e8e9;
+  --app-surface: #fff;
+  --app-danger: #a2191f;
+  --app-side: #14262e;
+  --app-side-text: #d3dde0;
+  --app-side-hover: #1c333d;
+  --app-side-on: #24414c;
+  --app-side-accent: #f0d99a;
+  --app-sidebar-width: 15rem;
+}

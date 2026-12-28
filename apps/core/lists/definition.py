@@ -12,6 +12,8 @@ from django_filters import FilterSet
 
 from apps.core.chatter.scoping import view_permission
 
+from .table import CellNote, QuickTab, check_table
+
 if TYPE_CHECKING:
     from .timeline import Timeline
 
@@ -31,6 +33,9 @@ class Column:
     kind: ColumnKind = "text"
     permission: str = ""
     """Quyền cần có để thấy cột. Để trống thì ai xem được danh sách cũng thấy."""
+    second: Callable[[Any], CellNote | None] | None = None
+    """Dòng thứ hai của ô trên bảng; không vào Excel."""
+    empty: str = "–"
 
     @property
     def key(self) -> str:
@@ -87,6 +92,12 @@ class ListDefinition:
     columns: tuple[Column, ...]
     filterset: type[FilterSet]
     search: tuple[str, ...]
+    table_columns: tuple[Column, ...] = ()
+    """Cột trên màn hình khi khác `columns`. Để trống thì bảng hiện đủ `columns`."""
+    quick_tabs: Mapping[str, QuickTab] = field(default_factory=dict)
+    """Khoá của bộ lọc sẵn → tab trên đầu danh sách."""
+    inline_filters: tuple[str, ...] = ()
+    """Ô lọc hiện sẵn cạnh ô tìm. Có thì khoảng ngày chuyển vào "Bộ lọc và nhóm"."""
     group_bys: tuple[GroupBy, ...] = ()
     presets: Mapping[str, Preset] = field(default_factory=dict)
     date_fields: Mapping[str, str] = field(default_factory=dict)
@@ -132,6 +143,10 @@ class ListDefinition:
 
     def columns_for(self, user: Any) -> tuple[Column, ...]:
         return tuple(c for c in self.columns if not c.permission or user.has_perm(c.permission))
+
+    def table_columns_for(self, user: Any) -> tuple[Column, ...]:
+        shown = self.table_columns or self.columns
+        return tuple(c for c in shown if not c.permission or user.has_perm(c.permission))
 
     def queryset(self, user: Any) -> QuerySet[Any]:
         manager: Any = self.model._default_manager
@@ -180,6 +195,7 @@ def register_list(definition: ListDefinition) -> None:
         raise ValueError(f"Danh sách {definition.key} khai báo hai lần")
     if not hasattr(definition.model._default_manager.all(), "visible_to"):
         raise ValueError(f"Danh sách {definition.key}: bảng chưa có visible_to")
+    check_table(definition)
     _registry[definition.key] = definition
 
 

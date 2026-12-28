@@ -25,25 +25,31 @@
 <script src="{% static 'js/chart.js' %}" defer></script>
 {% endif %}
 {% endblock %}
+{% block page_actions %}{% include "core/lists/head.html" %}{% endblock %}
 {% block content %}
+<section class="list-frame">
+{% if quick_tabs %}{% include "core/lists/tabs.html" %}{% endif %}
 {% include "core/lists/toolbar.html" %}
 {% if state.ignored %}
 <div class="alert alert-warning list-warning" role="alert">{% icon "alert-circle" %}<p>Giá trị không dùng được nên đã bỏ qua: {{ state.ignored|join:", " }}.</p></div>
 {% endif %}
-{% if state.is_filtered %}
+{% if chips %}
 <ul class="chip-list" aria-label="Điều kiện đang áp dụng">
-  {% for chip in state.chips %}
+  {% for chip in chips %}
   <li class="chip"><span>{{ chip.label }}</span><a href="{{ chip.remove_url }}" aria-label="Bỏ điều kiện {{ chip.label }}">{% icon "x" %}</a></li>
   {% endfor %}
-  <li><a class="chip-clear" href="{{ definition.url }}?view={{ state.view }}">Xoá bộ lọc</a></li>
+  <li><a class="chip-clear" href="{{ clear_url }}">Xoá bộ lọc</a></li>
 </ul>
 {% endif %}
 {% if not total %}
 <div class="empty-state">
-  {% if state.is_filtered %}
+  {% if chips %}
   <h2>Không có {{ definition.noun }} nào khớp</h2>
   <p>Bỏ bớt điều kiện ở trên, hoặc xoá bộ lọc để xem tất cả.</p>
-  <p><a class="btn" href="{{ definition.url }}?view={{ state.view }}">Xoá bộ lọc</a></p>
+  <p><a class="btn" href="{{ clear_url }}">Xoá bộ lọc</a></p>
+  {% elif tab_label %}
+  <h2>Không có {{ definition.noun }} nào trong “{{ tab_label }}”</h2>
+  <p>Chọn “Tất cả” để xem mọi {{ definition.noun }}.</p>
   {% else %}
   <h2>Chưa có {{ definition.noun }} nào</h2>
   <p>Bạn chỉ thấy {{ definition.noun }} thuộc Site được gán. Nếu thiếu, hãy báo quản trị kiểm tra Site của bạn.</p>
@@ -58,4 +64,5 @@
 {% include "core/lists/groups.html" %}
 {% else %}{% include "core/lists/table.html" %}
 {% endif %}
+</section>
 {% endblock %}

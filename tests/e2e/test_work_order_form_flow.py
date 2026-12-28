@@ -22,7 +22,7 @@ from tests.factories import (
     make_work_order,
 )
 
-from .conftest import assert_page_ok, choose, refused_requests
+from .conftest import VIEWPORTS, assert_page_ok, choose, refused_requests
 from .test_login_flow import log_in
 
 pytestmark = [
@@ -57,13 +57,14 @@ def is_wide(page: Page) -> bool:
 
 def drag(page: Page, card: Locator, column: Locator) -> None:
     """Kéo như người thật: nhấn, đi nhiều bước, thả."""
-    column.scroll_into_view_if_needed()
+    # Cuộn vừa đủ thấy cột đích, để thẻ còn nằm trong bảng; nắm mép phải là phần khuất sau cùng.
+    column.evaluate("e => e.scrollIntoView({ block: 'nearest', inline: 'nearest' })")
     start, end = card.bounding_box(), column.bounding_box()
     assert start is not None
     assert end is not None
-    page.mouse.move(start["x"] + 40, start["y"] + start["height"] - 20)
+    page.mouse.move(start["x"] + start["width"] - 40, start["y"] + start["height"] - 20)
     page.mouse.down()
-    page.mouse.move(start["x"] + 60, start["y"] + start["height"] - 10, steps=5)
+    page.mouse.move(start["x"] + start["width"] - 20, start["y"] + start["height"] - 10, steps=5)
     page.mouse.move(end["x"] + end["width"] / 2, end["y"] + 30, steps=15)
     page.wait_for_timeout(100)
     page.mouse.up()
@@ -102,6 +103,11 @@ def test_full_life_of_an_order(signed_in: Page) -> None:
     expect_status(page, Status.OPEN)
     press(page, "Thực hiện bảo trì")
     expect_status(page, Status.IN_PROGRESS)
+    expect(page.locator(".order-steps [aria-current=step]")).to_contain_text("Thực hiện")
+    if is_wide(page):
+        tabs = page.get_by_role("tablist").bounding_box()
+        assert tabs is not None
+        assert tabs["y"] + tabs["height"] <= VIEWPORTS["desktop"][1]
 
     press(page, "Gửi yêu cầu đóng phiếu")
     expect(page.get_by_role("alert")).to_contain_text("ngày kết thúc thực tế")
@@ -240,6 +246,20 @@ def test_board_moves_cards_by_drag_and_by_menu(signed_in: Page) -> None:
         with refused_requests():
             page.get_by_role("button", name="Đề xuất phân công lại").click()
             page.wait_for_timeout(300)
+
+
+@pytest.mark.fr("FR-039")
+def test_moving_a_card_updates_tab_counts(signed_in: Page) -> None:
+    page = signed_in
+    page.goto(f"{BOARD}&preset=unfinished")
+    expect(page.locator(".list-count")).to_contain_text("1 phiếu")
+    finished = page.get_by_role("link", name=re.compile("^Đã hoàn thành"))
+    expect(finished.locator(".tab-count")).to_have_text("0")
+    page.get_by_role("button", name=re.compile("^Chuyển trạng thái WO")).click()
+    page.get_by_role("button", name="Huỷ phiếu (bỏ qua)").click()
+    page.get_by_role("dialog").get_by_role("button", name="Chuyển trạng thái").click()
+    expect(finished.locator(".tab-count")).to_have_text("1")
+    expect(page.locator(".list-count")).to_contain_text("0 phiếu")
 
 
 @pytest.mark.fr("FR-039")

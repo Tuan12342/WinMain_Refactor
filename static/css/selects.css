@@ -2,7 +2,7 @@
 .ts-wrapper .ts-control {
   min-height: 2.25rem;
   background: var(--app-surface);
-  border-color: #8d8d8d;
+  border-color: var(--app-border);
   border-radius: 4px;
   color: var(--tblr-body-color);
 }
@@ -15,8 +15,19 @@
 }
 
 .ts-wrapper.multi .ts-control > .item {
-  background: #e0e0e0;
+  background: var(--app-chip);
   color: var(--tblr-body-color);
+}
+
+.ts-wrapper .ts-control > input::placeholder {
+  color: var(--tblr-secondary-color);
+  opacity: 1;
+}
+
+@media (pointer: coarse), (max-width: 767.98px) {
+  .ts-wrapper .ts-control {
+    min-height: 2.75rem;
+  }
 }
 
 .ts-dropdown {
@@ -27,7 +38,7 @@
 }
 
 .ts-dropdown .active {
-  background: #edf5ff;
+  background: var(--app-tint);
   color: var(--tblr-body-color);
 }
 

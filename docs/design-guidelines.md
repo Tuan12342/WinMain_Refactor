@@ -27,7 +27,10 @@ FINISH: soát bằng `/web-design-guidelines` trước khi xong mỗi phase có 
 - Không dùng `hx-on`, JS viết thẳng trong HTML, hay bộ lọc trigger: CSP chặn.
 
 ## Layer 2: Token
-- Đặt trong `static/css/app.css` bằng biến CSS của Tabler. Màu chính `#0F62FE`; nền `#F4F4F4`; chữ `#161616`.
+- Đặt trong `static/css/tokens.css`, ghi đè biến của Tabler. Màu chính `#12606E` (xanh cổ vịt), liên kết `#0A6B80`, nền `#F3F5F5`, chữ `#161616`, menu trái `#14262E` với mục đang mở `#F0D99A`. File CSS khác dùng biến, chỉ màu trạng thái trong `records.css` ghi mã trực tiếp.
+- Vàng của logo chỉ dùng trên nền tối của menu; trên nền trắng không đủ tương phản cho chữ.
+- Logo `static/img/report-logo.png` có nền trắng, chỉ đặt trên nền trắng.
+- Màu liên kết gần màu chữ, nên liên kết nằm giữa câu phải gạch chân.
 - Font: IBM Plex Sans chép kèm (có bộ chữ tiếng Việt), dự phòng `system-ui`. Kiểm với "Ưỡng, Nghiệm, Để, Quỹ". Dãy số dùng `tabular-nums`.
 - Bảng cỡ 14px, hàng cao 36px; form cỡ 14px; tiêu đề trang 20px.
 
@@ -51,10 +54,15 @@ FINISH: soát bằng `/web-design-guidelines` trước khi xong mỗi phase có 
 Quá hạn là badge riêng có chữ "Quá hạn", màu đỏ hoặc tím theo `reference-rules.md` mục 4 của kế hoạch P1.
 
 ## Layer 3: Mẫu màn hình
-- **Khung**: sidebar trái theo nhóm menu cũ (Bảng làm việc, Tài sản, Bảo trì, Quản lý sử dụng, Tiện ích, Báo cáo, Cấu hình); mục không có quyền thì ẩn; dưới 992px thu thành menu trượt.
-- **Danh sách**: ô tìm + chip bộ lọc + Nhóm theo + khoảng ngày + bộ lọc đã lưu + Xuất Excel. Tiêu đề bảng dính. Trạng thái lọc nằm trong URL.
+- **Khung**: menu trái tối màu, mỗi nhóm là một `<details>` gập được, nhóm của trang đang mở thì mở sẵn; chỉ nhóm có biểu tượng. Mục không có quyền thì ẩn; dưới 992px thu thành menu trượt. Thanh trên có đường dẫn (nhóm › mục › bản ghi); tiêu đề `h1` và nút của trang nằm chung một hàng ở đầu nội dung.
+- **Bảng làm việc**: từ 992px xếp cụm ba ô, ô đầu ở cột rộng và cao bằng hai ô bên phải. Thứ tự đọc là thứ tự người dùng xếp.
+- **Danh sách**: một khung gồm tab, hàng lọc, bảng, phân trang. Cách xem, nút thêm và menu "Xuất, nhập" ở đầu trang. Tiêu đề bảng dính. Trạng thái lọc nằm trong URL.
+- **Tab của danh sách** (`quick_tabs`): là các preset hay dùng, kèm số dòng theo đúng bộ lọc và phạm vi Site đang xem. Bấm tab chỉ thay tab, giữ các điều kiện khác. Danh sách không khai thì không có tab.
+- **Bảng phiếu** (`table_columns`): 6 cột, tên phiếu và tài sản chung một ô hai dòng, vừa khung ở 1366px. File Excel vẫn đủ cột (`columns`).
+- **Ô lọc hiện sẵn** (`inline_filters`): Trạng thái và Người giải quyết; khi đó khoảng ngày nằm trong khối gập.
 - **Bộ lọc nâng cao và Nhóm theo**: nằm trong khối gập, không tự mở khi đang lọc vì chip đã nêu điều kiện.
-- **Form phiếu**: đầu trang gồm mã, tên, badge trạng thái, các nút đúng trạng thái và quyền, nút ít dùng vào menu "Khác". Dưới là tab: Tổng quát, Hoàn thành, Công việc, Vật tư, Chi phí khác, Thông số, Tài liệu, Email. Trao đổi ở cuối.
+- **Form phiếu**: đầu trang gồm tên, badge trạng thái, các nút đúng trạng thái và quyền, nút ít dùng vào menu "Khác"; mã nằm ở đường dẫn. Dưới là thanh tiến trình 5 bước (chỉ để xem, phiếu đã huỷ không có), rồi hai cột: các tab Tổng quát, Hoàn thành, Công việc, Vật tư, Chi phí khác, Thông số, Email bên trái; Tóm tắt và Trao đổi bên phải. Dưới 992px xếp một cột theo thứ tự đó.
+- **Các trang chi tiết khác** (yêu cầu, kế hoạch, tài sản, thông số): một cột, Trao đổi ở cuối.
 - **Trường bị khoá**: hiện dạng chữ, không dùng ô xám.
 - **Dưới 768px**: danh sách phiếu thành hàng hai dòng (mã + trạng thái, tên + hạn); nút hành động chính dính đáy.
 
@@ -72,6 +80,7 @@ Tương phản chữ 4.5:1; mọi thao tác dùng được bằng bàn phím, k�
 ## Đã loại
 - shadcn/ui, MUI: cần React, trái ADR-001. Tailwind + daisyUI: thêm bước build.
 - Dashboard thẻ KPI ở trang chủ: không giúp việc hằng ngày.
+- Hướng A (chỉ đổi màu) và Hướng C (menu ngang) khi làm mới giao diện 2026-12-28; bản mẫu ở `plans/261223-0939-workflow-init/visuals/ui-redesign-3-directions-mockup.html`.
 
 ## Tiêu chí kiểm
 - Từ trang chủ tới phiếu của mình không quá 2 lần bấm; gửi yêu cầu sửa chữa trên điện thoại không cuộn ngang.

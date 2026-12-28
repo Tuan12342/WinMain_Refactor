@@ -16,6 +16,7 @@ from apps.meters.services import record_reading, refresh_last
 from tests.factories import UserFactory, grant_role, make_asset, make_meter, make_site
 
 from .conftest import assert_page_ok, choose, network_down
+from .test_admin_flow import open_menu_item
 from .test_repair_request_flow import enter
 
 pytestmark = [
@@ -49,9 +50,7 @@ def meters(page: Page) -> list[Meter]:
 
 def test_quick_update_then_fix(page: Page, meters: list[Meter]) -> None:
     enter(page, "thongso")
-    if page.viewport_size and page.viewport_size["width"] < 992:
-        page.get_by_role("button", name="Mở menu").click()
-    page.get_by_role("link", name="Thông số", exact=True).click()
+    open_menu_item(page, "Thông số")
     page.locator("a:visible", has_text="Giờ chạy").first.wait_for()
     assert_page_ok(page, "meter-list")
     page.locator("a:visible", has_text="Giờ chạy").first.click()

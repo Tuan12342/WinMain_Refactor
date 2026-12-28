@@ -6,8 +6,9 @@ from django.test import Client
 from django.utils import timezone
 
 from apps.workorders.filters import WorkOrderFilterSet
-from apps.workorders.list_definitions import PRESETS, tone
+from apps.workorders.list_definitions import PRESETS
 from apps.workorders.statuses import FINISHED, Status, start_of_today
+from apps.workorders.tones import tone
 from tests.factories import UserFactory, grant_role, make_work_order
 from tests.scoping import make_two_sites
 

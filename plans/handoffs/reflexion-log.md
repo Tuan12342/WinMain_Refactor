@@ -57,3 +57,9 @@
 **Tốt:** thử hỏng thật từng bước cập nhật (nginx sai, app hỏng, migrate hỏng) trên stack riêng nên thấy lỗi mà đọc mã không thấy, như `compose run` nuốt câu trả lời xác nhận.
 **Chưa tốt:** chạy pytest không có `-n` cùng lúc với e2e nên đụng chung DB `test_cmms`. Tester treo hơn 30 phút mới dừng.
 **Lần sau:** pytest chạy song song với e2e phải có `-n`; script hỏi xác nhận thì thử bằng `echo ... |`; viết lại script vận hành thì chạy lại cả nhánh lỗi.
+
+## Cook Reflexion: làm mới giao diện ViCem (2026-12-28)
+
+**Tốt:** ghép ảnh trước/sau thành tờ nên soát được mọi màn hình. Mỗi lượt test có DB riêng và một Postgres tạm, chạy song song không đụng nhau. Test "chuyển phiếu cuối cùng" lộ ra lỗi số đếm mà đọc mã không thấy.
+**Chưa tốt:** thêm `aria-current` vào đường dẫn mà không chạy lại test danh mục, phải chạy `check.sh` hai lần. Dùng `scrollIntoView` cho hàng tab làm cuộn cả trang. Bốn phần e2e cùng lúc chỉ còn 226 MB RAM.
+**Lần sau:** sửa `base.html` thì chạy cả bộ unit; tối đa ba phần test một lúc; cuộn hàng tab bằng `scrollLeft`.

@@ -11,7 +11,7 @@
 
   <form hx-post="{% url 'core:comment' kind target.pk %}" hx-target="#chatter" hx-swap="outerHTML" hx-disabled-elt="find button" novalidate>
     {% include "partials/form_field.html" with field=comment_form.body %}
-    <button class="btn btn-primary" id="comment-button" type="submit">Gửi bình luận</button>
+    <button class="btn" id="comment-button" type="submit">Gửi bình luận</button>
   </form>
 
   <h3>File đính kèm</h3>

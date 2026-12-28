@@ -23,6 +23,7 @@ from tests.factories import (
 )
 
 from .conftest import assert_page_ok, choose
+from .test_admin_flow import open_menu_item
 from .test_asset_flow import photo
 from .test_login_flow import log_in
 
@@ -57,9 +58,7 @@ def enter(page: Page, username: str) -> None:
 
 def test_send_request_with_photo(page: Page, machine: Asset) -> None:
     enter(page, "sanxuat")
-    if page.viewport_size and page.viewport_size["width"] < 992:
-        page.get_by_role("button", name="Mở menu").click()
-    page.get_by_role("link", name="Gửi yêu cầu").click()
+    open_menu_item(page, "Gửi yêu cầu", heading="Gửi yêu cầu sửa chữa")
     expect(page.get_by_role("heading", name="Gửi yêu cầu sửa chữa")).to_be_visible()
     expect(page.locator(".ts-control .item", has_text="Lê Thị Trực")).to_be_visible()
     assert_page_ok(page, "request-new")

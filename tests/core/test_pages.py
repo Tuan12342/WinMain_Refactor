@@ -50,7 +50,7 @@ def test_templates_have_no_inline_code_or_external_files() -> None:
 def test_every_icon_used_exists_in_sprite() -> None:
     sprite = (ROOT / "static/img/icons.svg").read_text(encoding="utf-8")
     available = set(re.findall(r'<symbol id="([^"]+)"', sprite))
-    used = {item.icon for section in NAV_SECTIONS for item in section.items}
+    used = {section.icon for section in NAV_SECTIONS}
     for path in (ROOT / "templates").rglob("*.html"):
         used |= set(re.findall(r'{% icon "([^"]+)"', path.read_text(encoding="utf-8")))
     assert used <= available

@@ -1,7 +1,7 @@
 /* Khung danh sách: bảng, nhóm, kanban, biểu đồ */
-/* Bảng chính tự cuộn để tiêu đề luôn nhìn thấy. */
+/* Bảng chính tự cuộn để tiêu đề và hàng phân trang luôn nhìn thấy. */
 .table-scroll.is-main {
-  max-height: calc(100dvh - 15rem);
+  max-height: calc(100dvh - 20rem);
   min-height: 16rem;
   overflow: auto;
 }
@@ -10,7 +10,7 @@
   position: sticky;
   z-index: 1;
   top: 0;
-  background: #f4f4f4;
+  background: var(--tblr-body-bg);
 }
 
 .data-table thead a {
@@ -83,7 +83,7 @@
 }
 
 .group summary:hover {
-  background: #f0f0f0;
+  background: var(--app-hover);
 }
 
 .group summary:focus-visible {

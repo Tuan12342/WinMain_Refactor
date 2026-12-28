@@ -6,10 +6,13 @@ from io import StringIO
 
 import pytest
 from django.core.management import call_command
+from django.db.models.functions import Length
 from django.utils import timezone
 from playwright.sync_api import Page, Route, expect
 
+from apps.accounts.models import Employee
 from apps.assets.models import Asset
+from apps.catalogs.models import WorkOrderStatus
 from apps.workorders.statuses import Status
 from tests.factories import (
     PASSWORD,
@@ -20,7 +23,7 @@ from tests.factories import (
     make_work_order,
 )
 
-from .conftest import assert_page_ok, choose, network_down
+from .conftest import VIEWPORTS, assert_page_ok, choose, network_down
 from .test_login_flow import log_in
 
 pytestmark = [
@@ -95,6 +98,63 @@ def test_filter_group_and_save(signed_in: Page) -> None:
     expect(page).not_to_have_url(re.compile("[?&]status="))
 
 
+def test_tabs_open_their_rows(signed_in: Page) -> None:
+    page = signed_in
+    page.goto(f"{LIST_URL}?view=list&q=e")
+    tabs = page.get_by_label("Nhóm phiếu").get_by_role("link")
+    # Người này không có quyền duyệt nên không có tab "Chờ tôi duyệt".
+    expect(tabs).to_have_count(6)
+    for number in range(6):
+        tab = tabs.nth(number)
+        _, count = tab.inner_text().rsplit(maxsplit=1)
+        tab.click()
+        expect(tabs.nth(number)).to_have_attribute("aria-current", "true")
+        expect(tabs.nth(number)).to_be_in_viewport()
+        expect(page).to_have_url(re.compile("q=e"))
+        if count == "0":
+            expect(page.get_by_text("Không có phiếu nào khớp")).to_be_visible()
+        else:
+            expect(page.locator(".list-footer")).to_contain_text(f"trong {count}")
+        assert_page_ok(page, f"orders-tab-{number}")
+
+
+@pytest.mark.parametrize("page", ["desktop"], indirect=True)
+def test_work_order_table_fits_the_screen(signed_in: Page) -> None:
+    page = signed_in
+    machine = Asset.objects.get(name="Máy nghiền")
+    worker = Employee.objects.create(name="Nguyễn Hoàng Phương Thảo Nguyên")
+    # Nhãn trạng thái dài nhất cùng tên phiếu và tên người dài.
+    label = WorkOrderStatus.objects.annotate(size=Length("name")).latest("size")
+    make_work_order(
+        machine,
+        "Kiểm tra, vệ sinh và căn chỉnh toàn bộ hệ thống băng tải cấp liệu số 3 trước mùa mưa",
+        label.code,
+        assignee=worker,
+        planned_end=timezone.now() - timedelta(days=200),
+        generated_open=True,
+    )
+    page.goto(f"{LIST_URL}?view=list")
+    headers = page.locator(".table-scroll.is-main thead th")
+    expect(headers).to_have_count(6)
+    width = VIEWPORTS["desktop"][0]
+    for header in headers.all():
+        box = header.bounding_box()
+        assert box is not None
+        assert box["x"] + box["width"] <= width
+    assert page.locator(".table-scroll.is-main").evaluate("e => e.scrollWidth <= e.clientWidth")
+    expect(page.locator(".list-footer")).to_be_in_viewport(ratio=1)
+    assert_page_ok(page, "orders-table")
+
+
+@pytest.mark.parametrize("page", ["mobile"], indirect=True)
+def test_first_order_is_visible_on_phone(signed_in: Page) -> None:
+    page = signed_in
+    page.goto(f"{LIST_URL}?view=list")
+    box = page.locator(".table-scroll.is-main tbody tr").first.bounding_box()
+    assert box is not None
+    assert box["y"] + box["height"] <= VIEWPORTS["mobile"][1]
+
+
 def test_kanban_calendar_and_chart(signed_in: Page) -> None:
     page = signed_in
     page.goto(f"{LIST_URL}?view=kanban")
@@ -132,6 +192,21 @@ def test_detail_and_chatter(signed_in: Page) -> None:
     page.get_by_role("button", name="Đính kèm file").click()
     expect(page.locator("#chatter .form-error")).to_be_visible()
     assert_page_ok(page, "order-detail")
+
+
+def test_my_order_is_two_clicks_from_home(page: Page) -> None:
+    call_command("sync_roles", stdout=StringIO())
+    fixer = grant_role(UserFactory.create(username="baotri"), "maintenance_staff")
+    machine = make_asset("Máy nghiền", make_asset("Xưởng Xi măng"))
+    make_site("Xi măng", Asset.objects.get(name="Xưởng Xi măng"), fixer)
+    mine = Employee.objects.create(name="Nguyễn Văn Thợ", user=fixer)
+    order = make_work_order(machine, "Thay phớt bơm", Status.IN_PROGRESS, assignee=mine)
+    page.goto("/")
+    log_in(page, "baotri", PASSWORD)
+    page.get_by_role("link", name="Việc của tôi", exact=True).click()
+    page.get_by_role("link", name=order.code).locator("visible=true").click()
+    expect(page.get_by_role("heading", name="Thay phớt bơm", level=1)).to_be_visible()
+    assert page.url.endswith(f"/work-orders/{order.pk}/")
 
 
 def test_import_csv_preview(signed_in: Page) -> None:

@@ -18,17 +18,18 @@ from apps.core.lists.definition import (
     GroupKind,
     ListDefinition,
     Preset,
-    Tone,
     register_list,
 )
 from apps.core.lists.lookups import Lookup, register_lookup
+from apps.core.lists.table import CellNote, QuickTab
 
 from . import side_lists  # noqa: F401 (import để đăng ký ba danh sách phụ)
 from .board import card_extra, reachable_columns
 from .filters import WorkOrderFilterSet, people_on_orders
 from .forms import WorkOrderDraftForm
 from .models import WorkOrder
-from .statuses import FINISHED, Status, finished, overdue, start_of_today, unfinished
+from .statuses import Status, finished, overdue, start_of_today, unfinished
+from .tones import due_note, tone
 
 
 def planned_in(kind: GroupKind) -> Q:
@@ -113,22 +114,6 @@ GROUP_BYS = (
 )
 
 
-def tone(work_order: WorkOrder) -> Tone | None:
-    """Màu dòng theo reference-rules.md mục 4."""
-    code = work_order.status.code
-    if code == Status.REQUESTED:
-        return Tone("tone-requested")
-    due = work_order.planned_end
-    late = due is not None and due <= start_of_today()
-    if code == Status.OPEN and work_order.generated_open and due is not None and not late:
-        return Tone("tone-generated", "Tự sinh")
-    if not late or code in FINISHED:
-        return None
-    if work_order.generated_open:
-        return Tone("tone-overdue-generated", "Quá hạn, tự sinh")
-    return Tone("tone-overdue", "Quá hạn")
-
-
 register_list(
     ListDefinition(
         key="work-orders",
@@ -152,6 +137,28 @@ register_list(
             Column("estimated_cost", "Chi phí dự kiến", kind="money"),
             Column("actual_cost", "Chi phí thực tế", kind="money"),
         ),
+        table_columns=(
+            Column("code", "Mã", "code"),
+            Column(
+                "name",
+                "Tên phiếu, tài sản",
+                "name",
+                second=lambda order: CellNote(order.asset.full_name),
+            ),
+            Column("status", "Trạng thái", "status__code", "badge"),
+            Column("assignee", "Người giải quyết", "assignee__name", empty="Chưa giao"),
+            Column("planned_end", "Hạn", "planned_end", "date", second=due_note),
+            Column("priority", "Ưu tiên", "priority__value"),
+        ),
+        quick_tabs={
+            "mine": QuickTab("Của tôi"),
+            "unfinished": QuickTab("Chưa hoàn thành"),
+            "finished": QuickTab("Đã hoàn thành"),
+            "overdue": QuickTab("Quá hạn", is_alert=True),
+            "awaiting_me": QuickTab("Chờ tôi duyệt", offered=lambda user: bool(approves(user))),
+            "today": QuickTab("Theo ngày"),
+        },
+        inline_filters=("status", "assignee"),
         filterset=WorkOrderFilterSet,
         search=("code", "name", "asset__code", "asset__name"),
         group_bys=GROUP_BYS,

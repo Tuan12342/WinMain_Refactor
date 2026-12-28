@@ -147,9 +147,9 @@ def test_needs_view_permission(client: Client, plant: Plant, path: str) -> None:
     assert client.get("/lists/khong-co/").status_code == 404
 
 
-def test_menu_marks_current_preset(client: Client, plant: Plant) -> None:
+def test_menu_marks_the_list_with_any_tab(client: Client, plant: Plant) -> None:
     client.force_login(plant.manager)
-    for query, label in (("view=list", "Tất cả phiếu"), ("view=list&preset=overdue", "Quá hạn")):
+    for query in ("view=list", "view=list&preset=overdue"):
         page = client.get(f"{LIST_URL}?{query}")
         current = [
             item["label"]
@@ -157,7 +157,7 @@ def test_menu_marks_current_preset(client: Client, plant: Plant) -> None:
             for item in section["items"]
             if item["current"]
         ]
-        assert current == [label]
+        assert current == ["Phiếu công việc"]
 
 
 @pytest.mark.fr("FR-030")

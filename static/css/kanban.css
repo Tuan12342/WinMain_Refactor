@@ -1,0 +1,27 @@
+/* Kanban kéo thả */
+.kanban.is-movable .card-item {
+  cursor: grab;
+}
+
+.kanban.is-movable .kanban-cards {
+  min-height: 6rem;
+  align-content: start;
+}
+
+.kanban .sortable-ghost {
+  opacity: 0.5;
+}
+
+.card-item.is-moving {
+  opacity: 0.6;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.board-refused {
+  color: var(--tblr-body-color);
+}

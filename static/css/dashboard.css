@@ -1,17 +1,12 @@
 /* Bảng làm việc: các ô được ghim */
 .tile-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
   margin-bottom: 0.75rem;
   color: var(--tblr-secondary-color);
 }
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -53,7 +48,7 @@
 
 .tile-edit .form-select {
   width: auto;
-  border-color: #8d8d8d;
+  border-color: var(--app-border);
 }
 
 .tile-count strong {
@@ -84,7 +79,28 @@
 }
 
 .saved-item .is-pinned {
-  color: #0043ce;
+  color: var(--tblr-link-color);
+}
+
+/* Cụm ba ô: ô đầu ở cột rộng và cao bằng hai ô bên phải. Thứ tự đọc vẫn là thứ tự đã xếp. */
+@media (min-width: 992px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .tile {
+    grid-column: 2;
+  }
+
+  .tile:nth-child(3n + 1) {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+
+  /* Cụm cuối thiếu ô thứ ba thì ô đầu chỉ cần cao một hàng. */
+  .tile:nth-child(3n + 1):nth-last-child(-n + 2) {
+    grid-row: auto;
+  }
 }
 
 @media (max-width: 767.98px) {

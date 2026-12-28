@@ -17,15 +17,20 @@ register = template.Library()
 
 @register.simple_tag(takes_context=True)
 def list_row(context: Any, definition: ListDefinition, item: Any) -> SafeString:
-    columns = definition.columns_for(context["request"].user)
+    columns = definition.table_columns_for(context["request"].user)
+    cells = [(c, c.value(item), c.second(item) if c.second else None) for c in columns]
+    tone = definition.tone(item)
+    # Ô khác đã ghi chữ quá hạn thì badge cạnh trạng thái chỉ lặp lại.
+    is_said = any(note and note.is_late for _, _, note in cells)
     return render_to_string(
         "core/lists/row.html",
         {
             "item": item,
-            "tone": definition.tone(item),
+            "tone": tone,
+            "tone_label": tone.label if tone and not is_said else "",
             "url": definition.item_url(item),
             "compact": definition.row_template,
-            "cells": [(column, column.value(item)) for column in columns],
+            "cells": cells,
         },
     )
 

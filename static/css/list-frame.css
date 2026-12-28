@@ -1,0 +1,144 @@
+/* Khung danh sách: tab, hàng tìm và lọc, chip, nội dung, phân trang trong một mặt trắng */
+.list-frame {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: 4px;
+}
+
+/* Tab */
+.quick-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--app-line);
+}
+
+.quick-tabs a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border-bottom: 2px solid transparent;
+  color: var(--tblr-secondary-color);
+  text-decoration: none;
+}
+
+.quick-tabs a:hover {
+  color: var(--tblr-body-color);
+}
+
+.quick-tabs a[aria-current] {
+  border-bottom-color: var(--tblr-primary);
+  color: var(--tblr-primary-darken);
+  font-weight: 600;
+}
+
+.quick-tabs a:focus-visible {
+  outline-offset: -2px;
+}
+
+.tab-count {
+  padding: 0 0.4375rem;
+  background: var(--app-chip);
+  border-radius: 0.625rem;
+  color: var(--tblr-body-color);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
+}
+
+.tab-count.is-alert {
+  background: color-mix(in srgb, var(--app-danger) 15%, white);
+  color: var(--app-danger);
+}
+
+/* Hàng tìm và lọc */
+.list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.list-bar .list-filter {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+/* Chọn nhiều giá trị thì xuống dòng trong ô, không đẩy nút ra ngoài. */
+.filter-inline {
+  width: 13rem;
+}
+
+/* Các phần bên trong khung không tự kẻ viền lần nữa. */
+.list-frame > .chip-list,
+.list-frame > .list-count,
+.list-frame > .table-title,
+.list-frame > .list-warning,
+.list-frame > .kanban,
+.list-frame > .group-more {
+  margin: 0 0.75rem 0.75rem;
+}
+
+.list-frame > .panel,
+.list-frame > .group-list,
+.list-frame > .tree,
+.list-frame > .table-scroll {
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.list-frame > .panel {
+  padding: 0.75rem;
+}
+
+.list-frame > .list-footer {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--app-line);
+}
+
+.list-frame > .table-scroll tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+
+.list-frame > .empty-state {
+  border-top: 1px solid var(--app-line);
+}
+
+/* Dòng thứ hai của một ô */
+.cell-note {
+  display: block;
+  color: var(--tblr-secondary-color);
+  font-size: 0.8125rem;
+}
+
+.cell-note.is-late {
+  color: var(--app-danger);
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .page-head .btn {
+    padding-inline: 0.625rem;
+  }
+
+  .page-head > .btn > .icon:first-child {
+    display: none;
+  }
+
+  /* Màn hình hẹp nhường chỗ cho kết quả: ô lọc chỉ hiện khi mở "Bộ lọc và nhóm". */
+  .filter-row:not(:has(> .filter-more[open])) > .filter-inline,
+  .filter-row:not(:has(> .filter-more[open])) > .filter-dates {
+    display: none;
+  }
+
+  .filter-inline {
+    width: 100%;
+  }
+}
