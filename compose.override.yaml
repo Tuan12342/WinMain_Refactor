@@ -9,6 +9,8 @@ x-dev: &dev
 
 services:
   db:
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
       # pytest cần tạo DB test.
       APP_DB_CREATEDB: "1"
