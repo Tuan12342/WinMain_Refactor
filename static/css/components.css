@@ -1,4 +1,4 @@
-/* Trang đứng riêng: đăng nhập, trang lỗi */
+/* Trang lỗi đứng riêng */
 .centered {
   display: grid;
   min-height: 100dvh;
@@ -33,11 +33,6 @@
   font-size: 1.25rem;
   font-weight: 600;
   text-wrap: balance;
-}
-
-.centered-note {
-  margin-top: 1rem;
-  color: var(--tblr-secondary-color);
 }
 
 .panel {

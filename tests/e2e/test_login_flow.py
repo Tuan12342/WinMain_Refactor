@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Browser, Page, expect
 
 from tests.factories import PASSWORD, UserFactory
 
@@ -17,7 +17,7 @@ NEW_PASSWORD = "Xi-Mang-Moi-77"
 
 def log_in(page: Page, username: str, password: str) -> None:
     page.get_by_label("Tên đăng nhập").fill(username)
-    page.get_by_label("Mật khẩu").fill(password)
+    page.get_by_label("Mật khẩu", exact=True).fill(password)
     page.get_by_role("button", name="Đăng nhập").click()
 
 
@@ -27,7 +27,7 @@ def test_first_login_changes_password_then_logs_out(page: Page) -> None:
     )
     page.clock.install()
     page.goto("/")
-    expect(page.get_by_role("heading", name="Đăng nhập")).to_be_visible()
+    expect(page.get_by_role("heading", name="Chào mừng bạn!")).to_be_visible()
     assert_page_ok(page, "login")
 
     log_in(page, new_user.username, "sai")
@@ -58,7 +58,7 @@ def test_first_login_changes_password_then_logs_out(page: Page) -> None:
 
     page.locator(".app-user").click()
     page.get_by_role("button", name="Đăng xuất").click()
-    expect(page.get_by_role("heading", name="Đăng nhập")).to_be_visible()
+    expect(page.get_by_role("heading", name="Chào mừng bạn!")).to_be_visible()
 
 
 def test_navigation_is_reachable_by_keyboard(page: Page) -> None:
@@ -82,3 +82,42 @@ def test_navigation_is_reachable_by_keyboard(page: Page) -> None:
         expect(opener).to_be_focused()
     else:
         expect(link).to_have_attribute("aria-current", "page")
+
+
+def test_password_can_be_revealed_and_enter_submits(page: Page) -> None:
+    user = UserFactory.create()
+    page.goto("/")
+    page.get_by_label("Tên đăng nhập").fill(user.username)
+    password = page.get_by_label("Mật khẩu", exact=True)
+    password.fill(PASSWORD)
+    reveal = page.get_by_role("button", name="Hiện mật khẩu")
+    expect(password).to_have_attribute("type", "password")
+    reveal.click()
+    expect(password).to_have_attribute("type", "text")
+    expect(reveal).to_have_attribute("aria-pressed", "true")
+    assert_page_ok(page, "login-revealed")
+    reveal.click()
+    expect(password).to_have_attribute("type", "password")
+    password.press("Enter")
+    expect(page.get_by_role("heading", name="Bảng làm việc")).to_be_visible()
+
+
+def test_submit_hides_password_and_locks_button(page: Page) -> None:
+    page.goto("/")
+    # Giữ trang đứng yên để xem được trạng thái lúc đang gửi.
+    page.evaluate("addEventListener('submit', event => event.preventDefault())")
+    page.get_by_role("button", name="Hiện mật khẩu").click()
+    log_in(page, "ai-do", PASSWORD)
+    expect(page.get_by_role("button", name="Đang đăng nhập…")).to_be_disabled()
+    expect(page.get_by_label("Mật khẩu", exact=True)).to_have_attribute("type", "password")
+
+
+def test_login_works_without_javascript(browser: Browser, live_server: object) -> None:
+    user = UserFactory.create()
+    context = browser.new_context(base_url=str(live_server), java_script_enabled=False)
+    page = context.new_page()
+    page.goto("/")
+    expect(page.locator(".login-reveal")).to_be_hidden()
+    log_in(page, user.username, PASSWORD)
+    expect(page.get_by_role("heading", name="Bảng làm việc")).to_be_visible()
+    context.close()

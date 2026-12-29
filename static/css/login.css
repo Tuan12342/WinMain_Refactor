@@ -1,0 +1,182 @@
+/* Trang đăng nhập: ảnh nhà máy phủ kín màn hình, thẻ đăng nhập lệch phải để không che nhà máy. */
+.login-page {
+  --login-muted: #56656b;
+
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: end;
+  height: auto;
+  min-height: 100dvh;
+  padding: 1.5rem clamp(1.5rem, 5vw, 6rem);
+  background: #17323a;
+  isolation: isolate;
+}
+
+/* Lớp riêng, đứng yên: đặt thẳng lên body thì ảnh cụt khi trang dài hơn màn hình. */
+.login-page::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: url("../img/login/backdrop.jpg") right center / cover no-repeat;
+}
+
+.login-page p {
+  margin-bottom: 0;
+}
+
+.login-brand {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.login-brand svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.login-brand rect {
+  fill: #fff;
+}
+
+.login-brand path {
+  stroke: var(--tblr-primary);
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 25rem);
+  padding: 2.25rem 2rem;
+  background: var(--app-surface);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
+  text-align: center;
+}
+
+.login-logo {
+  width: 11.5rem;
+  height: auto;
+}
+
+.login-card h1 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.login-lead,
+.login-help {
+  color: var(--login-muted);
+  text-wrap: balance;
+}
+
+.login-lead strong {
+  color: var(--tblr-primary);
+  font-weight: 600;
+}
+
+.login-card form {
+  width: 100%;
+  margin: 1.25rem 0 1rem;
+  text-align: left;
+}
+
+.login-card .alert {
+  display: flex;
+  gap: 0.625rem;
+  color: var(--tblr-body-color);
+}
+
+.login-page .form-control,
+.login-page .btn {
+  height: 2.75rem;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+.login-page .form-control:focus {
+  border-color: var(--tblr-primary);
+  box-shadow: 0 0 0 3px rgb(var(--tblr-primary-rgb) / 20%);
+}
+
+.login-page .btn {
+  background-image: none;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.login-secret {
+  position: relative;
+}
+
+.login-secret .form-control {
+  padding-right: 3rem;
+}
+
+/* Edge tự vẽ thêm một nút xem mật khẩu; chỉ ẩn khi nút của trang đang dùng được. */
+.login-secret:has(.login-reveal:not([hidden])) input::-ms-reveal {
+  display: none;
+}
+
+.login-reveal:not([hidden]) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  color: var(--login-muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+
+.login-reveal:hover {
+  color: var(--tblr-primary);
+}
+
+.login-reveal[aria-pressed="false"] .icon:last-child,
+.login-reveal[aria-pressed="true"] .icon:first-child {
+  display: none;
+}
+
+.login-footer {
+  align-self: end;
+  justify-self: start;
+  color: #d5e0e3;
+  font-size: 0.8125rem;
+}
+
+/* Màn hình dọc: dùng ảnh gốc khổ dọc, thẻ ở giữa. */
+@media (max-width: 767.98px), (orientation: portrait) {
+  .login-page {
+    gap: 1rem;
+    justify-items: center;
+    padding: 1.25rem 0.75rem 1rem;
+  }
+
+  .login-page::before {
+    background-image: url("../img/login/backdrop-phone.jpg");
+    background-position: center;
+  }
+
+  .login-brand,
+  .login-footer {
+    justify-self: center;
+  }
+
+  .login-card {
+    padding: 1.5rem 1.25rem;
+  }
+}

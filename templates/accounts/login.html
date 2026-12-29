@@ -1,14 +1,40 @@
-{% extends "centered.html" %}
+{% extends "skeleton.html" %}
+{% load icons static %}
 {% block title %}Đăng nhập · WinMain CMMS{% endblock %}
-{% block content %}
-<h1>Đăng nhập</h1>
-<form method="post" class="panel" novalidate>
-  {% csrf_token %}
-  <input type="hidden" name="next" value="{{ next }}">
-  {% include "partials/form_errors.html" %}
-  {% include "partials/form_field.html" with field=form.username %}
-  {% include "partials/form_field.html" with field=form.password %}
-  <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
-</form>
-<p class="centered-note">Quên mật khẩu? Nhờ quản trị hệ thống đặt lại.</p>
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+<script src="{% static 'js/login.js' %}" defer></script>
+{% endblock %}
+{% block body %}
+<body class="login-page">
+  <header class="login-brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M6 10l4 13 6-13 6 13 4-13" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    WinMain CMMS
+  </header>
+  <main class="login-card">
+    <img class="login-logo" src="{% static 'img/login/logo.png' %}" alt="ViCem Bút Sơn" width="984" height="200">
+    <h1>Chào mừng bạn!</h1>
+    <p class="login-lead">Đăng nhập để bắt đầu sử dụng <strong>WinMain CMMS</strong></p>
+    <form method="post" novalidate data-login>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "partials/form_errors.html" %}
+      {% include "partials/form_field.html" with field=form.username %}
+      {% with field=form.password %}
+      <div class="form-field{% if field.errors %} has-error{% endif %}">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <div class="login-secret">
+          {{ field }}
+          {# Chỉ hiện khi có JS. #}
+          <button class="login-reveal" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" hidden>{% icon "eye" %}{% icon "eye-off" %}</button>
+        </div>
+        {% include "partials/form_field_notes.html" %}
+      </div>
+      {% endwith %}
+      <button class="btn btn-primary w-100" type="submit" data-busy-text="Đang đăng nhập…">Đăng nhập</button>
+    </form>
+    <p class="login-help">Quên mật khẩu? Nhờ quản trị hệ thống đặt lại.</p>
+  </main>
+  <footer class="login-footer">WinMain CMMS · ViCem Bút Sơn</footer>
+</body>
 {% endblock %}

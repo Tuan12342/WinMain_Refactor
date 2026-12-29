@@ -27,9 +27,10 @@ FINISH: soát bằng `/web-design-guidelines` trước khi xong mỗi phase có 
 - Không dùng `hx-on`, JS viết thẳng trong HTML, hay bộ lọc trigger: CSP chặn.
 
 ## Layer 2: Token
-- Đặt trong `static/css/tokens.css`, ghi đè biến của Tabler. Màu chính `#12606E` (xanh cổ vịt), liên kết `#0A6B80`, nền `#F3F5F5`, chữ `#161616`, menu trái `#14262E` với mục đang mở `#F0D99A`. File CSS khác dùng biến, chỉ màu trạng thái trong `records.css` ghi mã trực tiếp.
+- Đặt trong `static/css/tokens.css`, ghi đè biến của Tabler. Màu chính `#12606E` (xanh cổ vịt), liên kết `#0A6B80`, nền `#F3F5F5`, chữ `#161616`, menu trái `#14262E` với mục đang mở `#F0D99A`. File CSS khác dùng biến, chỉ màu trạng thái trong `records.css` và màu đi theo ảnh nền trong `login.css` ghi mã trực tiếp.
 - Vàng của logo chỉ dùng trên nền tối của menu; trên nền trắng không đủ tương phản cho chữ.
-- Logo `static/img/report-logo.png` có nền trắng, chỉ đặt trên nền trắng.
+- Logo `static/img/report-logo.png` có nền trắng, chỉ đặt trên nền trắng. Trang đăng nhập dùng bản nền trong `static/img/login/logo.png`.
+- Trang đăng nhập: ảnh nhà máy do người dùng đưa 2026-12-28 phủ kín màn hình, thẻ trắng lệch phải (màn hình dọc thì ở giữa). `static/img/login/backdrop.jpg` là ảnh đó nới thêm bên phải, `backdrop-phone.jpg` là ảnh gốc khổ dọc.
 - Màu liên kết gần màu chữ, nên liên kết nằm giữa câu phải gạch chân.
 - Font: IBM Plex Sans chép kèm (có bộ chữ tiếng Việt), dự phòng `system-ui`. Kiểm với "Ưỡng, Nghiệm, Để, Quỹ". Dãy số dùng `tabular-nums`.
 - Bảng cỡ 14px, hàng cao 36px; form cỡ 14px; tiêu đề trang 20px.
