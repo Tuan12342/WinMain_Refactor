@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Any
 
 import pytest
@@ -247,7 +247,29 @@ def test_tree_branch_is_paged(client: Client, yard: Yard, monkeypatch: pytest.Mo
 def test_durations_on_page(client: Client, yard: Yard) -> None:
     yard.machine.in_service_date = timezone.localdate() + timedelta(days=1)
     yard.machine.manufactured_date = timezone.localdate()
-    assert (yard.machine.usage_duration, yard.machine.life_duration) == (None, "0.00")
+    assert (yard.machine.usage_duration, yard.machine.life_duration) == (None, 0)
+
+
+@pytest.mark.fr("FR-013")
+def test_maintenance_date_is_start_plus_service_life(client: Client, yard: Yard) -> None:
+    url = f"/assets/{yard.machine.pk}/"
+    yard.machine.in_service_date = date(2024, 2, 28)
+    yard.machine.save()
+    assert yard.machine.maintenance_date is None
+    assert "Ngày bảo trì</dt><dd>–</dd>" in client.get(url).content.decode()
+
+    data = page_data(client, url)
+    client.post(url, {**data, "service_life_days": "0"})
+    yard.machine.refresh_from_db()
+    assert yard.machine.service_life_days is None
+
+    client.post(url, {**data, "service_life_days": "366"})
+    yard.machine.refresh_from_db()
+    assert yard.machine.maintenance_date == date(2025, 2, 28)
+    page = client.get(url).content.decode()
+    assert "Ngày bắt đầu sử dụng</dt><dd>28-02-2024</dd>" in page
+    assert "Ngày bảo trì</dt><dd>28-02-2025</dd>" in page
+    assert "28-02-2025" in client.get("/lists/assets/").content.decode()
 
 
 def page_data(client: Client, url: str) -> dict[str, Any]:

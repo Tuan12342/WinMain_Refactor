@@ -38,6 +38,7 @@ TABS: dict[str, tuple[str, tuple[str, ...]]] = {
             "manufactured_date",
             "purchase_date",
             "in_service_date",
+            "service_life_days",
             "depreciation_years",
             "calibration_cycle",
         ),

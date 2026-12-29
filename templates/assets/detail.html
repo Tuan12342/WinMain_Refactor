@@ -49,8 +49,8 @@
   <dl class="record-fields">
     <div><dt>Tài sản cha</dt><dd>{% if parent %}<a href="{% url 'assets:detail' parent.pk %}">{{ parent.name }}</a>{% else %}{{ asset.parent_name|default:"– (cấp cao nhất)" }}{% endif %}</dd></div>
     <div><dt>Tài sản con</dt><dd>{% if asset.numchild %}<a href="{{ children_url }}">{{ asset.numchild }} tài sản</a>{% else %}Không có{% endif %}</dd></div>
-    <div><dt>Thời gian sử dụng (năm.tháng)</dt><dd>{{ asset.usage_duration|default:"–" }}</dd></div>
-    <div><dt>Tuổi thọ (năm.tháng)</dt><dd>{{ asset.life_duration|default:"–" }}</dd></div>
+    <div><dt>Ngày bắt đầu sử dụng</dt><dd>{{ asset.in_service_date|date:"d-m-Y"|default:"–" }}</dd></div>
+    <div><dt>Ngày bảo trì</dt><dd>{{ asset.maintenance_date|date:"d-m-Y"|default:"–" }}</dd></div>
   </dl>
   {% include "assets/gallery.html" %}
 </section>

@@ -38,8 +38,8 @@ Giao diện tiếng Việt (có thêm tiếng Anh), ngày `dd-mm-yyyy`, phân c�
 ### 3.2 Tài sản
 - **FR-010** Cây tài sản nhiều cấp, 3 lớp: Cơ sở vật chất/Vị trí (1), Thiết bị (2), Dụng cụ (3), lấy theo mã hệ thống của danh mục. Mỗi lớp có menu và form riêng. **[T]**
 - **FR-011** Tên hiển thị = đường dẫn đầy đủ `Cha / Con`. **[T]**
-- **FR-012** Trường chính: mã, mã phụ, serial, model, xuất xứ, mã vạch, loại, mức quan trọng A/B/C, trạng thái, bộ phận quản lý, vị trí chi tiết, gian/dòng/kệ, NSX, NCC, 4 ảnh, ngày mua, ngày sản xuất, sử dụng từ ngày, số năm khấu hao. **[M]**
-- **FR-013** Tự tính "Thời gian sử dụng" (từ ngày sử dụng) và "Tuổi thọ" (từ ngày sản xuất) theo dạng `năm.tháng`; ví dụ 23/06/2021 → 5.06. **[T]**
+- **FR-012** Trường chính: mã, mã phụ, serial, model, xuất xứ, mã vạch, loại, mức quan trọng A/B/C, trạng thái, bộ phận quản lý, vị trí chi tiết, gian/dòng/kệ, NSX, NCC, 4 ảnh, ngày mua, ngày sản xuất, ngày bắt đầu sử dụng, thời gian sử dụng (ngày), số năm khấu hao. **[M]**
+- **FR-013** Báo cáo tuổi thọ tự tính "Đã sử dụng" (từ ngày sử dụng) và "Tuổi thọ" (từ ngày sản xuất) theo số ngày (người dùng chốt 2026-12-29, trước đó là `năm.tháng`); ví dụ 23/06/2021 tới 23/12/2026 → 2.009. Danh sách và trang chi tiết hiện "Ngày bắt đầu sử dụng" và "Ngày bảo trì" = ngày bắt đầu sử dụng + thời gian sử dụng (số ngày nhập cho từng tài sản); thiếu một trong hai thì để trống (chốt 2026-12-29). **[T]**
 - **FR-014** Sau khi tạo, "Tài sản cha" bị khoá; muốn đổi phải dùng wizard "Thay Đổi Vị Trí" (đích, mã vị trí mới, ngày, người chịu trách nhiệm, lý do) và lưu lịch sử. **[M]** Server có kiểm tra vị trí đích hợp lệ. **[T]**
 - **FR-015** Tab: tổng quát, tài sản con, hiệu chuẩn, vật tư + BOM (nút cập nhật vật tư từ BOM), thông số/sự kiện, bảo hành, nhân viên, tài liệu, lịch sử (vật tư đã dùng/dự kiến, kế hoạch, WO mở/đóng, chi phí, đổi vị trí). **[M]**
 - **FR-016** Trạng thái: Đang bảo hành, Đang sử dụng, Ngừng sử dụng, Đang hiệu chuẩn/kiểm định. **[D]**

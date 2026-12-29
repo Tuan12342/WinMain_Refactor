@@ -28,7 +28,7 @@ apps\assets\boms.py: add_parts_from_boms
 apps\assets\costs.py: with_total_cost
 apps\assets\demo.py: create_assets, create_users
 apps\assets\detail_context.py: detail_queryset, detail_context, gallery_context
-apps\assets\durations.py: years_months
+apps\assets\durations.py: days_since
 apps\assets\fields.py: replace_visible, ScopedModelChoiceField, ScopedModelMultipleChoiceField, CategoryChoiceField
 apps\assets\filters.py: children_of, AssetFilterSet, AssetPartFilterSet, LocationHistoryFilterSet
 apps\assets\forms.py: AssetCategoryForm, SiteForm, Meta

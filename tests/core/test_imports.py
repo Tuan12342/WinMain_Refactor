@@ -121,6 +121,26 @@ def test_import_assets_builds_tree_inside_site(client: Client, roles: None) -> N
     assert not Asset.objects.find_problems()[0]
 
 
+@pytest.mark.fr("FR-013")
+@pytest.mark.parametrize(
+    ("days", "saved"),
+    [("1095", 1095), ("1.000", None), ("1,000", None), ("0", None), ("36501", None)],
+)
+def test_import_service_life_refuses_ambiguous_numbers(
+    client: Client, roles: None, days: str, saved: int | None
+) -> None:
+    user = grant_role(UserFactory.create(), "asset_staff")
+    make_site("Site A", make_asset("Xưởng", code="XA"), user)
+    client.force_login(user)
+    text = (
+        "Tên;Loại;Loại vị trí;Tài sản cha;Ngày bắt đầu sử dụng;Thời gian sử dụng (ngày)\n"
+        f"Bơm;Thiết bị;Thành phần của;XA;23-06-2021;{days}\n"
+    )
+    confirm(client, "assets", text)
+    pump = Asset.objects.filter(name="Bơm").first()
+    assert (pump and pump.service_life_days) == saved
+
+
 def test_failed_save_reports_row_and_rolls_back(client: Client, roles: None) -> None:
     """Người theo Site không tạo được tài sản gốc; lỗi này chỉ biết lúc ghi."""
     user = grant_role(UserFactory.create(), "asset_staff")

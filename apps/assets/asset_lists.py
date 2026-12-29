@@ -25,8 +25,8 @@ COLUMNS = (
     Column("location_code", "Vị trí chi tiết", "location_code__code"),
     Column("manufacturer", "Nhà sản xuất", "manufacturer__name"),
     Column("supplier", "Nhà cung cấp", "supplier__name"),
-    Column("usage_duration", "Thời gian sử dụng (năm.tháng)"),
-    Column("life_duration", "Tuổi thọ (năm.tháng)"),
+    Column("in_service_date", "Ngày bắt đầu sử dụng", "in_service_date", kind="date"),
+    Column("maintenance_date", "Ngày bảo trì", kind="date"),
     Column("parent_name", "Tài sản cha"),
     Column("total_cost", "Tổng chi phí", kind="money", permission="workorders.view_workorder"),
 )
@@ -91,7 +91,7 @@ def asset_list(key: str, title: str, noun: str, only: AssetClass | None) -> List
         group_bys=GROUPS,
         presets=PRESETS,
         date_fields={
-            "in_service_date": "Sử dụng từ ngày",
+            "in_service_date": "Ngày bắt đầu sử dụng",
             "manufactured_date": "Ngày sản xuất",
             "warranty_end": "Hết hạn bảo hành",
         },

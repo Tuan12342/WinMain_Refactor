@@ -1,7 +1,7 @@
-"""Ô chọn bản ghi có phạm vi Site.
+"""Ô chọn bản ghi có phạm vi Site, và ô số ngày.
 
-Lọc danh sách hiện ra là chưa đủ: người dùng sửa được thân request. Hai field dưới đây kiểm id gửi
-lên bằng chính queryset đã lọc. Chưa gọi `scope_to` thì không có lựa chọn nào hợp lệ.
+Lọc danh sách hiện ra là chưa đủ: người dùng sửa được thân request. Các field chọn dưới đây kiểm
+id gửi lên bằng chính queryset đã lọc. Chưa gọi `scope_to` thì không có lựa chọn nào hợp lệ.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from django import forms
+from django.core.exceptions import ValidationError
 
 
 def replace_visible(related: Any, chosen: Any, user: Any) -> None:
@@ -44,3 +45,12 @@ class CategoryChoiceField(forms.ModelChoiceField):  # type: ignore[type-arg]
 
     def label_from_instance(self, obj: Any) -> str:
         return str(obj.indented_name)
+
+
+class WholeDaysField(forms.IntegerField):
+    """Số ngày viết liền: `IntegerField` đọc `1.000` thành 1, còn người gõ nói một nghìn."""
+
+    def to_python(self, value: Any) -> int | None:
+        if isinstance(value, str) and ("." in value or "," in value):
+            raise ValidationError("Nhập số ngày viết liền, không có dấu chấm hay phẩy, ví dụ 1095.")
+        return super().to_python(value)

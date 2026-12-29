@@ -93,6 +93,7 @@ Có nhiều số liệu thì mở **Xuất, nhập** trong danh sách, chọn **
 
 - **Thêm:** mở tài sản cha, bấm **Thêm tài sản con**.
 - **Chuyển chỗ:** bấm **Đổi vị trí**. Tài sản con đi theo, lịch sử được giữ.
+- **Ngày bảo trì:** nhập **Ngày bắt đầu sử dụng** và **Thời gian sử dụng (ngày)** ở tab Thông tin chung; phần mềm tự cộng ra ngày bảo trì. Bảo trì xong thì tự sửa lại, ngày này không tự sang kỳ sau và không sinh phiếu.
 - **Ngừng dùng:** đổi trạng thái sang Ngừng sử dụng. Kế hoạch sẽ không sinh phiếu cho tài sản đó nữa.
 - **Danh mục tài sản:** Quản lý bảo trì, Nhân viên và Quản lý tài sản sửa ở **Tài sản → Danh mục tài sản**.
 

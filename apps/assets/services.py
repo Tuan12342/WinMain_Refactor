@@ -49,6 +49,7 @@ EDITABLE_FIELDS = frozenset(
         "purchase_date",
         "manufactured_date",
         "in_service_date",
+        "service_life_days",
         "depreciation_years",
         "warranty_start",
         "warranty_end",

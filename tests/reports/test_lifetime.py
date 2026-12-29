@@ -10,7 +10,6 @@ from django.test import Client
 from django.utils import timezone
 
 from apps.accounts.models import User
-from apps.assets.durations import years_months
 from apps.assets.models import Asset, AssetCategory, AssetClass
 from apps.catalogs.models import Part, Partner
 from apps.reports.rows import months_before
@@ -99,13 +98,14 @@ def test_columns_and_heading_match_template(client: Client, root: Asset) -> None
         "Loại",
         "Chi phí",
         "Nguồn cung cấp",
-        "Thời gian sử dụng",
-        "Tuổi thọ",
+        "Đã sử dụng (ngày)",
+        "Tuổi thọ (ngày)",
         "Vị trí lắp đặt",
     ]
+    today = timezone.localdate()
     assert lines[0] == [
         *(1, "Bơm 5 năm", "B-05", "S1", "Nhật", "Thiết bị", 300000, "Ebara"),
-        *("3.02", "5.00", "Xưởng"),
+        *((today - years_ago(3, 2)).days, (today - years_ago(5)).days, "Xưởng"),
     ]
     texts = [cell for row in rows for cell in row if isinstance(cell, str)]
     for expected in (
@@ -133,14 +133,15 @@ def test_foreign_branch_is_refused(client: Client, root: Asset, user: User) -> N
     assert "root" in response.context["form"].errors
 
 
-@pytest.mark.parametrize("day", [date(2026, 3, 31), date(2026, 2, 28), date(2024, 2, 29)])
-def test_months_before_agrees_with_shown_age(day: date) -> None:
-    """Lọc bằng ngày phải cho đúng những dòng mà cột Tuổi thọ hiện ra."""
-    for months in range(40):
-        edge = months_before(day, months)
-        text = years_months(edge, day)
-        assert text is not None
-        years, rest = text.split(".")
-        assert int(years) * 12 + int(rest) == months
-        following = date.fromordinal(edge.toordinal() + 1)
-        assert years_months(following, day) != text
+@pytest.mark.parametrize(
+    ("day", "months", "expected"),
+    [
+        (date(2026, 3, 31), 1, date(2026, 2, 28)),
+        (date(2024, 3, 31), 1, date(2024, 2, 29)),
+        (date(2024, 2, 29), 12, date(2023, 2, 28)),
+        (date(2026, 2, 28), 2, date(2025, 12, 28)),
+        (date(2026, 12, 23), 0, date(2026, 12, 23)),
+    ],
+)
+def test_months_before(day: date, months: int, expected: date) -> None:
+    assert months_before(day, months) == expected

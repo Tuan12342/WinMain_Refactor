@@ -7,7 +7,7 @@ from typing import Any
 from apps.core.forms import ActiveChoicesForm, day_input
 from apps.core.lists.lookups import LookupSelect
 
-from .fields import CategoryChoiceField, ScopedModelChoiceField
+from .fields import CategoryChoiceField, ScopedModelChoiceField, WholeDaysField
 from .models import Asset, AssetCategory
 from .services import create_asset, update_asset
 
@@ -19,6 +19,7 @@ DATES = (
     "warranty_start",
     "warranty_end",
 )
+WHOLE_DAYS = {"service_life_days": WholeDaysField}
 LOOKUPS = {
     "managing_department": LookupSelect("departments"),
     "location_code": LookupSelect("location-codes"),
@@ -64,10 +65,12 @@ class AssetImportForm(WarrantyDatesMixin):
             "purchase_date",
             "manufactured_date",
             "in_service_date",
+            "service_life_days",
             "warranty_start",
             "warranty_end",
             "note",
         )
+        field_classes = WHOLE_DAYS
 
     def save(self, commit: bool = True) -> Asset:
         return create_asset(by=self.user, **self.cleaned_data)
@@ -120,6 +123,7 @@ class AssetForm(WarrantyDatesMixin):
             "manufactured_date",
             "purchase_date",
             "in_service_date",
+            "service_life_days",
             "depreciation_years",
             "calibration_cycle",
             "warranty_start",
@@ -128,6 +132,7 @@ class AssetForm(WarrantyDatesMixin):
             "supplier",
             "partner",
         )
+        field_classes = WHOLE_DAYS
         widgets = {**LOOKUPS, **{name: day_input() for name in DATES}}
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:

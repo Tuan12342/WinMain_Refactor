@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from datetime import date, timedelta
 from typing import Any, ClassVar, Self
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 from treebeard.mp_tree import MP_Node, MP_NodeManager, MP_NodeQuerySet
@@ -11,7 +13,7 @@ from treebeard.mp_tree import MP_Node, MP_NodeManager, MP_NodeQuerySet
 from apps.catalogs.models import CatalogItem
 from apps.core.models import AuditedModel
 
-from .durations import years_months
+from .durations import days_since
 from .record_models import (
     AssetEvent,
     AssetImage,
@@ -190,7 +192,14 @@ class Asset(MP_Node, AuditedModel):
     )
     purchase_date = models.DateField("ngày mua", null=True, blank=True)
     manufactured_date = models.DateField("ngày sản xuất", null=True, blank=True)
-    in_service_date = models.DateField("sử dụng từ ngày", null=True, blank=True)
+    in_service_date = models.DateField("ngày bắt đầu sử dụng", null=True, blank=True)
+    service_life_days = models.PositiveIntegerField(
+        "thời gian sử dụng (ngày)",
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1), MaxValueValidator(36500)],
+        help_text="Dùng được bao nhiêu ngày thì phải bảo trì. Ngày bảo trì tự tính từ số này.",
+    )
     depreciation_years = models.DecimalField(
         "số năm khấu hao", max_digits=5, decimal_places=2, null=True, blank=True
     )
@@ -220,14 +229,21 @@ class Asset(MP_Node, AuditedModel):
         return self.full_name[: -len(SEPARATOR + self.name)]
 
     @property
-    def usage_duration(self) -> str | None:
-        """Thời gian sử dụng, `năm.tháng` (FR-013)."""
-        return years_months(self.in_service_date, timezone.localdate())
+    def maintenance_date(self) -> date | None:
+        """Ngày bắt đầu sử dụng cộng thời gian sử dụng (FR-013)."""
+        if self.in_service_date is None or self.service_life_days is None:
+            return None
+        return self.in_service_date + timedelta(days=self.service_life_days)
 
     @property
-    def life_duration(self) -> str | None:
-        """Tuổi thọ tính từ ngày sản xuất, `năm.tháng` (FR-013)."""
-        return years_months(self.manufactured_date, timezone.localdate())
+    def usage_duration(self) -> int | None:
+        """Số ngày đã sử dụng (FR-013)."""
+        return days_since(self.in_service_date, timezone.localdate())
+
+    @property
+    def life_duration(self) -> int | None:
+        """Tuổi thọ tính từ ngày sản xuất, số ngày (FR-013)."""
+        return days_since(self.manufactured_date, timezone.localdate())
 
 
 class SiteQuerySet(models.QuerySet["Site"]):
