@@ -23,6 +23,7 @@ FR-UI-7 và phần nghiệm thu chung.
 - Đầu trang: "Gửi yêu cầu" là nút chính nếu có quyền `repair_requests.add_repairrequest`; "Sắp xếp ô" là nút thường. Khi đang sắp xếp, "Xong" là nút chính và ẩn "Gửi yêu cầu".
 
 
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -36,9 +37,11 @@ FR-UI-7 và phần nghiệm thu chung.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
 
 
+
 ## Architecture
 
 Chỉ bằng CSS grid, không đổi `dashboard.py`: `.tiles { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) }`; `.tile:nth-child(3n+1) { grid-column: 1; grid-row: span 2 }`; ô còn lại ở cột 2.
+
 
 
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
@@ -50,6 +53,7 @@ Chỉ bằng CSS grid, không đổi `dashboard.py`: `.tiles { grid-template-col
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
 
 
 ## Related Code Files
@@ -82,6 +86,7 @@ Chỉ bằng CSS grid, không đổi `dashboard.py`: `.tiles { grid-template-col
 <!-- AUTO-UI-PHASE-END -->
 
 
+
 ## Implementation Steps
 
 1. Làm trang chủ; thử với 1, 2, 3, 4 và 12 ô, đủ ba cách hiện (danh sách, số đếm, biểu đồ).
@@ -98,6 +103,7 @@ Chỉ bằng CSS grid, không đổi `dashboard.py`: `.tiles { grid-template-col
 8. Báo kết quả và **hỏi trước khi triển khai**. Không có migration nên lùi bản chỉ cần `scripts/rollback.sh`.
 
 
+
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-START -->
 ### UI Execution Checklist
 
@@ -112,11 +118,13 @@ Chỉ bằng CSS grid, không đổi `dashboard.py`: `.tiles { grid-template-col
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-END -->
 
 
+
 ## Success Criteria
 
 - [x] SC-UI-1 đến SC-UI-6 đều có bằng chứng chạy.
 - [x] Không trang nào cuộn ngang ở 375px.
 - [x] Không còn câu nào trong `user-guide.md` chỉ tới mục menu đã bỏ.
+
 
 
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
@@ -129,6 +137,7 @@ Chỉ bằng CSS grid, không đổi `dashboard.py`: `.tiles { grid-template-col
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
 
 
 ## Risk Assessment

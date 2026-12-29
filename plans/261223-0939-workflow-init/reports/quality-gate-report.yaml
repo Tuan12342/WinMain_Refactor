@@ -1,24 +1,50 @@
 version: '1.0'
-generated_at: '2026-12-24T16:14:32+00:00'
+generated_at: '2026-12-28T01:48:34+00:00'
 project_root: D:\projects\WinMain_Refactor
 requested_project_root: D:\projects\WinMain_Refactor
 mode: full
 scope: auto
-strict: false
-lifecycle_origin: manual
-lifecycle_command: /quality
+strict: true
+lifecycle_origin: auto-cook
+lifecycle_command: /test
 ui_engine: auto
 ui_coverage: impacted
-changed_files_count: 8
+changed_files_count: 34
 changed_files:
+- apps/assets/views.py
+- apps/core/crud/definition.py
+- apps/core/crud/views.py
+- apps/core/navigation.py
+- docs/project-architecture.md
+- docs/user-guide.md
 - plans/261223-0939-workflow-init/context/project-context-snapshot.md
+- plans/261223-0939-workflow-init/phase-01-foundation-and-login.md
+- plans/261223-0939-workflow-init/phase-03-shared-list-framework-and-chatter.md
+- plans/261223-0939-workflow-init/phase-04-work-orders.md
+- plans/261223-0939-workflow-init/phase-05-asset-screens.md
+- plans/261223-0939-workflow-init/phase-06-repair-requests.md
+- plans/261223-0939-workflow-init/phase-07-meters.md
+- plans/261223-0939-workflow-init/phase-09-reports-print-dashboard.md
 - plans/261223-0939-workflow-init/plan-status.yaml
+- plans/261223-0939-workflow-init/reference-rules.md
 - plans/261223-0939-workflow-init/reports/bootstrap-report.json
+- plans/261223-0939-workflow-init/reports/quality-gate-report.json
+- plans/261223-0939-workflow-init/reports/quality-gate-report.yaml
+- plans/261223-0939-workflow-init/reports/readiness-report.json
+- plans/261223-0939-workflow-init/reports/readiness-report.md
 - plans/261223-0939-workflow-init/status/events.ndjson
 - plans/261223-0939-workflow-init/status/item-status.json
 - plans/261223-0939-workflow-init/status/phase-registry.json
+- plans/reports/branches/feat__inventory-stock-from-erp/commit-latest.md
+- plans/work-items.yaml
 - plans/workflow-status.yaml
-- plans/reports/branches/feat__phase-10-deployment-and-operations/commit-latest.md
+- tests/assets/test_sites.py
+- tests/catalogs/test_catalog_screens.py
+- plans/261223-0939-workflow-init/reports/brainstorm-261228-0825-hide-config-menu.md
+- plans/261223-0939-workflow-init/reports/code-reviewer-261228-0828-hide-config-menu.md
+- plans/261223-0939-workflow-init/status/auto-quality.lock
+- plans/261223-0939-workflow-init/visuals/ui-redesign-3-directions-mockup.html
+- tests/core/test_config_menu.py
 checks:
   hardcoded:
     name: hardcoded
@@ -93,22 +119,32 @@ checks:
 hardcoded_findings: []
 skill_markdown_issues: []
 skill_artifact_matches: []
-warnings: []
-recommended_actions: []
+warnings:
+- 'Non-blocking required step pending: playwright-mcp runtime UI validation has not
+  completed.'
+- 'Strict mode: lint check is unavailable (not applicable for this project type).'
+- 'Strict mode: typecheck check is unavailable (not applicable for this project type).'
+- 'Strict mode: build check is unavailable (not applicable for this project type).'
+- 'Strict mode: tests check is unavailable (not applicable for this project type).'
+recommended_actions:
+- 'Run required non-blocking step: /test ui <target-url-or-route> (run Playwright
+  MCP and attach evidence).'
 summary:
   quality_gate_passed: true
   security_passed: true
   failing_checks: []
   soft_failed_checks: []
-  frontend_impacted: false
+  frontend_impacted: true
 required_runtime_steps:
   ui_validation:
-    required: false
-    tool: none
-    status: not_required
+    required: true
+    tool: playwright-mcp
+    status: pending
     blocking: false
-    reason: No UI/app scope detected.
-    recommended_command: ''
+    reason: UI/frontend scope detected; browser flow validation is required as a non-blocking
+      step.
+    recommended_command: /test ui <target-url-or-route> (run Playwright MCP and attach
+      evidence)
     check_name: ui_smoke
     check_detail: Backend-only project — E2E not applicable
 e2e_tool_detected: none

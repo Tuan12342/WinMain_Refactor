@@ -1,25 +1,26 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-28T00:47:09+00:00",
-  "trigger": "session-start",
-  "session_id": "516b57f1-1447-4f46-81a6-e4438f2460e1",
-  "command": "",
+  "generated_at": "2026-12-28T01:51:47+00:00",
+  "trigger": "user-prompt",
+  "session_id": "c1cd8a55-5719-4a43-976d-e8f9abfc8426",
+  "command": "/plan",
   "gate_policy": "guided",
   "bootstrap_status": "failed",
   "active_work_item_id": "261223-0939-workflow-init",
   "actions_run": [
     "workflow-status-sync",
-    "repo-map-staleness-check"
+    "repo-map-staleness-check",
+    "readiness-planning"
   ],
   "issues": [
-    "docs/repo-map.md is stale (map SHA: b5f2a30, HEAD: ea2adab). Run `node ~/.claude/scripts/generate-repo-map.cjs --project-root .` or `/document-project` to refresh."
+    "docs/repo-map.md is stale (map SHA: ea2adab, HEAD: f4b8a2f). Run `node ~/.claude/scripts/generate-repo-map.cjs --project-root .` or `/document-project` to refresh."
   ],
   "results": {
     "workflow_status_sync": {
       "ok": true,
       "exit_code": 0,
       "script": "C:\\Users\\BTC\\.claude\\scripts\\workflow_status.py",
-      "stdout_tail": "  \"updated_at\": \"2026-12-28T00:47:09+00:00\",\n  \"workflow_status_path\": \"plans\\\\workflow-status.yaml\",\n  \"work_items_registry\": \"plans\\\\work-items.yaml\",\n  \"active_work_item_id\": \"261223-0939-workflow-init\",\n  \"active_work_item_path\": \"plans/261223-0939-workflow-init\",\n  \"work_item_state\": \"validation\",\n  \"handoff_status\": \"ready_for_plan\",\n  \"lifecycle_status\": \"ready_for_test\",\n  \"lifecycle_active_command\": \"\",\n  \"lifecycle_last_heartbeat_at\": \"2026-12-25T07:11:30+00:00\",\n  \"lifecycle_stale\": false,\n  \"auto_quality_status\": \"queued\",\n  \"gate_code_review_allowed\": false,\n  \"gate_git_allowed\": false,\n  \"gate_reason\": \"quality gate has not passed\",\n  \"recovery_command\": \"/quality --strict\",\n  \"gate_policy\": \"guided\",\n  \"bootstrap_status\": \"\",\n  \"bootstrap_actions_run\": [],\n  \"runtime_sync_phase\": \"manual\",\n  \"runtime_status_json_path\": \"\",\n  \"runtime_status_markdown_path\": \"\",\n  \"routing_enforced\": true,\n  \"work_item_resolution_reason\": \"\",\n  \"legacy_migration\": {\n    \"migrated\": 0,\n    \"active_item_id\": \"261223-0939-workflow-init\",\n    \"items\": 1\n  }\n}",
+      "stdout_tail": "  \"updated_at\": \"2026-12-28T01:51:47+00:00\",\n  \"workflow_status_path\": \"plans\\\\workflow-status.yaml\",\n  \"work_items_registry\": \"plans\\\\work-items.yaml\",\n  \"active_work_item_id\": \"261223-0939-workflow-init\",\n  \"active_work_item_path\": \"plans/261223-0939-workflow-init\",\n  \"work_item_state\": \"validation\",\n  \"handoff_status\": \"ready_for_plan\",\n  \"lifecycle_status\": \"ready_for_review\",\n  \"lifecycle_active_command\": \"\",\n  \"lifecycle_last_heartbeat_at\": \"2026-12-28T01:48:34+00:00\",\n  \"lifecycle_stale\": false,\n  \"auto_quality_status\": \"passed\",\n  \"gate_code_review_allowed\": true,\n  \"gate_git_allowed\": false,\n  \"gate_reason\": \"code review has not completed\",\n  \"recovery_command\": \"/code-review\",\n  \"gate_policy\": \"guided\",\n  \"bootstrap_status\": \"\",\n  \"bootstrap_actions_run\": [],\n  \"runtime_sync_phase\": \"status-sync\",\n  \"runtime_status_json_path\": \"\",\n  \"runtime_status_markdown_path\": \"\",\n  \"routing_enforced\": true,\n  \"work_item_resolution_reason\": \"\",\n  \"legacy_migration\": {\n    \"migrated\": 0,\n    \"active_item_id\": \"261223-0939-workflow-init\",\n    \"items\": 1\n  }\n}",
       "stderr_tail": "",
       "payload": {
         "project_type": "new-project",
@@ -27,7 +28,7 @@
         "phase": "implementation",
         "status": "active",
         "owner": "quangtv",
-        "current_step": "cooking",
+        "current_step": "ready-to-test",
         "next_action": "Run /cook in a fresh session.",
         "next_action_struct": {
           "command": "/cook",
@@ -36,7 +37,7 @@
           "session_guidance": "Run this step in a fresh session for cleaner context. Use /clear or open a new terminal and run claude --resume."
         },
         "derived_evidence": [
-          "current_step=cooking -> phase=implementation (lifecycle-managed)"
+          "current_step=ready-to-test -> phase=implementation (lifecycle-managed)"
         ],
         "plan_status_path": "plans\\261223-0939-workflow-init\\plan-status.yaml",
         "context_snapshot_path": "plans\\261223-0939-workflow-init\\context\\project-context-snapshot.md",
@@ -78,30 +79,30 @@
           "security_passed": true
         },
         "commit_report_path": "plans\\reports\\branches\\feat__inventory-stock-from-erp\\commit-latest.md",
-        "last_reported_commit": "ea2adab50acd0fec9f7d8d8314cc0e894b512fcc",
+        "last_reported_commit": "f4b8a2f0cc3a4a36c57b02980cf358af529674c2",
         "last_reported_branch": "feat/inventory-stock-from-erp",
-        "last_reported_commit_at": "2026-12-28T00:47:09+00:00",
-        "commit_report_source": "status-sync",
-        "updated_at": "2026-12-28T00:47:09+00:00",
+        "last_reported_commit_at": "2026-12-28T01:51:45+00:00",
+        "commit_report_source": "auto-sync",
+        "updated_at": "2026-12-28T01:51:47+00:00",
         "workflow_status_path": "plans\\workflow-status.yaml",
         "work_items_registry": "plans\\work-items.yaml",
         "active_work_item_id": "261223-0939-workflow-init",
         "active_work_item_path": "plans/261223-0939-workflow-init",
         "work_item_state": "validation",
         "handoff_status": "ready_for_plan",
-        "lifecycle_status": "ready_for_test",
+        "lifecycle_status": "ready_for_review",
         "lifecycle_active_command": "",
-        "lifecycle_last_heartbeat_at": "2026-12-25T07:11:30+00:00",
+        "lifecycle_last_heartbeat_at": "2026-12-28T01:48:34+00:00",
         "lifecycle_stale": false,
-        "auto_quality_status": "queued",
-        "gate_code_review_allowed": false,
+        "auto_quality_status": "passed",
+        "gate_code_review_allowed": true,
         "gate_git_allowed": false,
-        "gate_reason": "quality gate has not passed",
-        "recovery_command": "/quality --strict",
+        "gate_reason": "code review has not completed",
+        "recovery_command": "/code-review",
         "gate_policy": "guided",
         "bootstrap_status": "",
         "bootstrap_actions_run": [],
-        "runtime_sync_phase": "manual",
+        "runtime_sync_phase": "status-sync",
         "runtime_status_json_path": "",
         "runtime_status_markdown_path": "",
         "routing_enforced": true,
@@ -114,7 +115,84 @@
       }
     },
     "repo_map_staleness": {
-      "warning": "docs/repo-map.md is stale (map SHA: b5f2a30, HEAD: ea2adab). Run `node ~/.claude/scripts/generate-repo-map.cjs --project-root .` or `/document-project` to refresh."
+      "warning": "docs/repo-map.md is stale (map SHA: ea2adab, HEAD: f4b8a2f). Run `node ~/.claude/scripts/generate-repo-map.cjs --project-root .` or `/document-project` to refresh."
+    },
+    "readiness_planning": {
+      "ok": true,
+      "exit_code": 0,
+      "script": "C:\\Users\\BTC\\.claude\\scripts\\check_readiness.py",
+      "stdout_tail": "  \"spec_lint\": {\n    \"warnings\": [],\n    \"warning_count\": 0\n  },\n  \"ui_readiness\": {\n    \"scope_detected\": true,\n    \"level\": \"strong\",\n    \"enforcement_mode\": \"warning-only\",\n    \"required_fields\": [\n      \"information_architecture\",\n      \"sitemap\",\n      \"screen_inventory\",\n      \"primary_user_flows\",\n      \"interaction_contract\",\n      \"concept_options\"\n    ],\n    \"ready_fields\": [\n      \"information_architecture\",\n      \"sitemap\",\n      \"screen_inventory\",\n      \"primary_user_flows\",\n      \"interaction_contract\",\n      \"concept_options\"\n    ],\n    \"missing_fields\": [],\n    \"warnings\": [],\n    \"warning_count\": 0\n  },\n  \"plan_ui_backfill\": {}\n}",
+      "stderr_tail": "",
+      "payload": {
+        "version": "1.0",
+        "generated_at": "2026-12-28T01:51:47+00:00",
+        "status": "PASSED",
+        "passed": true,
+        "scope_requested": "planning",
+        "scope_effective": "planning",
+        "owner": "quangtv",
+        "report": "plans\\261223-0939-workflow-init\\reports\\readiness-report.json",
+        "report_markdown": "plans\\261223-0939-workflow-init\\reports\\readiness-report.md",
+        "issues": [],
+        "warnings": [],
+        "checks": [
+          "workflow-status present",
+          "owner set (quangtv)",
+          "active work item resolved (261223-0939-workflow-init)",
+          "decision-handoff status ready_for_plan",
+          "decision-handoff field ready: problem_statement",
+          "decision-handoff field ready: chosen_direction",
+          "decision-handoff acceptance_criteria present",
+          "UI readiness assessed (strong, warning-only enforcement)",
+          "UI handoff artifacts present",
+          "context file found (plans\\261223-0939-workflow-init\\context\\project-context-snapshot.md)",
+          "context field ready: Problem statement",
+          "context field ready: Success metrics",
+          "context field ready: Chosen direction",
+          "context field ready: Trade-offs accepted",
+          "context field ready: In scope this sprint",
+          "context field ready: Test strategy",
+          "brainstorm confirmation present",
+          "auto brainstorm block detected"
+        ],
+        "active_work_item_id": "261223-0939-workflow-init",
+        "active_work_item_path": "plans/261223-0939-workflow-init",
+        "work_item_resolution_reason": "",
+        "legacy_migration": {
+          "migrated": 0,
+          "active_item_id": "261223-0939-workflow-init",
+          "items": 1
+        },
+        "spec_lint": {
+          "warnings": [],
+          "warning_count": 0
+        },
+        "ui_readiness": {
+          "scope_detected": true,
+          "level": "strong",
+          "enforcement_mode": "warning-only",
+          "required_fields": [
+            "information_architecture",
+            "sitemap",
+            "screen_inventory",
+            "primary_user_flows",
+            "interaction_contract",
+            "concept_options"
+          ],
+          "ready_fields": [
+            "information_architecture",
+            "sitemap",
+            "screen_inventory",
+            "primary_user_flows",
+            "interaction_contract",
+            "concept_options"
+          ],
+          "missing_fields": [],
+          "warnings": [],
+          "warning_count": 0
+        },
+        "plan_ui_backfill": {}
+      }
     }
   }
 }

@@ -44,6 +44,7 @@ Thanh tiến trình:
 - Yêu cầu, kế hoạch, tài sản, thông số giữ bố cục cũ.
 
 
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -55,6 +56,7 @@ Thanh tiến trình:
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
 
 
 ## Architecture
@@ -79,6 +81,7 @@ Với trạng thái 7, bước cuối là `current`; template vẽ dấu "xong" 
 `workorders/detail.html`: ghi đè `crumb` (Bảo trì › Phiếu công việc › mã) và `page_head` (form `.order-head` có `h1` là tên phiếu, badge, thanh nút). Bỏ liên kết "Về danh sách" vì đường dẫn đã thay.
 
 
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -88,6 +91,7 @@ Với trạng thái 7, bước cuối là `current`; template vẽ dấu "xong" 
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
 
 
 ## Related Code Files
@@ -121,6 +125,7 @@ Với trạng thái 7, bước cuối là `current`; template vẽ dấu "xong" 
 <!-- AUTO-UI-PHASE-END -->
 
 
+
 ## Implementation Steps
 
 1. Viết `test_progress.py`:
@@ -138,6 +143,7 @@ Với trạng thái 7, bước cuối là `current`; template vẽ dấu "xong" 
 8. Chạy `check.sh` và e2e.
 
 
+
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-START -->
 ### UI Execution Checklist
 
@@ -152,11 +158,13 @@ Với trạng thái 7, bước cuối là `current`; template vẽ dấu "xong" 
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-END -->
 
 
+
 ## Success Criteria
 
 - [x] `test_progress.py` và toàn bộ test phiếu đạt.
 - [x] Ở 1366×768, phiếu đang thực hiện: tên, nút, thanh tiến trình và hàng tab thấy được mà không cuộn.
 - [x] axe không có serious/critical ở `order-draft`, `order-refused`, `order-closed`, `order-lines`.
+
 
 
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
@@ -169,6 +177,7 @@ Với trạng thái 7, bước cuối là `current`; template vẽ dấu "xong" 
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
 
 
 ## Risk Assessment

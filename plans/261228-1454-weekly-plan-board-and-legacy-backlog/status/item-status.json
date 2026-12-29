@@ -3,9 +3,9 @@
   "work_item_id": "261228-1454-weekly-plan-board-and-legacy-backlog",
   "state": "validation",
   "handoff_status": "ready_for_plan",
-  "last_command": "/quality",
-  "last_event_at": "2026-12-28T08:42:04+00:00",
-  "events_count": 56,
+  "last_command": "/workflow-status",
+  "last_event_at": "2026-12-29T06:51:42+00:00",
+  "events_count": 60,
   "lifecycle": {
     "stage": "validation",
     "status": "ready_for_review",
@@ -33,6 +33,6 @@
     "git_allowed": false,
     "reason": "code review has not completed"
   },
-  "updated_at": "2026-12-28T08:42:04+00:00",
+  "updated_at": "2026-12-29T06:51:42+00:00",
   "created_at": "2026-12-28T08:01:26+00:00"
 }

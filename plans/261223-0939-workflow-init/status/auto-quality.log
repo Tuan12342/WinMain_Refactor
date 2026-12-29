@@ -1,11 +1,11 @@
 # Auto Quality Log
-generated_at: 2026-12-24T14:28:41.381Z
-exit_code: 2
+generated_at: 2026-12-28T01:48:35.089Z
+exit_code: 0
 
 ## stdout
 {
   "version": "1.0",
-  "generated_at": "2026-12-24T14:28:41+00:00",
+  "generated_at": "2026-12-28T01:48:34+00:00",
   "project_root": "D:\\projects\\WinMain_Refactor",
   "requested_project_root": "D:\\projects\\WinMain_Refactor",
   "mode": "full",
@@ -15,23 +15,14 @@ exit_code: 2
   "lifecycle_command": "/test",
   "ui_engine": "auto",
   "ui_coverage": "impacted",
-  "changed_files_count": 85,
+  "changed_files_count": 34,
   "changed_files": [
-    ".dockerignore",
-    ".env.example",
-    ".gitignore",
-    ".gitleaks.toml",
-    "Dockerfile",
-    "apps/assets/tab_views.py",
-    "apps/core/chatter/views.py",
-    "apps/core/files.py",
+    "apps/assets/views.py",
+    "apps/core/crud/definition.py",
+    "apps/core/crud/views.py",
     "apps/core/navigation.py",
-    "apps/workorders/views.py",
-    "config/settings/base.py",
-    "config/settings/production.py",
-    "config/urls.py",
     "docs/project-architecture.md",
-    "docs/project-structure-map.md",
+    "docs/user-guide.md",
     "plans/261223-0939-workflow-init/context/project-context-snapshot.md",
     "plans/261223-0939-workflow-init/phase-01-foundation-and-login.md",
     "plans/261223-0939-workflow-init/phase-03-shared-list-framework-and-chatter.md",
@@ -40,75 +31,33 @@ exit_code: 2
     "plans/261223-0939-workflow-init/phase-06-repair-requests.md",
     "plans/261223-0939-workflow-init/phase-07-meters.md",
     "plans/261223-0939-workflow-init/phase-09-reports-print-dashboard.md",
-    "plans/261223-0939-workflow-init/phase-10-deployment-and-operations.md",
     "plans/261223-0939-workflow-init/plan-status.yaml",
-    "plans/261223-0939-workflow-init/plan.md",
+    "plans/261223-0939-workflow-init/reference-rules.md",
     "plans/261223-0939-workflow-init/reports/bootstrap-report.json",
-    "plans/261223-0939-workflow-init/reports/code-review-evidence.json",
+    "plans/261223-0939-workflow-init/reports/quality-gate-report.json",
+    "plans/261223-0939-workflow-init/reports/quality-gate-report.yaml",
     "plans/261223-0939-workflow-init/reports/readiness-report.json",
     "plans/261223-0939-workflow-init/reports/readiness-report.md",
     "plans/261223-0939-workflow-init/status/events.ndjson",
     "plans/261223-0939-workflow-init/status/item-status.json",
     "plans/261223-0939-workflow-init/status/phase-registry.json",
-    "plans/handoffs/reflexion-log.md",
+    "plans/reports/branches/feat__inventory-stock-from-erp/commit-latest.md",
     "plans/work-items.yaml",
     "plans/workflow-status.yaml",
-    "scripts/check.sh",
-    "README.md",
-    "apps/operations/__init__.py",
-    "apps/operations/apps.py",
-    "apps/operations/backups.py",
-    "apps/operations/logs.py",
-    "apps/operations/middleware.py",
-    "apps/operations/urls.py",
-    "apps/operations/views.py",
-    "certs/server/.gitkeep",
-    "compose.prod.yaml",
-    "docker/backup/backup.sh",
-    "docker/backup/choose-set.sh",
-    "docker/backup/copy.sh",
-    "docker/backup/loop.sh",
-    "docker/backup/prune.sh",
-    "docker/backup/referenced-files.sql",
-    "docker/backup/restore-test.sh",
-    "docker/backup/restore.sh",
-    "docker/backup/row-counts.sql",
-    "docker/backup/snapshot.sql",
-    "docker/nginx/app.conf",
-    "docker/nginx/common.conf",
-    "docker/nginx/http.conf",
-    "docker/nginx/https.conf.template",
-    "docker/nginx/maintenance.html",
-    "docker/nginx/start.sh",
-    "docker/nginx/too-large.html",
-    "docs/deployment-guide.md",
-    "docs/user-guide.md",
-    "plans/261223-0939-workflow-init/reports/code-reviewer-261224-2040-GH-10-phase-10.md",
-    "plans/261223-0939-workflow-init/reports/tester-261224-2040-GH-10-phase-10.md",
+    "tests/assets/test_sites.py",
+    "tests/catalogs/test_catalog_screens.py",
+    "plans/261223-0939-workflow-init/reports/brainstorm-261228-0825-hide-config-menu.md",
+    "plans/261223-0939-workflow-init/reports/code-reviewer-261228-0828-hide-config-menu.md",
     "plans/261223-0939-workflow-init/status/auto-quality.lock",
-    "plans/reports/branches/feat__phase-09-reports-print-dashboard/commit-latest.md",
-    "scripts/deploy.sh",
-    "scripts/load_test.py",
-    "scripts/make-internal-cert.sh",
-    "scripts/production.sh",
-    "scripts/restore-test.sh",
-    "scripts/restore.sh",
-    "scripts/rollback.sh",
-    "templates/operations/status.html",
-    "tests/e2e/test_status_flow.py",
-    "tests/operations/__init__.py",
-    "tests/operations/test_backup_scripts.py",
-    "tests/operations/test_logs.py",
-    "tests/operations/test_proxy.py",
-    "tests/operations/test_send_file.py",
-    "tests/operations/test_status.py"
+    "plans/261223-0939-workflow-init/visuals/ui-redesign-3-directions-mockup.html",
+    "tests/core/test_config_menu.py"
   ],
   "checks": {
     "hardcoded": {
       "name": "hardcoded",
       "applicable": true,
-      "passed": false,
-      "detail": "Found 1 possible hard-coded secrets/config entries",
+      "passed": true,
+      "detail": "No hard-coded secret/config findings",
       "command": "",
       "execution": {}
     },
@@ -185,14 +134,7 @@ exit_code: 2
       "execution": {}
     }
   },
-  "hardcoded_findings": [
-    {
-      "file": "tests/operations/test_logs.py",
-      "line": 23,
-      "rule": "secret-assignment",
-      "snippet": "secret = \"ten-rieng\\nhai d\u00f2ng\""
-    }
-  ],
+  "hardcoded_findings": [],
   "skill_markdown_issues": [],
   "skill_artifact_matches": [],
   "warnings": [
@@ -203,15 +145,12 @@ exit_code: 2
     "Strict mode: tests check is unavailable (not applicable for this project type)."
   ],
   "recommended_actions": [
-    "Move detected secrets/config values to environment variables or secure config files.",
     "Run required non-blocking step: /test ui <target-url-or-route> (run Playwright MCP and attach evidence)."
   ],
   "summary": {
-    "quality_gate_passed": false,
-    "security_passed": false,
-    "failing_checks": [
-      "hardcoded"
-    ],
+    "quality_gate_passed": true,
+    "security_passed": true,
+    "failing_checks": [],
     "soft_failed_checks": [],
     "frontend_impacted": true
   },

@@ -53,6 +53,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -64,6 +66,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
+
 
 
 
@@ -119,6 +123,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -128,6 +134,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
+
 
 
 
@@ -200,6 +208,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 ## Implementation Steps
 1. Lập `reports/report-field-checklist.md`: từng trường của từng mẫu gốc, đánh dấu nguồn dữ liệu mới.
 2. Bộ ghi Excel chung, M3, M4, M5 + form lọc + xem trước.
@@ -208,6 +218,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 5. Tuổi thọ thiết bị: tài sản thiếu ngày thì ô trống, không lỗi; mặc định bỏ khỏi khoảng lọc tuổi thọ và ghi rõ số bị bỏ.
 6. Bảng làm việc: ghim từ mọi danh sách, đổi thứ tự bằng nút lên/xuống, bỏ ghim.
 7. Menu Báo cáo, quyền xem theo vai trò bảo trì; mọi xuất file ghi nhật ký người xuất.
+
+
 
 
 
@@ -270,6 +282,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 ## Nối từ phase 3
 - Thêm `SavedFilter.is_pinned` để ghim bộ lọc ra Bảng làm việc.
 
@@ -306,6 +320,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 
 
 
+
+
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
 ### UI Success Checks
 
@@ -316,6 +332,8 @@ Mẫu gốc: `discovery/site/report-templates/`.
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
+
 
 
 

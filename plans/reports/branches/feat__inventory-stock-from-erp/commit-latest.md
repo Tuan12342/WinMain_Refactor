@@ -1,15 +1,15 @@
 # Commit Latest Report
 
 ## Commit Metadata
-- sha: `ea2adab50acd0fec9f7d8d8314cc0e894b512fcc`
+- sha: `f4b8a2f0cc3a4a36c57b02980cf358af529674c2`
 - branch: `feat/inventory-stock-from-erp`
 - author: `quangtv <quangtv@gmail.com>`
-- timestamp: `2026-12-25T16:41:00+07:00`
-- message: feat: xem tá»“n kho náº¡p tá»« bĂ¡o cĂ¡o Oracle ERP
+- timestamp: `2026-12-28T08:49:10+07:00`
+- message: feat: chá»‰ quáº£n trá»‹ tháº¥y má»¥c Cáº¥u hĂ¬nh
 
 ## Input Context
-- command: `/code-review`
-- command_at: `2026-12-25T07:11:31+00:00`
+- command: `/quality`
+- command_at: `2026-12-28T01:48:34+00:00`
 
 ## Plan Context
 - plan-status: `plans\261223-0939-workflow-init\plan-status.yaml`
@@ -32,37 +32,22 @@
 - none
 
 ## Changed Files Summary
-- added: 19
-- modified: 8
+- added: 3
+- modified: 9
 
 ## Changed Files
-- `M` `apps/accounts/roles.py`
+- `M` `apps/assets/views.py`
+- `M` `apps/core/crud/definition.py`
+- `M` `apps/core/crud/views.py`
 - `M` `apps/core/navigation.py`
-- `A` `apps/inventory/__init__.py`
-- `A` `apps/inventory/apps.py`
-- `A` `apps/inventory/filters.py`
-- `A` `apps/inventory/list_definitions.py`
-- `A` `apps/inventory/migrations/0001_initial.py`
-- `A` `apps/inventory/migrations/__init__.py`
-- `A` `apps/inventory/models.py`
-- `A` `apps/inventory/report.py`
-- `A` `apps/inventory/services.py`
-- `A` `apps/inventory/units.py`
-- `A` `apps/inventory/urls.py`
-- `A` `apps/inventory/views.py`
-- `M` `config/settings/base.py`
-- `M` `config/urls.py`
-- `M` `docs/project-spec.md`
+- `M` `docs/project-architecture.md`
 - `M` `docs/user-guide.md`
-- `A` `plans/261223-0939-workflow-init/reports/code-reviewer-inventory-stock.md`
-- `A` `templates/inventory/import.html`
-- `A` `templates/inventory/stock_row.html`
-- `M` `tests/accounts/test_roles.py`
-- `A` `tests/e2e/test_stock_flow.py`
-- `A` `tests/inventory/__init__.py`
-- `A` `tests/inventory/reports.py`
-- `A` `tests/inventory/test_stock_import.py`
-- `M` `tests/scoping.py`
+- `M` `plans/261223-0939-workflow-init/reference-rules.md`
+- `A` `plans/261223-0939-workflow-init/reports/brainstorm-261228-0825-hide-config-menu.md`
+- `A` `plans/261223-0939-workflow-init/reports/code-reviewer-261228-0828-hide-config-menu.md`
+- `M` `tests/assets/test_sites.py`
+- `M` `tests/catalogs/test_catalog_screens.py`
+- `A` `tests/core/test_config_menu.py`
 
 ## Next Action
 - next_action: Run /cook in a fresh session.
@@ -75,18 +60,18 @@
 ```json
 {
   "version": "1.0",
-  "generated_at": "2026-12-28T00:47:09+00:00",
+  "generated_at": "2026-12-28T01:51:45+00:00",
   "source": "status-sync",
   "commit": {
-    "sha": "ea2adab50acd0fec9f7d8d8314cc0e894b512fcc",
+    "sha": "f4b8a2f0cc3a4a36c57b02980cf358af529674c2",
     "branch": "feat/inventory-stock-from-erp",
     "author": "quangtv <quangtv@gmail.com>",
-    "timestamp": "2026-12-25T16:41:00+07:00",
-    "message": "feat: xem t\u00e1\u00bb\u201cn kho n\u00e1\u00ba\u00a1p t\u00e1\u00bb\u00ab b\u0102\u00a1o c\u0102\u00a1o Oracle ERP"
+    "timestamp": "2026-12-28T08:49:10+07:00",
+    "message": "feat: ch\u00e1\u00bb\u2030 qu\u00e1\u00ba\u00a3n tr\u00e1\u00bb\u2039 th\u00e1\u00ba\u00a5y m\u00e1\u00bb\u00a5c C\u00e1\u00ba\u00a5u h\u0102\u00acnh"
   },
   "input_context": {
-    "last_command": "/code-review",
-    "last_command_at": "2026-12-25T07:11:31+00:00"
+    "last_command": "/quality",
+    "last_command_at": "2026-12-28T01:48:34+00:00"
   },
   "plan_context": {
     "plan_status_path": "plans\\261223-0939-workflow-init\\plan-status.yaml",
@@ -113,116 +98,56 @@
   "changed_files": [
     {
       "status": "M",
-      "path": "apps/accounts/roles.py"
+      "path": "apps/assets/views.py"
+    },
+    {
+      "status": "M",
+      "path": "apps/core/crud/definition.py"
+    },
+    {
+      "status": "M",
+      "path": "apps/core/crud/views.py"
     },
     {
       "status": "M",
       "path": "apps/core/navigation.py"
     },
     {
-      "status": "A",
-      "path": "apps/inventory/__init__.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/apps.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/filters.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/list_definitions.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/migrations/0001_initial.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/migrations/__init__.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/models.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/report.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/services.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/units.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/urls.py"
-    },
-    {
-      "status": "A",
-      "path": "apps/inventory/views.py"
-    },
-    {
       "status": "M",
-      "path": "config/settings/base.py"
-    },
-    {
-      "status": "M",
-      "path": "config/urls.py"
-    },
-    {
-      "status": "M",
-      "path": "docs/project-spec.md"
+      "path": "docs/project-architecture.md"
     },
     {
       "status": "M",
       "path": "docs/user-guide.md"
     },
     {
-      "status": "A",
-      "path": "plans/261223-0939-workflow-init/reports/code-reviewer-inventory-stock.md"
+      "status": "M",
+      "path": "plans/261223-0939-workflow-init/reference-rules.md"
     },
     {
       "status": "A",
-      "path": "templates/inventory/import.html"
+      "path": "plans/261223-0939-workflow-init/reports/brainstorm-261228-0825-hide-config-menu.md"
     },
     {
       "status": "A",
-      "path": "templates/inventory/stock_row.html"
+      "path": "plans/261223-0939-workflow-init/reports/code-reviewer-261228-0828-hide-config-menu.md"
     },
     {
       "status": "M",
-      "path": "tests/accounts/test_roles.py"
-    },
-    {
-      "status": "A",
-      "path": "tests/e2e/test_stock_flow.py"
-    },
-    {
-      "status": "A",
-      "path": "tests/inventory/__init__.py"
-    },
-    {
-      "status": "A",
-      "path": "tests/inventory/reports.py"
-    },
-    {
-      "status": "A",
-      "path": "tests/inventory/test_stock_import.py"
+      "path": "tests/assets/test_sites.py"
     },
     {
       "status": "M",
-      "path": "tests/scoping.py"
+      "path": "tests/catalogs/test_catalog_screens.py"
+    },
+    {
+      "status": "A",
+      "path": "tests/core/test_config_menu.py"
     }
   ],
   "changed_summary": {
-    "modified": 8,
-    "added": 19
+    "modified": 9,
+    "added": 3
   },
   "blockers": [],
   "next_action": "Run /cook in a fresh session.",

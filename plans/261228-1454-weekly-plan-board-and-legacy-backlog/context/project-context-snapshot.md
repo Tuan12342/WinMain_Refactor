@@ -1,7 +1,7 @@
 # Project Context Snapshot
 
-- Generated: `2026-12-28T08:42:04+00:00`
-- Source: `workflow-status-sync:/quality`
+- Generated: `2026-12-29T06:51:41+00:00`
+- Source: `session-init`
 - Work item: `261228-1454-weekly-plan-board-and-legacy-backlog`
 
 # Project Context

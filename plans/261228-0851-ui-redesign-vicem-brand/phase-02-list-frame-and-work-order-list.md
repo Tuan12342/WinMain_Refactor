@@ -54,6 +54,7 @@ FR-UI-3, 4, 5. Khung mới dùng cho mọi danh sách; tab, bảng hai dòng và
 - Dưới 768px: ô lọc hiện sẵn và khoảng ngày chỉ hiện khi mở "Bộ lọc và nhóm"; tab cuộn ngang trong khung của nó.
 
 
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -65,6 +66,7 @@ FR-UI-3, 4, 5. Khung mới dùng cho mọi danh sách; tab, bảng hai dòng và
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
 
 
 ## Architecture
@@ -111,6 +113,7 @@ def tabs_of(state) -> list[TabLink]           # [] khi danh sách không khai ta
 `apps/workorders/tones.py` (mới): chuyển `tone` từ `list_definitions.py` (227 dòng) sang, thêm `due_note(order) -> CellNote | None`. Phase 3 dùng lại.
 
 
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -120,6 +123,7 @@ def tabs_of(state) -> list[TabLink]           # [] khi danh sách không khai ta
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
 
 
 ## Related Code Files
@@ -153,6 +157,7 @@ def tabs_of(state) -> list[TabLink]           # [] khi danh sách không khai ta
 <!-- AUTO-UI-PHASE-END -->
 
 
+
 ## Implementation Steps
 
 1. Viết `test_quick_tabs.py` trước (dùng fixture `plant`: Site A, Site B):
@@ -177,6 +182,7 @@ def tabs_of(state) -> list[TabLink]           # [] khi danh sách không khai ta
 10. Chụp mọi danh sách đã đăng ký ở hai bề ngang, mỗi danh sách các cách xem nó có; chạy `check.sh` và e2e.
 
 
+
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-START -->
 ### UI Execution Checklist
 
@@ -191,11 +197,13 @@ def tabs_of(state) -> list[TabLink]           # [] khi danh sách không khai ta
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-END -->
 
 
+
 ## Success Criteria
 
 - [x] SC-UI-1, SC-UI-6 đạt; phiếu đầu tiên thấy trọn trong màn hình 375×812.
 - [x] Excel không đổi; bộ lọc đã lưu và link cũ vẫn chạy.
 - [x] Số đo ở bước 9 có trong báo cáo.
+
 
 
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
@@ -208,6 +216,7 @@ def tabs_of(state) -> list[TabLink]           # [] khi danh sách không khai ta
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
 
 
 ## Risk Assessment

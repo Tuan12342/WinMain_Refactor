@@ -32,6 +32,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 - Thanh đầu hiện đường dẫn "Nhóm › Mục"; `h1` chuyển xuống đầu nội dung.
 
 
+
 <!-- AUTO-UI-SECTION-REQUIREMENTS-START -->
 ### UI Requirements Snapshot
 
@@ -43,6 +44,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 - Trust signal: Bulk and risky actions need clear confirmation and recovery.
 - Trust signal: Degraded system state should use durable messaging, not transient toasts.
 <!-- AUTO-UI-SECTION-REQUIREMENTS-END -->
+
 
 
 ## Architecture
@@ -71,6 +73,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 - `{% block page_head %}` đầu `<main>`: `<div class="page-head"><h1>{% block heading %}{% endblock %}</h1>{% block page_actions %}{% endblock %}</div>`. Phase 2, 3 dùng các block này.
 
 
+
 <!-- AUTO-UI-SECTION-ARCHITECTURE-START -->
 ### UI Architecture Snapshot
 
@@ -80,6 +83,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 - Architecture guardrail: Keep filters, queue, detail, and audit layers connected.
 - Architecture guardrail: Model saved views and queue transitions before visual polish.
 <!-- AUTO-UI-SECTION-ARCHITECTURE-END -->
+
 
 
 ## Related Code Files
@@ -113,6 +117,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 <!-- AUTO-UI-PHASE-END -->
 
 
+
 ## Implementation Steps
 
 1. Chạy e2e trên mã hiện tại, chép `test-results/` sang `test-results-before/` (thêm vào `.gitignore`) để so ảnh ở phase 4.
@@ -131,6 +136,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 11. Chạy `bash scripts/check.sh` và e2e; xem ảnh ở cả hai bề ngang.
 
 
+
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-START -->
 ### UI Execution Checklist
 
@@ -145,11 +151,13 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 <!-- AUTO-UI-SECTION-IMPLEMENTATION-STEPS-END -->
 
 
+
 ## Success Criteria
 
 - [x] SC-UI-2 đạt; menu dùng được bằng bàn phím và khi tắt JS.
 - [x] `grep -nE '#(0f62fe|0043ce|8d8d8d|f0f0f0)' static/css/*.css` chỉ còn các dòng màu trạng thái trong `records.css`.
 - [x] `scripts/check.sh` và e2e đạt.
+
 
 
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-START -->
@@ -162,6 +170,7 @@ FR-UI-1, 2, 8. Đổi màu, nút, khung trang cho toàn app. Chưa đụng khung
 - Domain success check: Audit state survives queue transitions.
 - Domain success check: Risky actions remain recoverable after confirmation.
 <!-- AUTO-UI-SECTION-SUCCESS-CRITERIA-END -->
+
 
 
 ## Risk Assessment

@@ -1,7 +1,7 @@
 # Project Context Snapshot
 
-- Generated: `2026-12-28T00:47:08+00:00`
-- Source: `session-init`
+- Generated: `2026-12-28T04:02:08+00:00`
+- Source: `workflow-heartbeat:/plan`
 - Work item: `261223-0939-workflow-init`
 
 # Project Context
@@ -63,13 +63,13 @@
 
 ## Operational Runtime Snapshot
 
-- work_item_state: `validation`
+- work_item_state: `planning`
 - handoff_status: `ready_for_plan`
-- lifecycle_stage: `validation`
-- lifecycle_status: `ready_for_test`
-- active_command: ``
-- last_heartbeat_at: `2026-12-25T07:11:30+00:00`
-- recovery_command: `/quality --strict`
+- lifecycle_stage: `planning`
+- lifecycle_status: `interrupted`
+- active_command: `/plan`
+- last_heartbeat_at: `2026-12-28T01:54:17+00:00`
+- recovery_command: `/plan`
 
 ## Plan Progress Snapshot
 
